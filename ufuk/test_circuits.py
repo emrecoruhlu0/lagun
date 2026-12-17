@@ -85,3 +85,17 @@ class Circuits(unittest.TestCase):
         self.assertEqual(c.routes(~c.cut), original)
         self.assertEqual(b.copy().connections, b.connections)
         self.assertFalse(hasattr(b.copy(), 'cell'))
+
+    def test_reward_and_distress_have_distinct_time_courses(self):
+        c = network('modulate').cell
+        c.eligible.fill(.6)
+        c.feedback(-1.)
+        self.assertLess(c.delta[0], 0)
+        self.assertAlmostEqual(c.tone[1], .08)
+        old = c.tone.copy()
+        c.feedback(0.)
+        self.assertAlmostEqual(c.tone[0], .70 * old[0])
+        self.assertAlmostEqual(c.tone[1], .92 * old[1])
+        c.feedback(1.)
+        self.assertGreater(c.tone[0], 0)
+        self.assertTrue(np.all(np.abs(c.delta) <= .6))

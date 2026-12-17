@@ -2,7 +2,7 @@
 import numpy as np
 from .spikes import Cells, PulseBrain, MAX_CHANGE, hidden
 
-STAGES = ('motor', 'polarity', 'stdp', 'delay', 'prune')
+STAGES = ('motor', 'polarity', 'stdp', 'delay', 'prune', 'modulate')
 QUIET = 64
 MOTOR_RETENTION = .8
 
@@ -20,6 +20,7 @@ class CircuitCells(Cells):
         # Fixed founder variation. Descendants inherit homologous axon lengths.
         self.delay = np.where(self.ids % 10 < 6, 1, np.where(self.ids % 10 < 9, 2, 3)).astype(np.int8)
         self.history = np.zeros((2, len(self.ids)), dtype=bool)
+        self.tone = np.zeros(2)  # signed reward and slowly relaxing distress
         self.silent = np.zeros(len(self.base), dtype=np.uint8)
         self.cut = np.zeros(len(self.base), dtype=bool)
         self.recurrent = (self.src >= self.end) & (self.dst >= self.end)
@@ -119,6 +120,15 @@ class CircuitCells(Cells):
             else:
                 active[j] = True
 
+    def feedback(self, reward):
+        # Two abstract modulators. The body supplies a signed outcome after acting.
+        self.reward = reward
+        self.tone[0] = .70 * self.tone[0] + .30 * reward
+        self.tone[1] = .92 * self.tone[1] + .08 * max(0., -reward)
+        gain = .5 * reward + .5 * self.tone[0]
+        self.reinforce(self.eligible, gain)
+        self.delta[self.cut] = 0.
+
     def run(self, inputs, rounds):
         values = np.zeros(self.size)
         values[:self.n] = inputs
@@ -148,7 +158,10 @@ class CircuitCells(Cells):
             if self.stage >= 3:
                 timing = self.timing(pre * self.recurrent, values[self.dst] * self.recurrent)
             drive = np.bincount(self.dst, weights=pre * effective, minlength=self.size)
-            fired = self.integrate(drive[self.ids])
+            current = drive[self.ids]
+            if self.stage >= 6:
+                current *= 1. + .25 * self.tone[1]
+            fired = self.integrate(current)
             values[self.ids] = fired
             counts += fired
             # Recurrent edges still see instantaneous outputs, not the integrated action.
@@ -164,7 +177,10 @@ class CircuitCells(Cells):
                 self.raw.append(values[motors].tolist())
         if self.stage >= 3:
             pairs[self.cut] = 0.
-            self.reinforce(pairs / rounds)
+            if self.stage >= 6:
+                self.eligible = .85 * self.eligible + .15 * np.clip(pairs / rounds, -1., 1.)
+            else:
+                self.reinforce(pairs / rounds)
         if self.stage >= 5:
             self.prune(used)
         self.count = int(counts.sum())
