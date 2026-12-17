@@ -120,6 +120,8 @@ class Memory(unittest.TestCase):
             self.assertFalse(np.any(c.brain.trace))
         self.assertEqual(p.tally['round_mutations'],sum(changed for n,changed in population))
         snapshot=encode(p)
+        configure(p,'inherit')
+        self.assertEqual(snapshot,encode(p))
         configure(p,'plain')
         decode(p,snapshot)
         self.assertEqual((a.brain.rounds,b.brain.rounds),(3,12))

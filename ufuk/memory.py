@@ -88,6 +88,9 @@ def agents(p):
 def configure(p,mode):
     if mode not in MODES:
         raise ValueError('Unknown neural mode')
+    if mode=='inherit' and getattr(p,'brain_mode',None)==mode:
+        # An explicit continuation in the same mode must preserve individual alleles.
+        return
     p.brain_mode=mode
     for a in agents(p):
         b=a.brain
