@@ -162,3 +162,14 @@ class PulseTests(unittest.TestCase):
             self.assertEqual(pack(other), snapshot)
             other.advance(1)
             self.assertEqual(statistics(other.w.pools[0]), expected)
+
+    def test_counterfactual_leaves_lifetime_state_untouched(self):
+        from .pulse_study import trial
+        from .spikes import state
+        b = toy('hebb', 2)
+        b.forward([1.])
+        before = [a.copy() for a in state(b.cell)]
+        self.assertNotEqual(trial(b, [1.], True)['y'], trial(b, [1.], False)['y'])
+        for old, new in zip(before, state(b.cell), strict=True):
+            np.testing.assert_array_equal(old, new)
+        self.assertFalse(hasattr(b.cell, 'ticks'))
