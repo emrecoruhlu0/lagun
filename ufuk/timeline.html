@@ -60,7 +60,7 @@ footer{margin:14px 0 36px;justify-content:space-between;flex-wrap:wrap;overflow-
  <table id="details"></table>
 </section>
 </div>
-<footer class="dim"><span id="source"></span><a id="pulse" hidden>Ateşleme ve öğrenme ↗</a><a id="evolution" hidden>75.000. adım ve hafıza ↗</a><a id="study" hidden>3, 6 ve 12 turu karşılaştır ↗</a><code id="version"></code></footer>
+<footer class="dim"><span id="source"></span><a id="circuit" hidden>80.000. adım ve devreler ↗</a><a id="pulse" hidden>Ateşleme ve öğrenme ↗</a><a id="evolution" hidden>75.000. adım ve hafıza ↗</a><a id="study" hidden>3, 6 ve 12 turu karşılaştır ↗</a><code id="version"></code></footer>
 <section class="panel" id="comparison" hidden>
 <div class="row"><h2>Nüfus sınırı ve besin</h2><small>A · 66.000 – 67.000</small></div>
 <p class="dim">Her deney aynı 505 canlı ve 1 yumurtayla başladı. Son sütundan bitkilerin en az olduğu adıma git.</p>
@@ -80,6 +80,7 @@ function note(s){put('note',s);$('note').hidden=!s}
 const modes={motor:'1 · Motor birikimi',polarity:'2 · Hücre tipleri',stdp:'3 · STDP',delay:'4 · Akson gecikmesi',prune:'5 · Budama',modulate:'6 · Nöromodülasyon',consolidate:'7 · Uzun süreli bellek',regions:'8 · Beyin bölgeleri',plain:'Hafıza kapalı',trace:'Güçlü iz',soft:'Hafif iz',cost:'Hafif iz + maliyet',inherit:'Kalıtsal tur + maliyet',lif:'SNN · Ateşleme',hebb:'SNN · Hebb',reward:'SNN · Ödüllü öğrenme'}
 function label(g){
  const a=g.arm+' · '+names[g.arm]+' · '+fmt(g.limit)
+ if(g.key.startsWith('V-R')&&g.key.includes('-75600-'))return 'V · Tüm devreler · '+fmt(g.parts[0].last)
  if(g.key.startsWith('V-R')&&g.key.includes('-75500-'))return 'V · '+modes[g.mode]+' · '+fmt(g.parts[0].last)
  if(g.key.startsWith('V-R')&&g.key.includes('-75000-'))return 'V · '+(g.mode==='plain'?'Kontrol':modes[g.mode])+' · '+g.rounds+' tur · '+fmt(g.parts[0].last)
  if(g.key.startsWith('V-R')&&g.key.includes('-70000-')){
@@ -198,6 +199,7 @@ function show(j){
 function stop(){clearInterval(playing);playing=null;put('play','▶')}
 function seek(){stop();const k=Number($('step').value);let j=rows.findIndex(r=>r[0]>=k);show(j<0?rows.length-1:j)}
 function initialize(){
+ if(catalog.circuit){$('circuit').hidden=false;$('circuit').href=catalog.token?'/circuit':'Devre-80000.html'}
  if(catalog.pulse){$('pulse').hidden=false;$('pulse').href=catalog.token?'/pulse':'Atim-75500.html'}
  if(catalog.evolution){$('evolution').hidden=false;$('evolution').href=catalog.token?'/evolution':'Evrim-75000.html'}
  if(catalog.study){$('study').hidden=false;$('study').href=catalog.token?'/study':'Beyin-Deneyi.html'}

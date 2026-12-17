@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lagün · 80.000. adım</title>
+<style>
+:root{--paper:#f2f4ef;--ink:#143335;--mute:#4e6868;--green:#026854;--line:#cfdbd5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+main{margin:auto;padding:28px 0;width:min(1140px,93vw)}
+nav,.head,.legend,.slider{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+nav{border-bottom:1px solid var(--line);padding-bottom:17px}
+a{color:var(--green);text-underline-offset:4px}
+nav a{margin-left:12px}
+strong,.eyebrow{font:700 12px/1.5 Consolas,monospace;color:var(--green);letter-spacing:1.1px}
+h1,h2,h3{letter-spacing:-.04em;line-height:1.15;margin:0}
+h1{font-size:clamp(32px,4.3vw,54px);margin:26px 0 12px}
+h2{font-size:24px}h3{font-size:19px}
+p{margin:9px 0 16px;color:var(--mute);max-width:90ch}
+section{padding:24px;background:white;border:1px solid var(--line);border-radius:17px;margin:20px 0}
+.grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px}
+.grid section{margin:0;min-width:0}
+select{padding:9px;font:600 14px "Segoe UI",Arial;background:white;border:1px solid #94b2ae;border-radius:8px;color:var(--ink)}
+.legend{justify-content:flex-start;gap:18px;font-size:13px;margin:13px 0 0}
+.legend span:before,.dot{display:inline-block;content:"";width:10px;height:10px;border-radius:50%;margin-right:6px;background:var(--c)}
+#graph{display:block;width:100%;overflow:visible;margin:10px 0}
+#slider{accent-color:var(--green);flex:1;min-width:120px}
+#stamp{font-size:19px;color:var(--green);font-weight:650}
+#shapes{background:#102e36;color:white;border:0}
+#shapes p,#shapes .legend{color:#c4d6dc;font-size:13px}
+#bodies{display:grid;gap:18px;margin-top:25px}
+.label{display:flex;justify-content:space-between;align-items:center;font-size:14px}
+.stack{display:flex;border-radius:6px;overflow:hidden;height:29px;margin:5px 0 0}
+.stack i{font-style:normal;color:#102c32;text-align:center;font-size:13px;line-height:29px;font-weight:650}
+.table{overflow:auto}
+table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:14px;text-align:right}
+th{font-weight:600;color:var(--mute)}
+td,th{padding:11px 9px;border-bottom:1px solid var(--line)}
+td:first-child,th:first-child{text-align:left}
+#ladder tr:hover,#long tr:hover{background:#ecf8f1}
+.note,footer{font-size:13px;color:var(--mute);margin:12px 0 0}
+#full{background:#e1f2e9;border-color:#b9d7c6}
+#full p{margin-bottom:0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:14px}
+.stats b{display:block;font-size:30px;font-weight:640;letter-spacing:-.03em;color:var(--green)}
+summary{font-weight:600;cursor:pointer}
+@media(max-width:820px){.grid{grid-template-columns:1fr}section{padding:16px}.stats{grid-template-columns:repeat(2,1fr)}nav a{margin:0 12px 0 0}#graph{margin:18px 0}.head{gap:9px}.legend{gap:9px}h2{font-size:21px}td,th{font-size:13px}.stats b{font-size:24px}}
+</style>
+<main>
+<nav><strong>LAGÜN　/　SİNİR DEVRELERİ</strong><div><a href="Atim-75500.html">İlk SNN deneyi ↗</a><a href="Gecmis.html">Adım günlüğü ↗</a></div></nav>
+<h1>Üç dünya, 4.500 adım daha</h1>
+<p>75.500. adımda her dünyada 505 canlı ve bir yumurta vardı. Başlangıçtaki bireylerin tamamı 80.000. adıma kadar yerini yeni nesillere bıraktı. Ortanca nesil 5–6 ilerledi. Üç dünyada da üreme izolasyonu ayrı tür eşiğine ulaşmadı.</p>
+<div class="grid">
+<section>
+<div class="head"><h2>Nesiller boyunca</h2><select aria-label="Ölçüm" id="metric"><option value="median">Ortanca nesil</option><option value="highest">En yüksek nesil</option><option value="depth">En uzun soy zinciri</option><option value="survivors">İlk gruptan kalanlar</option><option value="variant">Farklı nöron oranı (%)</option><option value="energy">Ortalama enerji</option><option value="grazed">Otlanma sayısı</option></select></div>
+<div id="key" class="legend"></div>
+<svg id="graph" viewBox="0 0 560 235" role="img" aria-label="Üç dünyanın altı kayıt noktasındaki ölçümleri"></svg>
+<div class="slider"><label for="slider">Kayıt noktası</label><input id="slider" type="range" value="5" min="0" max="5"><output id="stamp"></output></div>
+</section>
+<section id="shapes"><h2>Gövde çeşitliliği</h2><div class="legend" id="forms"></div><div id="bodies"></div>
+<p>Hebb dünyasında şerit biçimli canlıların sayısı 122’den 169’a yükseldi. Aynı sürede balon biçimli canlıların sayısı 115’ten 86’ya düştü.</p></section></div>
+<section><div class="head"><h2 id="time"></h2><span class="eyebrow">UZUN KOŞULAR　/　6 TUR</span></div>
+<div class="table"><table><thead><tr><th>Dünya</th><th>Canlı</th><th>Ortanca nesil</th><th>En yüksek</th><th>Soy zinciri</th><th>Doğum</th><th>Ölüm</th><th>Otlanma</th><th>Enerji</th></tr></thead><tbody id="long"></tbody></table></div>
+<p class="note" id="caption"></p>
+</section>
+<section><h2>Sekiz aşamada sinir devresi</h2>
+<p>Her aşamayı aynı 75.500. adım kaydından 100 adım çalıştırdık. Her satır bir önceki satırın özelliklerini içerir. İlk fark, önceki satırla karşılaştırılan kayıtlı davranış ve nüfus ölçümlerinden birinin ilk kez değiştiği adımdır.</p>
+<div class="table"><table><thead><tr><th>Eklenen mekanizma</th><th>İlk fark</th><th>Atım</th><th>Otlanma</th><th>Ölüm</th><th>Enerji</th><th>Budanan bağ</th><th>Kalıcı iz</th></tr></thead><tbody id="ladder"></tbody></table></div>
+<p class="note">Budama ve gecikme kollarında sayılan atımlar üç adet farklıydı. Konum kayıtları, nüfus, yumurta, ortalama enerji, doğum, ölüm, otlanma ve bitki sayıları 100 adım boyunca eşleşti. Kalıcı iz sütunu, yavaş değişen ağırlık bileşeni sıfırdan farklı olan bağlantıları sayar.</p>
+</section>
+<section id="full"></section>
+<details><summary>Kayıtları nasıl okumalı?</summary>
+<p>Üç uzun koşu 75.500. adımda kendi dünyalarından devam etti. Tohum 53127 ve yumurta dahil üst sınır 506. Her dünyanın önceki 500 adımda canlıları ve besin dağılımları farklılaştı. Tek başlangıç geçmişi, hangi öğrenme kuralının üstün olduğuna karar vermek için yetersiz.</p>
+<p>Soy zinciri, başlangıç bireyleri ve oluşmuş yumurtalar sıfır alınarak hesaplanır. Yeni yavru iki ebeveynden uzun olan zincire bir halka ekler. Farklı nöron oranı, altı kalıtsal özelliğinden en az biri ilk varsayılan değerinden farklı olan ara nöronların yüzdesidir. Bu oran seçilim avantajı ölçmez.</p>
+<p>Yeni bölgeler bağlantı yönlerine göre görev alır. Dinlenme, gecikme ve öğrenme için seçilen süreler deney birimindedir. Dünya adları çevrimdışı günlüğe gider.</p></details>
+<footer>Lagün · 80.000. adım · Kayıtlar bağımsız olarak yeniden oynatıldı.</footer>
+</main>
+<script>
+const {runs,extension,pilots}=/*DATA*/null
+const long=runs.slice(0,3), names=['Ateşleme','Hebb','Ödüllü'], colors=['#017663','#c15621','#5749a8']
+const stages=['Motor birikimi','Hücre tipleri','STDP','Akson gecikmesi','Budama','Nöromodülasyon','Uzun süreli bellek','Beyin bölgeleri']
+const kinds=['Ok yüzgeçli','Vatoz','Şerit','Balon'],hues=['#5bdbc0','#b5abf3','#f5bf67','#f696ac']
+const $=id=>document.getElementById(id),f=(x,d=0)=>x.toLocaleString('tr-TR',{maximumFractionDigits:d})
+const link=(r,t,s)=>'<a href="Gecmis.html#run='+r.file+'&at='+t+'">'+s+' ↗</a>'
+const legend=(names,colors)=>names.map((s,i)=>'<span style="--c:'+colors[i]+'">'+s+'</span>').join('')
+$('key').innerHTML=legend(['Ateşleme','Hebb','Ödüllü · kesikli'],colors)
+$('forms').innerHTML=legend(kinds,hues)
+function value(r,p,k){
+ if(k==='variant')return 100*p.variant/p.neurons
+ return p[k]??r.samples.find(e=>e.t===p.t)[k]
+}
+function show(){
+ const i=+$('slider').value,t=long[0].points[i].t,k=$('metric').value
+ $('stamp').textContent=f(t)
+ $('time').textContent=f(t)+'. adım'
+ const traces=long.map(r=>r.points.map(p=>value(r,p,k)))
+ const low=Math.min(...traces.flat()),hi=Math.max(...traces.flat())
+ const x=j=>64+(long[0].points[j].t-75500)/4500*477,y=v=>190-165*(v-low)/Math.max(hi-low,1)
+ let g=''
+ for(let j=0;j<=4;j++){
+  const v=low+(hi-low)*j/4
+  g+='<path d="M64 '+y(v)+'H542" stroke="#dae3df"/><text x="55" y="'+(y(v)+5)+'" text-anchor="end">'+f(v,1)+'</text>'
+ }
+ g+='<path stroke="#607e78" stroke-dasharray="4 3" d="M'+x(i)+' 12V202"/>'
+ traces.forEach((a,m)=>{
+  g+='<polyline stroke="'+colors[m]+'" stroke-dasharray="'+(m===2?'6 6':'none')+'" fill="none" stroke-width="2.6" points="'+a.map((v,j)=>x(j)+','+y(v)).join(' ')+'"/>'
+  a.forEach((v,j)=>{g+='<circle cx="'+x(j)+'" cy="'+y(v)+'" r="'+((i===j?7:5)-m*1.25)+'" stroke="white" fill="'+colors[m]+'"><title>'+names[m]+' · '+f(v,2)+'</title></circle>'})
+ })
+ long[0].points.forEach((p,j)=>g+='<text x="'+x(j)+'" y="221" text-anchor="middle">'+f(p.t)+'</text>')
+ $('graph').innerHTML='<g font-size="14" fill="#435f60">'+g+'</g>'
+ $('bodies').innerHTML=long.map((r,j)=>{
+  const p=r.points[i],total=p.forms.reduce((a,b)=>a+b,0)
+  return '<div><div class="label"><b>'+names[j]+'</b>'+total+' canlı</div><div class="stack">'+p.forms.map((n,z)=>'<i style="background:'+hues[z]+';width:'+n*100/total+'%" title="'+kinds[z]+'">'+n+'</i>').join('')+'</div></div>'
+ }).join('')
+ $('long').innerHTML=long.map((r,j)=>{
+  const p=r.points[i],s=r.samples.find(e=>e.t===t)
+  return '<tr><td>'+link(r,t,names[j])+'</td>'+[s.pop,p.median,p.highest,p.depth,s.births,s.deaths,s.grazed,s.energy].map(v=>'<td>'+f(v,2)+'</td>').join('')+'</tr>'
+ }).join('')
+ $('caption').textContent=$('metric').selectedOptions[0].textContent+'　·　'+long.map((r,j)=>names[j]+' '+f(traces[j][i],2)).join('　/　')
+}
+const base=long[0].samples.find(e=>e.t===75600)
+$('ladder').innerHTML=[long[0],...runs.slice(3)].map((r,i)=>{
+ const s=i?r.samples.at(-1):base,at=i?pilots[i-1].first:null
+ return '<tr><td>'+link(r,s.t,i?i+'. '+stages[i-1]:'Başlangıç · LIF')+'</td><td>'+(at?f(at):i?'Gözlenmedi':'—')+'</td>'+[s.spikes,s.grazed,s.deaths,s.energy,s.pruned,s.slow].map(v=>'<td>'+f(v,2)+'</td>').join('')+'</tr>'
+}).join('')
+const z=extension.samples.at(-1),last=extension.points.at(-1)
+$('full').innerHTML='<div class="head"><h2>Sekiz özelliğin birlikte çalıştığı dünya</h2>'+link(extension,z.t,'77.000. adım')+'</div><div class="stats">'+
+ [[z.pop,'Canlı'],[last.highest,'En yüksek nesil'],[z.pruned,'Budanan bağ'],[z.slow,'Kalıcı iz taşıyan bağ']].map(([n,label])=>'<div><b>'+f(n)+'</b>'+label+'</div>').join('')+
+ '</div><p>75.600. adımdaki bölge deneyini 1.400 adım daha ilerlettik. '+z.births+' doğum ve '+z.deaths+' ölüm kaydedildi. Başlangıçtan kalan '+last.survivors+' canlı var.</p>'
+$('slider').oninput=$('metric').onchange=show
+show()
+</script></html>

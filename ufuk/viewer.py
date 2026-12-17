@@ -210,10 +210,10 @@ class Local(Handler):
             self.close_connection=True
 
     def do_GET(self):
-        reports={'/pulse':'Atim-75500.html','/study':'Beyin-Deneyi.html','/evolution':'Evrim-75000.html'}
+        reports={'/circuit':'Devre-80000.html','/pulse':'Atim-75500.html','/study':'Beyin-Deneyi.html','/evolution':'Evrim-75000.html'}
         if self.local() and self.path in reports and (BASE/reports[self.path]).is_file():
             html=(BASE/reports[self.path]).read_text(encoding='utf8')
-            self.reply(html.replace('Gecmis.html','/history').replace('Beyin-Deneyi.html','/study'),'text/html')
+            self.reply(html.replace('Gecmis.html','/history').replace('Beyin-Deneyi.html','/study').replace('Atim-75500.html','/pulse'),'text/html')
             return
         if self.local() and self.path=='/history':
             from .timeline import page as timeline
