@@ -71,3 +71,13 @@ class Memory(unittest.TestCase):
             listen(other.w.pools[0])
             other.advance(2)
             self.assertEqual(pack(other),expected)
+
+    def test_weaker_memory_keeps_cold_start(self):
+        full=toy()
+        weak=toy()
+        install(full,6)
+        install(weak,6,mode='soft')
+        self.assertEqual(weak.forward([1.]),full.forward([1.]))
+        first=weak.forward([0.])[0]
+        self.assertGreater(first,0.)
+        self.assertLess(first,full.forward([0.])[0])
