@@ -349,3 +349,35 @@ python -X utf8 -m ufuk.circuit_report --check
 ```
 
 İlk iki komut ayrı yerel günlük açar. Son ikisi arşivlenmiş dünyaları analiz edip raporu yeniden üretir.
+
+## Lagün masaüstü
+
+Windows'ta proje klasöründen `powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Lagun-Kur.ps1` komutu geçerli kullanıcının masaüstüne **Lagün** kısayolunu kurar. Kurucu aynı adda farklı bir kısayol bulursa ona dokunmaz. [Lagun-Masaustu.cmd](Lagun-Masaustu.cmd) doğrudan aynı uygulamayı açar. İkisi de projenin Python bağımlılıklarının yüklü olduğu ortamı kullanır.
+
+### Başlatma ve izleme
+
+1. Masaüstünde **Lagün** simgesine çift tıkla. Tarayıcı yalnızca bu bilgisayarda çalışan giriş ekranını açar. Aynı proje için ikinci tıklama var olan sunucuya bağlanır.
+2. **Hızlı başlat** seçili başlangıçtan bağımsız bir kayıt açar. İlk ayar, 77.000. adımdaki birleşik sinir ağıyla 500 adım ve saniyede en çok 4 adımdır. Ayar satırında 100, 500, 1.000 veya 5.000 adım seçilebilir. Sakin hız saniyede bir adımla sınırlıdır. Tam hızda motor hesaplama ve kayıt işlemlerinin izin verdiği kadar ilerler.
+3. **Canlı izle** deney sürerken veya duraklatılmışken açılır. Tek bir masaüstü deneyi çalışır. İkinci bir pencere sadece yayınlanan konumları görür. Girişten **Oturumu yönet** ile hızı değiştirebilir, duraklatabilir, sürdürebilir veya kaydedip bitirebilirsin.
+4. 3B dünyayı sürükleyerek döndür, sağ tuşla taşı ve tekerlekle yakınlaş. Canlıya tıklayıp **Takip et** ile izleyebilirsin. Seçim yoksa odak noktasına en yakın canlı seçilir. **Genel** tüm dünyaya döner. **Bitkiler** yalnızca görüntüyü değiştirir. **2B** aynı oturumun üstten görünümüdür. WebGL 2 yoksa kendiliğinden açılır.
+5. **Canlı izle** aynı zamanda `ufuk/journal` içinde günlüğü ilerleyen diğer Ufuk oturumlarını algılar. İlk okumadan sonra yeni bir kayıt görmesi gerekir. Bunlar salt okunur 2B konum haritasında izlenir. Renk derinliği gösterir. Birden fazla oturum varsa listeden seçim yapılır.
+6. **Lagün** düğmesi girişe döner. Tüm pencereleri kapatınca çalışan deney hedefine kadar sürer. Duraklatılmış bir deney son bağlantıdan 10 dakika sonra kaydedilip sonlandırılır. Boştaki sunucu 3 dakika sonra kapanır.
+
+| Başlangıç | Adım | Özgün kayıt |
+|---|---:|---|
+| Beyin bölgeleri | 77.000 | V-R6-regions-75600-77000 |
+| Ödüllü öğrenme | 80.000 | V-R6-reward-75500-80000 |
+| Hebb öğrenmesi | 80.000 | V-R6-hebb-75500-80000 |
+| Yalnız ateşleme | 80.000 | V-R6-lif-75500-80000 |
+| Bitki evrimi | 66.000 | F2 kontrol noktası |
+| Sosyal öğrenme | 66.000 | G kontrol noktası |
+
+### Kayıtlar
+
+**Kaldığın yerden sürdür**, son masaüstü kaydının son adımından yeni bir günlük başlatır. Hız ve ek adım sayısı geçerli ayarlardan gelir. Son kaydın adına tıklayınca o günlüğün zaman çizgisi açılır. **Deney geçmişi** önceki kayıtları da gösterir. Yeni adımları almak için geçmiş sekmesini yenile. Ara adımdan ayrı bir kol açmak ve nöronları incelemek için [tam laboratuvarı](Lagun-Gecmis.cmd) kullan.
+
+Her oturumun `ufuk/journal/Lag-*.sqlite` günlüğünde ilk durum, her adımın gözlemleri, her 250 adımda ve bitişte tam kontrol noktası saklanır. Masaüstü oturumları yerel kalır. Eski arşivler ve 2B / 3B başlatıcılar korunur. Bu güncelleme beslenme, sinir ağı veya üreme kurallarını değiştirmedi. Arayüzü sınamak için açılan kısa oturumlar geçici klasörlerde çalıştırıldı ve deney sonuçlarına eklenmedi.
+
+### Doğrulama
+
+`python -X utf8 -m unittest ufuk.test_station` altı başlangıcı, eşzamanlı açılışı, dış oturumları, kaynak kaydın korunmasını ve sürdürmeyi sınar. Chrome ve Playwright bulunan ortamda `python -X utf8 -m ufuk.check_desktop` iki pencereli izlemeyi, görünüm değişimini, geçmişi ve WebGL 2 olmadığında 2B haritayı kontrol eder. Başlatma hataları Windows'ta `%LOCALAPPDATA%\Lagun\desktop.log` dosyasına yazılır.

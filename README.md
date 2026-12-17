@@ -1,5 +1,9 @@
 # NeuroEcosystem deney laboratuvarı
 
+**[Lagün masaüstü](Lagun-Masaustu.cmd)** · [Kurulum ve kullanım](GECMIS.md#lagün-masaüstü) · [Deney geçmişi](Lagun-Gecmis.cmd)
+
+Masaüstündeki **Lagün** simgesini aç. **Hızlı başlat** yeni bir yerel kayıt açar. **Canlı izle** çalışan dünyaya bağlanır. İlk açılışta **Beyin bölgeleri** dünyası 77.000. adımdan başlar ve 500 adım ilerler. Düğmelerin altındaki ayar satırından dünyayı, adım sayısını ve hızı değiştirebilirsin.
+
 **80.000. adım · Üç uzun SNN deneyi ve sekiz yeni mekanizma** · [Etkileşimli karşılaştırma](Devre-80000.html) · [Yöntem](GECMIS.md#snn-dünyalarında-nesiller) · [Adım günlüğü](Gecmis.html)
 
 [Lagün Ufuk](Lagun-Ufuk.cmd) içinde **Sinirsel hafıza → 8 · Beyin bölgeleri** seçip **Yeni kol aç** ile başla. İlerletip **Sinir ağı** ekranında bir ara nöron seç. Aşamalar birikimli. Eski SNN dünyaları ve `donum/atesleme-75500` sürümü korundu.
