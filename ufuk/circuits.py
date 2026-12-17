@@ -2,7 +2,8 @@
 import numpy as np
 from .spikes import Cells, PulseBrain, MAX_CHANGE, hidden
 
-STAGES = ('motor', 'polarity', 'stdp', 'delay')
+STAGES = ('motor', 'polarity', 'stdp', 'delay', 'prune')
+QUIET = 64
 MOTOR_RETENTION = .8
 
 
@@ -19,6 +20,8 @@ class CircuitCells(Cells):
         # Fixed founder variation. Descendants inherit homologous axon lengths.
         self.delay = np.where(self.ids % 10 < 6, 1, np.where(self.ids % 10 < 9, 2, 3)).astype(np.int8)
         self.history = np.zeros((2, len(self.ids)), dtype=bool)
+        self.silent = np.zeros(len(self.base), dtype=np.uint8)
+        self.cut = np.zeros(len(self.base), dtype=bool)
         self.recurrent = (self.src >= self.end) & (self.dst >= self.end)
         self.pre_trace = np.zeros_like(self.base)
         self.post_trace = np.zeros_like(self.base)
@@ -84,6 +87,38 @@ class CircuitCells(Cells):
         self.post_trace = .72 * self.post_trace + post
         return pair
 
+    def routes(self, active):
+        """A bit per sensor. Preserve every currently reachable sensor/action pair."""
+        reach = [1 << i if i < self.n else 0 for i in range(self.size)]
+        edges = list(zip(self.src[active], self.dst[active]))
+        changed = True
+        while changed:
+            changed = False
+            for src, dst in edges:
+                if reach[src] & ~reach[dst]:
+                    reach[dst] |= reach[src]
+                    changed = True
+        return reach[self.n:self.end]
+
+    def prune(self, used):
+        # A silent, weak internal edge can be removed only in this lifetime.
+        self.silent[used] = 0
+        waiting = self.recurrent & ~self.cut & ~used & (self.silent < QUIET)
+        self.silent[waiting] += 1
+        weights = np.abs(self.weights + self.delta)
+        ready = np.flatnonzero(waiting & (self.silent == QUIET) & (weights < .25))
+        if not len(ready):
+            return
+        active = ~self.cut & (weights > 0)
+        keep = self.routes(active)
+        for j in ready:
+            active[j] = False
+            if self.routes(active) == keep:
+                self.cut[j] = True
+                self.delta[j] = self.eligible[j] = 0.
+            else:
+                active[j] = True
+
     def run(self, inputs, rounds):
         values = np.zeros(self.size)
         values[:self.n] = inputs
@@ -94,6 +129,9 @@ class CircuitCells(Cells):
         counts = np.zeros(len(self.ids))
         effective = self.weights + self.delta
         pairs = np.zeros_like(self.base)
+        if self.stage >= 5:
+            effective[self.cut] = 0.
+            used = np.zeros_like(self.cut)
         watch = getattr(self, 'watch', False)
         if watch:
             self.watch = False
@@ -101,8 +139,12 @@ class CircuitCells(Cells):
             self.ticks = [[self.ids[self.fired].tolist(), readout.tolist()]]
             self.raw = []
             self.before = self.delta.copy()
+            self.mask_before = self.cut.copy()
         for _ in range(rounds):
             pre = self.transmit(values)
+            if self.stage >= 5:
+                pre[self.cut] = 0.
+                used |= pre != 0.
             if self.stage >= 3:
                 timing = self.timing(pre * self.recurrent, values[self.dst] * self.recurrent)
             drive = np.bincount(self.dst, weights=pre * effective, minlength=self.size)
@@ -121,7 +163,10 @@ class CircuitCells(Cells):
                 self.ticks.append([self.ids[fired].tolist(), (readout / mass).tolist()])
                 self.raw.append(values[motors].tolist())
         if self.stage >= 3:
+            pairs[self.cut] = 0.
             self.reinforce(pairs / rounds)
+        if self.stage >= 5:
+            self.prune(used)
         self.count = int(counts.sum())
         self.cost = float(np.sum(counts * self.genes[:, 5]))
         return (readout / mass).tolist()

@@ -71,3 +71,17 @@ class Circuits(unittest.TestCase):
         b.cell.delay[:] = 0
         with self.assertRaises(ValueError):
             b.cell.rebuild()
+
+    def test_prune_preserves_last_route_and_genome(self):
+        edges = [(0, 4, 1.), (4, 6, .15), (6, 1, .9), (4, 7, .1), (7, 6, .15)]
+        b = network('prune', edges, [0, 1, 4, 6, 7])
+        c = b.cell
+        original = c.routes(~c.cut)
+        for _ in range(net.QUIET-1):
+            b.forward([0.])
+        self.assertFalse(c.cut.any())
+        b.forward([0.])
+        self.assertEqual(np.flatnonzero(c.cut).tolist(), [1])
+        self.assertEqual(c.routes(~c.cut), original)
+        self.assertEqual(b.copy().connections, b.connections)
+        self.assertFalse(hasattr(b.copy(), 'cell'))
