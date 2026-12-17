@@ -61,3 +61,13 @@ class Circuits(unittest.TestCase):
         self.assertGreater(b.cell.delta[1], 0.)
         b.forward([0.])
         self.assertTrue(np.all(np.isfinite(b.cell.delta)))
+
+    def test_delayed_spike_crosses_decisions_once(self):
+        for delay in (1, 2, 3):
+            b = network('delay', rounds=1)
+            b.cell.delay[:] = delay
+            outputs = [b.forward([float(i == 0)])[0] for i in range(6)]
+            self.assertEqual([i for i, x in enumerate(outputs) if x > 0], [delay])
+        b.cell.delay[:] = 0
+        with self.assertRaises(ValueError):
+            b.cell.rebuild()

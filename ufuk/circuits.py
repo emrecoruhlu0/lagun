@@ -2,7 +2,7 @@
 import numpy as np
 from .spikes import Cells, PulseBrain, MAX_CHANGE, hidden
 
-STAGES = ('motor', 'polarity', 'stdp')
+STAGES = ('motor', 'polarity', 'stdp', 'delay')
 MOTOR_RETENTION = .8
 
 
@@ -16,6 +16,9 @@ class CircuitCells(Cells):
         self.weights = self.base
         # Use the pre-existing signed outgoing sum as the founder's polarity.
         net = np.bincount(self.src, weights=self.base, minlength=self.size)
+        # Fixed founder variation. Descendants inherit homologous axon lengths.
+        self.delay = np.where(self.ids % 10 < 6, 1, np.where(self.ids % 10 < 9, 2, 3)).astype(np.int8)
+        self.history = np.zeros((2, len(self.ids)), dtype=bool)
         self.recurrent = (self.src >= self.end) & (self.dst >= self.end)
         self.pre_trace = np.zeros_like(self.base)
         self.post_trace = np.zeros_like(self.base)
@@ -23,12 +26,18 @@ class CircuitCells(Cells):
         self.rebuild()
 
     def hereditary(self):
-        return (self.sign,)
+        return self.sign, self.delay
 
     def rebuild(self):
         """Rebuild phenotype from immutable genome and cell traits, including after load."""
         if not np.all(np.isin(self.sign, (-1, 1))):
             raise ValueError('Invalid polarity')
+        if not np.all((self.delay >= 1) & (self.delay <= 3)):
+            raise ValueError('Invalid axon delay')
+        self.axons = np.flatnonzero(self.src >= self.end)
+        reverse = np.zeros(self.size, dtype=np.intp)
+        reverse[self.ids] = np.arange(len(self.ids))
+        self.sender = reverse[self.src[self.axons]]
         if self.stage >= 2:
             signs = np.zeros(self.size, dtype=np.int8)
             signs[self.ids] = self.sign
@@ -52,7 +61,20 @@ class CircuitCells(Cells):
                     out[j] = y[b[tag]] if tag in b and rng.random() < .5 else x[a[tag]]
         if self.stage >= 2:
             self.sign[rng.random(len(self.ids)) < .05 * child.mutation_rate] *= -1
+        if self.stage >= 4:
+            mask = rng.random(len(self.ids)) < .25 * child.mutation_rate
+            self.delay[mask] = np.clip(self.delay[mask] + rng.choice([-1, 1], mask.sum()), 1, 3)
         self.rebuild()
+
+    def transmit(self, values):
+        pre = values[self.src]
+        if self.stage >= 4:
+            arriving = np.where(self.delay == 1, self.fired,
+                                np.where(self.delay == 2, self.history[0], self.history[1]))
+            pre[self.axons] = arriving[self.sender]
+            self.history[1] = self.history[0]
+            self.history[0] = self.fired
+        return pre
 
     def timing(self, pre, post):
         # Both spike vectors are sampled at the same boundary before integration.
@@ -80,7 +102,7 @@ class CircuitCells(Cells):
             self.raw = []
             self.before = self.delta.copy()
         for _ in range(rounds):
-            pre = values[self.src]
+            pre = self.transmit(values)
             if self.stage >= 3:
                 timing = self.timing(pre * self.recurrent, values[self.dst] * self.recurrent)
             drive = np.bincount(self.dst, weights=pre * effective, minlength=self.size)
