@@ -321,7 +321,11 @@ function show(j){
   $('seek').style.background=`linear-gradient(to right,var(--accent) ${percent}%,#234153 ${percent}%)`
   if(token){
     put('occupancy',fmt(m.pop+m.eggs)+' / '+fmt(data.capacity))
-    put('recording',data.rounds+' tur · '+(data.journal?'Kaydediliyor':'İlk adımda kayıt'))
+    const mixed=current().individual
+    const counts=mixed?Object.values(mixed):[]
+    const mode=$('brainMode').querySelector('option[value="'+data.brainMode+'"]').textContent
+    put('modeNote',mode+(mixed?' · '+[3,6,12].map(n=>n+' tur '+counts.filter(v=>v===n).length).join(' / '):''))
+    put('recording',(mixed?'Kalıtsal':data.rounds+' tur')+' · '+(data.journal?'Kaydediliyor':'İlk adımda kayıt'))
     for(let option of $('capacity').options)option.disabled=Number(option.value)<m.pop+m.eggs
   }
   describe(m);detail();plot();indicators(m)
@@ -437,6 +441,9 @@ async function setup(){
     const brainMode=$('brainMode').value
     if(capacity===data.capacity&&rounds===data.rounds&&brainMode===data.brainMode)return note('Yeni kol için bir ayarı değiştir.')
     if(capacity<current().m.pop+current().m.eggs)return note('Sınır canlı ve yumurta toplamından küçük olamaz.')
+    if(brainMode==='inherit'&&data.brainMode==='inherit'&&rounds!==data.rounds){
+      return note('Kalıtsal kolda tur sayıları bireyseldir. Önce sabit turlu bir kol aç.')
+    }
     await openWorld(arm,'current',null,{capacity,rounds,brainMode})
     if(data.capacity===capacity&&data.rounds===rounds&&data.brainMode===brainMode)note(rounds+' tur · '+fmt(capacity)+' sınır · '+$('brainMode').selectedOptions[0].text)
   }

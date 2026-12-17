@@ -77,8 +77,13 @@ const fmt=(n,d=0)=>n==null?'—':n.toLocaleString('tr-TR',{maximumFractionDigits
 const names={A:'Referans',F2:'Bitki evrimi',G:'Sosyal öğrenme',V:'Gövde biçimleri'}
 let rows=[],heat=null,group,idx=0,playing=null,seq=0,dotTimer,req=0
 function note(s){put('note',s);$('note').hidden=!s}
+const modes={plain:'Hafıza kapalı',trace:'Güçlü iz',soft:'Hafif iz',cost:'Hafif iz + maliyet',inherit:'Kalıtsal tur + maliyet'}
 function label(g){
  const a=g.arm+' · '+names[g.arm]+' · '+fmt(g.limit)
+ if(g.key.startsWith('V-R')&&g.key.includes('-70000-')){
+  const t=g.parts[0].last
+  return 'V · '+(g.mode==='plain'?'Uzun deney':modes[g.mode])+' · '+g.rounds+' tur · '+fmt(t)
+ }
  if(g.key.startsWith('V-R')&&g.key.endsWith('-69000-70000'))return 'V · Beyin deneyi · '+g.rounds+' tur'
  return g.kind==='reconstructed'?a+' · Arşiv':catalog.trials.some(t=>t.key===g.key)?a+' · Deney':a+' · '+g.rounds+' tur · '+new Date(g.created).toLocaleString('tr-TR')
 }
@@ -100,7 +105,7 @@ async function choose(){
  put('kind',g.kind==='reconstructed'?'ARŞİVDEN YENİDEN HESAPLANDI · DOĞRULANDI':g.kind==='experiment'?'DENEY':g.kind==='batch'?'TOPLU KOŞU':'CANLI OTURUM')
  put('title',g.arm+' · '+names[g.arm])
  const first=rows[0][0],last=rows.at(-1)[0]
- put('dates',fmt(first)+' – '+fmt(last)+' · '+fmt(rows.length)+' kayıt · '+fmt(g.limit)+' üst sınır · '+g.rounds+' tur')
+ put('dates',fmt(first)+' – '+fmt(last)+' · '+fmt(rows.length)+' kayıt · '+fmt(g.limit)+' üst sınır · '+(g.mode==='inherit'?'Başlangıç ':'')+g.rounds+' tur · '+modes[g.mode])
  $('step').min=first;$('step').max=last;$('slider').max=rows.length-1
  put('mapTitle',heat?'Nüfus yoğunluğu':'Canlı konumları')
  put('mapNote',heat?'Her hücre 15 × 15 birim. Açık renk daha fazla canlı gösterir.':'Üstten görünüş. Renk derinlikle birlikte maviden mora değişir.')

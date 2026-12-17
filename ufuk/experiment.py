@@ -12,6 +12,8 @@ def continue_run(r,steps,*,limit=None,rounds=None,brain_mode=None,directory=LOCA
     if limit is not None:
         configure_capacity(p,limit)
     if rounds is not None:
+        if getattr(p,'brain_mode','plain')=='inherit' and brain_mode in (None,'inherit'):
+            raise ValueError('Select fixed mode before assigning a common round count')
         configure_rounds(p,rounds)
     if brain_mode is not None:
         configure(p,brain_mode)

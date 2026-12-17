@@ -29,7 +29,7 @@ def list_runs(local=LOCAL):
                         continue
                     key=info['arm'] if old else file.stem
                     groups.setdefault(key,dict(key=key,arm=info['arm'],kind=info['kind'],
-                        limit=info['limit'],rounds=info.get('rounds',3),created=info['created'],parts=[]))['parts'].append(
+                        limit=info['limit'],rounds=info.get('rounds',3),mode=info.get('brain_mode','plain'),created=info['created'],parts=[]))['parts'].append(
                         dict(run=file.stem,first=first,last=last,status=info['status'],
                              code=info['code'],sha=info['source_sha'],parent=info.get('parent')))
             except (OSError,sqlite3.Error,KeyError,ValueError):

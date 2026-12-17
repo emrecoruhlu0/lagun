@@ -115,6 +115,8 @@ class Lab:
                 configure_capacity(p,limit)
                 raw=None
             if rounds is not None and (rounds!=p.rounds or type(rounds) is not int):
+                if getattr(p,'brain_mode','plain')=='inherit' and brain_mode in ('inherit',None):
+                    raise ValueError('Cannot overwrite inherited rounds')
                 configure_rounds(p,rounds)
                 raw=None
             if brain_mode is not None and brain_mode!=getattr(p,'brain_mode','plain'):

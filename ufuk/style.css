@@ -178,3 +178,7 @@ aside{display:flex;flex-direction:column}
 #occupancy,.recording a{color:#72ebc8}
 .recording{margin-top:12px;font-size:12px;color:#bbd2df}
 .recording a{text-decoration:none;font-weight:600}
+#brainMode{min-width:0;max-width:61%;text-overflow:ellipsis}
+#modeNote{margin:4px 0;color:#8de0cd}
+#muteTrace{font-size:12px;padding:4px 10px;color:#b5f4e1;border:1px solid #3a665e;border-radius:5px}
+#muteTrace[aria-pressed=true]{background:#684f21;color:#ffde9b}
