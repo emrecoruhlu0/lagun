@@ -73,15 +73,19 @@ def main():
     group = parser.add_mutually_exclusive_group()
     group.add_argument('--channel', action='store_true')
     group.add_argument('--atlas', action='store_true')
+    group.add_argument('--niches', action='store_true')
     parser.add_argument('--no-browser', action='store_true')
     args = parser.parse_args()
     cfg = Experiment(seed=args.seed) if args.seed is not None else None
     ref = CHANNEL_REFERENCE if args.channel else REFERENCE
     folder = None
-    if args.atlas:
+    if args.atlas or args.niches:
         from .ocean import experiment
         cfg = experiment(seed=73 if args.seed is None else args.seed)
-        folder = ref.parent / 'saves' / 'atlas'
+        folder = ref.parent / 'saves' / ('niches' if args.niches else 'atlas')
+        if args.niches:
+            from dataclasses import replace
+            cfg = replace(cfg,niches=True)
     with server_for(Session(cfg, reference=ref, folder=folder)) as server:
         url = f'http://127.0.0.1:{server.server_port}/'
         print(url, '   Ctrl+C ile durdur', flush=True)

@@ -32,6 +32,12 @@ def frame(w):
                     round(a.size*100), round(a.energy), a.age, round(a.reserve)]
                    for a in p.prey]
         plants = [[round(v.x*10), round(v.y*10)] for v in p.plants]
+        if w.cfg.niches:
+            from .niches import is_attached
+            for row,a in zip(animals,p.prey):
+                row.extend([a.film,a.plankton])
+            for row,item in zip(plants,p.plants):
+                row.append(int(is_attached(p.atlas,item.x,item.y)))
         eggs = [[e.child.id, round(e.child.x*100), round(e.child.y*100), e.due] for e in p.eggs]
         scraps = [[round(r.x*10), round(r.y*10)] for r in p.scraps]
         pools.append(dict(a=animals, p=plants, e=eggs, s=scraps, optimum=round(p.optimum, 3)))
@@ -46,8 +52,9 @@ def page(session=None, payload=None):
     html = (ROOT/'static/index.html').read_text(encoding='utf8')
     for key, path in [('<!--STYLE-->', 'lab.css'), ('/*APP*/', 'lab.js')]:
         extra = 'atlas.' + path.split('.')[-1]
+        files = (path, extra, 'shelf.js') if path.endswith('.js') else (path, extra)
         html = html.replace(key, '\n'.join((ROOT/'static'/f).read_text(encoding='utf8')
-                                         for f in (path, extra)))
+                                         for f in files))
     if payload and 'maps' in payload:
         html = html.replace('<span>Boğaz</span>Deney', '<span>Takımada</span>Deney')
     return html.replace('/*KEY*/null', json.dumps(session)).replace('/*DATA*/null',
@@ -144,6 +151,19 @@ class Session:
             cfg = Experiment(**options)
             self.run = Run(cfg, profile)
             self.active = None
+        elif op == 'ocean_checkpoint':
+            from .long_sea import checkpoint as ocean_file, END, FORK
+            from .ocean import MAPS
+            terrain, arm, step = data['terrain'], data['arm'], data['step']
+            if (self.run.w.cfg.terrain=='bays' or terrain not in MAPS or
+                    arm not in ('control','niche') or type(step) is not int or step not in (FORK,END)):
+                raise ValueError('Unknown sea')
+            candidate = Run.load(ocean_file(terrain,arm,step).read_bytes())
+            if (candidate.w.step!=step or candidate.w.cfg.terrain!=terrain or
+                    candidate.w.cfg.niches != (arm=='niche')):
+                raise ValueError('Wrong checkpoint')
+            self.run = candidate
+            self.active = None
         elif op == 'fork':
             self.fork(data['arm'])
         elif op in ('load','mature'):
@@ -170,12 +190,17 @@ class Session:
             stopped = self.run.advance(n, data.get('goal'))
         elif op != 'state':
             raise ValueError('Command')
-        if op in ('new', 'fork', 'load', 'mature'):
+        if op in ('new', 'fork', 'load', 'mature','ocean_checkpoint'):
             self.version += 1
         state = self.run.state(since, seen)
         if self.run.w.cfg.terrain != 'bays':
             p = self.run.w.pools[0]
             state['track'] = [s for s in p.track if not since or s[0] > prev]
+            if not since:
+                from .long_sea import checkpoint as ocean_file, END, FORK
+                from .ocean import MAPS
+                state['snapshots'] = [[k, arm, t] for k in MAPS for arm in ('control','niche')
+                                      for t in (FORK,END) if ocean_file(k,arm,t).is_file()]
         return dict(**state, arm=self.active, version=self.version, stopped=stopped,
                     delta=bool(since), saved=self.save_path.exists(), ready=self.reference.exists(), mature=MATURE.exists(),
                     default_arm='channel' if self.reference==CHANNEL_REFERENCE else 'linked',

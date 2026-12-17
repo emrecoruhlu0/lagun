@@ -5,6 +5,7 @@ const n=x=>Number(x).toLocaleString('tr-TR'), dec=(x,d=2)=>x==null?'—':x.toFix
 const pct=x=>x==null?'—':'%'+dec(100*x,1)
 const channelReplay=!!DATA?.channel
 const names=channelReplay?{channel:'Dar geçit · uyum',channel_any:'Dar geçit · rastgele',gradient:'Tam karışma · uyum',full_any:'Tam karışma · rastgele'}:{linked:'Uyuma göre seçim',random:'Rastgele eşleşme',independent:'Bağımsız sinyal',gradient:'Farklı çevreler'}
+names.nursery='Gelişim ortamına göre'
 const verdicts={single:'Ayrışma doğrulanmadı',diverged:'Ayrışma başladı',candidate:'İki aday grup',testing:'Yalıtım izleniyor',split:'Modelde türleşme',extinct:'Yaşam sona erdi'}
 const palette=['#62e3ce','#ffbc79'], full=Math.PI*2
 let sim,head,tail,current=0,arm='linked',chosen=null,tab='stats',mode=0,speed=1,playing=false,working=false,lastFrame=0
@@ -83,13 +84,13 @@ async function command(op,params={}){
     if(!res.ok)throw Error('İşlem uygulanamadı. Ayarları kontrol et.')
     let x=await res.json()
     if(x.delta){
-      x.profile=sim.profile;x.atlas=sim.atlas
+      x.profile=sim.profile;x.atlas=sim.atlas;x.snapshots=sim.snapshots
       if(x.atlas)x.track=sim.track.concat(x.track).slice(-20)
       Object.assign(sim.meta,x.meta);x.meta=sim.meta
       sim.history.push(...x.history);x.history=sim.history
     }
-    if(['load','new','fork','mature','state'].includes(op)){
-      chosen=null;tab=x.atlas?'bio':'stats'
+    if(['load','new','fork','mature','state','ocean_checkpoint'].includes(op)){
+      chosen=null;tab=x.config.niches?'niche':x.atlas?'bio':'stats'
       if(x.atlas)resetAtlas(x)
     }
     if(!x.delta||x.serial!==sim.serial)collectChildren(x.meta)
@@ -174,7 +175,10 @@ const colorTable=Array.from({length:101},(_,i)=>{
   return 'rgb('+u.map((x,k)=>Math.round(x*(1-z)+v[k]*z)).join(',')+')'
 })
 function tint(x){return colorTable[clamp(Math.round(x*100),0,100)]}
-function tone(m){return tint([m.eco,m.origin,m.signal][mode])}
+function tone(m){
+  const v=[m.eco,m.origin,m.signal,m.niche?.jaw,m.niche?.fidelity,m.niche?.plasticity,m.niche?.selectivity][mode]
+  return v==null?'#98a9b3':tint(v)
+}
 const grounds=[]
 function waterTexture(c,w,h,side){
   if(grounds[side]?.w===w)return c.drawImage(grounds[side].el,0,0,w,h)
@@ -200,30 +204,6 @@ function waterTexture(c,w,h,side){
   }
   grounds[side]={el,w}
   c.drawImage(el,0,0,w,h)
-}
-function disk(c,x,y,r,fill){
-  c.fillStyle=fill;c.beginPath();c.arc(x,y,r,0,full);c.fill()
-}
-function animal(c,x,y,angle,r,color,s,selected,match){
-  c.save();c.translate(x,y);c.rotate(angle)
-  if(selected||match){
-    c.strokeStyle=selected?'#fffdf2':'#ffdc9d';c.lineWidth=selected?1.8:1
-    c.beginPath();c.arc(0,0,r+5,0,full);c.stroke()
-    if(selected){c.shadowColor=color;c.shadowBlur=12}
-  }
-  c.scale(r,r)
-  c.fillStyle=color;c.strokeStyle='#02181b';c.lineWidth=.11
-  c.beginPath();c.moveTo(-.42,-.19);c.quadraticCurveTo(-1.03,-.33,-1.6,-.67+s)
-  c.quadraticCurveTo(-1.42,s,-1.6,.67+s);c.quadraticCurveTo(-1.14,.38,-.42,.19);c.fill();c.stroke()
-  for(const f of [-1,1]){
-    c.beginPath();c.moveTo(.36,.22*f);c.quadraticCurveTo(-.17,1.05*f,-.64,.88*f)
-    c.lineTo(-.29,.22*f);c.fill();c.stroke()
-  }
-  c.beginPath();c.moveTo(-.95,0);c.bezierCurveTo(-.27,-.9,.89,-.77,1.03,0)
-  c.bezierCurveTo(.89,.77,-.27,.9,-.95,0);c.fill();c.stroke()
-  disk(c,-.14,.02,.28,'#05252763')
-  for(const f of [-1,1]){disk(c,.61,f*.26,.19,'#062225');disk(c,.68,.23*f,.066,'#fefff4')}
-  c.restore()
 }
 function drawWaters(canvases=['west','east']){
   if(!sim)return
@@ -373,6 +353,7 @@ function family(f,all){
     <b class="rule">Yavrular ve yumurtalar · ${kids.length}</b>
     <div class="relatives">${kids.map(id=>`<button data-animal="${id}">#${id}</button>`).join('')||'<small>Bu adımda kayıtlı yavrusu yok.</small>'}</div>`
   if(sim.atlas)tracePanel(el)
+  if(a.niche)familyStrategy(el,a,p)
   if(live&&(p||a.hatch>now)){
     const id=chosen
     el.insertAdjacentHTML('beforeend','<div class="flex geneActions"><button id="breedFrom">Bu genomla başlat</button><button id="downloadGene">Genomu indir</button></div>')
@@ -415,7 +396,8 @@ function refresh(){
   $('familyTab').classList.toggle('active',tab==='family')
   $('stats').hidden=tab!=='stats';$('family').hidden=tab!=='family'
   if(sim.atlas)refreshAtlas(f)
-  if(tab==='bio')bioPanel(f)
+  if(tab==='niche')strategyPanel(f,all)
+  else if(tab==='bio')bioPanel(f)
   else if(tab==='family')family(f,all)
   else stats(m,all)
   drawWaters()
@@ -491,10 +473,12 @@ async function settings(chosenProfile=null){
     ${!sim.atlas&&sim.ready?'<button id="ref">Temas öncesini aç</button>':''}
       ${!sim.atlas&&sim.mature?'<button id="mature">100.000. adımı aç</button>':''}</div>
     <p>Tek kayıt alanı kullanılır. Kaydetmek önceki kaydın yerini alır. Yeni deney aynı özelliklerle ${sim.atlas?116:58} canlıdan başlar.</p>
+    ${sim.snapshots?.length?savedSeas():''}
     <form id="builder"><div class="form">
       ${sim.atlas?`<label>Coğrafya<select id="f-terrain">${mapOptions(c.terrain)}</select></label>`:''}
       ${fields.map(([k,label,min,max,step])=>`<label>${label}<input type="number" required id="f-${k}" min="${min}" max="${max}" step="${step}" value="${c[k]}"></label>`).join('')}
-      <label>Eş seçimi<select id="f-mode">${['linked','random','independent'].map(k=>`<option value="${k}" ${c.mode===k?'selected':''}>${names[k]}</option>`).join('')}</select></label>
+      ${sim.atlas?`<label class="check"><input type="checkbox" id="f-niches" ${c.niches?'checked':''}>Besin ve yaşam alanı tercihleri</label>`:''}
+      <label>Eş seçimi<select id="f-mode">${(sim.atlas?['linked','random','independent','nursery']:['linked','random','independent']).map(k=>`<option value="${k}" ${c.mode===k?'selected':''}>${names[k]}</option>`).join('')}</select></label>
       <label class="check"><input type="checkbox" id="f-hunts" ${c.hunts?'checked':''}>Aktif avcılık</label>
       <label class="check" ${sim.atlas?'hidden':''}><input type="checkbox" id="f-common" ${c.common?'checked':''}>Temasta hedefleri eşitle</label>
     </div><details class="custom" id="geneDetails">
@@ -506,6 +490,16 @@ async function settings(chosenProfile=null){
       <div id="geneFields"></div>
       <p id="geneAlert" role="alert"></p>
     </details><button class="primary" id="new">Yeni deney başlat</button></form>`)
+  if(sim.atlas){
+    if($('continueSea'))$('continueSea').onclick=()=>{
+      const [terrain,arm,step]=sim.snapshots[Number($('savedSeas').value)]
+      $('modal').close();command('ocean_checkpoint',{terrain,arm,step})
+    }
+    $('f-niches').onchange=()=>{
+      if(!$('f-niches').checked&&$('f-mode').value==='nursery')$('f-mode').value='linked'
+    }
+    $('f-mode').onchange=()=>{if($('f-mode').value==='nursery')$('f-niches').checked=true}
+  }
   for(const op of ['save','load'])$(op).onclick=()=>{$('modal').close();command(op)}
   if($('mature'))$('mature').onclick=()=>{$('modal').close();command('mature')}
   if($('ref'))$('ref').onclick=()=>{$('modal').close();command('fork',{arm:sim.default_arm})}
@@ -536,7 +530,10 @@ async function settings(chosenProfile=null){
   $('builder').onsubmit=e=>{
     e.preventDefault()
     let config={mode:$('f-mode').value,hunts:$('f-hunts').checked,common:$('f-common').checked}
-    if(sim.atlas)config.terrain=$('f-terrain').value
+    if(sim.atlas){
+      config.terrain=$('f-terrain').value
+      config.niches=$('f-niches').checked
+    }
     for(const [k] of fields)config[k]=Number($('f-'+k).value)
     if(profile){
       updateGenome(profile)
@@ -559,7 +556,7 @@ function controls(){
   $('statsTab').onclick=()=>{chosen=null;tab='stats';refresh()}
   $('familyTab').onclick=()=>{tab='family';refresh()}
   $('layers').onclick=()=>{
-    mode=(mode+1)%3
+    mode=(mode+1)%(sim.config.niches?layers.length:3)
     for(const [i,key] of ['layerName','cold','hot'].entries())show(key,layers[mode][i])
     refresh()
   }
@@ -701,6 +698,7 @@ function buildGenomeFields(profile){
     const val=key.split('.').reduce((x,k)=>x[k],profile)
     form.insertAdjacentHTML('beforeend',`<label>${title}<input type="number" required id="g-${i}" min="${min}" max="${max}" step="any" value="${val}"></label>`)
   }
+  if(sim.atlas)strategyFields(form,profile)
   for(const [k,title] of [['eco','Uyum'],['signal','Bağımsız sinyal']]){
     const line=document.createElement('div')
     line.className='locusRow'
@@ -717,6 +715,9 @@ function updateGenome(profile){
     const keys=path.split('.'),k=keys.pop()
     const owner=keys.reduce((x,key)=>x[key],profile)
     owner[k]=Number($('g-'+i).value)
+  }
+  if(sim.atlas&&$('g-jaw')){
+    profile.reef.strategy=Object.fromEntries(Object.keys(strategyNames).map(k=>[k,Number($('g-'+k).value)]))
   }
   for(const k of ['eco','signal'])profile.reef[k]=profile.reef[k].map((_,i)=>Number($('g-'+k+'-'+i).value))
 }

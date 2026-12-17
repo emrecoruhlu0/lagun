@@ -44,6 +44,11 @@ function readChart(a){
 function resetAtlas(x){
   const a=x.atlas
   chart=readChart(a)
+  if(!x.config.niches&&mode>=3)mode=0
+  for(const [i,key] of ['layerName','cold','hot'].entries())show(key,layers[mode][i])
+  $('nicheTab').hidden=!x.config.niches
+  document.body.classList.toggle('niches',x.config.niches)
+  document.querySelector('.legend>span:nth-child(3)').lastChild.textContent=x.config.niches?'Yosun / mavi plankton':'Bitki'
   chart.track=x.track||x.frames.filter(f=>f.t%20===0).map(f=>[f.t,f.pools[0].a])
   camera={x:a.w/2,y:a.h/2,z:1}
   focusZone=-1
@@ -69,108 +74,12 @@ function resetAtlas(x){
 function refreshAtlas(f){
   if(!live&&$('mapChoice').value!==sim.record)$('mapChoice').innerHTML=mapOptions(sim.record)
   show('phase',chart.name)
+  $('niche').hidden=tab!=='niche'
+  $('nicheTab').classList.toggle('active',tab==='niche')
   show('seed','Harita tohumu '+n(sim.config.map_seed)+'  ·  Kurucu tohumu '+n(sim.config.seed)+'  ·  '+(sim.config.hunts?'Av açık':'Av kapalı'))
   $('cohort').hidden=sim.record!=='recovery'
   $('bioTab').classList.toggle('active',tab==='bio')
   $('bio').hidden=tab!=='bio'
-}
-function canvasOf(w,h){
-  const el=document.createElement('canvas')
-  el.width=w;el.height=h
-  return el
-}
-function paintShelf(seed,source=chart){
-  const {w,h,detail,relief,levels,zone}=source, W=w*detail,H=h*detail
-  const src=canvasOf(W,H),ctx=src.getContext('2d'),pixels=ctx.createImageData(W,H)
-  let state=(seed+31415)>>>0
-  const rand=()=>((state=(Math.imul(state,1664525)+1013904223)>>>0)/4294967296)
-  const stops=[0,...levels,255],tints=[[6,14,42],[13,42,76],[9,76,100],[15,119,111],[69,145,127],[201,179,114]]
-  const table=Array.from({length:256},(_,z)=>{
-    let j=0
-    while(j<4&&z>stops[j+1])j++
-    let f=(z-stops[j])/(stops[j+1]-stops[j])
-    return tints[j].map((v,i)=>v+(tints[j+1][i]-v)*f)
-  })
-  for(let y=0;y<H;y++)for(let x=0;x<W;x++){
-    const i=y*W+x,z=relief[i],a=relief[y*W+(x+W-1)%W],b=relief[((y+H-1)%H)*W+x]
-    const light=clamp((z*2-a-b)*1.38,-30,34)+(rand()-.5)*6
-    const edge=Math.floor(z/18)!==Math.floor(a/18)||Math.floor(z/18)!==Math.floor(b/18)
-    const v=table[z]
-    for(let j=0;j<3;j++)pixels.data[4*i+j]=v[j]+light+(edge?(j?10:6):0)
-    pixels.data[4*i+3]=255
-  }
-  ctx.putImageData(pixels,0,0)
-  const scale=16,el=canvasOf(w*scale,h*scale),g=el.getContext('2d')
-  g.scale(scale,scale);g.imageSmoothingQuality='high';g.drawImage(src,0,0,w,h)
-  g.lineCap='round'
-  function wash(x,y,r,color){
-    const grad=g.createRadialGradient(x,y,0,x,y,r)
-    grad.addColorStop(0,color);grad.addColorStop(1,color.slice(0,7)+'00')
-    disk(g,x,y,r,grad)
-  }
-  // Branching sea fans. Their tips grow in pairs with a shared orientation.
-  function fan(x,y,angle,len,depth){
-    let a=x+len*Math.sin(angle),b=y-len*Math.cos(angle)
-    g.strokeStyle=['#ffd2a3cf','#f69a76d8','#cd5f58dc','#9e514bd9'][depth]
-    g.lineWidth=.06+.049*depth;g.beginPath();g.moveTo(x,y)
-    g.quadraticCurveTo((x+a)/2+.11,(b+y)/2,a,b);g.stroke()
-    if(depth)for(let d of [-1,1])fan(a,b,angle+d*(.21+rand()*.64),len*(.57+rand()*.27),depth-1)
-    else disk(g,a,b,.084,'#ffd3b2c5')
-  }
-  function stone(x,y,r){
-    disk(g,x+.14,y+.16,r,'#05243288')
-    disk(g,x,y,r,'#2d5054')
-    disk(g,x-r*.18,y-r*.18,r*.81,'#558680')
-    disk(g,x-r*.35,y-r*.42,r*.42,'#80ada095')
-  }
-  function leaf(x,y,a,l){
-    g.save();g.translate(x,y);g.rotate(a)
-    g.fillStyle=rand()>.45?'#5ccb83ae':'#168966ce'
-    g.beginPath();g.moveTo(0,0);g.bezierCurveTo(-.6,-.5,.51,-l*.8,0,-l)
-    g.bezierCurveTo(.98,-l*.68,-.12,-.32,0,0);g.fill();g.restore()
-  }
-  for(let i=0;i<27000;i++){
-    let x=rand()*w,y=rand()*h,k=zone[Math.floor(y)*w+Math.floor(x)]
-    disk(g,x,y,.025+rand()*.076,rand()<.4?'#defced41':'#03192346')
-    if(k===4&&rand()<.11){
-      g.lineWidth=.077;g.strokeStyle='#ffe4a759';g.beginPath();g.moveTo(x-.6,y)
-      g.quadraticCurveTo(x,y-.25,x+.7,y-.15);g.stroke()
-    }
-  }
-  for(let i=0;i<660;i++){
-    const x=rand()*w,y=rand()*h,k=zone[Math.floor(y)*w+Math.floor(x)]
-    if(k===2){
-      wash(x,y,3,'#073e36a3')
-      for(let j=0;j<4;j++){
-        let a=x+rand()*2-1,b=y+rand()*1.7-.8
-        for(let d=-2;d<3;d++)leaf(a,b,.39*d-.35+rand()*.34,.58+rand()*1.58)
-      }
-    }else if(k===3){
-      wash(x,y,2.5,'#56223366')
-      for(let f=0;f<6;f++)stone(x+rand()*2-1,y+rand()-.4,.2+rand()*.38)
-      for(let j=-1;j<=1;j++)fan(x+.45*j,y,.82*j-.3+rand()*.6,.35+rand()*.6,3)
-    }else if(k===1&&rand()<.21){
-      for(let j=0;j<6;j++)stone(x+rand()*2-1,y+rand()-.35,.13+rand()*.38)
-    }
-  }
-  for(const [x,y,r] of source.vents){
-    wash(x,y,r*1.1,'#551d34f8')
-    for(let i=0;i<48;i++){
-      let t=rand()*full,d=rand()*r*.86
-      stone(x+d*Math.cos(t),y+d*Math.sin(t),.2+rand()*.55)
-    }
-    wash(x,y,r,'#e5612599')
-    for(let dx of [-1.2,1.1,0]){
-      const a=x+dx,b=y+(dx?rand()*1.3-.2:-1.1),s=dx?.68:1
-      g.fillStyle='#402432';g.beginPath();g.moveTo(a-s*1.2,b+1.8*s);g.lineTo(a-s*.77,b)
-      g.lineTo(a+s*.77,b);g.lineTo(a+s*1.2,b+1.8*s);g.fill()
-      wash(a,b,2.75*s,'#ff823ed4')
-      for(let [d,col] of [[1,'#6a3533'],[.83,'#ffad4d'],[.55,'#ffdb8d'],[.34,'#742928']]){
-        g.beginPath();g.ellipse(a,b,d*s,d*s*.62,0,0,full);g.fillStyle=col;g.fill()
-      }
-    }
-  }
-  return el
 }
 function landmarks(){
   const {w,h,zone}=chart, points=[]
@@ -235,9 +144,14 @@ function drawOcean(){
     c.stroke()
   }
   if(enabled('plantsOn')){
-    for(const [a,b] of p.p){
+    for(const [a,b,attached] of p.p){
       let x=X(a/10),y=Y(b/10)
       if(x<-k||y<-k||x>w+k||y>h+k)continue
+      if(attached===0){
+        disk(c,x,y,k*.40,'#082541b3');disk(c,x,y,k*.30,'#86e3ff')
+        disk(c,x-.17*k,y-.18*k,k*.11,'#e6fcff')
+        continue
+      }
       c.fillStyle='#92d75a';c.strokeStyle='#1a5125bc';c.lineWidth=.8
       c.beginPath();c.ellipse(x,y,k*.45,k*.23,(a+b)*.2,0,full);c.fill();c.stroke()
       disk(c,x+.16*k,y-.15*k,.14*k,'#e0ffa6')
@@ -321,6 +235,7 @@ function bindOcean(){
   $('cohort').onclick=cohortReport
   $('mapChoice').onchange=e=>loadMap(e.target.value,e.target.value==='recovery'?1900:at().t)
   $('bioTab').onclick=()=>selectZone(focusZone)
+  $('nicheTab').onclick=()=>{tab='niche';chosen=null;refresh()}
   $('clearZone').onclick=()=>selectZone(-1)
   for(const id of ['driftOn','namesOn','plantsOn','lifeOn','heatOn'])$(id).onclick=()=>{
     $(id).setAttribute('aria-pressed',String(!enabled(id)))
@@ -400,6 +315,7 @@ function bioPanel(f){
 function mapGuide(){
   const a=chart,c=sim.config
   dialog(a.name,`<p>${mapInfo[c.terrain]} Denizdeki tüm yapıların üstünden geçilebilir. Kenarı aşan canlı karşıdan devam eder. Bir canlının kökeni, kurucu atalarının haritanın batı veya doğu yarısında başlamasına bağlıdır.</p>
+    ${c.niches?'<h3>Besin ve yaşam alanı</h3><p>Yeşil yapraklar yüzeyde büyüyen yosunları, mavi noktalar plankton besinini gösterir. Strateji sekmesinde 10 veya daha fazla bitkisel besin tüketmiş yetişkinlerin dağılımını görebilirsin. Renk düğmesi dört kalıtsal özelliği de gösterir.</p>':''}
     <h3>Haritayı keşfet</h3>
     <p>Tekerlekle veya + ve − ile yakınlaştır. Sürükleyerek gezin. Ortadaki büyütme oranı tüm haritayı açar. Bir canlıyı seçerek soyuna, boş bir noktayı seçerek habitatına bak. Boşluk tuşu oynatır veya duraklatır.</p>
     <h3>Yoğunluk ve bireysel izler</h3>
@@ -580,4 +496,76 @@ function cohortReport(){
     go(1900)
     selectAnimal(id)
   })
+}
+
+const strategyNames={jaw:'Besin işleme',fidelity:'Habitat takibi',plasticity:'Gelişim etkisi',selectivity:'Seçicilik'}
+const initialStrategy={jaw:.5,fidelity:.4,plasticity:.25,selectivity:.4}
+layers.push(['Besin işleme','Planktona yatkın','Yosuna yatkın'],['Habitat takibi','Zayıf','Güçlü'],
+            ['Gelişim etkisi','Zayıf','Güçlü'],['Seçicilik','Az seçici','Çok seçici'])
+function savedSeas(){
+  return `<div class="savedSea"><label>Hazır deneyden devam et
+   <select id="savedSeas">${sim.snapshots.map(([key,arm,t],i)=>`<option value="${i}">${sim.atlas.maps[key]} · ${arm==='niche'?'İki besin':'Kontrol'} · ${n(t)}</option>`).join('')}</select></label>
+   <button id="continueSea">Aç</button></div>`
+}
+function strategyFields(form,profile){
+  for(const [k,label] of Object.entries(strategyNames)){
+    const value=profile.reef.strategy?.[k]??initialStrategy[k]
+    form.insertAdjacentHTML('beforeend',`<label>${label} (0–1)<input id="g-${k}" type="number" required min="0" max="1" step="any" value="${value}"></label>`)
+  }
+  form.insertAdjacentHTML('afterend','<small>Bu dört tercih, “Besin ve yaşam alanı tercihleri” açıksa kullanılır. Ortam ipucu yeni dünyadan alınır.</small>')
+}
+function familyStrategy(el,m,p){
+  const extra=Object.entries(strategyNames).map(([k,label])=>row(label,dec(m.niche[k],3))).join('')
+  el.insertAdjacentHTML('beforeend',`<details class="forageDetails"><summary>Beslenme ve habitat</summary>${extra}
+    ${row('Gelişim ortamı',dec(m.niche.nursery,3))}
+    ${p?row('Plankton / yosun',n(p[9])+' / '+n(p[8])):''}</details>`)
+}
+function strategyPanel(f,all){
+  const el=$('niche'), colors=['#7bdcff','#e7d896','#92db7c']
+  const adults=all.filter(a=>a[6]>=45)
+  const sample=adults.filter(a=>a[8]+a[9]>=10)
+  const p=sample.map(a=>a[8]/(a[8]+a[9]))
+  const counts=[p.filter(q=>q<=.25).length,p.filter(q=>q>.25&&q<.75).length,p.filter(q=>q>=.75).length]
+  const vals=Object.entries(strategyNames).map(([k,label],idx)=>{
+    const avg=adults.length?adults.reduce((s,a)=>s+sim.meta[a[0]].niche[k],0)/adults.length:null
+    return `<button data-trait="${idx+3}" class="traitRow" aria-pressed="${mode===idx+3}"><span>${label}</span>
+      <i><em style="width:${100*(avg||0)}%"></em></i><b>${dec(avg,3)}</b></button>`
+  }).join('')
+  el.innerHTML=`<span class="eyebrow">TÜKETİLEN BESİN</span>
+    <h2>${n(sample.length)} yetişkin</h2>
+    <p>En az 10 plankton veya yosun öğünü olanlar. Toplam ${n(adults.length)} yetişkin var.</p>
+    <div class="dietBand">${counts.map((x,i)=>`<span style="background:${colors[i]};width:${100*x/Math.max(sample.length,1)}%"></span>`).join('')}</div>
+    ${counts.map((v,i)=>row(`<span style="color:${colors[i]}">●</span> &nbsp;${['Plankton ağırlıklı','Karışık','Yosun ağırlıklı'][i]}`,n(v))).join('')}
+    <div class="plotTitle"><b>Besin işleme ve gerçek diyet</b><span>Yosun ↑</span></div>
+    <canvas id="dietScatter" aria-label="Yetişkinlerin besin işleme özelliği ve yosun tüketimi"></canvas>
+    <div class="axis"><span>Plankton</span><span>Yatkınlık →</span><span>Yosun</span></div>
+    <div class="pairHeader"><b>Kalıtsal özellikler</b><span>Yetişkin ortalaması</span></div>
+    ${vals}<button id="learnNiche" class="bare">Tercihler nasıl çalışıyor? ↗</button>`
+  const dims=surface($('dietScatter'))
+  if(dims){
+    const [g,w,h]=dims
+    g.strokeStyle='#33535c';g.lineWidth=.8
+    for(const d of [.25,.5,.75]){
+      g.beginPath();g.moveTo(0,h*d);g.lineTo(w,h*d);g.moveTo(w*d,0);g.lineTo(w*d,h);g.stroke()
+    }
+    sample.forEach((a,i)=>{
+      const jaw=sim.meta[a[0]].niche.jaw
+      disk(g,3+(w-6)*jaw,h-3-(h-6)*p[i],2.7,colors[p[i]<=.25?0:p[i]>=.75?2:1]+'a8')
+    })
+    if(!sample.length){
+      g.font='12px Segoe UI';g.textAlign='center';g.fillStyle='#bdcfd0'
+      g.fillText('Öğünler birikiyor',w/2,h/2)
+    }
+  }
+  el.querySelectorAll('[data-trait]').forEach(btn=>btn.onclick=()=>{
+    mode=Number(btn.dataset.trait)-1;$('layers').click()
+  })
+  $('learnNiche').onclick=explainNiches
+}
+function explainNiches(){
+  dialog('Besin ve yaşam alanı tercihleri',`<p>Besin işleme değeri sıfıra yaklaştıkça planktondan, bire yaklaştıkça yüzeydeki yosundan alınan enerji artar. Kalıtsal uyum değeri de bu verimi etkiler. Bir besini tüketen canlı, onu diğerlerinin erişiminden kaldırır.</p>
+    <p><b>Habitat takibi</b> canlının önündeki üç yakın noktadan uygun olana ne kadar döndüğünü belirler. Dönmek enerji harcatır. <b>Gelişim etkisi</b> büyüdüğü bölgenin ipucuyla kalıtsal eğiliminin göreli ağırlığını değiştirir. <b>Seçicilik</b> karnı tokken düşük getirili besinden vazgeçmesini sağlayabilir.</p>
+    <p>Bu dört özellik iki ebeveynden bağımsız olarak kalıtılır ve değişebilir. Yeni doğanlar gelişim ipucunu yumurtanın bulunduğu yerden alır. İlk kez 6.000. adımda iki besine geçen canlılarda o anki konum kullanılır.</p>
+    <p>Grafikte yatay eksen kalıtsal besin işleme değerini, dikey eksen tüketilen yosunun iki besin içindeki payını gösterir. En az %75 paya sahip kaynak baskın sayılır. Et ve leş bu orana girmez. Renk grupları tür sayısını belirtmez.</p>
+    <p>Deney ayarlarındaki “Gelişim ortamına göre” eş seçiminde iki birey de eşinin uyum değerini kendi gelişim ortamı ve kalıtsal uyumundan türeyen bir tercihle karşılaştırır.</p>`)
 }

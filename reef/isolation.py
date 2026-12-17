@@ -40,7 +40,11 @@ def assay(adults, mode):
         return 0.
     width = np.array([a.width for a in adults])
     x = eco if mode == 'linked' else np.array([a.signal for a in adults])
-    p = np.exp(-.5*(x[i] - x[j])**2 / (width[i]*width[j]))
+    if mode == 'nursery':
+        pref = np.array([a.eco+a.plasticity*(a.nursery-a.eco) for a in adults])
+        p = np.exp(-.25*((pref[i]-eco[j])**2+(pref[j]-eco[i])**2)/(width[i]*width[j]))
+    else:
+        p = np.exp(-.5*(x[i] - x[j])**2 / (width[i]*width[j]))
     return float(1 - p[cross & valid].mean()/p[~cross & valid].mean())
 
 
@@ -70,7 +74,7 @@ def measure(w):
     depths = [max((a.contact_depth for a in g), default=0) for g in groups]
     origins = [average([a.ancestry for a in g]) for g in groups]
     pools = [average([a.eco for a in p.prey]) for p in w.pools]
-    return dict(step=w.step, contact=w.in_contact, mixes=w.mixes, moved=w.moved,
+    result = dict(step=w.step, contact=w.in_contact, mixes=w.mixes, moved=w.moved,
         pop=[len(p.prey) for p in w.pools], eggs=sum(len(p.eggs) for p in w.pools),
         births=sum(p.births[0] for p in w.pools), hunts=sum(p.hunts for p in w.pools),
         gen=max(p.peak[0] for p in w.pools), cap=sum(p.tally['cap_steps'] for p in w.pools),
@@ -80,6 +84,11 @@ def measure(w):
         diversity=average([4*a.ancestry*(1-a.ancestry) for a in adults]),
         diet=average([a.genes.meat for a in adults]), low_signal=average([a.signal for a in groups[0]]),
         high_signal=average([a.signal for a in groups[1]]))
+
+    if w.cfg.niches:
+        from .niches import metrics
+        result['niche']=metrics(w.pools[0])
+    return result
 
 
 def checks(m):

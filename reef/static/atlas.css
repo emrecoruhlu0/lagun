@@ -97,3 +97,20 @@
 .cohortPerson.shared{color:var(--mint);border-color:#3d7c76}
 .cohortPerson.lost{color:var(--sub);opacity:.75}
 @media(max-width:560px){.cohortList{grid-template-columns:repeat(3,1fr)}.cohortPerson{padding:7px;font-size:12px}}
+.niches .tabs button{font-size:12px;padding:7px 3px;min-width:0}
+#niche h2{font:26px Georgia,serif;margin:6px 0}
+#niche p{font-size:13px;line-height:1.45;color:var(--sub)}
+.dietBand{background:#22434a;border-radius:8px;height:10px;display:flex;overflow:hidden;margin:15px 0 10px}
+#dietScatter{display:block;width:100%;height:135px;background:#0b1d23;border-radius:9px;margin:10px auto 4px}
+.traitRow{display:grid;align-items:center;grid-template-columns:105px 1fr 47px;gap:10px;width:100%;background:none;font-weight:450;padding:8px;font-size:13px;text-align:left;border-color:transparent}
+.traitRow[aria-pressed=true]{background:#20393c;border-color:#365657}
+.traitRow i,.traitRow em{height:4px;border-radius:4px;background:#25444a;display:block}
+.traitRow em{background:#69dbc6}
+.traitRow b{font:14px var(--mono);text-align:right}
+#learnNiche{color:var(--mint);margin-top:14px}
+.savedSea{display:flex;gap:10px;align-items:end;border-block:1px solid #30454a;padding:14px 0;margin:14px auto}
+.savedSea label{display:grid;gap:6px;flex:1;color:#bae1da;min-width:0}
+.savedSea select{font-size:13px;min-width:0}
+.forageDetails{padding:9px;border:1px solid #345356;border-radius:8px}
+.forageDetails summary{cursor:pointer;color:var(--mint)}
+@media(max-width:440px){.niches .tabs button{font-size:11px}.niches #phase{font-size:12px}.niches .toolbar{gap:3px}.niches #layers{font-size:10px}.niches #status{padding:3px}}

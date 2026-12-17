@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nişler · Lagün</title>
+<link rel="icon" href="data:,">
+<style>/*THEME*/</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="brand"><svg width="46" height="46" viewBox="0 0 46 46" fill="none" aria-hidden="true">
+      <path d="M4 28Q14 2 39 7Q32 29 9 30M8 38Q13 21 30 14" stroke="#5ce3cc" stroke-width="3.2" stroke-linecap="round"/>
+      <circle cx="32" cy="33" r="4.8" fill="#febd7d"/></svg>
+      <div><h1>Nişler</h1><span class="eyebrow">LAGÜN &nbsp; / &nbsp; EVRİM DENEYİ</span></div>
+    </div>
+    <nav aria-label="Harita">
+      <button data-map="atoll">İnci Atolü</button><button data-map="delta">Çatal Delta</button><button data-map="ridge">Sırtlar Denizi</button>
+    </nav>
+    <button id="how">Deney rehberi ↗</button>
+  </header>
+  <section class="top"><div><h2>Aynı deniz, iki beslenme düzeni</h2>
+    <p>İki kol da 6.000. adımdaki aynı canlılar ve yumurtalarla başlıyor.</p></div>
+    <div class="instant"><small>Adım</small><output id="time">6.000</output></div>
+  </section>
+  <section class="panels" id="maps"></section>
+  <div class="under"><div><i></i>Düşük uyum <em></em> Yüksek uyum</div><span>Canlılar 100 adım arayla gösteriliyor.</span></div>
+  <div class="player">
+    <button id="play" aria-label="Oynat">▶</button><button id="first" title="Başlangıca dön" aria-label="Başlangıca dön">↺</button>
+    <small>6.000</small><input id="scrub" type="range" min="0" max="120" value="120" aria-label="Zamanda ilerle"><small id="end">18.000</small>
+    <button id="last">Son kare ↗</button>
+  </div>
+  <div class="insights">
+    <article class="trend">
+      <div class="line"><h3 id="plotLabel">Uyum farkı</h3><select id="quantity" aria-label="Grafik göstergesi">
+        <option value="gap">Uyum farkı</option><option value="count">Nüfus</option><option value="gen">En ileri nesil</option><option value="obs">Gözlenen yalıtım</option><option value="fit">Beklenen yalıtım</option>
+      </select></div>
+      <canvas id="trend" aria-label="İki koşulun aynı zaman aralığındaki ölçümleri"></canvas>
+      <div class="markers"><span class="c">● &nbsp;Kontrol <b id="cVal"></b></span><span class="d">● &nbsp;İki besin <b id="dVal"></b></span></div>
+    </article>
+    <article class="diet">
+      <div class="line"><h3>Ne yediler?</h3><small>İki besin kolu</small></div>
+      <p id="adults"></p><div class="bar" id="bar"></div>
+      <div id="food"></div>
+      <p class="foot">En az 10 bitkisel öğün tüketmiş yetişkinler. Bir besin %75 veya üzerindeyse baskın sayılır.</p>
+    </article>
+  </div>
+  <section class="proof">
+    <div class="line"><h3>Türleşme için kanıt var mı?</h3><button id="criteria">Beş ölçüt ↗</button></div>
+    <p id="result"></p>
+    <div id="testRows"></div>
+    <p class="foot" id="pairs"></p>
+  </section>
+  <section id="summary"></section>
+  <footer>Kurucu tohumu 73 &nbsp; · &nbsp; Harita tohumu 17 &nbsp; · &nbsp; Aynı eş seçimi kuralı &nbsp; · &nbsp; Av kapalı</footer>
+</main>
+<dialog id="guide"><button id="close" aria-label="Kapat">×</button><div id="copy"></div></dialog>
+<div id="loading">Denizler yükleniyor…</div>
+<script>
+'use strict'
+const payload=/*BUNDLE*/null
+/*FLOOR*/
+/*PANEL*/
+</script></body></html>

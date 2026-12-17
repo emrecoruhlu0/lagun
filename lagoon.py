@@ -252,6 +252,10 @@ class Lagoon(Ecosystem):
         a.gut += amount
         a.meals[kind] += 1
 
+    def bite(self,a,plant,base):
+        self.consume(a,0,base)
+        return True
+
     def feed(self, feeders):
         random.shuffle(feeders)
         for a in feeders:
@@ -269,8 +273,9 @@ class Lagoon(Ecosystem):
                 continue
             for plant in self.near_plants(a):
                 if plant.alive and self.food_distance_sq(a,plant)<=min(1,a.size)**2:
+                    if not self.bite(a,plant,config.PLANT_ENERGY_VALUE * (1-.85*a.genes.meat)):
+                        continue
                     plant.alive = False
-                    self.consume(a,0,config.PLANT_ENERGY_VALUE * (1-.85*a.genes.meat))
                     self.tally['grazed'] += 1
                     break
         self.scraps = [r for r in self.scraps if r.amount>=1]

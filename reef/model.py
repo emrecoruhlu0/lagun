@@ -13,7 +13,7 @@ INCUBATION = 16
 FERTILITY_DELAY = 45
 TRIAL_WINDOW = 2000
 REMIX = 180
-MODES = ('linked', 'random', 'independent')
+MODES = ('linked', 'random', 'independent', 'nursery')
 
 
 @dataclass(frozen=True)
@@ -34,6 +34,7 @@ class Experiment:
     terrain: str = 'bays'
     map_seed: int = 17
     currents: float = 1.
+    niches: bool = False
 
     def __post_init__(self):
         if type(self.seed) is not int or not 0 <= self.seed <= 2**31-1:
@@ -46,6 +47,10 @@ class Experiment:
             raise ValueError('terrain')
         if type(self.map_seed) is not int or not 0 <= self.map_seed <= 2**31-1:
             raise ValueError('map_seed')
+        if type(self.niches) is not bool or (self.niches and self.terrain=='bays'):
+            raise ValueError('niches')
+        if self.mode=='nursery' and not self.niches:
+            raise ValueError('nursery requires niches')
         if self.mode not in MODES:
             raise ValueError('mode')
         for name, lo, hi in [('currents', 0., 2.), ('contrast', 0., 1.), ('mixing', 0., 1.), ('selection', 0., 3.), ('width', .045, .5),
@@ -61,6 +66,10 @@ def chance(a, b, mode):
     """Symmetric mate acceptance, independent of birthplace or ID."""
     if mode == 'random':
         return 1.
+    if mode=='nursery':
+        u=a.eco+a.plasticity*(a.nursery-a.eco)
+        v=b.eco+b.plasticity*(b.nursery-b.eco)
+        return math.exp(-.25*((u-b.eco)**2+(v-a.eco)**2)/(a.width*b.width))
     diff = (a.eco - b.eco) if mode == 'linked' else (a.signal - b.signal)
     return math.exp(-.5 * diff**2 / (a.width * b.width))
 
@@ -88,6 +97,9 @@ class Pool(Tide):
             a.id = a.family = lab.new_id()
             a.energy = float(cfg.founder_energy)
             mark_founder(a, side, cfg.width)
+            if cfg.niches:
+                from .niches import seed_traits
+                seed_traits(a, self)
             self.ancestors[a.id] = ()
             lab.register(a, side, 0)
 
@@ -114,6 +126,9 @@ class Pool(Tide):
         x = (a.x + dx*.5 + random.gauss(0, .25)) % self.width
         y = (a.y + dy*.5 + random.gauss(0, .25)) % self.height
         c = offspring(a, b, self.lab.new_id(), x, y, self.lab.in_contact, self.settings)
+        if self.lab.cfg.niches:
+            from .niches import inherit_traits
+            inherit_traits(c,a,b,self)
         for p in (a, b):
             p.energy -= INVEST
             p.spawn_after = self.step + FERTILITY_DELAY
@@ -211,6 +226,10 @@ class Bays:
             speed=round(a.natal_speed, 3), sight=round(a.sight, 2), rays=a.rays,
             mask=a.sources, wires=len(a.brain.connections), donor=a.links_b,
             mutation=round(a.mutation_rate, 4), loci=[round(v, 3) for v in a.eco_loci])
+
+        if self.cfg.niches:
+            from .niches import describe
+            self.archive[a.id]['niche']=describe(a)
 
     def record_attempt(self, a, b, accepted):
         kind = category(a, b)

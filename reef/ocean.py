@@ -141,6 +141,18 @@ class Sea(Pool):
     def tide(self):
         return self.lab.cfg.currents*(.76+.47*math.cos(math.tau*self.step/self.settings.season))
 
+    def update_agents(self):
+        if self.lab.cfg.niches:
+            from .niches import steer
+            steer(self)
+        super().update_agents()
+
+    def bite(self, a, plant, base):
+        if self.lab.cfg.niches:
+            from .niches import graze
+            return graze(self,a,plant,base)
+        return super().bite(a,plant,base)
+
     def environment(self, a):
         # Sample the pre-swim cell, then charge for the habitat actually reached.
         x, y = a.step_start
