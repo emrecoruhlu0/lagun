@@ -76,7 +76,16 @@ function spikeReadout(model){
     panel.querySelector('.spikeBars').append(b)
   })
   panel.insertAdjacentHTML('beforeend','<p>'+counts.reduce((a,b)=>a+b,0)+' ateşleme · '+dec(pulse.cost,5)+' enerji<br>'+
-    pulse.delta.length+' öğrenilmiş ağırlık'+(data.brainMode==='reward'?'<br>Karar sonrası ödül '+dec(pulse.reward,3):'')+'</p>')
+    pulse.delta.length+' öğrenilmiş ağırlık'+(data.brainMode==='reward'||pulse.stage>=6?'<br>Karar sonrası ödül '+dec(pulse.reward,3):'')+'</p>')
+}
+function circuitDetails(pulse,original,idx){
+  const info=original[5],j=idx
+  if(!info)return
+  const area=['','Duyu','İlişkilendirme','Motor'][info.area[j]]
+  const type=info.stage<2?'':info.sign[j]>0?'Uyarıcı':'Baskılayıcı'
+  const lag=info.stage>=4?info.delay[j]+' tur gecikme':''
+  const label=[area,type,lag].filter(Boolean).join(' · ')
+  if(label)$('unit').insertAdjacentHTML('afterbegin','<p class="spikeTrain">'+label+'</p>')
 }
 function spikeUnit(pulse,original,unit){
   const [ni,no,nodes,edges,traits]=original
@@ -87,6 +96,17 @@ function spikeUnit(pulse,original,unit){
   for(const [i,b] of [...$('spikePanel').querySelectorAll('button')].entries())
     b.setAttribute('aria-pressed',String(cycle===i+1))
   const box=$('unit')
+  if(pulse.stage){
+    const read=$('spikePanel')
+    let tag=read.querySelector('.circuitNote')
+    if(!tag){tag=document.createElement('p');tag.className='circuitNote';read.append(tag)}
+    const raw=pulse.raw[cycle-1],value=pulse.ticks[cycle][1]
+    const fields=['Dönüş · ham '+dec(raw[0],3)+' → birikimli '+dec(value[0],3)]
+    if(pulse.stage>=5)fields.push('Budanmış bağ '+pulse.cut.length)
+    if(pulse.stage>=6)fields.push('Ödül izi '+dec(pulse.tone[0],3)+' · Sıkıntı '+dec(pulse.tone[1],3))
+    if(pulse.stage>=7)fields.push('Kalıcı iz taşıyan bağ '+pulse.slow)
+    tag.innerHTML=fields.join('<br>')
+  }
   if(unit===null){
     box.innerHTML='<h3>Ara nöron seç</h3><p>Sarı halkalar bu turda ateşleyen hücreleri gösterir. Sütunlara basarak gerçek sinyalleri tur tur izle.</p>'
     return
@@ -101,11 +121,12 @@ function spikeUnit(pulse,original,unit){
       '<br>Uyum izi '+dec(decay,3)+' · Öğrenme '+dec(eta,4)+
       '<br>Atım başına enerji '+dec(price,6)+'</p>'
   }
+  if(idx!==-1)circuitDetails(pulse,original,idx)
   const changed=pulse.delta.filter(([j])=>edges[j][0]===unit||edges[j][1]===unit)
   if(changed.length){
     const [j,d]=changed.sort((a,b)=>Math.abs(b[1])-Math.abs(a[1]))[0]
     const [a,b,w]=edges[j]
-    box.insertAdjacentHTML('beforeend','<p>#'+a+' → #'+b+' · Genetik '+dec(w,5)+'<br>Öğrenilen '+dec(d,6)+' · Toplam '+dec(w+d,5)+'</p>')
+    box.insertAdjacentHTML('beforeend','<p>#'+a+' → #'+b+' · Başlangıç '+dec(w,5)+'<br>Öğrenilen '+dec(d,6)+' · Toplam '+dec(w+d,5)+'</p>')
   }
 }
 function propagate([ni,no,nodes,edges],input,rounds=3,trace=null,gain=0){
@@ -173,6 +194,10 @@ function setBrain(id,keep=false){
   if(pulse){
     effective[3]=edges.map(e=>e.slice())
     for(const [j,d] of pulse.delta)effective[3][j][2]+=d
+    if(pulse.cut?.length){
+      const cut=new Set(pulse.cut)
+      effective[3]=effective[3].filter((_,j)=>!cut.has(j))
+    }
     cycle=Math.min(cycle,series.length-1)
   }
   activeNet={g:effective,original:g,pulse,series,hasInput:!!input,trace,actual:series,empty:trace?propagate(g,input,12):null}
@@ -246,10 +271,12 @@ function renderBrain(){
   const selected=unit===null?null:new Set([unit])
   for(const [a,b] of edges)if(unit!==null&&(a===unit||b===unit)){selected.add(a);selected.add(b)}
   const bright=(a,b)=>unit===null||a===unit||b===unit
+  const arriving=pulse?.arrivals?.length?new Set(pulse.arrivals[cycle-1]):null
   for(const [a,b,w] of edges){
     const from=points[a],to=points[b]
     if(!from||!to)continue
-    const strength=Math.min(1,Math.abs(w*(hasInput?before[a]:.4)))
+    const source=arriving&&a>=ni+no?Number(arriving.has(a)):before[a]
+    const strength=Math.min(1,Math.abs(w*(hasInput?source:.4)))
     const hot=bright(a,b)
     ctx.globalAlpha=hot?(unit===null?.108+.58*strength:.78):.025
     ctx.strokeStyle=w>=0?posColor:negColor

@@ -110,6 +110,8 @@ class CircuitCells(Cells):
             arriving = np.where(self.delay == 1, self.fired,
                                 np.where(self.delay == 2, self.history[0], self.history[1]))
             pre[self.axons] = arriving[self.sender]
+            if getattr(self, 'record_delays', False):
+                self.arrivals.append(self.ids[arriving].tolist())
             self.history[1] = self.history[0]
             self.history[0] = self.fired
         return pre
@@ -197,7 +199,9 @@ class CircuitCells(Cells):
             effective[self.cut] = 0.
             used = np.zeros_like(self.cut)
         watch = getattr(self, 'watch', False)
+        self.record_delays = watch and self.stage >= 4
         if watch:
+            self.arrivals = []
             self.watch = False
             self.inputs = values[:self.n].tolist()
             self.ticks = [[self.ids[self.fired].tolist(), readout.tolist()]]

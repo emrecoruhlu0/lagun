@@ -232,7 +232,35 @@ def live(p):
             p.click('#load')
             ready(p)
             assert p.evaluate("data.brainMode==='reward' && current().m.t===66111")
-            print('Live lab, 3/6/12 preview, memory, inheritance, spike events, effective weights and round-trip passed')
+            p.select_option('#brainMode','regions')
+            p.click('#branch')
+            ready(p)
+            p.evaluate('advance(3)')
+            ready(p)
+            p.click('#brain')
+            assert p.locator('.spikeBars button').count()==6
+            key, ticks, arrivals, edges = p.evaluate('''()=>[netId,activeNet.pulse.ticks,
+                 activeNet.pulse.arrivals,activeNet.g[3]]''')
+            b = next(a for a in http.session.r.w.pools[0].prey if a.id==key).brain
+            assert ticks==b.cell.ticks and arrivals==b.cell.arrivals
+            np.testing.assert_allclose([e[2] for e in edges],
+                                       (b.cell.weights+b.cell.before)[~b.cell.mask_before])
+            assert 'birikimli' in p.inner_text('.circuitNote')
+            p.evaluate('''()=>{
+                unit=activeNet.g[2].find(k=>k>=activeNet.g[0]+activeNet.g[1])
+                renderBrain()
+            }''')
+            assert 'tur gecikme' in p.inner_text('#unit')
+            p.set_viewport_size(dict(width=390,height=844))
+            assert p.evaluate("document.getElementById('mind').scrollWidth<=document.getElementById('mind').clientWidth+1")
+            p.click('#closeMind')
+            p.set_viewport_size(dict(width=1480,height=946))
+            p.click('#save')
+            ready(p)
+            p.click('#load')
+            ready(p)
+            assert p.evaluate("data.brainMode==='regions' && current().m.t===66114")
+            print('Live lab, memory, inheritance, spikes, delays, integrated outputs and round-trip passed')
         finally:
             http.shutdown()
             http.session.close()

@@ -25,7 +25,13 @@ def graph(a):
     b=a.brain
     result=[b.input_size,b.output_size,b.nodes,[[i,j,float(w)] for (i,j),w in b.connections.items()]]
     if hasattr(b, 'cell'):
-        result.append(b.cell.genes.tolist())
+        c = b.cell
+        result.append(c.genes.tolist())
+        if hasattr(c, 'stage'):
+            for row, weight in zip(result[3], c.weights, strict=True):
+                row[2] = float(weight)
+            result.append(dict(stage=c.stage, sign=c.sign.tolist(), delay=c.delay.tolist(),
+                               area=c.area.tolist()))
     return result
 
 
@@ -44,6 +50,11 @@ def capture(p,f,networks):
                 f.setdefault('pulse', {})[a.id] = dict(
                     ticks=c.ticks, cost=c.cost, reward=c.reward, delta=changed,
                     voltage=c.voltage.round(5).tolist(), adapt=c.adapt.round(5).tolist())
+                if hasattr(c, 'stage'):
+                    f['pulse'][a.id].update(
+                        stage=c.stage, raw=c.raw, arrivals=c.arrivals,
+                        cut=c.mask_before.nonzero()[0].tolist(), tone=c.tone.round(5).tolist(),
+                        slow=int((c.slow != 0.).sum()))
             continue
         raw=getattr(a.brain,'stimulus',None)
         if raw is not None:

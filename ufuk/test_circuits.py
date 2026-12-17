@@ -183,3 +183,19 @@ class Circuits(unittest.TestCase):
             fresh = load(snapshot)
             self.assertEqual(sig, statistics(fresh.w.pools[0]))
             self.assertEqual(pack(fresh), snapshot)
+
+    def test_viewer_observation_keeps_the_same_behavior(self):
+        from types import SimpleNamespace
+        from .neural import listen, capture
+        a = SimpleNamespace(id=44, brain=network('regions', rounds=6))
+        pool = SimpleNamespace(prey=[a], eggs=[], brain_mode='regions')
+        listen(pool)
+        y = a.brain.forward([1.])
+        reference = network('regions', rounds=6)
+        self.assertEqual(y, reference.forward([1.]))
+        frames, graphs = {}, {}
+        capture(pool, frames, graphs)
+        self.assertEqual(frames['pulse'][44]['ticks'][-1][1], y)
+        self.assertEqual(len(frames['pulse'][44]['arrivals']), 6)
+        self.assertEqual(graphs[44][5]['area'], [3])
+        self.assertEqual(a.brain.forward([0.]), reference.forward([0.]))
