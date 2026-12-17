@@ -1,5 +1,9 @@
 # NeuroEcosystem deney laboratuvarı
 
+**75.500. adım · Ateşleyen ara nöronlar ve bireysel öğrenme** · [Bir kararın altı turu](Atim-75500.html) · [Yöntem ve sonuçlar](GECMIS.md#ateşleme-ve-öğrenme)
+
+[Lagün Ufuk](Lagun-Ufuk.cmd) içinde **Sinirsel hafıza** menüsünden bir SNN seçeneğiyle yeni kol aç. Birkaç adım ilerletip bir canlıya tıkla. **Sinir ağı** panelinde her turdaki ateşlemeleri ve bir hücrenin özelliklerini inceleyebilirsin. Önceki sürüm Git’te `donum/evrim-75000` etiketinde duruyor.
+
 **75.000. adım · Nesiller ve sinirsel hafıza** · [Üç uzun koşuyu ve sekiz deneyi karşılaştır](Evrim-75000.html) · [Yöntem ve sonuçlar](GECMIS.md#sinirsel-hafıza-ve-kalıtım) · [Canlı laboratuvar](Lagun-Ufuk.cmd)
 
 6 ve 12 turlu dünyalar 127. nesle ulaştı. Son nüfusları aynı kaldığı halde yenilenme hızları ile gövde dağılımları farklılaştı.

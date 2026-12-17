@@ -6,9 +6,11 @@
 
 [75.000. adım ve hafıza deneyleri](Evrim-75000.html) · [Yeni bulgular](#sinirsel-hafıza-ve-kalıtım)
 
+[75.500. adım ve ateşleme dizileri](Atim-75500.html) · [Yöntem](#ateşleme-ve-öğrenme)
+
 ## İlk bakış
 
-1. `Gecmis.html` dosyasını güncel bir tarayıcıda aç. Kurulum gerektirmeyen bu kopyada 22 seri ve toplam 69.000 adım var. 39.000 adım arşivden yeniden hesaplandı. 30.000 adım yeni deneylerde kaydedildi. Başlangıç gözlemleri adım sayısına dahil değil.
+1. `Gecmis.html` dosyasını güncel bir tarayıcıda aç. Kurulum gerektirmeyen bu kopyada 26 seri ve toplam 71.000 adım var. 39.000 adım arşivden yeniden hesaplandı. 32.000 adım yeni deneylerde kaydedildi. Başlangıç gözlemleri adım sayısına dahil değil.
 2. Üst menüden **A · Referans · 1.024 · Deney** seç. Ölçümü **Bitki** yap. 66.266. adımda bitki sayısı 1.878’e iniyor. Bir adım ileri veya geri giderek olayları ve konum dağılımını karşılaştır.
 3. **Nüfus sınırı ve besin** tablosunun son sütununda 66.611’e tıkla. 4.096 sınırındaki koşuda o anda 14 bitki kalıyor. Canlı sayısındaki düşüşü görmek için ölçümü **Canlı nüfusu** yap.
 4. Yeni oturumları ve en güncel Git geçmişini görmek için `Lagun-Gecmis.cmd` dosyasını çalıştır. **Bu adımdan devam et** seçili adımdan bağımsız bir dünya açar. Ara adımların geri yüklenmesi işlemci hızına ve en yakın kontrol noktasına bağlı olarak birkaç dakika sürebilir. Tekrarı başlatınca yeni bir günlük oluşur.
@@ -76,8 +78,9 @@ V kolunda **#12475** için 140 ara nörondan 34 ve 96 numaralı düğümler ayr�
 | Üç beyin koşusu | Her birinde 69.000 – 70.000 | 3.000 adım çalışırken kaydedildi ve bağımsız tekrarlandı |
 | Üç uzun devam koşusu | Her birinde 70.000 – 75.000 | 15.000 adım, her 1.000 adımda tam kontrol noktası |
 | Hafıza, enerji ve kalıtım | Sekiz kolda 70.000 – 71.000 | 8.000 adım kaydedildi ve tekrarlandı |
+| Ateşleme ve plastisite | Dört kolda 75.000 – 75.500 | 2.000 adım kaydedildi ve tekrarlandı |
 
-Yeniden hesaplanan her 3.000 adımlık bölümde başlangıç dahil 31 eski gözlemle karşılaştırma yapıldı. Her bölümün sonundaki tam dosya, özgün sıkıştırılmış kayda bayt bayt eşit çıktı. Aradaki her adımın özgün ölçümü mevcut değildi. Yeni 18 deneyin her adımında günlük değerleri, konumlar ve imzalar yeniden oynatılan dünyayla karşılaştırıldı. Son tam dosyalar eşleşti.
+Yeniden hesaplanan her 3.000 adımlık bölümde başlangıç dahil 31 eski gözlemle karşılaştırma yapıldı. Her bölümün sonundaki tam dosya, özgün sıkıştırılmış kayda bayt bayt eşit çıktı. Aradaki her adımın özgün ölçümü mevcut değildi. Yeni 22 deneyin her adımında günlük değerleri, konumlar ve imzalar yeniden oynatılan dünyayla karşılaştırıldı. Son tam dosyalar eşleşti.
 
 ### Günlükte ne var?
 
@@ -242,3 +245,54 @@ python -X utf8 -m ufuk.timeline
 ```
 
 Her yeni kolun başlangıç kaydı, kod sürümü, parametreleri ve adım günlüğü saklandı. Uzun koşularda her 1.000 adımda tam kayıt alındı. Bağımsız tekrarlar günlüklerle ve tam kayıtlarla eşleşti. 6 ve 12 tur için 74.015. ara adımı ve kalıtsal kolların son durumları ayrıca geri yüklendi.
+
+## Ateşleme ve öğrenme
+
+[Bir kararın altı turu](Atim-75500.html) · [Ham ölçümler ve dosya imzaları](history/pulse.json) · [Nöron modeli](ufuk/spikes.py) · [Ölçüm kodu](ufuk/pulse_study.py)
+
+### NEAT ve SNN arasındaki ilişki
+
+[Stanley ve Miikkulainen’in NEAT çalışması](https://nn.cs.utexas.edu/downloads/papers/stanley.ec02.pdf) bir ağın hem bağlantı düzenini hem ağırlıklarını evrimleştirir. Küçük bir ağla başlar. Tarihsel işaretler ortak kökenli genleri çaprazlama sırasında eşleştirir. Benzer genomların gruplar içinde rekabet etmesi yeni yapıları başlangıçta korur. Lagün’de yavru bir ebeveynin ağ yapısını alır. Ortak kökenli ara nöronlar eşleştirilip uygun bağlantı ağırlıkları diğer ebeveynden de alınabilir. Mutasyonlar hücre ve bağlantı ekleyip çıkarabilir. Özgün NEAT’in bağlantı bazlı yenilik kaydı ve uyumluluk mesafesine dayalı üreme kotaları burada uygulanmıyor. Dünyadaki üreme izolasyonunu ayrıca ölçüyoruz.
+
+SNN, sinyali belirli zamanlarda üretilen atımlarla taşır. [Neuronal Dynamics’teki sızıntılı bütünleştir ve ateşle modeli](https://neuronaldynamics.epfl.ch/online/Ch1.S3.html) bu deneydeki ara nöronların çıkış noktası. NEAT benzeri bir evrim süreci bu hücrelerin bağlantılarını da değiştirebilir. Bu sürümde duyular ve motor çıkışlar sürekli değer taşır. Ara nöronlar ateşler. Biyolojik zaman, voltaj veya iyon kanalları için kalibrasyon yapılmadı.
+
+### Dört geliştirme aşaması
+
+1. **Hücre özellikleri**. Her ara nöronun zarında önceki değerden kalan miktar, eşik, duyarlılık, ateşlemeye uyum süresi, öğrenme katsayısı ve atım maliyeti kalıtsaldır. Başlangıç değerleri sırasıyla 0,76, 0,70, 1,00, 0,88, 0,003 ve 0,00010. Ortak köken işaretleri göz sayısı değişse de hücreleri eşleştirir. Yeni hücreler temel değerlerle başlar. Mutasyonlar sınırlı aralıklarda işler. Her turda hücre gelen sinyalleri zar değerine ekler. Eşiğe ulaşınca tek atım üretir, zar sıfırlanır ve hücre bir tur dinlenir. Yakın zamanda ateşlemek eşiği geçici olarak yükseltir. Son atım, zar ve uyum durumu sonraki karara taşınır.
+2. **Hebb plastisitesi**. Her turda bağlantının taşıdığı kaynak etkinliği ile o sinyali alan hedefin yeni etkinliği çarpılır. Altı turun ortalaması yerel öğrenme katsayısıyla çarpılır. Bir ara nörona değmeyen doğrudan duyu ve motor bağlantıları sabittir. Her kararda öğrenilmiş farkın 0,999’u korunur. Fark en fazla ±0,60 olabilir. Toplam ağırlık işaretini korur ve ±5 sınırları içinde kalır.
+3. **Ödülle öğrenme**. [Üç faktörlü öğrenme yaklaşımından](https://www.frontiersin.org/journals/neural-circuits/articles/10.3389/fncir.2018.00053/full) yararlandık. Bağlantıya özgü geçici iz önceki değerin %85’ini ve son eşleşmenin %15’ini taşır. Yemek, enerji değişimi, açlık ve yumurta üretimi adım sonundaki ödülü etkiler. Üreme yatırımı kayıp hesabından düşülür. Ayrı bir yaralanma olayı bulunmadığından iki birimi aşan enerji kaybını ek ceza için yaklaşık gösterge olarak seçtik. Ödül −1 ile 1 arasındadır. Yalnızca işaretlenmiş bağlantılara etki eder.
+4. **Kalıtım ve yaşam deneyimi**. Etkin ağırlık genetik değerle o yaşamda biriken farkın toplamıdır. Yavrular zar, atım, uyum, geçici iz ve öğrenilmiş farkları sıfırdan başlatır. Normal kayıt ve devam tüm değerleri korur. SNN öğrenme kipleri arasında yeni kol açmak hücre genlerini koruyup bireysel durumu sıfırlar. SNN dışına çıkmak bu yeni hücre özelliklerini kapatır. SNN deneylerinde tur sayısı kol genelinde sabittir. Önceki kalıtsal tur deneyi ayrı bir seçenektir.
+
+### 75.000 – 75.500
+
+`donum/evrim-75000` etiketi önceki sürümü korur. `06c23f7` sürümünde dört kolu da `history/runs/V-R6-70000-75000.sqlite` sonundan başlattık. Her kolda 503 canlı, 3 yumurta, 3.712 bitki, 506 sınır, 53127 tohumu ve 6 iletim turu vardı. Yeni model bilgisini çıkarınca başlangıç dosyaları kaynakla bayt bayt eşleşti. SNN kollarında atım maliyeti ortak, eski kontrolde bu ek maliyet yok. Her kol 505 canlı ve 1 yumurta ile bitti.
+
+| Kol | Doğum | Ölüm | Otlanma | Son ortalama enerji | Atım | Öğrenilmiş farkı olan bağ |
+|---|---:|---:|---:|---:|---:|---:|
+| Eski sürekli ağ | 69 | 67 | 6.982 | 278,15 | — | — |
+| Yalnız ateşleme | 66 | 64 | 7.505 | 286,39 | 4.190.357 | 0 |
+| Hebb | 66 | 64 | 7.478 | 286,19 | 4.431.785 | 8.068 |
+| Ödüllü | 65 | 63 | 7.407 | 285,44 | 4.235.328 | 8.013 |
+
+Son durumdan her canlıya dört standart uyaran verdik. Hız 0,4, enerji 0,6 ve koku sıfır. Boş görüş, en solda besin, en sağda besin ve ses ayrı ayrı denendi. Her seferinde aynı başlangıç durumunun iki kopyasından birinde öğrenilmiş farkları kaldırdık. Ölçümler dünyayı ilerletmedi.
+
+| En az bir uyaranda değişen birey | Yalnız ateşleme | Hebb | Ödüllü |
+|---|---:|---:|---:|
+| Ateşleme dizisi | 0 | 350 | 41 |
+| Herhangi bir turdaki motor farkı > 0,05 | 0 | 19 | 0 |
+| Altı turun ortalamasındaki fark > 0,05 | 0 | 5 | 0 |
+| Son turdaki motor farkı > 0,05 | 0 | 1 | 0 |
+
+Gerçek motor komutu son turdan okunur. Ortalama yalnızca alternatif bir okuma denemesi. Hebb kolunda #13673’ün ham dönüş komutu 0’dan 0,49867’ye çıktı. Ödüllü kolda en büyük son tur farkı yaklaşık 0,000322 oldu. Eşik raporlama içindir. Bu karşılaştırma geçmiş deneyimin konum ve zar durumunda bıraktığı etkileri koruyor. Doğal girdilerin tümünü kapsamıyor. Tek tohumdaki 500 adım uzun vadeli öğrenme avantajını ölçmeye yetmiyor.
+
+### Ekran ve tekrar
+
+[Lagün Ufuk](Lagun-Ufuk.cmd) içinde **Sinirsel hafıza** menüsünden SNN seçeneklerinden birini seç. **Yeni kol aç** ile başla ve birkaç adım ilerlet. **Sinir ağı** içinde sütunlara basarak tur seç. Sarı halkalar o turdaki gerçek atımları gösterir. Bir ara nörona basarak son zar değerini, sonraki eşiği ve öğrenilmiş ağırlıkları incele. Gösterilen ağırlıklar o kararda kullanılan değerlerdir. Ödül kararın sonunda hesaplanır.
+
+```powershell
+python -X utf8 -m ufuk.experiment --journal history/runs/V-R6-70000-75000.sqlite --at 75000 --brain-mode reward --steps 500
+python -X utf8 -m ufuk.pulse_study
+python -X utf8 -m ufuk.pulse_report --check --history
+```
+
+İlk komut yeni günlük açar. `plain`, `lif`, `hebb` ve `reward` seçeneklerini ayrı ayrı deneyebilirsin. Son iki komut kalıcı dört arşivden analiz ve raporu yeniden üretir. Dört deney `ufuk.freeze_run` ile adım adım tekrarlandı. Tüm imzalar ve son tam kayıtlar eşleşti.
