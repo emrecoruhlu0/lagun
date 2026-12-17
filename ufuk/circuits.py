@@ -2,7 +2,7 @@
 import numpy as np
 from .spikes import Cells, PulseBrain, MAX_CHANGE, hidden
 
-STAGES = ('motor', 'polarity', 'stdp', 'delay', 'prune', 'modulate', 'consolidate')
+STAGES = ('motor', 'polarity', 'stdp', 'delay', 'prune', 'modulate', 'consolidate', 'regions')
 QUIET = 64
 MOTOR_RETENTION = .8
 
@@ -29,6 +29,20 @@ class CircuitCells(Cells):
         self.pre_trace = np.zeros_like(self.base)
         self.post_trace = np.zeros_like(self.base)
         self.sign = np.where(net[self.ids] < 0, -1, 1).astype(np.int8)
+        # Areas follow the inherited pathways. A direct motor projection takes
+        # priority for a neuron which also receives direct sensory input.
+        self.area = np.zeros(len(self.ids), dtype=np.uint8)
+        self.regional_gain = np.ones(len(self.ids))
+        self.regional_leak = np.ones(len(self.ids))
+        if self.stage >= 8:
+            sensory = np.isin(self.ids, self.dst[self.src < self.n])
+            projection = np.isin(self.ids, self.src[(self.dst >= self.n) & (self.dst < self.end)])
+            self.area[:] = np.where(projection, 3, np.where(sensory, 1, 2))
+            # Sensory cells favor fast transients. Association cells integrate
+            # longer. Motor cells have higher sensitivity to weak inputs.
+            self.regional_gain[:] = np.choose(self.area - 1, [1.15, 1., 1.25])
+            leak = self.genes[:, 0]
+            self.regional_leak[:] = np.choose(self.area - 1, [.60, (.5 + .5 * leak) / leak, .9])
         self.rebuild()
 
     def hereditary(self):
@@ -183,6 +197,9 @@ class CircuitCells(Cells):
             current = drive[self.ids]
             if self.stage >= 6:
                 current *= 1. + .25 * self.tone[1]
+            if self.stage >= 8:
+                current *= self.regional_gain
+                self.voltage = self.voltage * self.regional_leak
             fired = self.integrate(current)
             values[self.ids] = fired
             counts += fired

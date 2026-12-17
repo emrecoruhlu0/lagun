@@ -120,3 +120,13 @@ class Circuits(unittest.TestCase):
         net.install(child, 'consolidate')
         self.assertFalse(np.any(child.cell.slow))
         self.assertFalse(np.any(child.cell.delta))
+
+    def test_three_regions_change_integration_without_rewiring(self):
+        edges = [(0, 4, .1), (4, 6, .9), (6, 7, .8), (7, 1, 1.)]
+        b = network('regions', edges, [0, 1, 4, 6, 7], 1)
+        np.testing.assert_array_equal(b.cell.area, [1, 2, 3])
+        b.cell.voltage.fill(.2)
+        b.forward([0.])
+        self.assertLess(b.cell.voltage[0], b.cell.voltage[2])
+        self.assertLess(b.cell.voltage[2], b.cell.voltage[1])
+        self.assertEqual(len(b.connections), len(edges))
