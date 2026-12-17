@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="tr">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lagün · Gece avları</title>
+<style>
+*{box-sizing:border-box}
+:root{font:16px/1.4 "Segoe UI",system-ui,sans-serif;background:#031f30;color:#fff8ed;color-scheme:dark}
+body{margin:0;overflow:hidden}
+#sea,#shade,#labels{position:fixed;inset:0;width:100%;height:100%}
+#sea{background:linear-gradient(#095367,#052b3f);touch-action:none;cursor:grab}
+#shade{pointer-events:none;background:linear-gradient(#021520e6,transparent 27%,transparent 64%,#021520eb 94%),radial-gradient(ellipse at center,transparent 42%,#0217279c 105%)}
+#labels{pointer-events:none}
+header,footer{position:fixed;left:4%;right:4%;display:flex;justify-content:space-between;gap:12px}
+header{top:5%;align-items:flex-start;pointer-events:none}
+footer{bottom:4%;flex-direction:column}
+h1,p{margin:0}
+h1{font:normal clamp(34px,4vw,68px)/1.15 Georgia,serif;letter-spacing:-.035em;text-shadow:0 2px 8px #001620}
+small{display:block;font-size:13px;letter-spacing:.17em;color:#94f1d5;margin-bottom:6px;font-weight:600}
+#step{font-weight:600;font-size:clamp(18px,2.1vw,34px);font-variant-numeric:tabular-nums}
+.right{text-align:right}
+.row,nav{display:flex;align-items:center;flex-wrap:wrap;gap:9px}
+nav{gap:5px}
+#info{font-size:clamp(16px,1.55vw,25px);font-weight:550;text-shadow:0 2px 6px #031527}
+#sub{font-size:14px;color:#c0d9de;margin-top:5px}
+#stamp{color:#f5c388}
+.tag{position:absolute;font-size:15px;background:#042332f5;padding:6px 10px;border:1px solid currentColor;border-radius:9px;font-weight:650;white-space:nowrap;transform:translate(-50%,-50%)}
+.tag i{height:1px;background:currentColor;position:absolute;top:50%;left:50%;transform-origin:0 50%;z-index:-1}
+.tag span{position:relative;display:block;margin:-4px -7px;background:#042332;padding:4px 7px;border-radius:8px}
+button{background:#062b3d;color:#d6edf1;font:600 14px "Segoe UI",sans-serif;border:1px solid #a8e5ed44;border-radius:10px;min-height:41px;padding:0 13px;cursor:pointer}
+button[aria-pressed=true],#play{background:#9bf0d0;color:#022830}
+button:hover{border-color:white}
+input{accent-color:#98eccf;flex:1;min-width:105px}
+#pin{display:none}
+body.film .row{display:none}
+body.film footer{bottom:6%}
+#problem{position:fixed;inset:40% 15% auto;text-align:center}
+@media(max-width:760px){
+ .tag{font-size:11px;padding:4px 7px}
+ small,#sub{font-size:11px}
+ button{font-size:12px;min-height:36px;padding:0 9px}
+ nav{width:100%;gap:4px}
+ header{top:4%}
+ footer{bottom:3%}
+}
+</style>
+<canvas id="sea" aria-label="Üç boyutlu olay tekrarı"></canvas>
+<div id="shade"></div><div id="labels"></div><div id="pin"></div>
+<header><div><small id="series"></small><h1 id="title"></h1></div>
+<div class="right"><small id="stamp"></small><div id="step"></div></div></header>
+<footer>
+<div><p id="info"></p><p id="sub"></p></div>
+<div class="row"><button id="play">Duraklat</button><input id="seek" aria-label="Kayıtta ilerle" type="range" min="0" max="6600" step="1" value="0"><button id="lock">Temas anı</button><button id="reset">Kamerayı sıfırla</button><nav id="tabs"></nav></div>
+</footer>
+<div id="problem" role="alert"></div>
+<script>/*LIB*/</script>
+<script>
+const shades=['#617f9d','#63849a','#5c9897','#89b3bb']
+;(()=>{
+const data=/*RECORD*/null
+const el=id=>document.getElementById(id)
+const fmt=(v,n=0)=>v.toLocaleString('tr-TR',{maximumFractionDigits:n})
+const scenes=[
+  [77618,'Ortak av',.12,.78,9.8,'İki avcı aynı hedefe farklı yönlerden yaklaşıyor.'],
+  [77625,'Pusu',-.68,.85,9.4,'İki vatozun yolları kesişiyor.'],
+  [77636,'Takip',-.9,.55,9.7,'Avcı, hedefinin üstünde yüzüyor.'],
+  [77654,'Yumurta baskını',-.93,.83,8.6,'Avcı yumurtaya geri dönüyor.']
+]
+const orange='#ffb078',mint='#8bffda'
+const canvas=el('sea')
+if(!canvas.getContext('webgl2',{alpha:true,antialias:true,powerPreference:'high-performance'})){
+  el('problem').textContent='Bu tekrar WebGL 2 desteği gerektiriyor. Video sürümünü açabilirsin.'
+  return
+}
+const cam=new Ocean(canvas,()=>{})
+cam.meta=data.meta
+cam.overlay=true
+cam.build(data.terrain)
+cam.scene.fog=new THREE.FogExp2(0x073745,.033)
+cam.food.material.transparent=true
+cam.food.material.opacity=.48
+cam.fish.material.emissive.setHex(0x092331)
+cam.eggs.material.emissive.setHex(0xb19d55)
+let index=-1,shot,ids,colors,contact,markers,custom=false
+let ms=0,tick=0,playing=false
+const stamp=()=>{el('play').textContent=playing?'Duraklat':'Oynat'}
+function newScene(i){
+  index=i
+  const [t,name]=scenes[i]
+  shot=data.shots[t]
+  ids=shot.meals.map(a=>a[0])
+  colors=Object.fromEntries(ids.map(id=>[id,orange]))
+  colors[shot.victim]=mint
+  cam.dietColors=colors
+  const egg=shot.meals[0][1]===4
+  el('series').textContent='LAGÜN   /   GECE AVLARI   ·   0'+(i+1)+'  /  04'
+  el('title').textContent=name
+  const center=shot.xyz.map(x=>Math.round(x*100))
+  contact={...data.frames[t],a:[...data.frames[t].a],e:[...data.frames[t].e]}
+  if(egg)contact.e.push([shot.victim,...center])
+  else contact.a.push([shot.victim,...center,Math.round(shot.angle*100),0,Math.round(shot.size*100)])
+  markers=[...ids,shot.victim].map(id=>{
+    const tag=document.createElement('div')
+    tag.className='tag'
+    const text=document.createElement('span'),line=document.createElement('i')
+    tag.style.color=colors[id]
+    text.textContent=(id===shot.victim?(egg?'Yumurta':'Av'):'Avcı')+' #'+id
+    tag.append(line,text)
+    return {tag,id,line}
+  })
+  el('labels').replaceChildren(...markers.map(m=>m.tag))
+  Array.from(el('tabs').children).forEach((b,j)=>b.setAttribute('aria-pressed',j===i))
+  cam.fit=false
+  custom=false
+}
+function point(a){return new V(a[1]/100-150,-a[3]/100,a[2]/100-90)}
+function pick(f,id){return f.a.find(a=>a[0]===id)||f.e.find(a=>a[0]===id)}
+function locate(f,n,k,id){
+  const a=pick(f,id),b=pick(n,id)
+  if(!a)return null
+  return b?point(a).lerp(point(b),k):point(a)
+}
+function annotate(){
+  const W=innerWidth,H=innerHeight
+  for(const {tag,id,line} of markers){
+    const prey=id===shot.victim
+    const item=cam.visible.find(a=>a.id===id)
+    const egg=shot.meals[0][1]===4&&prey&&ms<=5050
+    if(!item&&!egg){tag.hidden=true;continue}
+    const v=(item?item.pos.clone():new V(shot.xyz[0]-150,-shot.xyz[2],shot.xyz[1]-90)).project(cam.camera)
+    if(Math.abs(v.x)>.98||Math.abs(v.y)>.97||v.z>1){tag.hidden=true;continue}
+    const x=W*(1+v.x)/2,y=H*(1-v.y)/2
+    const sign=prey?-1:1
+    const bias=prey?0:(index===0&&id===ids[1]?1:-1)*Math.min(.064*W,90)
+    const tx=clamp(x+bias,72,W-72),ty=clamp(y+sign*Math.min(112,H*.14),.21*H,.752*H)
+    tag.hidden=false
+    tag.style.left=tx+'px'
+    tag.style.top=ty+'px'
+    line.style.width=Math.max(0,Math.hypot(x-tx,y-ty)-11)+'px'
+    line.style.transform='rotate('+Math.atan2(y-ty,x-tx)+'rad)'
+  }
+}
+function paint(i,time){
+  if(i!==index)newScene(i)
+  ms=time
+  const [t,,az,elv,radius,lead]=scenes[i]
+  const caught=ms>=3900,after=ms>5050
+  const now=after?t+(ms-5050)/1550*2:t-7+7*Math.min(1,ms/3900)
+  const a=Math.floor(now),k=now-a
+  const f=caught&&!after?contact:data.frames[a],n=a===t-1?contact:data.frames[a+1]
+  if(!custom){
+    const center=new V()
+    for(const id of [...ids,shot.victim]){
+      center.add(locate(f,n,k,id)||point([0,...shot.xyz.map(x=>100*x)]))
+    }
+    center.divideScalar(ids.length+1)
+    const zoom=Math.max(0,1-ms/3900)
+    cam.focus.copy(center)
+    cam.radius=(radius+zoom*5.6)*Math.max(1,1.35/Math.max(.2,innerWidth/innerHeight))
+    cam.el=elv-.16*zoom
+    cam.az=az-.23*zoom
+  }
+  cam.draw(f,n,k)
+  annotate()
+  el('step').textContent=fmt(a)+'. adım'
+  el('stamp').textContent=after?'SONUÇ':caught?'TEMAS':'YAKLAŞMA'
+  el('info').textContent=caught?shot.meals.map(([id,,,gain])=>'#'+id+'  +'+fmt(gain,2)+' enerji').join('     ·     '):lead
+  el('sub').textContent='3B tekrar  ·  '+(caught?'Derinlik '+fmt(shot.xyz[2],2)+'  ·  ':'')+'Adımlar doğrulandı. Ara kareler hareketi yumuşatır.'
+  el('seek').value=time
+}
+function run(on){playing=on;stamp();tick=performance.now()}
+function loop(t){
+  if(playing&&!document.hidden&&t-tick>33){
+    const value=ms+Math.min(130,t-tick)
+    tick=t
+    if(value>=6600)paint((index+1)%scenes.length,0)
+    else paint(index,value)
+  }
+  if(!window.filming)requestAnimationFrame(loop)
+}
+for(let i=0;i<scenes.length;i++){
+  const button=document.createElement('button')
+  button.textContent=scenes[i][1]
+  button.onclick=()=>{paint(i,0);run(true)}
+  el('tabs').append(button)
+}
+el('play').onclick=()=>run(!playing)
+el('seek').oninput=e=>{run(false);paint(index,+e.target.value)}
+el('lock').onclick=()=>{run(false);custom=false;paint(index,4100)}
+el('reset').onclick=()=>{custom=false;paint(index,ms)}
+canvas.addEventListener('pointerdown',()=>{custom=true})
+canvas.addEventListener('wheel',()=>{custom=true},{passive:true})
+cam.placeLabels=annotate
+window.addEventListener('resize',()=>paint(index,ms))
+window.addEventListener('keydown',e=>{if(e.code==='Space'&&e.target===document.body){e.preventDefault();run(!playing)}})
+window.film=(i,t)=>{run(false);window.filming=true;document.body.classList.add('film');custom=false;paint(i,t)}
+paint(0,0)
+run(!matchMedia('(prefers-reduced-motion: reduce)').matches)
+requestAnimationFrame(loop)
+})()
+</script></html>

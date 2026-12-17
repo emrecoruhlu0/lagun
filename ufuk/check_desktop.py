@@ -94,6 +94,14 @@ def check():
             expect(history.locator('#step')).to_have_value(str(http.session.status['step']-1))
             history.close()
             with owner.expect_popup() as tab:
+                owner.click('nav a[href="/Av-Anlari.html"]')
+            replay = tab.value
+            replay.on('pageerror', lambda e:errors.append(str(e)))
+            replay.click('#lock',timeout=10000)
+            expect(replay.locator('#step')).to_have_text('77.618. adım')
+            expect(replay.locator('.tag:visible')).to_have_count(3)
+            replay.close()
+            with owner.expect_popup() as tab:
                 owner.click('nav a:last-child')
             tab.value.wait_for_load_state()
             assert 'Kim kimi yedi?' in tab.value.inner_text('body')

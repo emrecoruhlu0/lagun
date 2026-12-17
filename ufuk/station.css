@@ -84,7 +84,13 @@ progress::-webkit-progress-value{background:var(--mint);border-radius:4px}
  footer{gap:20px;flex-wrap:wrap}
  .wrap{width:90%}
 }
+@media(max-width:900px){
+ nav{gap:16px;font-size:14px}
+ nav svg{display:none}
+}
 @media(max-width:700px){
+ header{flex-wrap:wrap}
+ header nav{flex-wrap:wrap}
  .wrap{padding:20px 0 28px}
  .brand{font-size:14px;gap:6px}
  .brand svg{width:32px}
