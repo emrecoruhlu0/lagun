@@ -5,13 +5,13 @@ from brain import EvolvableBrain
 from lagoon import Genes
 
 
-def decode(data):
+def decode(data, allow_organism=False):
     def number(v, low, high, integral=False):
         if type(v) not in (int, float) or not low <= v <= high or (integral and type(v) is not int):
             raise ValueError('number')
         return v
 
-    if data['role'] not in ('prey','predator'):
+    if data['role'] not in ('prey','predator') and not (allow_organism and data['role']=='organism'):
         raise ValueError('role')
     g = data['genes']
     traits = data['traits']

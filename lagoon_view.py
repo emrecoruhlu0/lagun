@@ -1,5 +1,6 @@
 """Local-only live viewer and offline replay exporter for Lagoon."""
 import argparse
+import csv
 import base64
 import copy
 import gzip
@@ -16,6 +17,7 @@ from pathlib import Path
 import numpy as np
 from lagoon import Lagoon, Settings
 from lagoon_genome import decode
+from tide import Tide, TideSettings, record_intake
 
 ROOT = Path(__file__).parent
 HTML = ROOT/'lagoon_ui.html'
@@ -35,21 +37,49 @@ def identity(a):
 
 def snapshot(w, meta):
     creatures = []
+    tide = isinstance(w,Tide)
     for a in w.prey+w.predators:
         if a.id not in meta:
             meta[a.id] = identity(a)
         creatures.append([a.id,round(float(a.x),2),round(float(a.y),2),round(float(a.angle),3),
                           round(float(a.speed),2),round(float(a.energy),1),round(float(a.gut),1),
                           round(float(a.reserve),1),round(a.size,2),a.age,*a.meals])
-    return dict(t=w.step, a=creatures, s=w.summary(), sun=round(w.abundance,3),
+        if tide:
+            diet, intake = record_intake(a, w.step)
+            creatures[-1].extend([diet, *[round(v, 2) for v in intake]])
+    events = [] if not tide else [e for e in reversed(w.encounters[-100:]) if e[0]==w.step]
+    return dict(events=events,t=w.step, a=creatures, s=w.summary(), sun=round(w.abundance,3),
                 p=[[round(x.x,2),round(x.y,2)] for x in w.plants],
                 e=[[round(e.child.x,2),round(e.child.y,2),e.due-w.step,int(e.child.type=='predator')] for e in w.eggs],
                 r=[[round(r.x,2),round(r.y,2),round(r.amount,1)] for r in w.scraps])
 
 
-def export(seed, steps, interval, output):
+def comparison():
+    """Embed the paired 12k benchmark separately from the selected recording."""
+    data={}
+    for prefix in ('tide-long','tide-no-hunts'):
+        trials=ROOT/(prefix+'.csv')
+        history=ROOT/(prefix+'-history.csv')
+        if not trials.exists() or not history.exists():
+            continue
+        with trials.open(encoding='utf-8-sig') as file:
+            for row in csv.DictReader(file):
+                key=2 if prefix=='tide-no-hunts' else int(row['mutable'])
+                data.setdefault(int(row['seed']),{})[key]=dict(
+                    stop=int(row['step']),first=int(row['first_hunt'] or 0),
+                    hunts=int(row['hunts']),pop=int(row['pop']),points=[])
+        with history.open(encoding='utf-8-sig') as file:
+            for row in csv.DictReader(file):
+                key=2 if prefix=='tide-no-hunts' else int(row['mutable'])
+                result=data[int(row['seed'])][key]
+                result['points'].append([int(row['step']),int(row['pop'])])
+    return {k:v for k,v in data.items() if 0 in v and 1 in v}
+
+
+def export(seed, steps, interval, output, tide=False):
+    if tide and interval!=1: raise ValueError("Use --interval 1 to retain hunt events")
     if steps<1 or interval<1: raise ValueError('steps / interval')
-    w = Lagoon(seed)
+    w = Tide(seed) if tide else Lagoon(seed)
     meta = {}
     frames = [snapshot(w,meta)]
     for t in range(1,steps+1):
@@ -57,6 +87,8 @@ def export(seed, steps, interval, output):
         if t%interval==0 or t==steps:
             frames.append(snapshot(w,meta))
     data = dict(seed=seed,settings=asdict(w.settings),meta=meta,frames=frames)
+    if tide:
+        data["comparison"]=comparison()
     b64 = base64.b64encode(gzip.compress(compact(data).encode(),compresslevel=4,mtime=0)).decode()
     output.write_text(HTML.read_text(encoding='utf-8-sig').replace('/*RECORDING*/null',f'"{b64}"'),encoding='utf-8')
     print(w.summary(),len(frames),output)
@@ -64,8 +96,10 @@ def export(seed, steps, interval, output):
 
 class Session:
     """One simulation per process. A bookmark also captures both mutation RNGs."""
-    def __init__(self,seed):
-        self.world = Lagoon(seed)
+    def __init__(self,seed,tide=False):
+        self.model=Tide if tide else Lagoon
+        self.options=TideSettings if tide else Settings
+        self.world=self.model(seed)
         self.saved = None
         self.founder = None
 
@@ -77,23 +111,23 @@ class Session:
             if a is None:
                 raise ValueError('missing individual')
             if op=='genome':
-                return dict(role=a.type, source_id=a.id,seed=w.seed,step=w.step,
+                return dict(role="organism" if self.model is Tide else a.type, source_id=a.id,seed=w.seed,step=w.step,
                     genes=asdict(a.genes),speed=a.natal_speed,
                     traits={k:getattr(a,k) for k in ('rays','sight','fov','max_age','mutation_rate','memory','cruise','steering')},
                     brain=dict(nodes=a.brain.nodes,inputs=a.brain.input_size,outputs=a.brain.output_size,
                                edges=[[i,j,v] for (i,j),v in a.brain.connections.items()]))
             self.founder=copy.deepcopy(a)
-            self.world=Lagoon(w.seed,w.settings)
+            self.world=self.model(w.seed,w.settings)
             self.world.seed_line(self.founder)
         elif op=='restart':
-            self.world=Lagoon(self.world.seed,self.world.settings)
+            self.world=self.model(self.world.seed,self.world.settings)
             if self.founder:
                 self.world.seed_line(self.founder)
         elif op=='new':
             seed=data['seed']
             if type(seed) is not int or not 0<=seed<2**32: raise ValueError('seed')
-            source=decode(data['genome']) if 'genome' in data else None
-            self.world = Lagoon(seed,Settings(**data['settings']))
+            source=decode(data['genome'],allow_organism=self.model is Tide) if 'genome' in data else None
+            self.world = self.model(seed,self.options(**data['settings']))
             self.founder = source
             if source:
                 self.world.seed_line(source)
@@ -159,20 +193,23 @@ class Viewer(BaseHTTPRequestHandler):
 
 if __name__=='__main__':
     p=argparse.ArgumentParser()
-    p.add_argument('--seed',type=int,default=62)
+    p.add_argument('--seed',type=int)
+    p.add_argument('--tide',action='store_true')
     p.add_argument('--port',type=int,default=0)
     p.add_argument('--no-browser',action='store_true')
     p.add_argument('--export',type=Path)
     p.add_argument('--steps',type=int,default=3000)
-    p.add_argument('--interval',type=int,default=2)
+    p.add_argument('--interval',type=int)
     args=p.parse_args()
+    if args.seed is None: args.seed=87 if args.tide else 62
+    if args.interval is None: args.interval=1 if args.tide else 2
     if args.export:
-        export(args.seed,args.steps,args.interval,args.export)
+        export(args.seed,args.steps,args.interval,args.export,args.tide)
     else:
         with ThreadingHTTPServer(('127.0.0.1',args.port),Viewer) as server:
             server.guard=Lock()
             server.token=secrets.token_hex(20)
-            server.session=Session(args.seed)
+            server.session=Session(args.seed,args.tide)
             link=f'http://127.0.0.1:{server.server_port}/'
             print(link,'  Ctrl+C to stop',flush=True)
             if not args.no_browser:

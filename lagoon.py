@@ -176,6 +176,9 @@ class Lagoon(Ecosystem):
                             best = d
                             bias = (math.atan2(dy,dx)-a.angle+math.pi)%math.tau-math.pi
                     a.angle += .24 * a.genes.meat * bias
+        self.sense_targets()
+
+    def sense_targets(self):
         super().cache_frame_data()
 
     @staticmethod
@@ -239,7 +242,14 @@ class Lagoon(Ecosystem):
                 p.kills += 1
                 p.meals[1] += 1
                 self.hunts += 1
-        feeders = self.prey+hunters
+        self.feed(self.prey+hunters)
+
+    @staticmethod
+    def consume(a, kind, amount):
+        a.gut += amount
+        a.meals[kind] += 1
+
+    def feed(self, feeders):
         random.shuffle(feeders)
         for a in feeders:
             if not a.alive or a.gut>19*a.size:
@@ -248,9 +258,8 @@ class Lagoon(Ecosystem):
                 for r in self.scraps:
                     d,_,_ = self.get_distance_vector(a.x,a.y,r.x,r.y)
                     if r.amount>=1 and d<=a.size**2:
-                        a.gut += r.amount * a.genes.meat
+                        self.consume(a,2,r.amount*a.genes.meat)
                         r.amount = 0.
-                        a.meals[2] += 1
                         self.tally['scavenged'] += 1
                         break
             if a.genes.meat>.8 or a.gut>19*a.size:
@@ -258,11 +267,13 @@ class Lagoon(Ecosystem):
             for plant in self.near_plants(a):
                 if plant.alive and self.food_distance_sq(a,plant)<=min(1,a.size)**2:
                     plant.alive = False
-                    a.gut += config.PLANT_ENERGY_VALUE * (1-.85*a.genes.meat)
-                    a.meals[0] += 1
+                    self.consume(a,0,config.PLANT_ENERGY_VALUE * (1-.85*a.genes.meat))
                     self.tally['grazed'] += 1
                     break
         self.scraps = [r for r in self.scraps if r.amount>=1]
+
+    def prepare_child(self,a,c):
+        prepare(c,a.genes.evolve(c.mutation_rate),a.family)
 
     def manage_population(self):
         self.plants = [p for p in self.plants if p.alive]
@@ -302,7 +313,7 @@ class Lagoon(Ecosystem):
                 a.max_speed = a.natal_speed
                 c = a.reproduce(self.next_id_counter, investment=105 if i else 75)
                 a.max_speed = speed
-                prepare(c,a.genes.evolve(c.mutation_rate),a.family)
+                self.prepare_child(a,c)
                 c.size *= .62
                 self.eggs.append(Egg(c,self.step+(22 if i else 14)))
                 a.spawn_after = self.step+35

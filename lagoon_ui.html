@@ -33,18 +33,32 @@ dialog label{margin:14px 0;display:flex;gap:12px;align-items:center;justify-cont
 @media(max-height:820px) and (min-width:901px){header{height:60px}#app{width:min(97%,100vh + 222px)}#inside{padding:13px 17px}main{gap:12px;grid-template-columns:minmax(0,1fr) 350px}#graph{height:97px}hr{margin:13px 0}.counts{margin:11px 0}.counts strong{font-size:32px}.data .row{line-height:1.72}nav{margin-bottom:12px}.legend{margin:13px 0}#controls{padding:10px 14px}}
 @media(max-width:900px){#app{width:min(96%,700px)}.brand span{display:none}main{display:block}#inside{position:relative}aside{margin-top:12px}header{height:66px}#water{flex:auto}#badge{display:none}}
 @media(max-width:550px){header button{padding:7px;font-size:13px}h1{font-size:24px}.brand{gap:3px}.brand svg{width:31px}.hideSmall{display:none}header{height:58px}#controls{padding:10px}#controls button{padding:6px}#controls select{padding:7px 3px}#step{font-size:14px}#hint{display:none}#zoom{right:7px;bottom:7px}#zoom button{padding:4px}#inside{padding:14px}main{padding-bottom:8px}.settings label{gap:5px}dialog{padding:16px}.tools{gap:3px}}
+
+#dietCounts{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:15px 0 9px}
+#dietCounts small{display:block;color:inherit;font-size:13px}
+#dietCounts b{font:500 29px Bahnschrift,"Segoe UI",sans-serif}
+#evidence{color:#ffe8d7;background:#392c29;border:1px solid #63443a;display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:12px;margin-top:17px;gap:10px}
+#evidence button{background:#ffd8bc;color:#42251f;flex-shrink:0;font-size:14px;padding:7px}
+#evidence small{color:#ffc69e}
+#macro{display:flex;border-radius:5px;height:8px;overflow:hidden;background:var(--edge);margin:10px 0}
+#eventNav button{width:100%;margin-top:6px;justify-content:space-between;font-size:14px}
+#eventNav button:hover{border-color:var(--av)}
+#clue{position:absolute;top:16px;left:16px;pointer-events:none;background:#091a24ed;border-radius:11px;padding:10px 14px;max-width:90%;font-size:14px;line-height:1.5}
+#clue b{color:var(--hunter)}
+.tide #graph{height:97px}.tide hr{margin:15px 0}.tide .legend{margin:12px 0}.tide .data .row{line-height:1.7}
+@media(max-width:540px){.tide #shot{display:none}.tide #events{font-size:12px}}
 </style>
 <div id="app">
 <header>
 <div class="row brand"><svg viewBox="0 0 44 44" fill="none" stroke="#63ead9" stroke-width="2.4"><path d="M35 10C11 0 0 23 12 35S43 32 38 17C34 6 14 10 14 23S30 33 31 23C32 17 25 16 21 21" stroke-linecap="round"/><circle cx="9" cy="9" r="3" fill="#63ead9" stroke="none"/><circle cx="23" cy="23" r="3" fill="#ff9877" stroke="none"/></svg><h1>Lagün</h1><span class="dim">Evrim laboratuvarı</span></div>
-<div class="tools"><div id="badge"></div><button id="help" aria-label="Kullanım" title="Kullanım" class="plain" data-icon="help"></button><button id="shot" title="Görüntüyü kaydet" aria-label="Görüntüyü kaydet" data-icon="camera"></button><button id="settings" data-icon="tune">Deney</button></div>
+<div class="tools"><div id="badge"></div><button id="help" aria-label="Kullanım" title="Kullanım" class="plain" data-icon="help"></button><button id="shot" title="Görüntüyü kaydet" aria-label="Görüntüyü kaydet" data-icon="camera"></button><button id="events" hidden>Av anları</button><button id="settings" data-icon="tune">Deney</button></div>
 </header>
 <main>
 <section id="stage">
 <div id="water"><canvas id="view" aria-label="Etkileşimli yaşam alanı"></canvas>
 <div id="notice" role="status" hidden></div>
 <div id="hint">İncelemek için bir canlı seç</div>
-<div id="zoom"><button class="plain" id="out" aria-label="Uzaklaştır" data-icon="minus"></button><button class="plain" id="fit" title="Tüm alanı göster">1×</button><button class="plain" id="in" aria-label="Yakınlaştır" data-icon="plus"></button></div>
+<div id="clue" hidden></div><div id="zoom"><button class="plain" id="out" aria-label="Uzaklaştır" data-icon="minus"></button><button class="plain" id="fit" title="Tüm alanı göster">1×</button><button class="plain" id="in" aria-label="Yakınlaştır" data-icon="plus"></button></div>
 </div>
 <div id="controls">
 <input type="range" id="scrub" aria-label="Kayıtta gezin" min="0" value="0">
@@ -58,7 +72,9 @@ dialog label{margin:14px 0;display:flex;gap:12px;align-items:center;justify-cont
 <section id="overview">
 <div class="row space"><h2>Popülasyon</h2><small id="seed"></small></div>
 <div class="counts"><div><div class="label"><i class="dot" style="color:var(--av)"></i>Av</div><strong id="prey" style="color:var(--av)"></strong></div><div><div class="label"><i class="dot triangle" style="color:var(--hunter)"></i>Avcı</div><strong id="pred" style="color:var(--hunter)"></strong></div></div>
+<div id="dietCounts" hidden></div><div class="row space dim" id="intakeHint" hidden><small>Son 200 adımdaki beslenme</small><b id="popCount"></b></div>
 <canvas id="graph" aria-label="Av ve avcı sayıları"></canvas><div class="scale"><span id="left"></span><span id="right"></span></div>
+<button id="compare" hidden class="plain" style="width:100%;margin-top:10px;color:var(--av)">12.000 adımı karşılaştır</button><div id="evidence" hidden><div><b>İlk avlanma</b><br><small id="firstStat"></small></div><button id="jump">İlk avı izle</button></div>
 <div class="legend"><div class="label"><i class="dot" style="color:var(--plant)"></i>Bitki <b id="plants"></b></div><div class="label"><i class="dot" style="color:var(--egg)"></i>Yumurta <b id="eggs"></b></div><div class="label"><i class="dot" style="color:var(--meat)"></i>Leş <b id="scraps"></b></div></div>
 <hr>
 <div class="row space"><h2>Mevsim</h2><span id="season"></span></div>
@@ -71,7 +87,7 @@ dialog label{margin:14px 0;display:flex;gap:12px;align-items:center;justify-cont
 <p class="info" id="gone" hidden></p>
 <div class="row space" style="margin-top:9px"><button id="follow" data-icon="target">Takip et</button><button id="cycle">Diğer canlı</button></div>
 <div id="breeding" hidden><div class="row space" style="margin-top:8px"><button id="found">Soy kur</button><button id="genome">Genomu indir</button></div></div>
-<hr><div id="bio"></div><div class="data" id="meals"></div><hr>
+<hr><div id="bio"></div><div class="data" id="meals"></div><div id="dietInfo" hidden></div><hr>
 <div class="row space"><h2>Kalıtsal özellikler</h2><small id="family"></small></div>
 <div class="data" id="traits"></div><hr>
 <h2>Soy hattı</h2><p class="info" id="ancestors"></p>
@@ -114,27 +130,78 @@ function backdrop(){
     }c.stroke()
   }
 }
+let tide=false,clips=[],clip=null,comparison={};
+function showComparison(){
+  dialog('Beslenme geni ve nüfus','<p class="info">Turkuaz çizgide et eğilimi evrimleşebilir ve avlanma mümkündür. Mor çizgi, aynı tohumla başlayan seçili kontrol grubudur.</p><div class="row space"><label for="trialSeed">Başlangıç tohumu</label><select id="trialSeed">'+Object.keys(comparison).map(k=>'<option>'+k+'</option>').join('')+'</select></div><div class="row space"><label for="controlGroup">Kontrol</label><select id="controlGroup"><option value="0">Et eğilimi sabit</option><option value="2">Canlı avı kapalı</option></select></div><div id="report"></div>');
+  const picker=$('trialSeed');
+  if(comparison[seed])picker.value=seed;
+  function plot(){
+    const pair=comparison[picker.value],a=pair[1],control=$('controlGroup');
+    control.options[1].disabled=!pair[2];
+    if(!pair[2])control.value='0';
+    const b=pair[control.value];
+    const x=t=>35+375*t/12000;
+    const max=20*Math.ceil(Math.max(...[...a.points,...b.points].map(p=>p[1]))/20);
+    const y=n=>161-136*n/max;
+    let svg='<svg width="100%" viewBox="0 0 424 196" font-size="12" role="img" aria-label="İki koşuda yaşayan canlı sayısı">';
+    for(let n of [0,max/2,max])svg+='<line x1="35" x2="410" y1="'+y(n)+'" y2="'+y(n)+'" stroke="#35505e"/><text x="29" y="'+(y(n)+4)+'" fill="#a9c0ca" text-anchor="end">'+n+'</text>';
+    for(let t of [0,3000,6000,9000,12000])svg+='<text x="'+x(t)+'" y="185" text-anchor="'+(t===12000?'end':'middle')+'" fill="#a9c0ca">'+fmt(t)+'</text>';
+    for(let [sim,col] of [[b,purple],[a,av]]){
+      const pts=sim.points.map(([t,n])=>x(t)+','+y(n)).join(' ');
+      svg+='<polyline points="'+pts+'" fill="none" stroke="'+col+'" stroke-linejoin="round" stroke-width="2.2"/><circle fill="'+col+'" cx="'+x(sim.stop)+'" cy="'+y(sim.pop)+'" r="3.4"/>';
+    }
+    if(a.first)svg+='<path d="M'+x(a.first)+' 19V161" stroke="'+hunter+'" stroke-dasharray="4 3"/><text x="'+x(a.first)+'" y="13" fill="'+hunter+'" text-anchor="middle">İlk av</text>';
+    $('report').innerHTML='<div class="row space" style="margin:14px 0"><b>Canlı sayısı</b><span style="color:'+av+'">Tam model</span><span style="color:'+purple+'">Kontrol</span></div>'+svg+'</svg><div class="data">'+rows([['İlk avlanma',a.first?fmt(a.first)+'. adım':'Yok'],['Toplam av · model / kontrol',a.hunts+' / '+b.hunts],['Son nüfus · model / kontrol',a.pop+' / '+b.pop]])+'</div><p class="info">'+(a.stop<12000?'Tam modelde '+fmt(a.stop)+'. adımda canlı veya yumurta kalmadı. ':'')+(control.value==='0'?'Kontrolde et eğilimi %30’da kalır. ':'Kontrolde et eğilimi değişebilir ve leş yenebilir, canlı avı yoktur. ')+'Çizgiler 100 adım aralıklı nüfus ölçümlerini birleştirir. Avlanma için gereken %42 eşiği modelin kuralıdır.</p>'
+  }
+  picker.onchange=$('controlGroup').onchange=plot;plot()
+}
+$('compare').onclick=showComparison;
+const foodColours=[av,'#ffd071',hunter,'#b4c8d7'];
+const foodNames=['Bitkisel','Karma','Et ağırlıklı','Öğün yok'];
+const dietKeys=['green','mixed','meat','waiting'];
+function setupTide(){
+  if(tide || !('diet_mutation' in settings))return;
+  tide=true;
+  document.body.classList.add('tide');
+  document.title='Lagün · Serbest beslenme';
+  document.querySelector('.brand span').textContent='Serbest beslenme';
+  document.querySelector('.counts').hidden=true;
+  $('dietCounts').hidden=$('intakeHint').hidden=false;
+  $('graph').setAttribute('aria-label','Beslenme biçimine göre canlı sayıları');
+  $('dietCounts').innerHTML=foodNames.map((name,i)=>'<div style="color:'+foodColours[i]+'"><small>'+name+'</small><b id="count'+i+'"></b></div>').join('');
+  fields.prey_diet=['Et eğilimi',0,1,.01];
+  delete fields.predator_diet;
+  fields.diet_mutation=['Beslenme geni evrimleşsin'];
+  fields.allow_hunts=['Canlı avına izin ver'];
+  if(!live){
+    $('compare').hidden=!Object.keys(comparison).length;
+    clips=frames.flatMap((r,i)=>(r.events||[]).map(e=>({e,i})));
+    $('events').hidden=clips.length===0;
+    $('evidence').hidden=clips.length===0;
+    if(clips.length)text('firstStat',fmt(clips[0].e[0])+'. adım · #'+clips[0].e[1]);
+  }
+}
 function body(c,a,m,size,phase){
-  let pred=m[0],colour=pred?hunter:av;
+  const pred=tide?a[13]===2:m[0],colour=tide?foodColours[a[13]]:pred?hunter:av;
   c.save();c.scale(size,size);
   const wave=Math.sin(a[0]*12+phase*.53)*.25;
   c.lineWidth=.075;c.lineCap='round';c.lineJoin='round';
   c.beginPath();c.moveTo(-.45,0);c.quadraticCurveTo(-1,wave,-1.62,-wave);c.strokeStyle=colour;c.stroke();
   for(let sign of [-1,1]){
     c.save();c.scale(1,sign);
-    c.fillStyle=pred?'#ff957785':'#64fde999';c.beginPath();c.moveTo(.22,.25);
+    c.fillStyle=colour+'90';c.beginPath();c.moveTo(.22,.25);
     c.bezierCurveTo(.08,.65,-.42,1.13+wave,-.82,.87);c.lineTo(-.53,.25);c.closePath();c.fill();
     if(pred){c.beginPath();c.moveTo(.4,.26);c.quadraticCurveTo(.9,.69,1.26,.28);c.lineTo(.71,.24);c.fillStyle='#ffc893';c.fill()}
     c.restore()
   }
-  c.fillStyle=pred?'#b74937':'#138680';c.strokeStyle=colour;c.lineWidth=.105;
+  c.fillStyle=tide?['#138680','#c18435','#b74937','#5c7589'][a[13]]:pred?'#b74937':'#138680';c.strokeStyle=colour;c.lineWidth=.105;
   c.beginPath();c.moveTo(-1,0);c.bezierCurveTo(-.33,-.72,.82,-.86,.92,0);c.bezierCurveTo(.82,.86,-.33,.72,-1,0);c.fill();c.stroke();
   disk(c,-.13,0,.27,colour);disk(c,-.13,0,.14,pred?'#ffdd9a':'#c4fff1');
   for(let s of [-1,1]){disk(c,.54,s*.235,.167,'#effff7');disk(c,.605,s*.23,.094,'#10252a')}
   if(a[7]>1)disk(c,-.57,0,.09+.065*a[7]/m[5],yellow);
   c.restore()
 }
-function sizeOf(a){return (meta[a[0]][0]?1.34:1.03)*a[8]}
+function sizeOf(a){return (tide?1.13:meta[a[0]][0]?1.34:1.03)*a[8]}
 function locate(arr){return arr?.find(a=>a[0]===selected)}
 function draw(blend=0){
   if(!f)return;
@@ -151,6 +218,11 @@ function draw(blend=0){
     })
   }
   const chosen=locate(agents);
+  if(clip){
+    const [step,actor,victim]=clip.e;
+    $('clue').hidden=false;
+    $('clue').innerHTML='<b>#'+actor+' ve #'+victim+'</b><br>'+(f.t<step?'Avlanmaya '+(step-f.t)+' adım':'#'+actor+' avı yakaladı · '+fmt(step)+'. adım');
+  }else $('clue').hidden=true;
   if(follow&&chosen){cx=chosen[1];cy=chosen[2]}
   c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,W,W);
   c.save();c.translate(center,center);c.scale(sc,sc);
@@ -182,6 +254,9 @@ function draw(blend=0){
     if(Math.max(Math.abs(u),Math.abs(v))>30/zoom+3)continue;
     c.save();c.translate(u,v);c.rotate(ang);
     if(selected===id){c.beginPath();c.arc(0,0,r*1.75,0,TAU);c.strokeStyle='#ffffff';c.lineWidth=.125;c.stroke()}
+    if(clip&&id===clip.e[2]){
+      c.strokeStyle=yellow;c.lineWidth=.13;c.setLineDash([.28,.20]);c.beginPath();c.arc(0,0,r*1.8,0,TAU);c.stroke();c.setLineDash([])
+    }
     body(c,a,m,r,f.t+blend*(frames[idx+1]?.t-f.t||0));c.restore()
   }
   c.restore()
@@ -190,11 +265,11 @@ function chart(){
   const canvas=$('graph'),c=canvas.getContext('2d'),w=canvas.width,h=canvas.height;
   c.clearRect(0,0,w,h);
   if(!w)return;
-  const end=frames.length-1,top=Math.max(30,...frames.map(r=>Math.max(r.s.prey,r.s.hunters)));
+  const end=frames.length-1,top=Math.max(30,...frames.map(r=>tide?r.s.pop:Math.max(r.s.prey,r.s.hunters)));
   const X=i=>8+(w-16)*i/Math.max(end,1),Y=v=>h-7-(h-18)*v/top;
   c.strokeStyle='#2a414e';c.lineWidth=1.5;
   for(const v of [0,.5,1]){c.beginPath();c.moveTo(0,Y(top*v));c.lineTo(w,Y(top*v));c.stroke()}
-  for(const [k,color] of [['prey',av],['hunters',hunter]]){
+  for(const [k,color] of (tide?dietKeys.map((k,i)=>[k,foodColours[i]]):[['prey',av],['hunters',hunter]])){
     c.beginPath();frames.forEach((r,i)=>c.lineTo(X(i),Y(r.s[k])));
     c.strokeStyle=color;c.lineWidth=3;c.lineJoin='round';c.stroke();c.lineTo(X(end),h);c.lineTo(X(0),h);
     const tint=c.createLinearGradient(0,0,0,h);tint.addColorStop(0,color+'30');tint.addColorStop(1,color+'02');c.fillStyle=tint;c.fill();
@@ -211,6 +286,10 @@ function inspect(){
   const a=locate(f.a),m=meta[selected];
   if(!m)return;
   text('name',(m[0]?'Avcı':'Av')+' #'+selected);$('name').style.color=m[0]?hunter:av;
+  if(tide){
+    text('name',(a?foodNames[a[13]]:'Canlı')+' #'+selected);
+    $('name').style.color=a?foodColours[a[13]]:av
+  }
   text('age',m[3]+'. kuşak'+(a?' · '+a[9]+' adım yaşında':''));
   $('breeding').hidden=!live||!a;
   $('follow').disabled=!a;$('gone').hidden=!!a;
@@ -219,8 +298,13 @@ function inspect(){
   if(a){
     p.save();p.translate(105,72);body(p,a,m,54,f.t);p.restore();
     $('bio').innerHTML=bar('Enerji',a[5],300,av)+bar('Yağ rezervi',a[7],m[5],yellow);
-    $('meals').innerHTML=rows([['Midedeki besin',fmt(a[6])],['Yediği bitki · av · leş',a.slice(10).join(' · ')]])
+    $('meals').innerHTML=rows([['Midedeki besin',fmt(a[6])],['Yediği bitki · av · leş',a.slice(10,13).join(' · ')]])
   }else{$('bio').innerHTML='';$('meals').innerHTML=''}
+  $('dietInfo').hidden=!tide||!a;
+  if(tide&&a){
+    const sums=a.slice(14),total=sums.reduce((a,b)=>a+b,0);
+    $('dietInfo').innerHTML='<p class="info">Son 200 adımda alınan enerji</p><div id="macro">'+sums.map((v,i)=>'<i style="width:'+100*v/(total||1)+'%;background:'+ [av,hunter,purple][i]+'"></i>').join('')+'</div><div class="row space dim">'+sums.map((v,i)=>'<span style="color:'+[av,hunter,purple][i]+'">'+['Bitki','Av','Leş'][i]+' '+fmt(Math.round(v))+'</span>').join('')+'</div>';
+  }
   text('family','Soy #'+m[1]);
   $('traits').innerHTML=rows([['Et eğilimi','%'+fmt(100*m[4])],['Sürü eğilimi','%'+fmt(100*m[6])],['Yetişkin boyutu',fmt(m[7])+'×'],['Görüş',m[9]+'° · '+fmt(m[8])+' birim'],['Görsel hafıza','%'+fmt(100*m[12])],['Sinir bağlantısı',m[11]]]);
   const ids=[];let id=selected;
@@ -236,7 +320,13 @@ function stats(){
   const phase=f.t/settings.season%1;
   text('season',phase<.125||phase>=.875?'Bolluk':phase<.375?'Azalma':phase<.625?'Kıtlık':'Canlanma');
   $('light').style.width=f.sun*100+'%';
-  $('stats').innerHTML=rows([['Yumurtadan çıkan av',fmt(s.prey_births)],['Yumurtadan çıkan avcı',fmt(s.hunter_births)],['Başarılı avlanma',fmt(s.hunts)],['Leşten beslenme',fmt(s.scavenged)],['En ileri kuşak · av / avcı',s.peak_prey+' / '+s.peak_hunter]]);
+  if(tide){
+    dietKeys.forEach((k,i)=>text('count'+i,s[k]));
+    text('popCount',s.pop+' canlı');
+    $('stats').innerHTML=rows([['Doğan yavru',fmt(s.births)],['Av yakalayan birey',fmt(s.individuals)],['Başarılı avlanma',fmt(s.hunts)],['Leşten beslenme',fmt(s.scavenged)],['En ileri kuşak',s.peak]]);
+    if(live && s.first){$('evidence').hidden=false;$('jump').hidden=true;text('firstStat',fmt(s.first[0])+'. adım · #'+s.first[1])}
+    else if(live)$('evidence').hidden=true
+  }else $('stats').innerHTML=rows([['Yumurtadan çıkan av',fmt(s.prey_births)],['Yumurtadan çıkan avcı',fmt(s.hunter_births)],['Başarılı avlanma',fmt(s.hunts)],['Leşten beslenme',fmt(s.scavenged)],['En ileri kuşak · av / avcı',s.peak_prey+' / '+s.peak_hunter]]);
   chart()
 }
 function refresh(){
@@ -295,6 +385,22 @@ water.onpointerup=e=>{
   else $('general').click()
 };
 let last=0,credit=0;
+function watchEvent(pos){
+  pause();
+  if($('modal').open)$('modal').close();
+  clip=clips[pos];
+  idx=Math.max(0,clip.i-14);
+  f=frames[idx];select(clip.e[1]);
+  follow=true;updateFollow();magnify(2);
+  $('speed').value='.25';
+  $('water').scrollIntoView({block:'nearest'});
+  play()
+}
+$('jump').onclick=()=>watchEvent(0);
+$('events').onclick=()=>{
+  dialog('Av anları','<p class="info">Yakalamadan 14 adım önce başlar. Beyaz halka takip edilen bireyi, sarı kesikli halka hedefi gösterir.</p><div id="eventNav">'+clips.map(({e},i)=>'<button data-clip="'+i+'"><span>'+fmt(e[0])+'. adım</span><b>#'+e[1]+' → #'+e[2]+'</b><small>'+e[3]+'. kuşak</small></button>').join('')+'</div>');
+  $('eventNav').onclick=e=>{const btn=e.target.closest('button');if(btn)watchEvent(+btn.dataset.clip)}
+};
 function pause(){playing=false;$('play').innerHTML=icon('play');$('play').setAttribute('aria-label','Başlat')}
 function play(){
   if(!f||busy)return;
@@ -316,7 +422,7 @@ async function send(data){
       meta=data.op==='restore'&&book?{...book.meta}:{};
       selected=0;follow=false;cx=cy=30;zoom=1;text('fit','1×')
     }
-    seed=info.seed;settings=info.settings;Object.assign(meta,info.meta);
+    seed=info.seed;settings=info.settings;setupTide();Object.assign(meta,info.meta);
     if(frames.at(-1)?.t===info.frame.t)frames.pop();
     frames.push(info.frame);if(frames.length>320)frames.shift();
     idx=frames.length-1;
@@ -334,7 +440,11 @@ async function send(data){
 function move(n){
   if(!f||busy)return;
   if(live){send({op:'run',n:Math.min(100,n)});return}
-  idx=clamp(idx+n,0,frames.length-1);refresh();if(idx===frames.length-1)pause()
+  idx=clamp(idx+n,0,frames.length-1);
+  if(clip && idx>=clip.i){
+    idx=clip.i;refresh();pause();clip=null;return
+  }
+  refresh();if(idx===frames.length-1)pause()
 }
 function animate(t){
   if(playing&&!document.hidden){
@@ -356,8 +466,8 @@ $('bookmark').onclick=async()=>{pause();await waitIdle();if(await send({op:'book
 $('restore').onclick=async()=>{pause();await waitIdle();if(await send({op:'restore'}))note('Dünya ve rastgelelik durumu geri yüklendi.')};
 $('found').onclick=async()=>{
   pause();await waitIdle();const a=locate(f.a);if(!a)return;
-  const id=selected,n=meta[id][0]?5:24;
-  dialog('Kurucu #'+id,'<p class="info">Bu bireyin genleri ve sinir ağıyla '+n+' kurucu oluşturulur. Aynı tohum ve çevre ayarlarıyla sıfırdan başlanır. Karşı grup 500. tur kaydından gelir. Önceki ana dönmek için bu oturumda kayıt alabilirsin.</p><button class="primary" id="startLine">Soyu başlat</button>');
+  const id=selected,n=tide?29:meta[id][0]?5:24;
+  dialog('Kurucu #'+id,'<p class="info">Bu bireyin genleri ve sinir ağıyla '+n+' kurucu oluşturulur. Aynı tohum ve çevre ayarlarıyla sıfırdan başlanır. '+(tide?'Tüm bireyler bu soydan gelir.':'Karşı grup 500. tur kaydından gelir.')+' Önceki ana dönmek için bu oturumda kayıt alabilirsin.</p><button class="primary" id="startLine">Soyu başlat</button>');
   $('startLine').onclick=async()=>{if(await send({op:'found',id})){$('modal').close();play()}}
 };
 $('genome').onclick=async()=>{
@@ -372,7 +482,7 @@ $('genome').onclick=async()=>{
 $('shot').onclick=()=>{if(f){const a=document.createElement('a');a.href=water.toDataURL();a.download='Lagun-'+seed+'-'+f.t+'.png';a.click()}};
 function dialog(title,content){pause();text('title',title);$('dialogBody').innerHTML=content;$('modal').showModal()}
 $('close').onclick=()=>$('modal').close();
-$('help').onclick=()=>dialog('Lagün’de gezin','<p class="info">Turkuaz canlılar av, mercan renkliler avcı. Sarı yumurtalar çatladığında yeni bir kuşak doğar. Mor parçalar yenebilen leşlerdir.</p><p class="info">Bir canlıya dokunarak duraklat ve görüş alanını incele. Takip et ile canlıyı merkeze al. Yakınlaştırınca alanı sürükleyebilirsin. Kenarlar birbirine bağlı.</p><p class="info">Boşluk tuşu oynatır veya duraklatır. Sağ ok bir kare ilerletir. Normal hız saniyede 16 adımdır.</p><p class="info">'+(live?'Anı kaydet ile bir deney noktası oluştur. Ayarları değiştirip aynı noktaya geri dön. Kayıt sunucu kapanınca silinir.':'Grafiğe tıklayarak kayıtta ilerle. Kendi deneyini çalıştırmak için Simu klasöründeki Lagun.cmd dosyasını aç.')+'</p>');
+$('help').onclick=()=>dialog('Lagün’de gezin','<p class="info">'+(tide?'Renkler son 200 adımda alınan enerjiye göre değişir. Av ve leş payı %25 altında turkuaz, %25 ile %75 arasında sarı, %75 ve üstünde mercan olur. Öğün yoksa gri görünür. Et eğilimi en az %42 olan yetişkinler, koşullar elverdiğinde avlanabilir.':'Turkuaz canlılar av, mercan renkliler avcı.')+' Sarı yumurtalar çatladığında yeni bir kuşak doğar. Mor parçalar yenebilen leşlerdir.</p><p class="info">Bir canlıya dokunarak duraklat ve görüş alanını incele. Takip et ile canlıyı merkeze al. Yakınlaştırınca alanı sürükleyebilirsin. Kenarlar birbirine bağlı.</p><p class="info">Boşluk tuşu oynatır veya duraklatır. Sağ ok bir kare ilerletir. Normal hız saniyede 16 adımdır.</p><p class="info">'+(live?'Anı kaydet ile bir deney noktası oluştur. Ayarları değiştirip aynı noktaya geri dön. Kayıt sunucu kapanınca silinir.':'Grafiğe tıklayarak kayıtta ilerle. Kendi deneyini çalıştırmak için Simu klasöründeki '+(tide?'Lagun-Serbest.cmd':'Lagun.cmd')+' dosyasını aç.')+'</p>');
 const fields={richness:['Besin bolluğu',.25,2,.05],season:['Mevsim süresi',100,1200,50],flocking:['Sürü davranışı'],carrion:['Leşle beslenme'],prey_diet:['Avın et eğilimi',0,1,.01],predator_diet:['Avcının et eğilimi',0,1,.01],social:['Sürü eğilimi',0,1,.01],size:['Yetişkin boyutu',.7,1.4,.05],storage:['Yağ kapasitesi',10,100,1]};
 function field(k){
   const [name,min,max,step]=fields[k],v=settings[k];
@@ -381,15 +491,18 @@ function field(k){
 $('settings').onclick=async()=>{
   pause();await waitIdle();if(!f)return;
   if(!live){
-    dialog('Deney kaydı','<p class="info">500. turdan 24 av ve 5 avcıyla başlayan, '+fmt(frames.at(-1).t)+' adımlık açık alan deneyi.</p><div class="data">'+rows([['Tohum',seed],...Object.keys(fields).map(k=>[fields[k][0],typeof settings[k]==='boolean'?(settings[k]?'Açık':'Kapalı'):fmt(settings[k])])])+'</div><p class="info">Yeni bir dünya başlatmak için Lagun.cmd dosyasını aç.</p>');return
+    dialog('Deney kaydı','<p class="info">'+(tide?'Aynı genomu taşıyan 29 kurucuyla başlayan, ':'500. turdan 24 av ve 5 avcıyla başlayan, ')+fmt(frames.at(-1).t)+' adımlık açık alan deneyi.</p><div class="data">'+rows([['Tohum',seed],...Object.keys(fields).map(k=>[fields[k][0],typeof settings[k]==='boolean'?(settings[k]?'Açık':'Kapalı'):fmt(settings[k])])])+'</div><p class="info">Yeni bir dünya başlatmak için '+(tide?'Lagun-Serbest.cmd':'Lagun.cmd')+' dosyasını aç.</p>');return
   }
-  dialog('Deney ayarları','<div class="settings">'+Object.keys(fields).slice(0,4).map(field).join('')+'<button id="tune" class="primary">Bu dünyaya uygula</button><hr><h2>Yeni dünya</h2><p class="info">Yeni deney, üstteki çevre ayarlarını da kullanır ve süreyi sıfırlar.</p><label>Tohum<input id="f-seed" type="number" min="0" max="4294967295" value="'+seed+'"></label>'+Object.keys(fields).slice(4).map(field).join('')+'<details id="fromFile"><summary>Kayıtlı genom kullan</summary><p class="info">Seçilen genom kendi grubunun kurucu özelliklerini belirler. Karşı grup yukarıdaki ayarları kullanır.</p><input type="file" id="import" accept=".json" style="max-width:100%"></details><p class="info" role="alert" id="fault"></p><button id="new" class="primary">Yeni deney başlat</button></div>');
+  const options=Object.keys(fields).filter(k=>k!=='allow_hunts');
+  if(tide)options.splice(4,0,'allow_hunts');
+  const split=tide?5:4;
+  dialog('Deney ayarları','<div class="settings">'+options.slice(0,split).map(field).join('')+'<button id="tune" class="primary">Bu dünyaya uygula</button><hr><h2>Yeni dünya</h2><p class="info">Yeni deney, üstteki çevre ayarlarını da kullanır ve süreyi sıfırlar.</p><label>Tohum<input id="f-seed" type="number" min="0" max="4294967295" value="'+seed+'"></label>'+options.slice(split).map(field).join('')+'<details id="fromFile"><summary>Kayıtlı genom kullan</summary><p class="info">'+(tide?'Tüm kurucular seçilen genomu kullanır.':'Seçilen genom kendi grubunun kurucu özelliklerini belirler. Karşı grup yukarıdaki ayarları kullanır.')+'</p><input type="file" id="import" accept=".json" style="max-width:100%"></details><p class="info" role="alert" id="fault"></p><button id="new" class="primary">Yeni deney başlat</button></div>');
   $('dialogBody').querySelectorAll('input[type=range]').forEach(el=>el.oninput=()=>el.nextElementSibling.value=fmt(+el.value));
-  function read(n){return Object.fromEntries(Object.keys(fields).slice(0,n).map(k=>{const el=$('f-'+k);return [k,el.type==='checkbox'?el.checked:+el.value]}))}
-  $('tune').onclick=async()=>{if(await send({op:'tune',changes:read(4)})){$('modal').close();note('Çevre değişti. Başlat ile devam et.')}};
+  function read(n){return Object.fromEntries(options.slice(0,n).map(k=>{const el=$('f-'+k);return [k,el.type==='checkbox'?el.checked:+el.value]}))}
+  $('tune').onclick=async()=>{if(await send({op:'tune',changes:read(split)})){$('modal').close();note('Çevre değişti. Başlat ile devam et.')}};
   $('new').onclick=async()=>{
     if(!$('f-seed').value||!$('f-seed').reportValidity())return;
-    const data={op:'new',seed:+$('f-seed').value,settings:read(9)};
+    const data={op:'new',seed:+$('f-seed').value,settings:read(options.length)};
     const file=$('import').files[0];
     if(file){
       try{
@@ -401,6 +514,9 @@ $('settings').onclick=async()=>{
     else text('fault','Deney başlatılamadı. Dosyayı ve ayarları kontrol et.')
   }
 };
+document.addEventListener('pointerdown',e=>{
+  if(!['play','speed'].includes(e.target.closest('button,select')?.id)){clip=null;$('clue').hidden=true}
+},true);
 document.addEventListener('keydown',e=>{
   if($('modal').open||['INPUT','SELECT'].includes(e.target.tagName))return;
   if(e.code==='Space'){e.preventDefault();$('play').click()}
@@ -415,10 +531,12 @@ async function start(){
     if(!fileData)throw Error('Lagun.cmd veya Lagun.html dosyasını aç.');
     const compressed=Uint8Array.from(atob(fileData),s=>s.charCodeAt(0));
     const recording=await new Response(new Blob([compressed]).stream().pipeThrough(new DecompressionStream('gzip'))).json();
-    ({frames,meta,seed,settings}=recording);$('scrub').max=frames.length-1;refresh()
+    comparison=recording.comparison||{};
+    ({frames,meta,seed,settings}=recording);setupTide();$('scrub').max=frames.length-1;refresh()
   }
   new ResizeObserver(resize).observe($('water'));resize();requestAnimationFrame(animate);
   if(!matchMedia('(prefers-reduced-motion: reduce)').matches)play()
 }
 start().catch(e=>note(e.message,20000));
 </script></html>
+
