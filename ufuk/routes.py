@@ -23,6 +23,36 @@ def possible(graph,rounds=3):
     return useful-(actions|sensors)
 
 
+def influence(graph,inputs):
+    """Mute one hidden node at a time on an independent copy. No mutations to the recording."""
+    import numpy as np
+    from brain import EvolvableBrain
+    if inputs is None:
+        return None
+    b=EvolvableBrain()
+    b.input_size,b.output_size,b.nodes,edges=graph
+    b.connections={(a,c):w for a,c,w in edges}
+    b.compile_edges()
+    baseline=np.asarray(b.forward(inputs))
+    src,_,weights,_=b._edges
+    changed={}
+    for node in b.nodes:
+        if node<b.input_size+b.output_size:
+            continue
+        mask=src==node
+        saved=weights[mask]
+        weights[mask]=0
+        delta=float(np.max(np.abs(baseline-b.forward(inputs))))
+        weights[mask]=saved
+        if not np.isfinite(delta):
+            raise ArithmeticError(node)
+        if delta>1e-6:
+            changed[node]=delta
+    if not changed.keys()<=possible(graph):
+        raise ValueError('Unexpected path to an output')
+    return changed
+
+
 def measure(arm):
     if arm=='V':
         data=json.loads(gzip.decompress(views(arm).read_bytes()))
@@ -36,8 +66,12 @@ def measure(arm):
     rows=[]
     for key in ids:
         g=data['networks'][key]
-        rows.append(dict(id=int(key),hidden=len(g[2])-g[0]-g[1],possible=len(possible(g))))
+        effect=influence(g,(frame if arm=='V' else data)['inputs'].get(key))
+        rows.append(dict(id=int(key),hidden=len(g[2])-g[0]-g[1],possible=len(possible(g)),effect=effect))
+    samples=[len(r['effect']) for r in rows if r['effect'] is not None]
     return dict(arm=arm,step=step,pop=len(rows),median_hidden=median(r['hidden'] for r in rows),
+                sampled=len(samples),decision_step=step if arm=='V' else step+1,
+                median_changed=median(samples) if samples else None,unchanged=samples.count(0),
                 median_possible=median(r['possible'] for r in rows),
                 counts=dict(sorted(Counter(r['possible'] for r in rows).items())),animals=rows)
 
