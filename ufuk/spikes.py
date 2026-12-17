@@ -2,7 +2,9 @@
 import numpy as np
 from brain import EvolvableBrain
 
-MODES = ('lif',)
+MODES = ('lif', 'hebb')
+MAX_CHANGE = .60
+FORGET = .999
 # Columns are aligned to real hidden nodes, never holes left by node deletion.
 # Leak retention, threshold, gain, adaptation retention, learning rate, spike cost.
 BASE = np.array([.76, .70, 1., .88, .003, .00010])
@@ -49,6 +51,20 @@ class Cells:
         self.adapt = np.zeros(count)
         self.cost = 0.
         self.count = 0
+        src, dst, base, size = b._edges
+        self.delta = np.zeros_like(base)
+        eta = np.zeros(size)
+        eta[self.ids] = self.genes[:, 4]
+        # A motor readout uses the presynaptic cell's rate. Direct sensory
+        # shortcuts have no plastic cell at either end.
+        self.rate = np.where(dst >= b.input_size + b.output_size, eta[dst], eta[src])
+        self.lo = np.maximum(-MAX_CHANGE, np.where(base >= 0., 0., -5.) - base)
+        self.hi = np.minimum(MAX_CHANGE, np.where(base <= 0., 0., 5.) - base)
+
+    def reinforce(self, activity, modulator=1.):
+        # Forget slowly towards birth weights. Preserve sign and bound weights.
+        change = modulator * self.rate * activity
+        self.delta = np.clip(FORGET * self.delta + change, self.lo, self.hi)
 
     def integrate(self, drive):
         leak, threshold, gain, decay, _, _ = self.genes.T
@@ -73,12 +89,21 @@ class PulseBrain(EvolvableBrain):
         values[:n] = inputs
         values[c.ids] = c.fired
         counts = np.zeros(len(c.ids))
+        weights = base + c.delta
+        plastic = c.mode != 'lif'
+        if plastic:
+            pairs = np.zeros_like(base)
         for _ in range(self.rounds):
-            drive = np.bincount(dst, weights=values[src] * base, minlength=size)
+            pre = values[src]
+            drive = np.bincount(dst, weights=pre * weights, minlength=size)
             fired = c.integrate(drive[c.ids])
             values[n:end] = np.tanh(drive[n:end])
             values[c.ids] = fired
             counts += fired
+            if plastic:
+                pairs += pre * values[dst]
+        if c.mode == 'hebb':
+            c.reinforce(pairs / self.rounds)
         c.count = int(counts.sum())
         c.cost = float(np.sum(counts * c.genes[:, 5]))
         return values[n:end].tolist()

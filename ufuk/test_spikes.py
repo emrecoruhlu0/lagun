@@ -53,3 +53,22 @@ class PulseTests(unittest.TestCase):
         self.assertTrue(np.all((new >= LOW) & (new <= HIGH)))
         self.assertEqual(before, random.getstate())
         np.testing.assert_array_equal(new, inherited_genes(child, a, a, 24))
+
+    def test_hebb_temporal_alignment_and_bound(self):
+        b = toy('hebb', rounds=2)
+        self.assertAlmostEqual(b.forward([1.])[0], np.tanh(1.))
+        self.assertTrue(np.all(b.cell.delta > 0))
+        for _ in range(1500):
+            b.forward([1.])
+        self.assertTrue(np.all(b.cell.delta <= .60))
+        self.assertEqual(b.connections, {(0, 4): 1., (4, 1): 1.})
+        b.cell.reinforce(np.array([-1e5, 1e5]))
+        np.testing.assert_allclose(b.cell.delta, [-.6, .6])
+
+    def test_no_hebbian_change_without_a_pair(self):
+        b = toy('hebb')
+        b.forward([.1])
+        self.assertFalse(np.any(b.cell.delta))
+        b = toy('lif', rounds=6)
+        b.forward([1.])
+        self.assertFalse(np.any(b.cell.delta))
