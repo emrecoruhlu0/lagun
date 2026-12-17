@@ -27,7 +27,7 @@ ACTIVE = ('loading', 'running', 'paused', 'saving')
 PREFIX = 'Lag-'
 
 
-def journal_row(file, detailed=False):
+def journal_row(file, detailed=False, since=None):
     with closing(readonly(file)) as db:
         info = metadata(db)
         if info.get('run') != file.stem or info.get('version') != 1:
@@ -41,9 +41,27 @@ def journal_row(file, detailed=False):
                     preset=info.get('desktop'), mode=info.get('brain_mode'),
                     modified=int(file.stat().st_mtime * 1000))
         if detailed:
-            item['positions'] = positions(row['positions'])
             item['shape'] = info['shape']
+            if since != item['step']:
+                item['positions'] = positions(row['positions'])
+            if info['status']=='complete':
+                anchor = db.execute('select sha from anchors where t=?',(row['t'],)).fetchone()
+                if anchor:
+                    item['end_sha'] = anchor[0]
         return item
+
+
+def observer_terrain(file):
+    # Only the fixed Ufuk geography is reconstructed. No simulation or RNG restore.
+    from .geography import Basin, SEED, W, H
+    from pelagic.volume import D, seabed
+    with closing(readonly(file)) as db:
+        info = metadata(db)
+    if (info.get('version')!=1 or info.get('run')!=file.stem or info.get('seed')!=SEED
+            or info.get('shape')!=[W,H,D]):
+        raise ValueError('Unsupported geography')
+    atlas = Basin(.8)
+    return dict(atlas=atlas.public(None), bed=seabed(atlas))
 
 
 def safe_file(folder, key):
@@ -101,6 +119,30 @@ class Station:
                 recent.append(item)
         return dict(recent=recent, other=other)
 
+    def continuation(self, item):
+        # A segmented experiment can roll over while somebody is watching.
+        # Only cross a verified boundary with a unique, live child.
+        if not item.get('end_sha'):
+            return
+        candidates = []
+        for file in self.folder.glob('*.sqlite'):
+            try:
+                if file.is_symlink() or time.time()-file.stat().st_mtime > 25:
+                    continue
+                with closing(readonly(file)) as db:
+                    info = metadata(db)
+                if (info.get('parent')==item['id'] and info.get('source_sha')==item['end_sha']
+                        and info.get('start')==item['step'] and info.get('status')=='open'
+                        and info.get('kind')=='experiment' and info.get('arm')==item['arm']
+                        and info.get('shape')==item['shape'] and info.get('run')==file.stem):
+                    candidates.append(file.stem)
+            except (OSError, ValueError, sqlite3.Error, KeyError):
+                continue
+        if len(candidates)==1:
+            key = candidates[0]
+            self.outside[key] = item['step'], time.time()
+            item['next'] = key
+
     def home(self):
         if time.monotonic() >= self.sweep_at:
             self.listing = self.sources()
@@ -111,6 +153,17 @@ class Station:
     def command(self, q):
         if not isinstance(q, dict):
             raise ValueError('Invalid request')
+        if q.get('op')=='terrain':
+            with self.lock:
+                key = q.get('id')
+                self.last_visit = time.monotonic()
+                if key not in self.outside:
+                    raise ValueError('Unknown observer')
+                file = safe_file(self.folder, key)
+            try:
+                return observer_terrain(file)
+            except sqlite3.Error as exc:
+                raise ValueError('Unavailable journal') from exc
         if q.get('op') in ('timeline', 'positions'):
             from .timeline import query
             self.last_visit = time.monotonic()
@@ -125,7 +178,10 @@ class Station:
                 if key not in self.outside:
                     raise ValueError('Unknown observer')
                 try:
-                    return journal_row(safe_file(self.folder, key), True)
+                    item = journal_row(safe_file(self.folder, key), True, q.get('since'))
+                    if item['state']=='complete':
+                        self.continuation(item)
+                    return item
                 except sqlite3.Error as exc:
                     raise ValueError('Unavailable journal') from exc
             if op == 'start':

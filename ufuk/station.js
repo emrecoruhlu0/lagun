@@ -9,6 +9,7 @@ const labels={loading:'Hazırlanıyor',running:'Canlı',paused:'Duraklatıldı',
 const active=r=>['loading','running','paused','saving'].includes(r.state)
 let cfg={preset:'regions',speed:4,steps:500}, listing, view, homeTimer, alertTimer, starting=false
 let ocean, library, failed3D=false
+const depthColors=['#ffe393','#84f3c8','#6bceff','#c8acff']
 
 // Seeded decoration belongs only to the welcome illustration.
 let seed=843
@@ -113,7 +114,7 @@ el('join').onclick=()=>{
   if(choices.length===1)return join(choices[0])
   el('sessions').replaceChildren(...choices.map(r=>{
     const b=document.createElement('button')
-    b.textContent=(r.title||r.id+' · 2B')+' · '+fmt(r.step)+'. adım'
+    b.textContent=(r.title||r.id+' · 2B / 3B')+' · '+fmt(r.step)+'. adım'
     b.onclick=()=>{el('choices').close();join(r)}
     return b
   }))
@@ -137,7 +138,7 @@ function openView(run,owner,external=false){
 el('homeLink').onclick=()=>{
   if(document.fullscreenElement)document.exitFullscreen()
   clearTimeout(view.timer)
-  cancelAnimationFrame(view.anim)
+  releaseView(view)
   view=null
   el('watch').hidden=true
   el('home').hidden=false
@@ -151,7 +152,7 @@ document.onfullscreenchange=()=>set('full',document.fullscreenElement?'Çık':'T
 function status(v,r){
   v.run=r
   const ext=v.external,operable=v.owner&&['running','paused'].includes(r.state)
-  set('watchStatus',ext?(r.state==='open'?'İzleyici · 2B':labels[r.state]||'Kayıt'):
+  set('watchStatus',ext?(r.state==='open'?'İzleyici · '+(v.flat?'2B':'3B'):labels[r.state]||'Kayıt'):
       (v.owner?'':'İzleyici · ')+labels[r.state])
   el('operate').hidden=!operable
   el('readOnly').hidden=operable
@@ -165,12 +166,13 @@ function status(v,r){
     set('pause',r.state==='paused'?'Devam et':'Duraklat')
     if(!v.busy)el('speed').value=r.speed
   }else{
-    set('count','Konum haritası · Renk derinliği gösterir')
+    set('count',v.flat?'Konum haritası · Renk derinliği gösterir':'3B konumlar · Renk derinliği gösterir')
+    if(v.opening)set('watchStatus','3B açılıyor…')
     set('speedInfo','')
   }
   const msg={loading:'Başlangıç kaydı açılıyor…',saving:'Son adım yazılıyor…',done:'Kaydedildi. Girişten bu kaydı sürdürebilirsin.',
              extinct:'Hayatta kalan canlı veya yumurta yok.',error:'Deney kesildi. Girişten son kaydı kontrol et.'}
-  set('readOnly',ext?'Dış oturum · '+(r.state==='open'?'Yeni kayıtlar otomatik gösterilir.':'Kayıt sona erdi.'):
+  set('readOnly',ext?'Dış oturum · '+(r.state!=='open'?'Kayıt sona erdi.':v.flat?'Yeni kayıtlar otomatik gösterilir.':'Gövde temsili, yön hareketten tahmin edilir.'):
       msg[r.state]||'İzleyici modundasın. Pencereyi kapatmak deneyi durdurmaz.')
   if(!v.frame&&!ext)set('waiting',msg[r.state]||'Dünya yükleniyor…')
 }
@@ -194,10 +196,12 @@ function stats(m){
   set('gen',fmt(m.generation))
 }
 async function poll(v){
-  if(view!==v)return
-  let delay=v.external?850:190
+  if(view!==v||v.reading)return
+  if(v.external&&document.hidden)return
+  v.reading=true
+  let delay=v.external?700:190
   try{
-    const d=await api(v.external?'other':'watch',{id:v.id,first:!v.frame,since:v.frame?.m?.t})
+    const d=await api(v.external?'other':'watch',{id:v.id,first:!v.frame,since:v.external?v.frame?.step:v.frame?.m?.t})
     if(view!==v)return
     if(d.stale){
       el('operate').hidden=true
@@ -210,9 +214,26 @@ async function poll(v){
     const r=v.external?d:d.run
     status(v,r)
     if(v.external){
-      v.frame=r
-      stats(r)
-      renderMap(v)
+      if(r.positions){
+        v.prior=v.frame
+        v.frame=r
+        stats(r)
+        v.dirty=true
+      }
+      if(!document.hidden&&v.dirty){
+        if(v.flat)renderMap(v)
+        else presentExternal(v)
+        v.dirty=false
+      }
+      if(r.next){
+        v.id=r.next
+        delete v.ended
+        set('watchTitle',r.next)
+        delay=150
+      }else if(r.state==='complete'){
+        v.ended??=Date.now()
+        delay=2500
+      }
     }else if(d.picture){
       if(d.terrain)v.terrain=d.terrain
       await snapshot(v,d.picture)
@@ -220,7 +241,7 @@ async function poll(v){
       stats(d.picture.m)
     }
     if(v.frame)el('waiting').hidden=true
-    if(v.external?r.state!=='open':!active(r)){
+    if(v.external?(r.state!=='open'&&!r.next&&(!v.ended||Date.now()-v.ended>60000)):!active(r)){
       // Keep a completed experiment navigable until its viewer closes.
       const ping=()=>{
         if(view!==v)return
@@ -237,9 +258,21 @@ async function poll(v){
     set('waiting','Bağlantı kurulamadı. Lagün’ü tekrar aç.')
     delay=1500
     if(!(e instanceof TypeError&&e.message.includes('fetch')))console.warn(e)
-  }
+  }finally{v.reading=false}
   if(view===v)v.timer=setTimeout(()=>poll(v),delay)
 }
+
+document.addEventListener('visibilitychange',()=>{
+  const v=view
+  if(!v?.external)return
+  clearTimeout(v.timer)
+  if(document.hidden){
+    cancelAnimationFrame(ocean?.anim)
+    return
+  }
+  if(!v.flat&&ocean?.current)ocean.draw(ocean.current)
+  poll(v)
+})
 
 function loadOcean(){
   return library??=new Promise((resolve,reject)=>{
@@ -316,15 +349,17 @@ function paintWeb(v,w,seen){
 function cameraUI(v){
   el('water').hidden=v.flat
   el('flat').hidden=!v.flat
-  el('camera').hidden=v.external
+  el('camera').hidden=v.external&&failed3D
+  el('food').hidden=v.external
   for(const name of ['zoomIn','zoomOut','all','track'])el(name).hidden=v.flat
   el('mode').hidden=failed3D
-  set('mode',v.flat?'3B':'2B')
+  set('mode',v.opening?'İptal':v.flat?'3B':'2B')
+  el('mode').title=v.opening?'3B yüklemeyi iptal et':v.flat?'3B görünümü aç':'2B haritaya dön'
   el('food').setAttribute('aria-pressed',v.plants)
   if(v.flat)el('pin').hidden=el('selected').hidden=true
 }
 function inspect(v){
-  const id=ocean.id,row=v.frame.a.find(a=>a[0]===id)
+  const id=ocean.id,row=(v.external?v.frame.positions:v.frame.a).find(a=>a[0]===id)
   el('selected').hidden=!row
   if(!row&&id!=null){
     const wasFollowing=ocean.follow
@@ -334,6 +369,11 @@ function inspect(v){
   }
   set('track',ocean.follow?'Bırak':'Takip et')
   if(!row)return
+  if(v.external){
+    el('selected').classList.remove('trophic')
+    set('selected',`Canlı #${id} · Derinlik ${fmt(row[3])}\nX ${fmt(row[1])} · Y ${fmt(row[2])}`)
+    return
+  }
   const [g,form,role,last,level,traits,action]=v.frame.meta[id]
   const name=['Ok yüzgeçli','Vatoz','Şerit','Balon'][form]||'Canlı'
   let info=`${name} #${id} · Nesil ${fmt(g)}\nEnerji ${fmt(row[7])} · Yaş ${fmt(row[8])}`
@@ -363,7 +403,7 @@ async function snapshot(v,picture){
         return fallback(v)
       }
       await loadOcean()
-      if(view!==v)return
+      if(view!==v||v.flat)return
       cameraUI(v)
       ocean??=new Ocean(el('water'),select)
       ocean.resize()
@@ -398,10 +438,66 @@ async function snapshot(v,picture){
 }
 function fallback(v){
   failed3D=v.flat=true
+  releaseView(v)
   renderMap(v)
   notice('3B görüntü açılamadı. Canlı konumlar 2B haritada gösteriliyor.')
 }
-el('water').addEventListener('webglcontextlost',()=>{if(view?.frame&&!view.flat)fallback(view)})
+function onContextLoss(event){
+  if(event.target===el('water')&&view?.frame&&!view.flat)fallback(view)
+}
+el('water').addEventListener('webglcontextlost',onContextLoss)
+function releaseView(v){
+  v.opening=null
+  cancelAnimationFrame(v.anim)
+  const canvas=el('water'),next=canvas.cloneNode(false)
+  next.hidden=true
+  canvas.replaceWith(next)
+  next.addEventListener('webglcontextlost',onContextLoss)
+  const old=ocean
+  ocean=null
+  if(old&&typeof releaseOcean==='function')releaseOcean(old)
+  v.built=false
+}
+function presentExternal(v){
+  try{
+    ocean.present(v.frame,v.prior)
+    inspect(v)
+  }catch(e){
+    console.warn(e)
+    fallback(v)
+  }
+}
+async function toggleExternal(v){
+  if(!v.flat||v.opening){
+    v.flat=true
+    releaseView(v)
+    renderMap(v)
+    status(v,v.run)
+    return
+  }
+  const token=v.opening={}
+  cameraUI(v)
+  set('watchStatus','3B açılıyor…')
+  try{
+    const [,terrain]=await Promise.all([loadOcean(),api('terrain',{id:v.id})])
+    if(view!==v||v.opening!==token)return
+    if(document.hidden){v.opening=null;cameraUI(v);return}
+    v.opening=null
+    const canvas=el('water')
+    if(!canvas.getContext('webgl2',{alpha:true,antialias:true,powerPreference:'high-performance'})){
+      fallback(v);return
+    }
+    v.flat=false
+    cameraUI(v)
+    ocean=new JournalOcean(canvas,select,terrain,depthColors)
+    presentExternal(v)
+    status(v,v.run)
+  }catch(e){
+    if(view!==v||(v.opening!==token&&v.flat))return
+    console.warn(e)
+    fallback(v)
+  }
+}
 el('zoomIn').onclick=()=>ocean.zoom(.76)
 el('zoomOut').onclick=()=>ocean.zoom(1.32)
 el('all').onclick=()=>{select(null,false);ocean.home()}
@@ -422,14 +518,14 @@ el('food').onclick=()=>{
 }
 el('mode').onclick=()=>{
   const v=view
+  if(v.external)return toggleExternal(v)
   v.flat=!v.flat
   cameraUI(v)
   if(v.flat){
     if(v.frame.m.web)paintWeb(v,v.frame.m.web,true)
+    releaseView(v)
     renderMap(v)
   }else{
-    ocean.plants=v.plants
-    ocean.resize()
     snapshot(v,v.frame)
   }
 }
@@ -464,7 +560,7 @@ function renderMap(v){
     }
   }
   function dot(x,y,z,form){
-    ctx.fillStyle=(f.m?.web?palette[form]:shades[form])||['#ffe393','#84f3c8','#6bceff','#c8acff'][Math.min(3,Math.floor(z/7.5))]
+    ctx.fillStyle=(f.m?.web?palette[form]:shades[form])||depthColors[Math.min(3,Math.floor(z/7.5))]
     ctx.beginPath()
     ctx.arc(x*scale,y*scale,Math.max(1.4,.85*scale),0,Math.PI*2)
     ctx.fill()

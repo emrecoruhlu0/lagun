@@ -109,7 +109,8 @@ class Ocean{
     this.plants=true;this.trails=false
     this.bind()
     this.resize()
-    new ResizeObserver(()=>this.resize()).observe(canvas)
+    this.observer=new ResizeObserver(()=>this.resize())
+    this.observer.observe(canvas)
   }
   resize(){
     let w=this.canvas.clientWidth,h=this.canvas.clientHeight
@@ -298,6 +299,7 @@ class Ocean{
       let color=this.groups?(this.meta[id][3]<.5?'#ffb066':'#62e5ff'):band(depth)
       const form=f.m.forms?this.meta[id][12]:-1,body=this.morphs[form]||this.fish
       if(form>=0&&this.overlay)color=this.dietColors?.[id]||shades[form]
+      if(this.depthColor)color=this.depthColor(depth)
       o.position.copy(pos)
       o.scale.setScalar(s*(clamp(this.radius/168,1.02,1.85)))
       o.rotation.set(0,-angle,-Math.atan(a[5]/88),'YXZ')
