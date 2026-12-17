@@ -197,7 +197,42 @@ def live(p):
             p.click('#load')
             ready(p)
             assert p.evaluate("data.brainMode==='inherit' && current().m.t===66107")
-            print('Live lab, 3/6/12 preview, memory toggle, inheritance and round-trip passed')
+            p.select_option('#brainMode','reward')
+            p.click('#branch')
+            ready(p)
+            p.evaluate('advance(4)')
+            ready(p)
+            p.evaluate('''()=>{
+              const id=Number(Object.keys(current().pulse).find(k=>current().pulse[k].delta.length))
+              pick(id,true)
+            }''')
+            p.click('#brain')
+            assert p.locator('.spikeBars button').count()==6
+            key,y,events,weights=p.evaluate('''()=>[netId,Array.from(activeNet.series[6]),
+                activeNet.pulse.ticks,activeNet.g[3]]''')
+            a=next(a for a in http.session.r.w.pools[0].prey if a.id==key)
+            b=a.brain
+            assert events==b.cell.ticks
+            assert sum(len(i) for i,_ in events[1:])==b.cell.count
+            np.testing.assert_allclose(y[b.input_size:b.input_size+5],events[-1][1])
+            np.testing.assert_allclose([e[2] for e in weights],b._edges[2]+b.cell.before)
+            p.locator('.spikeBars button').nth(3).click()
+            assert p.evaluate('cycle===4 && !document.querySelector("#spikePanel").hidden')
+            p.evaluate('''()=>{
+              unit=activeNet.g[2].find(k=>k>=activeNet.g[0]+activeNet.g[1])
+              renderBrain()
+            }''')
+            assert 'Sonraki eşik' in p.inner_text('#unit')
+            p.set_viewport_size(dict(width=390,height=844))
+            assert p.evaluate("document.getElementById('mind').scrollWidth<=document.getElementById('mind').clientWidth+1")
+            p.set_viewport_size(dict(width=1480,height=946))
+            p.click('#closeMind')
+            p.click('#save')
+            ready(p)
+            p.click('#load')
+            ready(p)
+            assert p.evaluate("data.brainMode==='reward' && current().m.t===66111")
+            print('Live lab, 3/6/12 preview, memory, inheritance, spike events, effective weights and round-trip passed')
         finally:
             http.shutdown()
             http.session.close()

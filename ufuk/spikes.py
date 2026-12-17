@@ -96,6 +96,13 @@ class PulseBrain(EvolvableBrain):
         values[c.ids] = c.fired
         counts = np.zeros(len(c.ids))
         weights = base + c.delta
+        # Capture the exact discrete events only on frames requested by the viewer.
+        watch = getattr(c, 'watch', False)
+        if watch:
+            c.watch = False
+            c.inputs = values[:n].tolist()
+            c.ticks = [[c.ids[c.fired].tolist(), values[n:end].tolist()]]
+            c.before = c.delta
         plastic = c.mode != 'lif'
         if plastic:
             pairs = np.zeros_like(base)
@@ -105,6 +112,8 @@ class PulseBrain(EvolvableBrain):
             fired = c.integrate(drive[c.ids])
             values[n:end] = np.tanh(drive[n:end])
             values[c.ids] = fired
+            if watch:
+                c.ticks.append([c.ids[fired].tolist(), values[n:end].tolist()])
             counts += fired
             if plastic:
                 pairs += np.clip(pre, -1., 1.) * values[dst]

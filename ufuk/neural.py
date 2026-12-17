@@ -15,13 +15,18 @@ class Probe(TraceBrain):
 
 def listen(p):
     for a in p.prey+[e.child for e in p.eggs]:
-        if not hasattr(a.brain,"cell"):
+        if hasattr(a.brain,"cell"):
+            a.brain.cell.watch=True
+        else:
             a.brain.__class__=Probe
 
 
 def graph(a):
     b=a.brain
-    return [b.input_size,b.output_size,b.nodes,[[i,j,float(w)] for (i,j),w in b.connections.items()]]
+    result=[b.input_size,b.output_size,b.nodes,[[i,j,float(w)] for (i,j),w in b.connections.items()]]
+    if hasattr(b, 'cell'):
+        result.append(b.cell.genes.tolist())
+    return result
 
 
 def capture(p,f,networks):
@@ -31,6 +36,15 @@ def capture(p,f,networks):
     for a in p.prey:
         if a.id not in networks:
             networks[a.id]=graph(a)
+        c = getattr(a.brain, 'cell', None)
+        if c is not None:
+            if hasattr(c, 'ticks'):
+                f['inputs'][a.id] = c.inputs
+                changed = [[i, float(w)] for i, w in enumerate(c.before) if w]
+                f.setdefault('pulse', {})[a.id] = dict(
+                    ticks=c.ticks, cost=c.cost, reward=c.reward, delta=changed,
+                    voltage=c.voltage.round(5).tolist(), adapt=c.adapt.round(5).tolist())
+            continue
         raw=getattr(a.brain,'stimulus',None)
         if raw is not None:
             f['inputs'][a.id]=raw.tolist()

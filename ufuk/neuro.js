@@ -21,7 +21,7 @@ function cards(m){
         const depth=a[3]/100
         const room=data.bed[Math.floor(a[2]/100)%180][Math.floor(a[1]/100)%300]/100-depth
         const input=current().inputs?.[a[0]],g=data.networks[a[0]]
-        const v=input?propagate(g,input,current().individual?.[a[0]]||data.rounds||3,current().traces?.[a[0]],data.traceGain).at(-1):null
+        const v=input?readDecision(g,input,a[0],current().individual?.[a[0]]||data.rounds||3).at(-1):null
         const activity=v?Math.abs(v[g[0]])+Math.abs(v[g[0]+1]):0
         let clear=8
         for(const b of current().a)if(b!==a){
@@ -47,6 +47,67 @@ function cards(m){
 const acts=['Dönüş','İtki','Atılım','Feromon','Ses']
 let motion=null,netId,netSource,netList,cycle=3,unit=null,points=[],activeNet
 const posColor='#56e9c6',negColor='#ff977e'
+function readDecision(g,x,id,rounds){
+  const pulse=current().pulse?.[id]
+  if(!pulse)return propagate(g,x,rounds,current().traces?.[id],data.traceGain)
+  const size=Math.max(...g[2])+1
+  return pulse.ticks.map(([ids,out])=>{
+    const v=new Float64Array(size)
+    v.set(x)
+    v.set(out,g[0])
+    for(const k of ids)v[k]=1
+    return v
+  })
+}
+function spikeReadout(model){
+  const panel=$('spikePanel'),pulse=model.pulse
+  panel.hidden=!pulse
+  for(const b of document.querySelectorAll('[data-pass]'))b.hidden=!!pulse
+  if(!pulse)return
+  const ticks=pulse.ticks.slice(1),counts=ticks.map(t=>t[0].length)
+  const high=Math.max(1,...counts)
+  panel.innerHTML='<div class="micro">TUR BAŞINA ATEŞLEME</div><div class="spikeBars"></div>'
+  counts.forEach((v,j)=>{
+    const b=document.createElement('button')
+    b.title=(j+1)+'. tur · '+v+' ateşleme'
+    b.setAttribute('aria-label',b.title)
+    b.innerHTML='<i style="height:'+Math.max(2,32*v/high)+'px"></i>'+(j+1)
+    b.onclick=()=>{cycle=j+1;renderBrain()}
+    panel.querySelector('.spikeBars').append(b)
+  })
+  panel.insertAdjacentHTML('beforeend','<p>'+counts.reduce((a,b)=>a+b,0)+' ateşleme · '+dec(pulse.cost,5)+' enerji<br>'+
+    pulse.delta.length+' öğrenilmiş ağırlık'+(data.brainMode==='reward'?'<br>Karar sonrası ödül '+dec(pulse.reward,3):'')+'</p>')
+}
+function spikeUnit(pulse,original,unit){
+  const [ni,no,nodes,edges,traits]=original
+  const cells=nodes.filter(k=>k>=ni+no)
+  const idx=cells.indexOf(unit)
+  const count=pulse.ticks[cycle][0].length
+  put('routeCount',cycle+'. tur · '+count+' ateşleme')
+  for(const [i,b] of [...$('spikePanel').querySelectorAll('button')].entries())
+    b.setAttribute('aria-pressed',String(cycle===i+1))
+  const box=$('unit')
+  if(unit===null){
+    box.innerHTML='<h3>Ara nöron seç</h3><p>Sarı halkalar bu turda ateşleyen hücreleri gösterir. Sütunlara basarak gerçek sinyalleri tur tur izle.</p>'
+    return
+  }
+  if(idx!==-1){
+    const [leak,threshold,gain,decay,eta,price]=traits[idx]
+    const pattern=pulse.ticks.slice(1).map(([ids])=>ids.includes(unit)?'●':'·').join(' ')
+    box.innerHTML='<h3>Ara #'+unit+' · '+(pulse.ticks[cycle][0].includes(unit)?'Ateşledi':'Sessiz')+'</h3>'+
+      '<p class="spikeTrain">'+pattern+'</p><p>Karar sonu zar değeri '+dec(pulse.voltage[idx],3)+
+      '<br>Sonraki eşik '+dec(threshold+.2*pulse.adapt[idx],3)+' · Taban '+dec(threshold,3)+
+      '<br>Zar tutma '+dec(leak,3)+' · Duyarlılık '+dec(gain,3)+
+      '<br>Uyum izi '+dec(decay,3)+' · Öğrenme '+dec(eta,4)+
+      '<br>Atım başına enerji '+dec(price,6)+'</p>'
+  }
+  const changed=pulse.delta.filter(([j])=>edges[j][0]===unit||edges[j][1]===unit)
+  if(changed.length){
+    const [j,d]=changed.sort((a,b)=>Math.abs(b[1])-Math.abs(a[1]))[0]
+    const [a,b,w]=edges[j]
+    box.insertAdjacentHTML('beforeend','<p>#'+a+' → #'+b+' · Genetik '+dec(w,5)+'<br>Öğrenilen '+dec(d,6)+' · Toplam '+dec(w+d,5)+'</p>')
+  }
+}
 function propagate([ni,no,nodes,edges],input,rounds=3,trace=null,gain=0){
   const n=Math.max(...nodes)+1,series=[new Float64Array(n)]
   if(input)series[0].set(input)
@@ -93,7 +154,7 @@ async function openMind(){
   if(!netList.length)return note('Bu karede sinir ağı kaydı yok.')
   const nearby=ocean.visible.filter(a=>netSource.inputs[a.id]).sort((a,b)=>a.pos.distanceToSquared(ocean.focus)-b.pos.distanceToSquared(ocean.focus))
   const near=nearby.slice(0,24).find(a=>{
-    const g=netSource.networks[a.id],v=propagate(g,netSource.inputs[a.id],current().individual?.[a.id]||data.rounds||3,current().traces?.[a.id],data.traceGain).at(-1)
+    const g=netSource.networks[a.id],v=readDecision(g,netSource.inputs[a.id],a.id,current().individual?.[a.id]||data.rounds||3).at(-1)
     return Math.abs(v[g[0]])+Math.abs(v[g[0]+1])>.45
   })||nearby[0]
   netId=netList.includes(ocean.id)?ocean.id:(near?.id||netList[0])
@@ -107,14 +168,22 @@ function setBrain(id,keep=false){
   const g=netSource.networks[id],input=netSource.inputs[id]
   const [ni,no,nodes,edges]=g,meta=data.meta[id]
   const trace=input?current().traces?.[id]:null
-  const series=propagate(g,input,12,trace,data.traceGain)
-  activeNet={g,series,hasInput:!!input,trace,actual:series,empty:trace?propagate(g,input,12):null}
+  const pulse=current().pulse?.[id],series=readDecision(g,input,id,12)
+  const effective=g.slice()
+  if(pulse){
+    effective[3]=edges.map(e=>e.slice())
+    for(const [j,d] of pulse.delta)effective[3][j][2]+=d
+    cycle=Math.min(cycle,series.length-1)
+  }
+  activeNet={g:effective,original:g,pulse,series,hasInput:!!input,trace,actual:series,empty:trace?propagate(g,input,12):null}
+  spikeReadout(activeNet)
   put('who',(arm==='V'?kinds[meta[12]]:'Canlı')+' #'+id+' · Sinir ağı')
   $('neuralStats').innerHTML=`<span><b>${nodes.length}</b> nöron</span><span><b>${edges.length}</b> bağlantı</span><span>${ni} giriş</span><span>${nodes.length-ni-no} ara nöron</span><span>${no} çıkış</span>`
   const mark=document.createElement('span')
   mark.id='routeCount'
   mark.style.color='#ffda88'
   mark.title='Sarı halka, duyu veya hafıza izinden çıkışa seçilen tur sayısı içinde ulaşan yolları gösterir. Gerçek etki girdilere ve ağırlıklara bağlıdır.'
+  if(pulse)mark.title='Ateşlemeler ağın gerçek iletim turlarından kaydedildi.'
   $('neuralStats').append(mark)
   if(trace){
     const btn=document.createElement('button')
@@ -132,7 +201,8 @@ function renderBrain(){
   const {g,series,hasInput}=activeNet
   const [ni,no,nodes,edges]=g,v=series[cycle],before=series[cycle-1]
   const muted=series!==activeNet.actual
-  activeNet.routes=decisionRoutes(g,cycle,muted?null:activeNet.trace)
+  const pulse=activeNet.pulse
+  activeNet.routes=pulse?new Set(pulse.ticks[cycle][0]):decisionRoutes(g,cycle,muted?null:activeNet.trace)
   const actual=current().individual?.[netId]||data.rounds||3
   if(activeNet.trace){
     const delta=Math.max(...acts.map((_,j)=>Math.abs(activeNet.actual[cycle][ni+j]-activeNet.empty[cycle][ni+j])))
@@ -140,7 +210,7 @@ function renderBrain(){
     $('muteTrace').setAttribute('aria-pressed',String(muted))
   }
   put('routeCount',cycle+' tur · '+activeNet.routes.size+' ara nöron çıkışa ulaşabilir')
-  document.querySelector('.cycles span').textContent=cycle===actual&&!muted?'Karar':'Önizleme'
+  document.querySelector('.cycles span').textContent=pulse?'İletim kaydı':cycle===actual&&!muted?'Karar':'Önizleme'
   put('stamp',arm+' KOLU   /   '+fmt(data.meta[netId][0])+'. NESİL   /   '+(hasInput?fmt(current().m.t+(!token&&arm!=='V'?1:0))+'. ADIM':'YALNIZCA YAPI')+'   /   '+(muted?'İZSİZ ÖNİZLEME · '+cycle+' TUR':actual===cycle?'DENEY · '+actual+' TUR':'ÖNİZLEME · DENEY '+actual+' TUR'))
   const names=[...Array.from({length:ni-4},(_,j)=>'Görüş '+(j+1)),'Hız','Enerji','Koku','Ses',...acts]
   const title=k=>names[k]||'Ara #'+k
@@ -234,10 +304,14 @@ function renderBrain(){
     $('unit').innerHTML=`<h3>${title(unit)} · ${hasInput?dec(v[unit],4):'—'}</h3><p>${incoming.length} gelen · ${outgoing.length} giden</p>`+
       list.slice(0,4).map(([a,b,w])=>lineItem((a===unit?'→ '+title(b):title(a)+' →'),dec(w,3))).join('')
   }
-  if(unit!==null&&unit>=ni+no){
+  if(pulse)spikeUnit(pulse,activeNet.original,unit)
+  if(!pulse&&unit!==null&&unit>=ni+no){
     const detail=document.createElement('p')
     detail.textContent=activeNet.routes.has(unit)?'Bu ara nöron seçilen tur sayısında kararı etkileyebilir.':'Bu ara nöron seçilen tur sayısında çıkışa sinyal iletemiyor.'
     $('unit').append(detail)
+  }
+  if(pulse){
+    put('stamp',arm+' KOLU · '+fmt(current().m.t)+'. ADIM · '+cycle+' / '+actual+' TUR · KAYIT')
   }
   for(let b of document.querySelectorAll('[data-pass]'))b.classList.toggle('chosen',Number(b.dataset.pass)===cycle)
 }

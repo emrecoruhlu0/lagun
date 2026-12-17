@@ -77,9 +77,10 @@ const fmt=(n,d=0)=>n==null?'—':n.toLocaleString('tr-TR',{maximumFractionDigits
 const names={A:'Referans',F2:'Bitki evrimi',G:'Sosyal öğrenme',V:'Gövde biçimleri'}
 let rows=[],heat=null,group,idx=0,playing=null,seq=0,dotTimer,req=0
 function note(s){put('note',s);$('note').hidden=!s}
-const modes={plain:'Hafıza kapalı',trace:'Güçlü iz',soft:'Hafif iz',cost:'Hafif iz + maliyet',inherit:'Kalıtsal tur + maliyet'}
+const modes={plain:'Hafıza kapalı',trace:'Güçlü iz',soft:'Hafif iz',cost:'Hafif iz + maliyet',inherit:'Kalıtsal tur + maliyet',lif:'SNN · Ateşleme',hebb:'SNN · Hebb',reward:'SNN · Ödüllü öğrenme'}
 function label(g){
  const a=g.arm+' · '+names[g.arm]+' · '+fmt(g.limit)
+ if(g.key.startsWith('V-R')&&g.key.includes('-75000-'))return 'V · '+(g.mode==='plain'?'Kontrol':modes[g.mode])+' · '+g.rounds+' tur · '+fmt(g.parts[0].last)
  if(g.key.startsWith('V-R')&&g.key.includes('-70000-')){
   const t=g.parts[0].last
   return 'V · '+(g.mode==='plain'?'Uzun deney':modes[g.mode])+' · '+g.rounds+' tur · '+fmt(t)

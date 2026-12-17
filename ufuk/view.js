@@ -350,7 +350,7 @@ async function advance(n){
     Object.assign(data.networks,more.networks)
     if(more.frames[0].m.t>last().m.t)data.frames.push(...more.frames)
     data.journal=more.journal
-    const keep=data.traceGain?Math.min(60,Math.max(8,Math.floor(30000/data.capacity))):Math.min(480,Math.max(48,Math.floor(175000/data.capacity)))
+    const keep=more.frames[0].pulse?Math.max(3,Math.floor(12000/data.capacity)):data.traceGain?Math.min(60,Math.max(8,Math.floor(30000/data.capacity))):Math.min(480,Math.max(48,Math.floor(175000/data.capacity)))
     if(data.frames.length>keep){
       data.frames.shift()
       if(data.frames.length===keep && more.frames[0].m.t%20===0){

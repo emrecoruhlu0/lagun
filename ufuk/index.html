@@ -49,7 +49,7 @@
   </section>
   <section id="capacityBox" class="live" hidden>
    <div class="row"><h2>Nüfus sınırı</h2><span id="occupancy"></span></div>
-   <div class="row limits"><label for="brainMode">Sinirsel hafıza</label><select id="brainMode"><option value="plain">Kapalı</option><option value="soft">Hafif · 0,025</option><option value="trace">Güçlü · 0,25</option><option value="cost">Hafif + maliyet</option><option value="inherit">Hafif + maliyet + kalıtım</option></select></div>
+   <div class="row limits"><label for="brainMode">Sinirsel hafıza</label><select id="brainMode"><option value="plain">Kapalı</option><option value="soft">Hafif · 0,025</option><option value="trace">Güçlü · 0,25</option><option value="cost">Hafif + maliyet</option><option value="inherit">Hafif + maliyet + kalıtım</option><option value="lif">SNN · Ateşleme</option><option value="hebb">SNN · Hebb</option><option value="reward">SNN · Ödüllü öğrenme</option></select></div>
    <div class="row limits"><label for="rounds">Beyin iletimi</label><select id="rounds"><option value="3">3 tur</option><option value="6">6 tur</option><option value="12">12 tur</option></select></div>
    <div class="row limits"><select aria-label="Yumurta dahil üst sınır" id="capacity"></select><button id="branch">Yeni kol aç</button></div>
    <div class="muted" id="modeNote"></div><div class="muted">Sınır yumurtaları ve üreme için gereken enerjiyi etkiler.</div>
@@ -111,7 +111,7 @@
  <div id="networkBody"><div id="field"><canvas id="wiring" aria-label="Seçilen canlının gerçek sinir ağı"></canvas></div>
  <div id="readout">
   <div class="micro">MOTOR ÇIKIŞLARI</div><div id="outputs"></div>
-  <div id="unit"></div>
+  <div id="spikePanel" hidden></div><div id="unit"></div>
  </div></div>
  <div class="mindFoot"><div id="edgeKey"></div><div class="cycles"><span>İletim turu</span><button data-pass="1">1</button><button data-pass="2">2</button><button data-pass="3">3</button><button data-pass="6">6</button><button data-pass="12">12</button></div>
  <button id="record">Kararları oynat</button><button id="probeAll">Tüm bağlantılar</button><button id="returnTo">Canlıya git</button></div>
