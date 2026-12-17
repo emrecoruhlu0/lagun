@@ -1,0 +1,56 @@
+"""Start a fresh, fully logged continuation. Original series are immutable."""
+import argparse
+from contextlib import closing
+from pathlib import Path
+from .world import path,load,configure_capacity,pack
+from .journal import LOCAL,Journal,readonly,restore,metadata
+
+
+def continue_run(r,steps,*,limit=None,directory=LOCAL,name=None,parent=None):
+    p=r.w.pools[0]
+    if limit is not None:
+        configure_capacity(p,limit)
+    log=Journal(r,directory=directory,name=name,kind='experiment',parent=parent)
+    print(log.file,flush=True)
+    end=r.w.step+steps
+    try:
+        while r.w.step<end:
+            log.advance(r,min(100,end-r.w.step),durable=False)
+            print(p.fork['arm'],p.step,len(p.prey),len(p.eggs),len(p.plants),p.peak[0],flush=True)
+            if not (p.prey or p.eggs):
+                break
+            if (end-r.w.step)%1000==0 and r.w.step<end:
+                log.anchor(r)
+        log.anchor(r)
+    except BaseException:
+        log.close('interrupted')
+        raise
+    log.close('complete')
+    return log.file
+
+
+def main():
+    ap=argparse.ArgumentParser()
+    ap.add_argument('--arm',choices=['A','F2','G','V'],default='A')
+    ap.add_argument('--at',type=int)
+    ap.add_argument('--limit',type=int)
+    ap.add_argument('--steps',type=int,default=1000)
+    ap.add_argument('--journal',type=Path,help='Branch from a journal instead of an archived checkpoint')
+    args=ap.parse_args()
+    if args.steps<1:
+        ap.error('Choose a positive number of steps')
+    if args.journal:
+        with closing(readonly(args.journal)) as db:
+            parent=metadata(db)['run']
+        r=restore(args.journal,args.at)
+    else:
+        origin=path(args.arm,args.at if args.at is not None else (69000 if args.arm=='V' else 66000))
+        if not origin.is_file():
+            ap.error('No checkpoint at this step. Select a journal for intermediate steps.')
+        parent=origin.name
+        r=load(origin.read_bytes())
+    continue_run(r,args.steps,limit=args.limit,parent=parent)
+
+
+if __name__=='__main__':
+    main()
