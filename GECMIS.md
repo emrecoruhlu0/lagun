@@ -4,9 +4,11 @@
 
 [3, 6 ve 12 turu karşılaştır](Beyin-Deneyi.html) · [İletim turu deneyi](#iletim-turu-deneyi)
 
+[75.000. adım ve hafıza deneyleri](Evrim-75000.html) · [Yeni bulgular](#sinirsel-hafıza-ve-kalıtım)
+
 ## İlk bakış
 
-1. `Gecmis.html` dosyasını güncel bir tarayıcıda aç. Kurulum gerektirmeyen bu kopyada 11 seri ve toplam 46.000 adım var. 39.000 adım arşivden yeniden hesaplandı. 7.000 adım yeni deneylerde kaydedildi. Başlangıç gözlemleri adım sayısına dahil değil.
+1. `Gecmis.html` dosyasını güncel bir tarayıcıda aç. Kurulum gerektirmeyen bu kopyada 22 seri ve toplam 69.000 adım var. 39.000 adım arşivden yeniden hesaplandı. 30.000 adım yeni deneylerde kaydedildi. Başlangıç gözlemleri adım sayısına dahil değil.
 2. Üst menüden **A · Referans · 1.024 · Deney** seç. Ölçümü **Bitki** yap. 66.266. adımda bitki sayısı 1.878’e iniyor. Bir adım ileri veya geri giderek olayları ve konum dağılımını karşılaştır.
 3. **Nüfus sınırı ve besin** tablosunun son sütununda 66.611’e tıkla. 4.096 sınırındaki koşuda o anda 14 bitki kalıyor. Canlı sayısındaki düşüşü görmek için ölçümü **Canlı nüfusu** yap.
 4. Yeni oturumları ve en güncel Git geçmişini görmek için `Lagun-Gecmis.cmd` dosyasını çalıştır. **Bu adımdan devam et** seçili adımdan bağımsız bir dünya açar. Ara adımların geri yüklenmesi işlemci hızına ve en yakın kontrol noktasına bağlı olarak birkaç dakika sürebilir. Tekrarı başlatınca yeni bir günlük oluşur.
@@ -72,8 +74,10 @@ V kolunda **#12475** için 140 ara nörondan 34 ve 96 numaralı düğümler ayr�
 | V gövde biçimleri | 66.000 – 69.000 | 3.000 adım yeniden hesaplandı |
 | Dört kapasite koşusu | Her birinde 66.000 – 67.000 | 4.000 adım çalışırken kaydedildi ve bağımsız tekrarlandı |
 | Üç beyin koşusu | Her birinde 69.000 – 70.000 | 3.000 adım çalışırken kaydedildi ve bağımsız tekrarlandı |
+| Üç uzun devam koşusu | Her birinde 70.000 – 75.000 | 15.000 adım, her 1.000 adımda tam kontrol noktası |
+| Hafıza, enerji ve kalıtım | Sekiz kolda 70.000 – 71.000 | 8.000 adım kaydedildi ve tekrarlandı |
 
-Yeniden hesaplanan her 3.000 adımlık bölümde başlangıç dahil 31 eski gözlemle karşılaştırma yapıldı. Her bölümün sonundaki tam dosya, özgün sıkıştırılmış kayda bayt bayt eşit çıktı. Aradaki her adımın özgün ölçümü mevcut değildi. Yeni yedi deneyin her adımında günlük değerleri, konumlar ve imzalar yeniden oynatılan dünyayla karşılaştırıldı. Son tam dosyalar eşleşti.
+Yeniden hesaplanan her 3.000 adımlık bölümde başlangıç dahil 31 eski gözlemle karşılaştırma yapıldı. Her bölümün sonundaki tam dosya, özgün sıkıştırılmış kayda bayt bayt eşit çıktı. Aradaki her adımın özgün ölçümü mevcut değildi. Yeni 18 deneyin her adımında günlük değerleri, konumlar ve imzalar yeniden oynatılan dünyayla karşılaştırıldı. Son tam dosyalar eşleşti.
 
 ### Günlükte ne var?
 
@@ -172,3 +176,69 @@ python -X utf8 -m ufuk.check_study
 ```
 
 Karar analizini yeniden çalıştırırken çıktı için yeni bir dosya adı kullan. Komutlar bağımsız kayıt açar. `ufuk.study` ile `ufuk.timeline` kalıcı arşivi görüntüler.
+
+## Sinirsel hafıza ve kalıtım
+
+[75.000. adım ve sekiz kısa deney](Evrim-75000.html) · [Sayısal sonuçlar](history/adaptation.json) · [11 günlüğün SHA-256 değerleri](history/continuations.sha256) · [Test kaydı](history/tests.log)
+
+### 70.000 – 75.000 arasında ne değişti?
+
+Üç dünya 69.000. adımda aynı V kaydından ayrıldı. Her birini kendi 70.000. adımından, sabit tur sayısıyla 5.000 adım daha ilerlettik. Yeni sinirsel hafıza, iletim maliyeti ve tur kalıtımı kapalıydı. Tohum 53127, yumurtalar dahil nüfus sınırı 506 ve besin kuralları ortaktı. Kolların 70.000. adımdaki canlıları ve besin dağılımları farklıydı.
+
+| Tur | İlk canlı + yumurta | İlk bitki | Son canlı + yumurta | Doğum | Ölüm | Ortanca nesil | Son en yüksek nesil |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 3 | 505 + 1 | 3.747 | 504 + 2 | 765 | 766 | 115 → 118 | 125 |
+| 6 | 504 + 2 | 3.737 | 503 + 3 | 781 | 782 | 115 → 121 | 127 |
+| 12 | 497 + 7 | 3.740 | 503 + 3 | 1.128 | 1.122 | 115 → 121 | 127 |
+
+Başlangıçta yaşayan bireylerin hiçbiri son adıma kadar hayatta kalmadı. Başlangıç canlılarını ve o anda zaten oluşmuş yumurtaları sıfır kabul ederek her yavruda iki ebeveynden uzun olan soy zincirine bir halka ekledik. En uzun zincirler sırasıyla 7, 8 ve 8 halkaya ulaştı. Nesiller birbiriyle örtüşüyor.
+
+6 ve 12 turda son canlı sayısı aynı olsa da 12 turda 340 fazla ölüm ve 347 fazla doğum gerçekleşti. Birey başına ortalama son enerji 6 turda 279,1, 12 turda 239,5 oldu. 12 turda ok yüzgeçlilerin sayısı 68’den 33’e inerken vatozlar 183’ten 194’e, balonlar 98’den 133’e çıktı. 6 turda ok yüzgeçliler 123’ten 130’a yükseldi.
+
+Her 100 adımda bir yapılan 50 ölçümün tamamında üç kol da `diverged` düzeyinde kaldı. Model bu ölçümlerde ayrı tür eşiğine ulaşmadı. Tek tohum ve her ayarda tek soy geçmişiyle bir tur sayısının genel üstünlüğünü belirleyemeyiz. Nüfus sınırına yakınlık da salt son nüfus üzerinden çıkarım yapmayı zorlaştırıyor.
+
+### Bir canlı neyi hatırlıyor?
+
+Her ara nöron bir önceki kararların etkisini taşıyan bir değer tutar. Bir kararın bütün iletim turlarında aynı eski değer kullanılır. Nöronun girişine `katsayı × eski iz` eklenir ve ardından `tanh` uygulanır. Son tur bittikten sonra iz bir kez güncellenir.
+
+`yeni iz = 0,80 × eski iz + 0,20 × son turdaki etkinlik`
+
+Böylece 12 tur kullanan bir canlı bir adımda hafızasını 12 kez güncellemez. Örneğin başlangıç izi sıfırken son etkinlik 1 olursa iz 0,20 olur. Bir sonraki kararda hafif ayar girdiye 0,005, güçlü ayar 0,05 ekler. Duyu ve çıkış nöronlarında iz yoktur. Önceki görsel hafıza mekanizması ayrıca çalışır. Kayıt yüklenirken izler korunur, yavrular sıfır izle başlar.
+
+### Aynı başlangıçtan ilk 1.000 adım
+
+Her tur sayısı için kendi 70.000. adımına döndük. Kontrol sütunları uzun koşuların ilk 1.000 adımını kapsar. Aynı turdaki bütün deneylerde başlangıç canlıları, yumurtalar, konumlar, besin ve tohum aynıydı. Hafif ve güçlü hafızada ilk kararın ardından konumlar, sayılar ve enerji ilgili kontrolle eşleşti.
+
+| Başlangıç turu | Hafıza kapalı | Hafif | Güçlü | Hafif + maliyet | Hafif + maliyet + kalıtım |
+|---:|---:|---:|---:|---:|---:|
+| 6 · ölüm | 156 | 298 | 783 | 299 | 290 |
+| 6 · en az canlı | 498 | 487 | 319 | 484 | 484 |
+| 12 · ölüm | 270 | 499 | 682 | 525 | 514 |
+| 12 · en az canlı | 494 | 457 | 370 | 454 | 455 |
+
+Güçlü iz açılınca 6 turlu nüfus 319’a kadar düştü ve 365 canlıyla bitirdi. Hafif izde de iki kolda ölüm sayısı kontrolün üzerine çıktı. Eski kurallarda evrimleşen beyinlerin hafızaya ilk tepkisini ölçtük. Uzun vadede hafızaya uyum sağlayıp sağlayamayacakları açık. Mevcut dünyalarda varsayılan ayar kapalı kaldı.
+
+Maliyetli deneylerde her kararda `0,00001 × bağlantı sayısı × tur sayısı` kadar enerji düşülür. Kalıtım deneyinde yavru iki ebeveynden birinin tur sayısını eşit olasılıkla alır. %4 olasılıkla komşu seçeneğe geçer (3 ↔ 6 ↔ 12). Bu katsayılar deney için seçildi. 71.000. adımda yaşayanların dağılımı şöyleydi.
+
+| Başlangıç | 3 tur | 6 tur | 12 tur |
+|---:|---:|---:|---:|
+| 6 tur | 5 | 497 | 3 |
+| 12 tur | 0 | 22 | 477 |
+
+Bu sayılara hem mutasyon hem de yavrulara aktarım katkıda bulunabilir. Farklı tur sayıları ortaya çıktı. Kalıcı seçilim avantajını değerlendirmek için daha uzun ve tekrarlı koşular gerekiyor.
+
+### Canlı izleme ve tekrar
+
+[Lagün Ufuk](Lagun-Ufuk.cmd) içinde **Beyin iletimi** ve **Sinirsel hafıza** ayarlarını seçip **Yeni kol aç** düğmesine bas. En az iki adım ilerletip duraklat. Bir canlı seçip **Sinir ağı** panelinde **İzi yok say** ve **İzi geri getir** ile aynı duyusal girdiler altında kararın ne kadar değiştiğine bak. Bu önizleme dünyayı ilerletmez ve canlının izini silmez.
+
+`--brain-mode` seçenekleri `plain` (kapalı), `soft` (0,025), `trace` (0,25), `cost` (hafif ve maliyetli) ve `inherit` (hafif, maliyetli ve kalıtsal). İlk iki komut yeni yerel günlük açar. Sonraki komutlar kalıcı arşivlerden analiz ve görünümleri yeniden üretir.
+
+```powershell
+python -X utf8 -m ufuk.experiment --journal history/runs/V-R6-69000-70000.sqlite --at 70000 --steps 5000
+python -X utf8 -m ufuk.experiment --journal history/runs/V-R12-69000-70000.sqlite --at 70000 --brain-mode soft --steps 1000
+python -X utf8 -m ufuk.adaptation
+python -X utf8 -m ufuk.evolution
+python -X utf8 -m ufuk.timeline
+```
+
+Her yeni kolun başlangıç kaydı, kod sürümü, parametreleri ve adım günlüğü saklandı. Uzun koşularda her 1.000 adımda tam kayıt alındı. Bağımsız tekrarlar günlüklerle ve tam kayıtlarla eşleşti. 6 ve 12 tur için 74.015. ara adımı ve kalıtsal kolların son durumları ayrıca geri yüklendi.

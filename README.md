@@ -1,5 +1,9 @@
 # NeuroEcosystem deney laboratuvarı
 
+**75.000. adım · Nesiller ve sinirsel hafıza** · [Üç uzun koşuyu ve sekiz deneyi karşılaştır](Evrim-75000.html) · [Yöntem ve sonuçlar](GECMIS.md#sinirsel-hafıza-ve-kalıtım) · [Canlı laboratuvar](Lagun-Ufuk.cmd)
+
+6 ve 12 turlu dünyalar 127. nesle ulaştı. Son nüfusları aynı kaldığı halde yenilenme hızları ile gövde dağılımları farklılaştı.
+
 **Beyin deneyi · 3, 6 ve 12 iletim turu** · [Canlı seçip kararlarını karşılaştır](Beyin-Deneyi.html) · [Yöntem ve sonuçlar](GECMIS.md#iletim-turu-deneyi) · [Deney geçmişi](Gecmis.html)
 
 2.013 canlının kaydedilmiş girdileriyle üç tur ayarını sınadık. V kolunun 69.000. adımındaki 504 canlıdan başlayan üç dünyayı 1.000’er adım izledik.
