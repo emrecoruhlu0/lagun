@@ -15,7 +15,7 @@ def continue_run(r,steps,*,limit=None,directory=LOCAL,name=None,parent=None):
     end=r.w.step+steps
     try:
         while r.w.step<end:
-            log.advance(r,min(100,end-r.w.step),durable=False)
+            log.advance(r,min(100,end-r.w.step))
             print(p.fork['arm'],p.step,len(p.prey),len(p.eggs),len(p.plants),p.peak[0],flush=True)
             if not (p.prey or p.eggs):
                 break

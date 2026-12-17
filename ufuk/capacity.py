@@ -70,10 +70,13 @@ if __name__=='__main__':
     else:
         result=dict(date=datetime.now(timezone.utc).isoformat(),code=revision(),
                     machine=platform.processor(),python=sys.version.split()[0],runs=[])
+        dest=ROOT/'experiments'/(opts.name+'-'+datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')+'.json')
+        dest.parent.mkdir(parents=True,exist_ok=True)
+        print(dest,flush=True)
         for n in (506,1024,2025,4096):
             data=subprocess.check_output([sys.executable,'-X','utf8','-m','ufuk.capacity',
                                           '--size',str(n),'--steps',str(opts.steps)])
             row=json.loads(data)
             print(n,row['steps_per_s'],row['mean_ms'],row['peak_mb'],row['log'][-1]['animals'],flush=True)
             result['runs'].append(row)
-            atomic(ROOT.parent/'history'/(opts.name+'.json'),result)
+            atomic(dest,result)

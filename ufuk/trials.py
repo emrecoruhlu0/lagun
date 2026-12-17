@@ -72,7 +72,7 @@ def _run(arm,end,r,v,log,target,start):
             return
         stride=1 if t<START+40 or t>=end-70 else min(100-t%100,end-70-t)
         n=min(stride,end-t)
-        log.advance(r,n,probe=arm=='V',durable=False)
+        log.advance(r,n,probe=arm=='V')
 
 
 if __name__=='__main__':

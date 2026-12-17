@@ -10,13 +10,13 @@ from .world import ROOT,OUT,ARMS,source,path,views,START,END
 from .fauna import FINISH
 
 BASE=ROOT.parent
-ASSETS="""UFUK.md Lagun-Ufuk.cmd Lagun-Ufuk-CUDA.cmd Ufuk-3D.html Ufuk-3D.csv Ufuk-3D.png
+ASSETS="""Lagun-Gecmis.cmd UFUK.md Lagun-Ufuk.cmd Lagun-Ufuk-CUDA.cmd Ufuk-3D.html Ufuk-3D.csv Ufuk-3D.png
 Ufuk-Vatoz.png Ufuk-F2.png Ufuk-Noron.png Ufuk-Beyin.png Ufuk-Beyin.mp4 Dallar-3D.html"""
-LOCAL="""index.html style.css view.js scene.js shelf.js neuro.js verification.log
+LOCAL="""timeline.html index.html style.css view.js scene.js shelf.js neuro.js verification.log
 onceki-kaynaklar.zip originals.json timing.json vision.json compute.json graphics.json endpoint-speed.json"""
 
 
-def build():
+def build(output=ROOT/'experiments'):
     files={BASE/f for f in (TOP.split('DALLAR.md')[0]+ASSETS).split()}
     files.update(BASE/'reef'/(mod+'.py') for mod in REEF.split())
     files.update(BASE/'pelagic'/s for s in SEA.split())
@@ -29,7 +29,9 @@ def build():
     files.update((path('V',END),path('V',FINISH)))
     for arm in (*ARMS,'V'):
         files.update((OUT/(arm+'.json'),views(arm)))
-    dest=BASE/'Lagun-Ufuk.zip'
+    from datetime import datetime
+    dest=output/('Lagun-Ufuk-'+datetime.now().strftime('%Y%m%d-%H%M%S-%f')+'.zip')
+    dest.parent.mkdir(parents=True,exist_ok=True)
     temp=dest.with_suffix('.partial')
     checks={}
     with ZipFile(temp,'w',compression=ZIP_DEFLATED,compresslevel=2) as z:
