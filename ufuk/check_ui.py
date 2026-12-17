@@ -112,6 +112,14 @@ def live(p):
             assert p.evaluate('current().m.t===66100')
             p.click('#brain')
             verify_brain(p)
+            from .routes import possible
+            assert p.locator('#routeCount').is_visible()
+            # Cross-check the browser's shortest paths against independent timed propagation.
+            for g,ids in p.evaluate('Object.values(data.networks).map(g=>[g,Array.from(decisionRoutes(g))])'):
+                assert set(ids)==possible(g)
+            for width in (390,1480):
+                p.set_viewport_size(dict(width=width,height=946))
+                assert p.evaluate("document.getElementById('mind').scrollWidth<=document.getElementById('mind').clientWidth+1")
             p.click('#closeMind')
             p.click('#save')
             ready(p)

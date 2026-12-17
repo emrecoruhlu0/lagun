@@ -58,6 +58,17 @@ function propagate([ni,no,nodes,edges],input){
   }
   return series
 }
+// A nonzero path is necessary for influence, but its signals can still cancel.
+function decisionRoutes([ni,no,nodes,edges]){
+  const valid=edges.filter(([a,b,w])=>b>=ni&&w!==0)
+  const first=new Map(nodes.filter(i=>i<ni).map(i=>[i,0]))
+  const last=new Map(nodes.filter(i=>i>=ni&&i<ni+no).map(i=>[i,0]))
+  for(let d=1;d<3;d++)for(const [a,b] of valid){
+    if(first.get(a)===d-1&&!first.has(b))first.set(b,d)
+    if(last.get(b)===d-1&&!last.has(a))last.set(a,d)
+  }
+  return new Set(nodes.filter(i=>i>=ni+no&&first.get(i)+last.get(i)<=3))
+}
 async function openMind(){
   if(busy||!data)return
   pause()
@@ -94,10 +105,16 @@ function setBrain(id,keep=false){
   const g=netSource.networks[id],input=netSource.inputs[id]
   const [ni,no,nodes,edges]=g,meta=data.meta[id]
   const step=current().m.t+(!token&&arm!=='V'?1:0)
-  activeNet={g,series:propagate(g,input),hasInput:!!input}
+  activeNet={g,series:propagate(g,input),hasInput:!!input,routes:decisionRoutes(g)}
   put('stamp',arm+' KOLU   /   '+fmt(meta[0])+'. NESİL   /   '+(input?fmt(step)+'. ADIMDAKİ KARAR':'YALNIZCA AĞ YAPISI'))
   put('who',(arm==='V'?kinds[meta[12]]:'Canlı')+' #'+id+' · Sinir ağı')
   $('neuralStats').innerHTML=`<span><b>${nodes.length}</b> nöron</span><span><b>${edges.length}</b> bağlantı</span><span>${ni} giriş</span><span>${nodes.length-ni-no} ara nöron</span><span>${no} çıkış</span>`
+  const mark=document.createElement('span')
+  mark.id='routeCount'
+  mark.style.color='#ffda88'
+  mark.textContent=activeNet.routes.size+' ara nöron 3 turda çıkışa ulaşabilir'
+  mark.title='Sarı halka, duyudan çıkışa en fazla üç bağlantıyla ulaşan yolları gösterir. Gerçek etki girdilere ve ağırlıklara bağlıdır.'
+  $('neuralStats').append(mark)
   $('edgeKey').innerHTML=dot(posColor,'Pozitif ağırlık')+dot(negColor,'Negatif ağırlık')
   renderBrain()
 }
@@ -177,6 +194,9 @@ function renderBrain(){
       ctx.beginPath();ctx.arc(x,y,(r-1)*Math.sqrt(mag),0,full)
       ctx.fillStyle=color;ctx.fill()
     }
+    if(activeNet.routes.has(k)){
+      ctx.beginPath();ctx.arc(x,y,r+2.4,0,full);ctx.strokeStyle='#ffda88';ctx.lineWidth=1.3;ctx.stroke()
+    }
     if(k<ni)label(title(k),x-13,y,'right','#c6dde8',width<520?10:12)
     else if(k<ni+no)label(title(k),x+14,y,'left','#e7f0f4',width<520?10:12)
   }
@@ -187,12 +207,17 @@ function renderBrain(){
       <i><em style="background:${value>=0?posColor:negColor};left:${50+50*Math.min(0,value)}%;width:${50*Math.abs(value)}%"></em></i></button>`
   }).join('')
   for(let b of $('outputs').children)b.onclick=()=>{unit=Number(b.dataset.sel);renderBrain()}
-  $('unit').innerHTML='<h3>Bir nöron seç</h3><p>Bağlantılarını ve ağırlıklarını görmek için bir düğüme dokun.</p><p>'+(hasInput?'Dolu alan etkinliğin büyüklüğünü gösterir. Yeşil pozitif, turuncu negatif değerleri belirtir.':'Bu canlı için henüz bir karar kaydı yok. Bir sonraki adımda tekrar bak.')+'</p>'
+  $('unit').innerHTML='<h3>Bir nöron seç</h3><p>Sarı halkalar, 3 tur içinde duyudan çıkışa ulaşabilecek ara nöronları gösterir. Ağırlıkları görmek için bir düğüme dokun.</p><p>'+(hasInput?'Dolu alan etkinliğin büyüklüğünü gösterir. Yeşil pozitif, turuncu negatif değerleri belirtir.':'Bu canlı için henüz bir karar kaydı yok. Bir sonraki adımda tekrar bak.')+'</p>'
   if(unit!==null){
     const incoming=edges.filter(e=>e[1]===unit),outgoing=edges.filter(e=>e[0]===unit)
     const list=(incoming.length?incoming:outgoing).slice().sort((a,b)=>Math.abs(b[2])-Math.abs(a[2]))
     $('unit').innerHTML=`<h3>${title(unit)} · ${hasInput?dec(v[unit],4):'—'}</h3><p>${incoming.length} gelen · ${outgoing.length} giden</p>`+
       list.slice(0,4).map(([a,b,w])=>lineItem((a===unit?'→ '+title(b):title(a)+' →'),dec(w,3))).join('')
+  }
+  if(unit!==null&&unit>=ni+no){
+    const detail=document.createElement('p')
+    detail.textContent=activeNet.routes.has(unit)?'Bu ara nöron üç turda kararı etkileyebilir.':'Bu ara nöron üç turda bir duyu sinyalini çıkışa iletemiyor.'
+    $('unit').append(detail)
   }
   for(let b of document.querySelectorAll('[data-pass]'))b.classList.toggle('chosen',Number(b.dataset.pass)===cycle)
 }
