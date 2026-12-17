@@ -20,32 +20,46 @@ def average(values):
     return fmean(values) if values else None
 
 
-def assay(adults, mode):
-    """Expected acceptance for all non-kin pairs in a common space."""
-    if len(adults) < 2:
+def assay(adults, mode, block=512):
+    """Same non-kin pairs in bounded batches. No n-by-n matrix for large groups."""
+    n=len(adults)
+    if n<2:
         return None
-    i, j = np.triu_indices(len(adults), 1)
-    kin = np.array([[a.id, a.parent or -1, a.second_parent or -2] for a in adults])
-    valid = np.ones(len(i), bool)
-    for k in (1, 2):
-        for h in range(3):
-            v = kin[i, k]
-            valid &= (v < 0) | (v != kin[j, h])
-        valid &= kin[i, 0] != kin[j, k]
-    eco = np.array([a.eco for a in adults])
-    cross = (eco[i] < .5) != (eco[j] < .5)
-    if not (valid & cross).any() or not (valid & ~cross).any():
+    kin=np.array([[a.id,a.parent or -1,a.second_parent or -2] for a in adults])
+    eco=np.array([a.eco for a in adults])
+    width=np.array([a.width for a in adults])
+    x=eco if mode=='linked' else np.array([a.signal for a in adults])
+    if mode=='nursery':
+        pref=np.array([a.eco+a.plasticity*(a.nursery-a.eco) for a in adults])
+    totals=np.zeros(2)
+    counts=np.zeros(2,dtype=np.int64)
+    batch=min(block,max(1,300000//n))
+    for lo in range(0,n,batch):
+        hi=min(lo+batch,n)
+        i,j=np.nonzero(np.arange(lo,hi)[:,None]<np.arange(lo+1,n)[None,:])
+        i+=lo
+        j+=lo+1
+        valid=np.ones(len(i),bool)
+        for k in (1,2):
+            v=kin[i,k]
+            for h in range(3):
+                valid&=(v<0)|(v!=kin[j,h])
+            valid&=kin[i,0]!=kin[j,k]
+        cross=(eco[i]<.5)!=(eco[j]<.5)
+        if mode=='nursery':
+            p=np.exp(-.25*((pref[i]-eco[j])**2+(pref[j]-eco[i])**2)/(width[i]*width[j]))
+        elif mode!='random':
+            p=np.exp(-.5*(x[i]-x[j])**2/(width[i]*width[j]))
+        for k,mask in enumerate((cross&valid,~cross&valid)):
+            counts[k]+=np.count_nonzero(mask)
+            if mode!='random':
+                totals[k]+=p[mask].sum()
+    if not counts.all():
         return None
-    if mode == 'random':
+    if mode=='random':
         return 0.
-    width = np.array([a.width for a in adults])
-    x = eco if mode == 'linked' else np.array([a.signal for a in adults])
-    if mode == 'nursery':
-        pref = np.array([a.eco+a.plasticity*(a.nursery-a.eco) for a in adults])
-        p = np.exp(-.25*((pref[i]-eco[j])**2+(pref[j]-eco[i])**2)/(width[i]*width[j]))
-    else:
-        p = np.exp(-.5*(x[i] - x[j])**2 / (width[i]*width[j]))
-    return float(1 - p[cross & valid].mean()/p[~cross & valid].mean())
+    different,same=totals/counts
+    return float(1-different/same) if same else None
 
 
 def measure(w):

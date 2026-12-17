@@ -13,6 +13,16 @@ ROOT=Path(__file__).resolve().parent
 OUT=ROOT/'runs'
 SHIFT=(76,46)
 FORMAT=1
+DEFAULT_LIMIT=506
+MAX_LIMIT=4096
+
+
+def configure_capacity(p,limit):
+    if type(limit) is not int or not DEFAULT_LIMIT<=limit<=MAX_LIMIT:
+        raise ValueError('Invalid experiment capacity')
+    if len(p.prey)+len(p.eggs)>limit:
+        raise ValueError('Cannot shrink below the current population, including eggs')
+    p.limit=limit
 
 
 def setup(p):
@@ -69,6 +79,9 @@ def fork(arm):
 def pack(r):
     # Keep the old decoder from silently reading large coordinates into a small sea.
     obj=json.loads(gzip.decompress(engine.pack(r)))
+    limit=r.w.pools[0].limit
+    if limit!=DEFAULT_LIMIT:
+        obj['capacity']=limit
     del obj['schema']
     obj['ufuk']=FORMAT
     return gzip.compress(json.dumps(obj,allow_nan=False,separators=(',',':')).encode(),3,mtime=0)
@@ -79,12 +92,14 @@ def load(blob):
     if (obj.pop('ufuk',None)!=FORMAT or obj['fork']['seed']!=SEED or
             obj['fork']['shape']!=[W,H,D] or obj['fork']['arm'] not in (*ARMS,'V')):
         raise ValueError('Wrong ocean checkpoint')
+    capacity=obj.pop('capacity',DEFAULT_LIMIT)
     variant=obj['fork']['arm']=='V'
     if variant:
         obj['fork']['arm']='A'
     obj['schema']=engine.VERSION
     raw=gzip.compress(json.dumps(obj,separators=(',',':')).encode(),1)
     r=engine.load(raw,configure=setup)
+    configure_capacity(r.w.pools[0],capacity)
     if variant:
         from .fauna import install
         p=install(r.w.pools[0])

@@ -48,6 +48,31 @@ def squared(a,b,dims=(W,H)):
     return x*x+y*y+z*z
 
 
+def encounters(ready,radius,dimensions):
+    # The first compatible neighbour in shuffled order wins, including across seams.
+    # Mark rather than remove entries so the tree never changes list indices.
+    n=len(ready)
+    pts=np.array([xyz(a) for a in ready]).reshape(-1,3)
+    tree=cKDTree(pts,boxsize=(*dimensions,4*D)) if n>=128 else None
+    taken=bytearray(n)
+    for i in range(n-1,0,-1):
+        if taken[i]:
+            continue
+        a=ready[i]
+        indices=(tree.query_ball_point(pts[i],radius+1.e-9,return_sorted=True)
+                 if tree is not None else range(i))
+        for j in indices:
+            if j>=i:
+                break
+            if taken[j]:
+                continue
+            b=ready[j]
+            if a.kin.isdisjoint(b.kin) and squared(a,b,dimensions)<=radius*radius:
+                taken[j]=1
+                yield a,b
+                break
+
+
 class Volume(Sea):
     box = BOX
 
@@ -286,23 +311,15 @@ class Volume(Sea):
         ready = [a for a in self.prey if a.age >= ADULT and a.energy >= threshold
                  and self.step >= a.spawn_after]
         random.shuffle(ready)
-        r2 = self.lab.cfg.radius ** 2
-        while len(ready) > 1 and count < self.limit:
-            a = ready.pop()
-            # Shuffled first encounter, without replacement in this time step.
-            for i, b in enumerate(ready):
-                if not a.kin.isdisjoint(b.kin):
-                    continue
-                if squared(a,b,self.dimensions) > r2:
-                    continue
-                ready.pop(i)
-                accepted = random.random() < chance(a, b, self.lab.cfg.mode)
-                if self.lab.in_contact:
-                    self.lab.record_attempt(a, b, accepted)
-                if accepted:
-                    self.lay(a, b)
-                    count += 1
-                else:
-                    a.spawn_after = b.spawn_after = self.step + 7
-                    self.tally['rejected'] += 1
+        for a,b in encounters(ready,self.lab.cfg.radius,self.dimensions):
+            accepted = random.random() < chance(a, b, self.lab.cfg.mode)
+            if self.lab.in_contact:
+                self.lab.record_attempt(a, b, accepted)
+            if accepted:
+                self.lay(a, b)
+                count += 1
+            else:
+                a.spawn_after = b.spawn_after = self.step + 7
+                self.tally['rejected'] += 1
+            if count>=self.limit:
                 break
