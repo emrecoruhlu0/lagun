@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lagün · Beyin deneyi</title>
+<style>
+*{box-sizing:border-box} :root{color-scheme:dark;--fg:#edf7fa;--line:#22404e;--muted:#9eb6bf;--a:#66e1c6}
+body{margin:0;background:#061720;color:var(--fg);font:14px/1.45 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1260px;padding:0 32px;margin:auto}header,.flex,.legend,.nav,.summary,.signal,.pair,.buttons{display:flex;align-items:center;gap:12px}
+header,.flex{justify-content:space-between}header{height:66px;border-bottom:1px solid var(--line)}header strong{font-size:20px;letter-spacing:-.7px}header .legend{gap:10px}a{text-decoration:none;color:var(--a)}a:hover{text-decoration:underline}
+h1,h2,p{margin:0}h1{font-weight:610;font-size:clamp(23px,3vw,34px);letter-spacing:-1px;line-height:1.15;margin-bottom:9px}h2{font-size:18px;font-weight:600;letter-spacing:-.3px}
+.intro{padding:26px 0 22px}.summary{gap:24px}.summary span{font-size:12px;color:var(--muted);white-space:nowrap}.summary b{display:block;font-weight:550;font-size:26px;letter-spacing:-.7px;color:var(--fg)}
+p,small,footer{color:var(--muted)}small{font-size:12px}.label{font-weight:650;color:#82d9ce;letter-spacing:1.3px;font-size:11px;margin-bottom:5px}
+section{padding:20px 23px;border:1px solid var(--line);background:#0b222f;border-radius:14px;margin-bottom:16px}
+button,select{font:inherit;padding:7px 12px;color:var(--fg);border:1px solid #355362;background:#102c39;border-radius:8px;cursor:pointer}
+button:hover,select:hover{background:#1c4252}button[aria-pressed=true]{color:var(--a);border-color:#4db69e;background:#113939}
+.nav,.buttons{gap:7px}.nav button{font-size:19px;line-height:21px}.nav select{font-weight:600}#pick{min-width:106px}
+.legend{gap:18px;flex-wrap:wrap}.key{display:inline-flex;align-items:center;gap:7px}.key i{display:inline-block;background:var(--c);border-radius:50%;width:9px;height:9px}
+table{width:100%;border-collapse:collapse;text-align:right}td,th{font-weight:400;padding:9px 6px;border-bottom:1px solid var(--line)}th{font-size:12px;color:var(--muted)}
+tr:last-child td{border-bottom:none}td:first-child,th:first-child{text-align:left;padding-left:0}td:last-child,th:last-child{padding-right:0}
+#decisions{margin:9px 0}#decisions th:not(:first-child){width:16%}#decisions th:nth-last-child(-n+2){width:8%}
+#decisions td:first-child{font-weight:600;color:var(--c);white-space:nowrap}
+.signal{justify-content:flex-end;gap:9px}.signal b{width:55px;font-size:13px;font-weight:500}
+.track{height:6px;border-radius:4px;flex:1;position:relative;background:#1d3c49}.track:after{content:'';position:absolute;height:12px;border-left:1px solid #8daaba;top:-3px;left:50%}
+.track i{display:block;background:var(--c);border-radius:3px;position:absolute;height:100%}.on{color:#ffce73}
+#reading{min-height:21px;color:#c6dde5}#description{display:block;margin-top:3px}
+.charts{display:grid;grid-template-columns:minmax(0,1.13fr) minmax(0,1fr);align-items:center;gap:30px;margin-top:12px}
+#chart{width:100%;height:227px;display:block;cursor:crosshair;touch-action:pan-y}
+#legend{justify-content:space-between;font-size:13px;padding:0 5px}#runs{font-size:13px}
+#runs td,#runs th{padding-top:13px;padding-bottom:13px}#runs td:first-child{color:var(--c);white-space:nowrap}
+#runs td:nth-child(5){font-weight:620}#runs td:last-child a{white-space:nowrap}
+.buttons button{font-size:12px}#explain{margin-top:12px;font-size:13px}
+#aggregate{margin:8px 0 12px}footer{padding:4px 0 32px;font-size:12px}summary{cursor:pointer;font-size:15px;font-weight:600}
+@media(max-width:1020px){.charts{grid-template-columns:100%;gap:6px}.intro,.flex{align-items:flex-start;flex-wrap:wrap}.summary{gap:18px}.signal .track{display:none}.summary b{font-size:22px}}
+@media(max-width:680px){main{padding:0 12px}header{height:56px;font-size:12px}header strong{font-size:17px}section{padding:14px 12px}.intro{padding:15px 0}h2{font-size:16px}.nav{gap:4px;flex-wrap:wrap}.nav select,.nav button,.buttons button{padding:6px}.nav button{font-size:17px}.summary span{font-size:11px}.summary{gap:15px}.summary b{font-size:20px}
+#decisions th,#decisions td,#runs th,#runs td,#aggregate th,#aggregate td{padding:8px 3px;font-size:11px}
+#decisions .signal b{font-size:11px;width:auto}#decisions .signal{gap:0}.scroll{overflow-x:auto}#decisions{min-width:386px}#runs{min-width:380px}.key{gap:3px}.key i{width:7px;height:7px}#legend{font-size:11px;gap:4px}.legend{gap:6px}.label{font-size:10px}p{font-size:12px}.buttons{gap:6px;flex-wrap:wrap}.flex{gap:9px}#chart{height:190px}}
+</style>
+<main>
+<header><div class="legend"><svg width="35" height="28" viewBox="0 0 40 32" fill="none" stroke="#75e7cf" stroke-width="2.2" stroke-linecap="round"><path d="M2 16h32M9 16C21 16 17 4 32 4M9 16C21 16 17 28 32 28"/><circle cx="35" cy="4" r="2.4"/><circle cx="35" cy="16" r="2.4"/><circle cx="35" cy="28" r="2.4"/></svg><strong>Lagün</strong><small>Beyin deneyi</small></div><a href="Gecmis.html">Deney geçmişi ↗</a></header>
+<div class="flex intro"><div><h1>İletim turu kararı nasıl değiştiriyor?</h1><p>Her canlının ağını ve duyu girdilerini sabit tutup yalnızca tur sayısını değiştirdik.</p></div><div id="summary" class="summary"></div></div>
+<section>
+<div class="flex"><div><div class="label" id="stamp"></div><h2>Seçilen canlının beş çıkışı</h2></div>
+<div class="nav"><select id="arm" aria-label="Deney kolu"><option value="V">V · Gövde</option><option value="A">A · Referans</option><option value="F2">F2 · Bitki</option><option value="G">G · Sosyal</option></select><button aria-label="Önceki canlı" id="prev">‹</button><select id="pick" aria-label="Canlı numarası"></select><button id="next" aria-label="Sonraki canlı">›</button></div></div>
+<div class="scroll"><table id="decisions"><thead><tr><th>Tur</th><th>Dönüş</th><th>İtki</th><th>Atılım</th><th>Feromon</th><th>Ses</th><th title="Çıkışa ulaşabilen ara nöron sayısı">Yolda</th><th title="Susturulunca en az bir çıktıyı değiştiren ara nöron sayısı">Etkili</th></tr></thead><tbody id="values"></tbody></table></div>
+<p id="reading"></p><small id="description">Çubuklar −1 ile +1 arasındaki ham ağ çıktısını gösterir. Atılım, feromon ve ses 0,5’i aşınca tetiklenir. Sarı değerler bu eşiği geçer.</small>
+</section>
+<section>
+<div class="flex"><div><div class="label">V KOLU · 69.000 – 70.000</div><h2>Aynı 504 canlıdan başlayan üç dünya</h2></div>
+<div class="buttons" id="metrics"><button data-i="0">Nüfus</button><button data-i="4">İlk gruptan kalan</button><button data-i="3">Enerji</button><button data-i="2">Bitki</button></div></div>
+<div class="charts"><div><canvas id="chart" aria-label="Üç dünyada seçili ölçümün adımlara göre değişimi"></canvas><div class="legend" id="legend"></div></div>
+<div><div class="scroll"><table id="runs"><thead><tr><th>Tur</th><th>Son nüfus</th><th>Doğum</th><th>Ölüm</th><th>İlk gruptan</th><th>En düşük nüfus</th></tr></thead><tbody id="cases"></tbody></table></div><p id="explain">Başlangıçta 2 yumurta vardı. Canlı ve yumurta toplamı 506 ile sınırlıydı. Son sütundaki sayıya tıklayarak nüfusun en düşük olduğu adıma git.</p></div></div>
+</section>
+<section><details open><summary>2.013 canlının kararları</summary>
+<div class="scroll"><table id="aggregate"><thead><tr><th>Tur</th><th>Yolda · ortanca</th><th>Etkili · ortanca</th><th>Atılım</th><th>Feromon</th><th>Ses</th><th>Son turda değişen</th></tr></thead><tbody id="means"></tbody></table></div>
+<p>Yolda sütunu duyudan çıkışa ulaşabilen ara nöronları sayar. Etkili sütununda bir ara nöronu tek başına susturunca en az bir çıkışın 0,000001’den fazla değişmesini aradık. Son sütun, bir önceki tura göre en az bir çıktısı 0,05’ten fazla değişen canlıların sayısıdır.</p>
+</details></section>
+<footer id="meta"></footer>
+</main>
+<script>
+const D=/*SOURCE*/null
+const $=id=>document.getElementById(id),fmt=(x,d=0)=>x.toLocaleString('tr-TR',{maximumFractionDigits:d})
+const colors=['#65e4c3','#8fb7ff','#ffae76'],rounds=[3,6,12]
+const key=(i,text)=>'<span class="key" style="--c:'+colors[i]+'"><i></i>'+text+'</span>'
+function summary(){
+ const pairs=D.summary.pairs
+ $('summary').innerHTML=[['Canlı',fmt(D.summary.samples)],['3 → 6 turda değişen','%'+fmt(100*pairs['3-6'].large/D.summary.samples,1)],['3 → 12 turda değişen','%'+fmt(100*pairs['3-12'].large/D.summary.samples,1)]].map(([label,x])=>'<span>'+label+'<b>'+x+'</b></span>').join('')
+ $('means').innerHTML=rounds.map((n,i)=>{
+  const r=D.summary.rounds[n]
+  return '<tr><td>'+key(i,n)+'</td>'+[r.paths,r.effects,...r.high,r.unsettled].map(x=>'<td>'+fmt(x)+'</td>').join('')+'</tr>'
+ }).join('')
+ $('cases').innerHTML=D.runs.map((r,i)=>'<tr style="--c:'+colors[i]+'"><td>'+key(i,r.rounds)+'</td>'+[r.series.at(-1)[0],r.born,r.deaths,r.survivors].map(x=>'<td>'+fmt(x)+'</td>').join('')+'<td><a href="Gecmis.html#run='+r.key+'&at='+r.when+'" title="'+fmt(r.when)+'. adıma git">'+r.low+' ↗</a></td></tr>').join('')
+ $('meta').textContent='Değişim ölçütü, beş çıkıştan birinde 0,05’ten büyük mutlak farktır. Karar ölçümü '+D.code.slice(0,7)+' · Dünya deneyleri '+D.runs[0].code.slice(0,7)+' · Bir başlangıç ve 1.000 adım.'
+}
+function signals(){
+ const a=$('arm').value,id=$('pick').value,rows=D.animals[a][id]
+ $('stamp').textContent=a+' KOLU · '+fmt(D.arms[a].step)+'. ADIM · #'+id
+ $('values').innerHTML=rows.map(({y,paths,effects},i)=>{
+  const bars=y.map((v,j)=>'<td title="'+v+'"><div class="signal"><span class="track"><i style="width:'+Math.abs(v)*50+'%;left:'+Math.min(50,50+v*50)+'%"></i></span><b class="'+(j>=2&&v>.5?'on':'')+'">'+(Math.abs(v)<.0005?'0':fmt(v,3))+'</b></div></td>').join('')
+  return '<tr style="--c:'+colors[i]+'"><td>'+key(i,rounds[i])+'</td>'+bars+'<td>'+paths+'</td><td>'+effects+'</td></tr>'
+ }).join('')
+ $('reading').textContent=a==='V'?'#'+id+' · '+D.runs.map(r=>r.rounds+' turda '+(r.dead[id]?fmt(r.dead[id])+'. adımda öldü':'70.000’e kadar yaşadı')).join(' · '):'Aynı duyu girdileri her denemede sıfırdan işlendi. İleriye dönük dünya deneyi V koluna ait.'
+}
+function populate(){
+ const options=Object.keys(D.animals[$('arm').value]).map(s=>new Option('#'+s,s))
+ $('pick').replaceChildren(...options)
+ if($('arm').value==='V')$('pick').value='12302'
+ signals()
+}
+$('pick').onchange=signals;$('arm').onchange=populate
+for(const [id,step] of [['prev',-1],['next',1]])$(id).onclick=()=>{const e=$('pick');e.selectedIndex=(e.selectedIndex+step+e.length)%e.length;signals()}
+let metric=0,idx=197
+function draw(){
+ const c=$('chart'),w=c.clientWidth,h=c.clientHeight,d=window.devicePixelRatio||1
+ c.width=w*d;c.height=h*d;const g=c.getContext('2d');g.scale(d,d)
+ const all=D.runs.flatMap(r=>r.series.map(v=>v[metric]))
+ const lo=Math.min(...all),hi=Math.max(...all),pad=Math.max((hi-lo)*.08,1)
+ const X=i=>43+(w-58)*i/1000,Y=v=>10+(h-43)*(hi+pad-v)/(hi-lo+2*pad)
+ g.font='11px Segoe UI';g.lineWidth=1
+ for(let k=0;k<5;k++){
+  const v=lo+(hi-lo)*k/4,yy=Y(v)
+  g.strokeStyle='#234353';g.beginPath();g.moveTo(43,yy);g.lineTo(w-12,yy);g.stroke()
+  g.fillStyle='#a1b8c4';g.textAlign='right';g.fillText(fmt(v),36,yy+4)
+ }
+ for(let i=0;i<=1000;i+=w<400?500:250){g.textAlign=i===1000?'right':'center';g.fillText(fmt(69000+i),X(i),h-10)}
+ g.strokeStyle='#85a2b1';g.beginPath();g.moveTo(X(idx),8);g.lineTo(X(idx),h-31);g.stroke()
+ const labels=[fmt(idx+69000)+'. adım']
+ D.runs.forEach((r,j)=>{
+  const v=r.series[idx][metric]
+  labels.push(key(j,r.rounds+' tur · '+fmt(v,1)))
+  g.strokeStyle=colors[j];g.lineWidth=1.6;g.beginPath()
+  r.series.forEach((p,i)=>g.lineTo(X(i),Y(p[metric])));g.stroke()
+  g.fillStyle=colors[j];g.beginPath();g.arc(X(idx),Y(v),4,0,2*Math.PI);g.fill()
+ })
+ $('legend').innerHTML=labels.join('')
+}
+for(const b of $('metrics').children)b.onclick=()=>{
+ metric=Number(b.dataset.i)
+ for(const t of $('metrics').children)t.setAttribute('aria-pressed',t===b)
+ draw()
+}
+$('chart').onpointermove=$('chart').onpointerdown=e=>{idx=Math.max(0,Math.min(1000,Math.round(1000*(e.offsetX-43)/($('chart').clientWidth-58))));draw()}
+summary();populate();$('metrics').firstElementChild.click();window.onresize=draw
+</script></html>
