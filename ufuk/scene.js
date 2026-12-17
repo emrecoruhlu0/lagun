@@ -297,7 +297,7 @@ class Ocean{
       let pos=new V(x-150,-depth,z-90)
       let color=this.groups?(this.meta[id][3]<.5?'#ffb066':'#62e5ff'):band(depth)
       const form=f.m.forms?this.meta[id][12]:-1,body=this.morphs[form]||this.fish
-      if(form>=0&&this.overlay)color=shades[form]
+      if(form>=0&&this.overlay)color=this.dietColors?.[id]||shades[form]
       o.position.copy(pos)
       o.scale.setScalar(s*(clamp(this.radius/168,1.02,1.85)))
       o.rotation.set(0,-angle,-Math.atan(a[5]/88),'YXZ')
@@ -328,7 +328,7 @@ class Ocean{
       for(let [x,y,z,k] of f.b){
         o.position.set(x/10-150,-z/10,y/10-90);o.scale.setScalar(k?.32:.24);o.updateMatrix()
         this.food.setMatrixAt(this.food.count,o.matrix)
-        this.food.setColorAt(this.food.count++,col.set(k?0x8bdd66:0xb6ff89))
+        this.food.setColorAt(this.food.count++,col.set(f.m.web?[0x9af2dc,0x82df56,0xecc55a][k]:k?0x8bdd66:0xb6ff89))
       }
       for(let [x,y,z] of f.s){
         o.position.set(x/10-150,-z/10,y/10-90);o.scale.setScalar(.32);o.updateMatrix()

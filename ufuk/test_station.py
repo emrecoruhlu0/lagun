@@ -90,6 +90,15 @@ class DesktopTests(unittest.TestCase):
                 self.assertEqual(run['step'], step+2)
                 self.assertEqual(journal_row(s.folder/(run['id']+'.sqlite'))['arm'], arm)
                 self.assertTrue(json.dumps(s.picture, allow_nan=False))
+                if key in ('web','web-late'):
+                    self.assertEqual(s.picture['m']['web']['start'],77000)
+                    if key=='web-late':
+                        self.assertGreaterEqual(sum(s.picture['m']['web']['tactics']),240)
+                    self.assertEqual(len(s.picture['minerals']),240)
+                    self.assertEqual(sum(s.picture['m']['web']['diets']),run['pop'])
+                    self.assertEqual(len(s.picture['meta'][s.picture['a'][0][0]][5]),9)
+                else:
+                    self.assertNotIn('web',s.picture['m'])
 
     def test_input_and_old_files(self):
         for q in [dict(steps=0), dict(speed=True), dict(preset='missing'), dict(resume='Lag-../../x')]:

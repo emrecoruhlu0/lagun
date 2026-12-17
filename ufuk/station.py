@@ -12,6 +12,8 @@ from .journal import LOCAL, ARCHIVES, Journal, metadata, positions, readonly, re
 from .world import frame, load, path
 
 PRESETS = {
+    'web-late': ('Besin ağı', 'V', 77600, 'V-Web-77000-77600'),
+    'web': ('Besin ağı · İlk adım', 'V', 77000, 'V-R6-regions-75600-77000'),
     'regions': ('Beyin bölgeleri', 'V', 77000, 'V-R6-regions-75600-77000'),
     'reward': ('Ödüllü öğrenme', 'V', 80000, 'V-R6-reward-75500-80000'),
     'hebb': ('Hebb öğrenmesi', 'V', 80000, 'V-R6-hebb-75500-80000'),
@@ -79,7 +81,7 @@ class Station:
                 continue
         for mtime, file in sorted(files, reverse=True):
             desktop = file.stem.startswith(PREFIX)
-            if desktop and len(recent) >= 4 or not desktop and now - mtime > 25:
+            if now - mtime > 25 and (not desktop or len(recent) >= 4):
                 continue
             if file.stem == self.status['id'] and self.status['state'] in ACTIVE:
                 continue
@@ -87,15 +89,16 @@ class Station:
                 item = journal_row(file)
             except (OSError, sqlite3.Error, ValueError, KeyError):
                 continue
-            if desktop and item.get('preset') in self.presets:
-                recent.append(item)
-            elif item['state'] == 'open':
+            if item['state'] == 'open' and now-mtime<25:
                 t, last = self.outside.get(item['id'], (item['step'], 0))
                 if item['step'] > t:
                     last = now
                 self.outside[item['id']] = item['step'], last
                 if now - last < 20:
                     other.append(item)
+                continue
+            if desktop and item.get('preset') in self.presets and len(recent)<4:
+                recent.append(item)
         return dict(recent=recent, other=other)
 
     def home(self):
@@ -183,10 +186,19 @@ class Station:
         meta = {}
         f = frame(r, meta)
         f['meta'] = {k: [v[0], v[12] if p.fork['arm']=='V' else -1] for k,v in meta.items()}
+        web = f['m'].get('web')
         f['m'] = dict(t=p.step, pop=len(p.prey), eggs=len(p.eggs), plants=len(p.plants),
                       generation=p.peak[0], births=p.births[0], deaths=p.tally['natural'])
+        if web:
+            from .foodweb import DIETS, TRAITS, diet
+            f['m'].update(web=web, deaths=p.tally['natural']+p.hunts)
+            f['minerals'] = [round(x,2) for x in p.minerals]
+            for a in p.prey:
+                f['meta'][a.id].extend([DIETS.index(diet(a)),a.last_food,round(a.level,2),
+                    [round(getattr(a,k)*100) for k in TRAITS],a.last_action,
+                    [round(x,1) for x in a.receipts]])
         for k in list(f):
-            if k not in ('m','meta','a','b','e','s'):
+            if k not in ('m','meta','a','b','e','s','minerals'):
                 del f[k]
         if p.fork['arm'] == 'V':
             f['m']['forms'] = True
@@ -212,6 +224,11 @@ class Station:
                 r = load(path(arm, at).read_bytes())
             if r.w.step != run['start'] or r.w.pools[0].fork['arm'] != arm:
                 raise ValueError('Origin mismatch')
+            if run['preset']=='web' and not restart:
+                from .foodweb import install
+                install(r.w.pools[0])
+            if (run['preset'] in ('web','web-late')) != hasattr(r.w.pools[0],'web_rng'):
+                raise ValueError('Wrong food web checkpoint')
             log = Journal(r, directory=self.folder, name=run['id'], kind='live',
                           parent=restart or origin or path(arm, at).name)
             log.set(desktop=run['preset'], target=run['target'])

@@ -124,3 +124,35 @@ progress::-webkit-progress-value{background:var(--mint);border-radius:4px}
  nav a:first-child{display:none}
  #watch button,#watch select{font-size:12px;padding:0 5px}
 }
+
+#webToggle{margin-left:auto}
+#webToggle:not([hidden])~#full{margin-left:0}
+#webToggle[aria-expanded=true],#webPanel button[aria-pressed=true]{background:#90efce20;border-color:#90efce70;color:var(--mint)}
+#webPanel{position:absolute;top:158px;left:18px;width:278px;max-height:calc(100svh - 176px);overflow:auto;background:var(--glass);border:1px solid var(--edge);border-radius:16px;padding:14px 16px;backdrop-filter:blur(13px);font-size:13px;scrollbar-width:thin}
+#webPanel:not([hidden])~#selected{display:none}
+.webHead,.webRow,.webTabs,#webTotals{display:flex;align-items:center;justify-content:space-between;gap:7px}
+.webHead{font-size:16px}
+#webPanel #hideWeb{font-size:20px;font-weight:400;width:29px;min-height:29px;border:0;padding:0}
+.webTabs{margin:10px 0}
+#webPanel .webTabs button{padding:0 8px;min-height:33px;font-size:13px;flex:1}
+#webPanel .webRow{width:100%;font-size:13px;font-weight:450;text-align:left;color:#d2e9ea;background:none;border:0;min-height:26px;border-radius:6px;padding:2px 3px;opacity:1}
+#webPanel button.webRow:enabled:hover{background:#326075;color:white}
+.webRow b{margin-left:auto;font-weight:600;color:white}
+.webDot{width:9px;height:9px;border-radius:100%}
+#webTotals{border-top:1px solid var(--edge);margin-top:10px;padding:10px 8px 0;color:var(--soft);text-align:center;font-size:12px}
+#webTotals b{display:block;font-size:19px;color:#ffcd92;font-weight:500}
+.webNote{font-size:12px;color:var(--soft);margin:10px 0 3px;line-height:1.4}
+#webResources .webNote{color:var(--mint)}
+#webResources .webRow{min-height:23px}
+#selected.trophic{max-width:292px;line-height:1.58;font-size:13px}
+@media(max-width:1080px){
+ #webPanel{max-height:calc(100svh - 295px)}
+}
+@media(max-width:700px){
+ #webPanel{left:8px;top:133px;max-height:calc(100svh - 255px);width:min(275px,calc(100vw - 16px));z-index:2}
+ #webToggle:not([hidden])~#full{display:none}
+ #selected.trophic{max-width:calc(100% - 118px);max-height:45svh;overflow:auto}
+}
+@media(max-height:570px){
+ #webPanel{top:75px;max-height:calc(100svh - 84px);z-index:3}
+}

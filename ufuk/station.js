@@ -35,6 +35,7 @@ async function api(op,params={}){
 }
 function options(presets){
   if(el('preset').length)return
+  if(presets.some(p=>p[0]==='web-late'))cfg.preset='web-late'
   for(const [id,name,t] of presets)el('preset').add(new Option(name+' · '+fmt(t)+'. adım',id))
   try{
     const saved=JSON.parse(localStorage.getItem('lagun-1'))
@@ -122,6 +123,7 @@ el('join').onclick=()=>{
 function openView(run,owner,external=false){
   clearTimeout(homeTimer)
   const v=view={id:run.id,owner,external,flat:external||failed3D,plants:true}
+  el('webPanel').hidden=el('webToggle').hidden=true
   el('home').hidden=true
   el('watch').hidden=false
   for(const id of ['waiting','bar','stats'])el(id).hidden=false
@@ -248,6 +250,69 @@ function loadOcean(){
     document.head.append(tag)
   })
 }
+const foodNames=['Fitoplankton','Yosun','Dip bitkisi','Leş','Yumurta','Canlı av']
+const plantColors=['#9af2dc','#82df56','#ecc55a']
+const dietNames=['Henüz belirsiz','Filtreleyici','Plankton yiyen','Otlayıcı','Karma diyet','Leşçil','Yumurta yiyen','Avcı']
+const palette=['#a2b5c7','#63eadd','#70b4ff','#a4e866','#ffa967','#c8a2ff','#ffe075','#ff6682']
+const verbs={filter:'süzme',pluck:'toplama',graze:'otlama',scavenge:'leş',raid:'baskın',pack:'ortak av',ambush:'pusu',pursuit:'takip'}
+function showPanel(on){
+  el('webPanel').hidden=!on
+  el('webToggle').setAttribute('aria-expanded',String(on))
+}
+el('webToggle').onclick=()=>showPanel(el('webPanel').hidden)
+el('hideWeb').onclick=()=>showPanel(false)
+function panelTab(flow){
+  el('dietList').hidden=flow
+  el('webResources').hidden=!flow
+  el('webDiet').setAttribute('aria-pressed',String(!flow))
+  el('webFlow').setAttribute('aria-pressed',String(flow))
+}
+el('webDiet').onclick=()=>panelTab(false)
+el('webFlow').onclick=()=>panelTab(true)
+function groupRows(names,colors,id,interactive){
+  names.forEach((name,i)=>{
+    const row=document.createElement(interactive?'button':'div')
+    row.className='webRow'
+    const swatch=document.createElement('span')
+    swatch.className='webDot'
+    swatch.style.background=colors[i]
+    const number=document.createElement('b')
+    number.id=id+i
+    row.append(swatch,name,number)
+    if(interactive){
+      row.title='Bu gruptan bir canlıyı takip et'
+      row.onclick=()=>{
+        const target=view.frame.a.find(([key])=>view.frame.meta[key][2]===i)
+        if(target&&!view.flat)select(target[0],true)
+      }
+    }
+    el(id).append(row)
+  })
+}
+groupRows(dietNames,palette,'dietList',true)
+groupRows(foodNames.slice(0,3),plantColors,'producerList',false)
+function paintWeb(v,w,seen){
+  el('webToggle').hidden=false
+  if(!seen){
+    showPanel(innerWidth>900)
+    panelTab(false)
+  }
+  w.diets.forEach((n,i)=>{
+    set('dietList'+i,fmt(n))
+    el('dietList'+i).parentNode.disabled=!n||v.flat
+  })
+  w.producers.forEach((n,i)=>set('producerList'+i,fmt(n)))
+  ;['pursued','ambushed','shared'].forEach((key,i)=>set(key,fmt(w.tactics[i])))
+  set('remainsCount',fmt(w.meals[3]))
+  set('eggCount',fmt(w.meals[4]))
+  set('huntCount',fmt(w.tactics.reduce((a,b)=>a+b,0)))
+  set('topCount',fmt(w.predator_eaten))
+  set('wasteCount',fmt(Math.round(w.waste)))
+  set('bioCount',fmt(Math.round(w.microbes)))
+  set('minCount',fmt(Math.round(w.minerals)))
+  set('webHint','Av sayıları '+fmt(w.start)+'. adımdan beri. '+(v.flat?
+    'Yeşil zemin mineral stokunu gösterir.':'Renkler son beslenmeye göre değişir. Takip için bir diyete tıkla.'))
+}
 function cameraUI(v){
   el('water').hidden=v.flat
   el('flat').hidden=!v.flat
@@ -269,17 +334,27 @@ function inspect(v){
   }
   set('track',ocean.follow?'Bırak':'Takip et')
   if(!row)return
-  const [g,form]=v.frame.meta[id]
+  const [g,form,role,last,level,traits,action]=v.frame.meta[id]
   const name=['Ok yüzgeçli','Vatoz','Şerit','Balon'][form]||'Canlı'
-  set('selected',`${name} #${id} · Nesil ${fmt(g)}\nEnerji ${fmt(row[7])} · Yaş ${fmt(row[8])}`)
+  let info=`${name} #${id} · Nesil ${fmt(g)}\nEnerji ${fmt(row[7])} · Yaş ${fmt(row[8])}`
+  el('selected').classList.toggle('trophic',!!traits)
+  if(traits){
+    const [filter,fang,gut,raid,nose,chase,patience,team,alert]=traits
+    info+=`\n${dietNames[role]} · Besin düzeyi ${last<0?'—':fmt(level)}`
+    if(last>=0)info+=`\nSon öğün · ${foodNames[last]} (${verbs[action]})`
+    info+=`\n\nKalıtsal özellikler · 0–100\nFiltre ${filter} · Diş ${fang} · Sindirim ${gut}\nYumurta arama ${raid} · Koku ${nose}\nTakip ${chase} · Sabır ${patience} · İş birliği ${team}\nTehlike algısı ${alert}`
+  }
+  set('selected',info)
 }
 function select(id,follow){
+  if(id!=null)showPanel(false)
   ocean.select(id,follow)
   inspect(view)
 }
 async function snapshot(v,picture){
   const previous=v.frame
   v.frame=picture
+  if(picture.m.web)paintWeb(v,picture.m.web,!!previous)
   if(v.flat)return renderMap(v)
   try{
     if(!v.built){
@@ -302,6 +377,7 @@ async function snapshot(v,picture){
     const smooth=previous&&picture.m.t===previous.m.t+1&&v.run.state==='running'
                 &&!matchMedia('(prefers-reduced-motion: reduce)').matches
     const meta=smooth?{...previous.meta,...picture.meta}:picture.meta
+    ocean.dietColors=picture.m.web?Object.fromEntries(Object.entries(meta).map(([id,m])=>[id,palette[m[2]]])):null
     ocean.meta=Object.fromEntries(Object.entries(meta).map(([id,[g,form]])=>[id,{0:g,12:form}]))
     if(smooth){
       const start=performance.now(),span=Math.min(650,920/Math.max(1,v.run.rate))
@@ -348,8 +424,10 @@ el('mode').onclick=()=>{
   const v=view
   v.flat=!v.flat
   cameraUI(v)
-  if(v.flat)renderMap(v)
-  else{
+  if(v.flat){
+    if(v.frame.m.web)paintWeb(v,v.frame.m.web,true)
+    renderMap(v)
+  }else{
     ocean.plants=v.plants
     ocean.resize()
     snapshot(v,v.frame)
@@ -371,19 +449,28 @@ function renderMap(v){
   ctx.fillRect(0,0,width*scale,height*scale)
   ctx.strokeStyle='#b7f5ff16'
   const size=scale*height/6
+  if(f.m?.web){
+    f.minerals.forEach((n,i)=>{
+      ctx.fillStyle='rgba(60,199,164,'+Math.min(.65,n/24)+')'
+      ctx.fillRect(i%20*size/2,Math.floor(i/20)*size/2,size/2,size/2)
+    })
+  }
   for(let y=0;y<6;y++)for(let x=0;x<10;x++)ctx.strokeRect(x*size,y*size,size,size)
   if(!v.external&&v.plants){
     ctx.fillStyle='#89e78088'
-    for(const [x,y] of f.b)ctx.fillRect(x*scale/10,y*scale/10,1.6,1.6)
+    for(const [x,y,,k] of f.b){
+      if(f.m.web)ctx.fillStyle=plantColors[k]+'99'
+      ctx.fillRect(x*scale/10,y*scale/10,1.6,1.6)
+    }
   }
   function dot(x,y,z,form){
-    ctx.fillStyle=shades[form]||['#ffe393','#84f3c8','#6bceff','#c8acff'][Math.min(3,Math.floor(z/7.5))]
+    ctx.fillStyle=(f.m?.web?palette[form]:shades[form])||['#ffe393','#84f3c8','#6bceff','#c8acff'][Math.min(3,Math.floor(z/7.5))]
     ctx.beginPath()
     ctx.arc(x*scale,y*scale,Math.max(1.4,.85*scale),0,Math.PI*2)
     ctx.fill()
   }
   if(v.external)for(const [,x,y,z] of f.positions)dot(x,y,z)
-  else for(const [id,x,y,z] of f.a)dot(x/100,y/100,z/100,f.meta[id][1])
+  else for(const [id,x,y,z] of f.a)dot(x/100,y/100,z/100,f.meta[id][f.m.web?2:1])
 }
 window.addEventListener('resize',()=>{if(view?.flat&&view.frame)renderMap(view)})
 home()

@@ -47,13 +47,33 @@
 <div id="watch" hidden>
 <div id="stage"><canvas id="water" aria-label="Canlı üç boyutlu dünya"></canvas><canvas hidden id="flat" aria-label="Canlı konum haritası"></canvas><div id="pin" hidden></div></div>
 <div id="bar"><button id="homeLink" title="Girişe dön"><svg><use href="#back"/></svg>Lagün</button>
-<div id="watchTitle"></div><span id="watchStatus" class="pill" role="status"></span><button id="full">Tam ekran</button></div>
+<div id="watchTitle"></div><span id="watchStatus" class="pill" role="status"></span><button id="webToggle" hidden aria-controls="webPanel" aria-expanded="false">Besin ağı</button><button id="full">Tam ekran</button></div>
 <div id="stats"><div><span>Adım</span><b id="step">—</b></div><div><span>Canlı</span><b id="pop">—</b></div><div><span>Bitki</span><b id="plants">—</b></div><div><span>Yumurta</span><b id="eggs">—</b></div><div><span>En yüksek nesil</span><b id="gen">—</b></div></div>
 <div id="camera">
 <button id="zoomIn" title="Yaklaş" aria-label="Yaklaş"><svg><use href="#plus"/></svg></button>
 <button id="zoomOut" title="Uzaklaş" aria-label="Uzaklaş"><svg><use href="#minus"/></svg></button>
 <button id="all">Genel</button><button id="track">Takip et</button><button id="food">Bitkiler</button><button id="mode">2B</button>
 </div>
+<aside id="webPanel" aria-label="Besin ağı" hidden>
+<div class="webHead"><strong>Besin ağı</strong><button id="hideWeb" aria-label="Paneli kapat">×</button></div>
+<div class="webTabs"><button id="webDiet">Diyetler</button><button id="webFlow">Kaynaklar</button></div>
+<div id="dietList"></div>
+<div id="webResources" hidden>
+<div class="webNote">Üreticiler · Şu an</div>
+<div id="producerList"></div>
+<div class="webNote">Deney başından beri</div>
+<div class="webRow">Leş öğünü <b id="remainsCount"></b></div>
+<div class="webRow">Yenen yumurta <b id="eggCount"></b></div>
+<div class="webRow">Başarılı av <b id="huntCount"></b></div>
+<div class="webRow">Avlanmış canlıyı yeme <b id="topCount"></b></div>
+<div class="webNote">Ayrışma · Şu an</div>
+<div class="webRow">Organik atık <b id="wasteCount"></b></div>
+<div class="webRow">Ayrıştırıcı kütlesi <b id="bioCount"></b></div>
+<div class="webRow">Mineral stoku <b id="minCount"></b></div>
+</div>
+<div id="webTotals"><div><b id="pursued"></b>Takip</div><div><b id="ambushed"></b>Pusu</div><div><b id="shared"></b>Ortak av</div></div>
+<div class="webNote" id="webHint"></div>
+</aside>
 <div id="selected" hidden></div>
 <div id="controls">
 <div class="progress"><span id="count"></span><span id="speedInfo"></span></div>

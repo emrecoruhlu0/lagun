@@ -16,7 +16,7 @@ from .journal import BASE, ROOT
 from .station import Station
 from .viewer import Local, three
 
-SIGNATURE = 'Lagun-' + hashlib.sha256(str(BASE.resolve()).encode()).hexdigest()[:16]
+SIGNATURE = 'Lagun-Web1-' + hashlib.sha256(str(BASE.resolve()).encode()).hexdigest()[:16]
 REPORTS = ('Devre-80000.html', 'Atim-75500.html', 'Evrim-75000.html', 'Gecmis.html', 'Beyin-Deneyi.html')
 
 
@@ -91,18 +91,29 @@ def serve(station, port=0):
 
 
 def locate(ports=range(49630, 49640)):
+    # Older versions may temporarily occupy a lower port. Scan occupied ports
+    # before the first free one is used, even when a lower port just reopened.
+    available = None
     for port in ports:
         try:
-            return serve(Station(), port), port
+            server = serve(Station(), port)
+            if available is None:
+                available = server
+            else:
+                server.server_close()
         except OSError:
             with closing(http.client.HTTPConnection('127.0.0.1', port, timeout=1.5)) as client:
                 try:
                     client.request('GET','/identity')
                     response = client.getresponse()
                     if response.status == 200 and response.read(100).decode('ascii') == SIGNATURE:
+                        if available:
+                            available.server_close()
                         return None, port
                 except (OSError, http.client.HTTPException, UnicodeError):
                     continue
+    if available:
+        return available, available.server_port
     raise OSError('Lagün için boş yerel bağlantı noktası bulunamadı.')
 
 

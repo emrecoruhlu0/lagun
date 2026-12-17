@@ -80,6 +80,8 @@ function note(s){put('note',s);$('note').hidden=!s}
 const modes={motor:'1 · Motor birikimi',polarity:'2 · Hücre tipleri',stdp:'3 · STDP',delay:'4 · Akson gecikmesi',prune:'5 · Budama',modulate:'6 · Nöromodülasyon',consolidate:'7 · Uzun süreli bellek',regions:'8 · Beyin bölgeleri',plain:'Hafıza kapalı',trace:'Güçlü iz',soft:'Hafif iz',cost:'Hafif iz + maliyet',inherit:'Kalıtsal tur + maliyet',lif:'SNN · Ateşleme',hebb:'SNN · Hebb',reward:'SNN · Ödüllü öğrenme'}
 function label(g){
  const a=g.arm+' · '+names[g.arm]+' · '+fmt(g.limit)
+ if(g.web)return (g.key.startsWith('Lag-')?'Masaüstü':'V')+' · Besin ağı · '+fmt(g.parts[0].last)+' · '+new Date(g.created).toLocaleString('tr-TR')
+ if(g.key.startsWith('V-Base-'))return 'V · Besin ağı kontrolü · '+fmt(g.parts[0].last)
  if(g.key.startsWith('Lag-'))return 'Masaüstü · '+(g.arm==='V'?modes[g.mode]:names[g.arm])+' · '+fmt(g.parts[0].last)+' · '+new Date(g.created).toLocaleString('tr-TR')
  if(g.key.startsWith('V-R')&&g.key.includes('-75600-'))return 'V · Tüm devreler · '+fmt(g.parts[0].last)
  if(g.key.startsWith('V-R')&&g.key.includes('-75500-'))return 'V · '+modes[g.mode]+' · '+fmt(g.parts[0].last)
@@ -176,10 +178,19 @@ function show(j){
  const r=rows[idx],f=rows[0],ev=r[15],seg=group.parts[r[16]]
  $('slider').value=idx;$('step').value=r[0]
  $('numbers').innerHTML=[['Canlı',r[1]],['Yumurta',r[2]],['Bitki',r[3]],['En ileri nesil',r[4]]].map(([k,v])=>'<span>'+k+'<b>'+fmt(v)+'</b></span>').join('')
- let pairs=[['Canlı ve yumurta',fmt(r[1]+r[2])+' / '+fmt(group.limit)],['Doğum / ölüm',fmt(r[5]-f[5])+' / '+fmt(r[6]-f[6])],['Sınıra ulaşılan adım',fmt(r[10]-f[10])],['Beslenme',fmt(r[11]-f[11])],['Ortalama enerji',fmt(r[7],2)],['Ortalama derinlik',fmt(r[8],2)]]
+ let pairs=[['Canlı ve yumurta',fmt(r[1]+r[2])+' / '+fmt(group.limit)],['Doğum / ölüm',fmt(r[5]-f[5])+' / '+fmt(r[6]-f[6])],['Sınıra ulaşılan adım',fmt(r[10]-f[10])],[ev.web?'Bitkisel öğün':'Beslenme',fmt(r[11]-f[11])],['Ortalama enerji',fmt(r[7],2)],['Ortalama derinlik',fmt(r[8],2)]]
  if(r[9]!=null)pairs.push(['Tohum bankası',fmt(r[9])])
  if(r[12]!=null)pairs.push(['Gönderilen sinyal',fmt(r[12]-(f[12]||0))])
  if(ev.forms)pairs.push(['Ok / vatoz / şerit / balon',ev.forms.join(' / ')])
+ if(ev.web){
+  const w=ev.web
+  pairs.push(['Fitoplankton / yosun / dip bitkisi',w.producers.map(n=>fmt(n)).join(' / ')],
+    ['Takip / pusu / ortak av',w.tactics.map(n=>fmt(n)).join(' / ')],
+    ['Leş / yumurta öğünleri',w.meals.slice(3,5).map(n=>fmt(n)).join(' / ')],
+    ['Ortalama besin düzeyi',fmt(w.levels,2)],['Mineral stoku',fmt(w.minerals,1)],
+    ['Organik atık',fmt(w.waste,1)],['Ayrıştırıcı kütlesi',fmt(w.microbes,1)],
+    ['Geri kazanılan mineral',fmt(w.recycled,1)],['Yeni beslenme özelliklerindeki mutasyon',fmt(w.mutations)])
+ }
  if(ev.isolation)pairs.push(['Çapraz kabul / deneme',ev.isolation.yes[1]+' / '+ev.isolation.tries[1]],['Gözlenen yalıtım',r[13]==null?'Ölçülemedi':'%'+fmt(100*r[13],2)])
  $('details').innerHTML=pairs.map(([k,v])=>'<tr><td>'+k+'</td><td>'+v+'</td></tr>').join('')
  const events=[]
@@ -187,6 +198,11 @@ function show(j){
   if(ev[key])events.push(title+' · #'+ev[key].join(', #'))
  }
  if(ev.eggs)for(const [id,a,b,due,gen] of ev.eggs)events.push('Yumurta #'+id+' · #'+a+' × #'+b+' · '+gen+'. nesil · Beklenen çıkış '+fmt(due))
+ if(ev.web){
+  const food=['Fitoplankton','Yosun','Dip bitkisi','Leş','Yumurta','Av']
+  const method={filter:'süzme',pluck:'toplama',graze:'otlama',scavenge:'leş',raid:'baskın',pack:'ortak av',ambush:'pusu',pursuit:'takip'}
+  for(const [a,k,b,g,action] of ev.links)events.push('#'+a+' · '+food[k]+(b?' #'+b:'')+' · '+method[action]+' · '+fmt(g,2)+' enerji')
+ }
  if(ev.mates)events.push(ev.mates.length+' deneme · '+ev.mates.filter(e=>e[1]).length+' kabul · '+ev.mates.filter(e=>e[0]===1).length+' gruplar arası deneme')
  if(!events.length)events.push(!idx?'Başlangıç durumu':'Üreme veya ölüm olayı kaydedilmedi.')
  $('events').innerHTML='<h3>'+fmt(r[0])+'. adımdaki olaylar</h3>'
