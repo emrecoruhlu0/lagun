@@ -66,8 +66,11 @@ def inspect(file,simulate=False):
               energy=row['energy'],generation=row['generation'],births=row['births']-initial['births'],
               deaths=row['deaths']-initial['deaths'],limited=row['cap_steps']-initial['cap_steps'],
               peak=maximum,min_plants=minimum,isolated=row['state'],isolation=row['observed'])
+        if 'rounds' in info:
+            result['rounds']=info['rounds']
         if simulate and not reconstructed:
             r=load(start_raw)
+            assert r.w.pools[0].rounds==info.get("rounds",3)
             from .journal import observation
             alive={a.id for a in r.w.pools[0].prey}
             for step in db.execute('SELECT * FROM steps ORDER BY t'):

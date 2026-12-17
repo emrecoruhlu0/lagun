@@ -271,6 +271,8 @@ class Volume(Sea):
 
     def lay(self,a,b):
         c = super().lay(a,b)
+        if hasattr(self,'rounds'):
+            c.brain.rounds = self.rounds
         c.z = self.bound(c,.5*(a.z+b.z))
         c.vz = 0.
         for k in TRAITS:

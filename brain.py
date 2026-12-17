@@ -3,6 +3,7 @@ import random
 import config
 
 class EvolvableBrain:
+    rounds = 3  # synchronous updates per decision, reset activations on each call
     _gpu_available = None
     _device = None
     
@@ -57,7 +58,7 @@ class EvolvableBrain:
             n = self.input_size
             values = np.zeros(size)
             values[:n] = inputs
-            for _ in range(3):
+            for _ in range(self.rounds):
                 total = np.bincount(dst, weights=values[src]*weights, minlength=size)
                 values[n:] = np.tanh(total[n:].astype(float, copy=False))
             return values[n:n+self.output_size].tolist()
@@ -80,7 +81,7 @@ class EvolvableBrain:
         # For a DAG, topological sort is best, but for arbitrary mutation (cycles possible), fixed steps suffice.
         
         # 3. Propagate
-        steps = 3 
+        steps = self.rounds
         temp_values = node_values.copy()
         
         for _ in range(steps): 
@@ -133,7 +134,7 @@ class EvolvableBrain:
             return np.array([])
         
         # Check GPU availability
-        if not EvolvableBrain._init_gpu():
+        if any(b.rounds!=3 for b in brains) or not EvolvableBrain._init_gpu():
             # Fallback to CPU batch processing
             return np.array([brain.forward(inp) for brain, inp in zip(brains, inputs_batch)])
         
@@ -197,6 +198,7 @@ class EvolvableBrain:
 
     def copy(self):
         new_brain = EvolvableBrain()
+        new_brain.rounds = self.rounds
         new_brain.input_size = self.input_size
         new_brain.output_size = self.output_size
         new_brain.nodes = list(self.nodes)[:]

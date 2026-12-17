@@ -15,6 +15,15 @@ SHIFT=(76,46)
 FORMAT=1
 DEFAULT_LIMIT=506
 MAX_LIMIT=4096
+ROUNDS=(3,6,12)
+
+
+def configure_rounds(p,rounds):
+    if type(rounds) is not int or rounds not in ROUNDS:
+        raise ValueError('Invalid decision rounds')
+    p.rounds=rounds
+    for agent in p.prey+[e.child for e in p.eggs]:
+        agent.brain.rounds=rounds
 
 
 def configure_capacity(p,limit):
@@ -83,13 +92,19 @@ def pack(r):
     if limit!=DEFAULT_LIMIT:
         obj['capacity']=limit
     del obj['schema']
-    obj['ufuk']=FORMAT
+    rounds=getattr(r.w.pools[0],'rounds',3)
+    # Old readers must not silently resume a 6/12-pass world with 3 passes.
+    obj['ufuk']=FORMAT if rounds==3 else 2
+    if rounds!=3:
+        obj['rounds']=rounds
     return gzip.compress(json.dumps(obj,allow_nan=False,separators=(',',':')).encode(),3,mtime=0)
 
 
 def load(blob):
     obj=json.loads(gzip.decompress(blob))
-    if (obj.pop('ufuk',None)!=FORMAT or obj['fork']['seed']!=SEED or
+    version=obj.pop('ufuk',None)
+    rounds=obj.pop('rounds',3)
+    if (version!=(FORMAT if rounds==3 else 2) or obj['fork']['seed']!=SEED or
             obj['fork']['shape']!=[W,H,D] or obj['fork']['arm'] not in (*ARMS,'V')):
         raise ValueError('Wrong ocean checkpoint')
     capacity=obj.pop('capacity',DEFAULT_LIMIT)
@@ -100,6 +115,7 @@ def load(blob):
     raw=gzip.compress(json.dumps(obj,separators=(',',':')).encode(),1)
     r=engine.load(raw,configure=setup)
     configure_capacity(r.w.pools[0],capacity)
+    configure_rounds(r.w.pools[0],rounds)
     if variant:
         from .fauna import install
         p=install(r.w.pools[0])

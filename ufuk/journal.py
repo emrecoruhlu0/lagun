@@ -140,7 +140,7 @@ class Journal:
             code=version or revision(),source_hash=source_hash(),python=sys.version.split()[0],
             numpy=np.__version__,scipy=scipy.__version__,platform=platform.system(),
             start=r.w.step,origin=origin,source_sha=sha(raw),parent=parent,
-            shape=p.fork['shape'],limit=p.limit,plant_limit=p.plant_limit,
+            shape=p.fork['shape'],limit=p.limit,plant_limit=p.plant_limit,rounds=getattr(p,'rounds',3),
             seed=p.fork['seed'],cuda=hasattr(p,'vision_candidates'),status='open'))
         self.db.execute('INSERT INTO anchors VALUES (?,?,?)',(r.w.step,sha(raw),None if origin else raw))
         self.alive=None
@@ -208,7 +208,7 @@ def restore(file,step=None):
             raise ValueError('Corrupt checkpoint')
         r=load(raw)
         p=r.w.pools[0]
-        if r.w.step!=t or p.fork['arm']!=info['arm'] or p.limit!=info['limit']:
+        if r.w.step!=t or p.fork['arm']!=info['arm'] or p.limit!=info['limit'] or p.rounds!=info.get('rounds',3):
             raise ValueError('Mismatched replay origin')
         previous={a.id for a in p.prey}
         for expected,signature in con.execute('SELECT t,digest FROM steps WHERE t>? AND t<=? ORDER BY t',(t,step)):
