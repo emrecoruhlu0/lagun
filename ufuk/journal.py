@@ -92,13 +92,19 @@ def observation(r,previous):
     if getattr(p,'brain_mode','plain')!='plain':
         from .memory import statistics
         events['neural']=statistics(p)
+    deaths=p.tally['natural']
+    if hasattr(p,'web_rng'):
+        deaths+=p.hunts
+        events['web']=p.web_stats()
+        events['links']=p.links
+        events['inherit']=p.inherited
     packet=bytearray(len(alive)*POSITION.size)
     exact=bytearray(len(alive)*DYNAMICS.size)
     for i,a in enumerate(p.prey):
         POSITION.pack_into(packet,i*POSITION.size,a.id,round(a.x*100),round(a.y*100),round(a.z*100))
         DYNAMICS.pack_into(exact,i*DYNAMICS.size,a.id,a.x,a.y,a.z,a.angle,a.vz,a.speed,a.energy,a.age)
     n=len(alive)
-    row=(t,n,len(p.eggs),len(p.plants),p.peak[0],p.births[0],p.tally['natural'],
+    row=(t,n,len(p.eggs),len(p.plants),p.peak[0],p.births[0],deaths,
          round(math.fsum(a.energy for a in p.prey)/n,6) if n else None,
          round(math.fsum(a.z for a in p.prey)/n,6) if n else None,
          len(p.seeds) if hasattr(p,'seeds') else None,p.tally['cap_steps'],p.tally['grazed'],
@@ -145,6 +151,9 @@ class Journal:
             start=r.w.step,origin=origin,source_sha=sha(raw),parent=parent,
             brain_mode=getattr(p,'brain_mode','plain'),shape=p.fork['shape'],limit=p.limit,plant_limit=p.plant_limit,rounds=getattr(p,'rounds',3),
             seed=p.fork['seed'],cuda=hasattr(p,'vision_candidates'),status='open'))
+        if hasattr(p,'web_rng'):
+            from .foodweb import SEED
+            self.set(food_web=1,web_seed=SEED,web_start=p.web_start)
         self.db.execute('INSERT INTO anchors VALUES (?,?,?)',(r.w.step,sha(raw),None if origin else raw))
         self.alive=None
         self.t=r.w.step-1
@@ -213,6 +222,8 @@ def restore(file,step=None):
         p=r.w.pools[0]
         if r.w.step!=t or p.fork['arm']!=info['arm'] or p.limit!=info['limit'] or p.rounds!=info.get('rounds',3):
             raise ValueError('Mismatched replay origin')
+        if hasattr(p,'web_rng')!=bool(info.get('food_web')):
+            raise ValueError('Food web mismatch')
         if getattr(p,'brain_mode','plain')!=info.get('brain_mode','plain'):
             raise ValueError('Brain model mismatch')
         previous={a.id for a in p.prey}

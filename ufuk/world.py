@@ -104,6 +104,9 @@ def pack(r):
         from .memory import encode
         obj['ufuk']=brain_format(r.w.pools[0].brain_mode)
         obj['neural']=encode(r.w.pools[0])
+    if hasattr(r.w.pools[0],'web_rng'):
+        obj['web']=r.w.pools[0].export_web()
+        obj['ufuk']=6
     if rounds!=3:
         obj['rounds']=rounds
     return gzip.compress(json.dumps(obj,allow_nan=False,separators=(',',':')).encode(),3,mtime=0)
@@ -117,6 +120,9 @@ def load(blob):
     expected = FORMAT if rounds==3 else 2
     if neural is not None:
         expected = brain_format(neural['mode'])
+    web=obj.pop('web',None)
+    if web is not None:
+        expected=6
     if (version!=expected or obj['fork']['seed']!=SEED or
             obj['fork']['shape']!=[W,H,D] or obj['fork']['arm'] not in (*ARMS,'V')):
         raise ValueError('Wrong ocean checkpoint')
@@ -136,6 +142,9 @@ def load(blob):
         from .fauna import install
         p=install(r.w.pools[0])
         p.fork['arm']='V'
+    if web is not None:
+        from .foodweb import install as web_install
+        web_install(r.w.pools[0],web)
     return r
 
 
@@ -162,6 +171,11 @@ def frame(r,meta):
         from .fauna import decorate
         decorate(p,f,meta)
     m=extra(p,f['m'])
+    if hasattr(p,'web_rng'):
+        m['web']=p.web_stats()
+        m['lost']+=p.hunts
+        for row,b in zip(f['b'],p.plants,strict=True):
+            row[3]=b.kind
     h=r.history[-1]
     m.update(flags=h['flags'],core=h['core'],adults=h['sizes'])
     return f
