@@ -59,6 +59,8 @@ Bağlantı sayısından ayrı olarak, her canlı için kaydedilmiş tek bir kara
 
 V kolunda **#12475** için 140 ara nörondan 34 ve 96 numaralı düğümler ayrı ayrı susturulduğunda en büyük çıktı farkları sırasıyla 0,97565 ve 0,01679 oldu. Tek bir karar, nöronun canlı ömrü boyunca gereksiz olduğunu göstermez. Duyular çıkışlara doğrudan da bağlanabilir. [Birey bazında ölçümler](history/routes.json) · [Ölçüm kodu](ufuk/routes.py)
 
+Ölçümü yinelemek için proje kökünde `python -X utf8 -m ufuk.routes` komutu çalıştırılır. Program yapı ve karar verilerini okur, bütün sonuçları JSON olarak standart çıktıya yazar. Özgün kararları değiştirmez.
+
 ## Ne kadar geriye gidebiliyoruz?
 
 | Kayıt | Kapsam | Nasıl elde edildi |
@@ -101,7 +103,7 @@ python -X utf8 -m unittest discover -v
 
 ## Geliştirme geçmişi
 
-`Simu` klasörü `Bilgisayar_Ders` altına taşındı. Eski klasör yolu aynı konuma yönlenen bir Windows dizin bağlantısıdır. Taşıma sırasında 850 dosyanın SHA-256 değerleri eşleşti. [Taşıma listesi](history/migration.sha256), [paketlerin tarihleri ve özetleri](history/releases.json), [ilk 17 günlüğün özetleri](history/archive.sha256) ve [test çıktısı](history/tests.log) saklanıyor.
+`Simu` klasörü `Bilgisayar_Ders` altına taşındı. Eski klasör yolu aynı konuma yönlenen bir Windows dizin bağlantısıdır. Taşıma sırasında 850 dosyanın SHA-256 değerleri eşleşti. Bunlardan 751 tanesinin taşınan sürümdeki Git veya LFS içeriği de tek tek doğrulandı. Kalan 99 dosya Python’un ürettiği geçici önbelleklerdi. [Taşıma listesi](history/migration.sha256), [paketlerin tarihleri ve özetleri](history/releases.json), [ilk 17 günlüğün özetleri](history/archive.sha256) ve [test çıktısı](history/tests.log) saklanıyor.
 
 İlk sekiz Git kaydı özgün ZIP paketlerinden sırasıyla oluşturulan sürüm kesitleridir. Paketler arasındaki ara düzenlemeleri veya gerçek geliştirme tarihlerini geri getirmez. Git tarihleri içe aktarma zamanını gösterir. `arsiv/01-paket` ile `arsiv/08-ufuk` arasındaki etiketler kesitlere, `donum/tasinan-proje` tüm taşınmış çalışmaya işaret eder. ZIP dosyaları yerel Git LFS içindedir. Yedek alırken gizli `.git` dizini, LFS nesneleri ve yerel günlükler de gerekir.
 

@@ -100,19 +100,21 @@ test_vision_sign_and_torus (test_tide.TideTests.test_vision_sign_and_torus) ... 
 test_assay_blocks (ufuk.test_capacity.Capacity.test_assay_blocks) ... ok
 test_limit_is_explicit_and_persistent (ufuk.test_capacity.Capacity.test_limit_is_explicit_and_persistent) ... ok
 test_ordered_pairs (ufuk.test_capacity.Capacity.test_ordered_pairs) ... ok
-[temporary]/branch.sqlite
+test_custom_limit_and_replay (ufuk.test_journal.Replay.test_custom_limit_and_replay) ... [temporary]/branch.sqlite
 A 66004 505 109 3737 117
 ok
-test_freeze_live (ufuk.test_journal.Replay.test_freeze_live) ... A-66000-41795ea3f2ff4154833a01bfec5cab2b OK 2
+test_freeze_live (ufuk.test_journal.Replay.test_freeze_live) ... A-66000-fda521941d644497b539ce6494ab541a OK 2
 ok
 test_no_gap_and_integrity (ufuk.test_journal.Replay.test_no_gap_and_integrity) ... ok
 test_separate_batch (ufuk.test_journal.Replay.test_separate_batch) ... A 54000 503 926 101 0 diverged 6
-A 54002 503 991 101 3 diverged 9
-A-54000-b1df595680e948c9bca0ee3014034954 OK 2
-V 66000 505 3737 117 438 diverged 6
-V 66002 505 3744 117 437 diverged 10
-V-66000-c0342514a4494265b17e9a996fc653bd OK 2
+A 54002 503 991 101 3 diverged 10
+A-54000-d17fdaffaafa45fe865ed9dac456e7a9 OK 2
+V 66000 505 3737 117 438 diverged 7
+V 66002 505 3744 117 437 diverged 11
+V-66000-cb1c0a03822c433a90b5d77b947f238c OK 2
 ok
+test_clamped_input_and_cycle (ufuk.test_routes.Routes.test_clamped_input_and_cycle) ... ok
+test_timing (ufuk.test_routes.Routes.test_timing) ... ok
 test_edges (ufuk.test_wide.Wide.test_edges) ... ok
 test_origin (ufuk.test_wide.Wide.test_origin) ... ok
 test_originals (ufuk.test_wide.Wide.test_originals) ... ok
@@ -120,6 +122,14 @@ test_resume (ufuk.test_wide.Wide.test_resume) ... ok
 test_variation (ufuk.test_wide.Wide.test_variation) ... ok
 
 ----------------------------------------------------------------------
-Ran 111 tests in 345.860s
+Ran 113 tests in 317.859s
+
+OK
+
+Additional check for the input-specific test added during discovery
+test_input_specific_influence (ufuk.test_routes.Routes.test_input_specific_influence) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
 
 OK
