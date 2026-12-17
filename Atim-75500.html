@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="tr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lagün · Bir kararın altı turu</title>
+<style>
+:root{--bg:#f0f3ef;--ink:#122d32;--muted:#4d6566;--line:#cfdbd5;--teal:#00695c;--gold:#f3b75b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1150px,94vw);margin:0 auto;padding:28px 0}
+header,.row,nav,.legend{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header{border-bottom:1px solid var(--line);padding-bottom:17px}
+strong,.eyebrow{font:bold 12px/1.5 Consolas,monospace;letter-spacing:1.2px;color:var(--teal)}
+h1{font-size:clamp(33px,4.1vw,56px);letter-spacing:-.045em;line-height:1.1;margin:24px 0 12px}
+p{margin:8px 0 14px;color:var(--muted);max-width:79ch}
+h2{font-size:22px;letter-spacing:-.035em;margin:0 0 10px}
+a{color:var(--teal);text-underline-offset:4px}
+button,select{font:inherit;font-weight:600;font-size:14px;color:var(--ink);padding:9px 13px;border:1px solid #bdcfcb;background:#fff;border-radius:8px;cursor:pointer}
+button[aria-pressed=true]{background:var(--teal);color:white;border-color:var(--teal)}
+nav{justify-content:flex-start;gap:6px}
+.row{margin:23px 0 14px}
+section{background:white;padding:24px;border:1px solid var(--line);border-radius:16px;margin:16px 0;min-width:0}
+.grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px}
+.grid section{margin:0}
+.dark{background:#102d35;color:#f3fbf6;border-color:transparent}
+.dark h2{margin-top:5px}
+.dark p,.dark .eyebrow{color:#b6cfcd}
+.legend{font-size:13px;color:#cddee0;justify-content:flex-start}
+.legend span:before{display:inline-block;width:10px;height:10px;content:"";border-radius:50%;background:var(--gold);margin-right:7px}
+.legend span:first-child:before{background:#5bdcc0}
+svg{display:block;width:100%;font-size:12px}
+svg text{fill:#c6dcd9}
+#note{font-size:13px;margin:7px 0 0}
+#score{font-size:44px;line-height:1.25;color:var(--teal);font-weight:640;letter-spacing:-.045em}
+#score small{font-size:20px;font-weight:500}
+#motors{display:grid;gap:9px;margin:18px 0}
+#motors div{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;gap:10px;font-size:14px}
+#motors span{text-align:right}
+#motors .diff{font-weight:650;color:var(--teal)}
+#motors div:first-child{font-size:12px;color:var(--muted)}
+#scrub{accent-color:var(--teal);flex:1;min-width:0}
+label{font-weight:600}
+.track{display:flex;align-items:center;gap:10px}
+.table{overflow:auto}
+table{border-collapse:collapse;width:100%;text-align:right;white-space:nowrap}
+td,th{border-bottom:1px solid var(--line);padding:11px 10px;font-size:14px}
+th{color:var(--muted);font-size:13px}
+th:first-child,td:first-child{text-align:left}
+tr.on{background:#e2f5ed}
+#summary{font-size:15px}
+details{padding:14px 0;border-top:1px solid var(--line)}
+summary{cursor:pointer;font-weight:600}
+footer{font-size:13px;color:var(--muted)}
+@media(max-width:780px){.grid{grid-template-columns:1fr}section{padding:16px}main{padding:17px 0}button,select{padding:8px 10px;font-size:13px}.row{gap:10px}#score{font-size:37px}.legend{gap:9px}h2{font-size:20px}}
+</style>
+<main>
+<header><strong>LAGÜN　/　NÖRON DENEYİ</strong><a href="Gecmis.html">Adım günlüğü ↗</a></header>
+<h1>Bir kararın altı turu</h1>
+<p>Bir canlının hayatı boyunca öğrendiği bağlantı değişimlerini çıkarırsak aynı uyaran karşısında ne olur? 75.500. adımdaki zar durumunu ve duyuları sabit tuttuk. Her iki durumda da aynı altı turu hesapladık.</p>
+<div class="row"><nav aria-label="Öğrenme kuralı"><button data-index="1">Yalnız ateşleme</button><button data-index="2">Hebb</button><button data-index="3">Ödüllü öğrenme</button></nav>
+<label>Uyaran　<select id="stim"><option>Boş görüş</option><option selected>Solda besin</option><option>Sağda besin</option><option>Ses</option></select></label></div>
+<div class="grid">
+<section class="dark">
+<div class="eyebrow" id="identity"></div><h2>Hangi hücreler ateşledi?</h2>
+<div class="legend"><span>Genetik ağırlıklar</span><span>Öğrenme dahil</span></div>
+<svg id="raster" role="img" aria-label="Ateşleyen nöronlar ve iletim turları"></svg>
+<p id="note"></p>
+</section>
+<section><div class="eyebrow">DÖRT UYARANDA TÜM CANLILAR</div>
+<div id="score"></div><p id="explain"></p>
+<h2 id="motorTitle"></h2>
+<div id="motors"></div>
+<div class="track"><label for="scrub" id="tick"></label><input id="scrub" type="range" min="1" max="6" value="6"></div>
+<p id="outcome"></p>
+</section></div>
+<section><h2>Dört dünya, aynı başlangıç</h2>
+<p>6 tur · 503 canlı · 3 yumurta · 3.712 bitki · 506 yer · tohum 53127<br>75.000. adımdan itibaren 500 adım boyunca her kolu izledik. Deney adları tam günlüğe gider.</p>
+<div class="table"><table><thead><tr><th>Deney</th><th>Doğum</th><th>Ölüm</th><th>Otlanma</th><th>Son enerji¹</th><th>Ateşleme</th><th>Değişen bağ</th></tr></thead><tbody id="runs"></tbody></table></div>
+<p id="summary">¹ Canlı başına ortalama enerji. Tüm kollar 505 canlı ve 1 yumurtayla bitti. SNN kollarında her ateşlemenin enerji maliyeti var. Tek tohum ve kısa izleme süresi genel bir üstünlük sonucuna yetmiyor.</p>
+<details><summary>Öğrenme nasıl ölçüldü?</summary>
+<p>Her canlıya dört ayrı test girdisi verdik. Hız 0,4 ve enerji 0,6. Koku sıfır. Görüşün sol veya sağ kenarındaki duyuyu ya da sesi 1 yaptık. Boş görüşte üçü de sıfır. Her testte yalnızca yaşam boyunca değişmiş ağırlıkları açıp kapattık. Bu yapay uyaranların sonuçları dünyaya geri yazılmadı.</p>
+<p>Gerçek karar son turdan okunuyor. En az bir testte beş motor çıkışından birinde fark 0,05’i aşarsa bireyi bir kez saydık. Bu eşik raporlama için seçildi. Daha küçük farklar da zaman içinde büyüyebilir. Test geçmiş öğrenmenin zar durumunda veya canlının konumunda bıraktığı etkileri geri almıyor.</p>
+</details>
+<details><summary>NEAT ile SNN nasıl bir araya geliyor?</summary>
+<p>NEAT ağ yapısı ve ağırlıkların nesiller boyunca değişmesi için bir yöntem. Bu simülasyonda bağlantılar mutasyonla değişiyor ve ortak kökenli ara nöronlar eşleştiriliyor. Özgün NEAT’in genetik uzaklığa göre gruplama ve yeni yapıları koruma kuralları uygulanmıyor.</p>
+<p>Yeni ağda ara nöronlar girdileri biriktiriyor. Zar değerleri eşik aşılınca sıfırlanıyor. Hücre bir tur dinleniyor. Duyular ve motor çıkışları sürekli değer taşıyor. Hebb kolu birlikte etkin olan bağlantıları değiştiriyor. Ödüllü kol yakın geçmişte işaretlenen bağlantıları bedenin aldığı sonuca göre değiştiriyor.</p>
+</details></section>
+<footer>Lagün · 75.500. adım · Çevrimdışı deney kaydı</footer>
+</main>
+<script>
+const data={"origin":"a8b54d7e6f002ae612618822a1b657fba9d5f8b2491d70d93eee0d45b687d6db","code":"92ebb7a36ecafe40ec5b8ea980c9421a5f7daf96","groups":[{"mode":"plain","run":"V-R6-plain-75000-75500","sha":"2cc55da097fc25153dad8ac606025e56166554b23cab423735c7da4f3f8eab0d","code":"06c23f7178697b6405e167a0eb3dfb3223f3c4bb","population":505,"eggs":1,"generation":128,"births":69,"deaths":67,"grazed":6982,"energy":278.145687,"spikes":null,"changed":null},{"mode":"lif","run":"V-R6-lif-75000-75500","sha":"d412f9ae788763873a814ffb7717cfe496e84e3ffe109fabda79ec80588985a6","code":"06c23f7178697b6405e167a0eb3dfb3223f3c4bb","population":505,"eggs":1,"generation":127,"births":66,"deaths":64,"grazed":7505,"energy":286.394724,"spikes":4190357,"changed":0,"probe":{"counts":[0,0,0,0],"affected":0,"examples":[{"id":13346,"difference":0.0,"off":{"y":[0.0,0.0,0.0,0.0,0.0],"spikes":[[134],[],[61,116,134],[28],[134],[61]],"readouts":[[0.0,0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0,0.0]]},"on":{"y":[0.0,0.0,0.0,0.0,0.0],"spikes":[[134],[],[61,116,134],[28],[134],[61]],"readouts":[[0.0,0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0,0.0]]},"ids":[15,19,22,24,25,27,28,29,30,31,32,33,36,37,38,40,41,42,43,44,45,46,47,48,50,51,53,55,56,57,58,59,61,63,64,65,67,68,70,71,72,73,74,75,76,78,79,81,82,83,84,85,86,87,88,89,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126,127,128,129,130,131,132,133,134,135,136,137,138,139,140,141,142,143,144,145,146,147,148,149,150,151,152,153,154,155,156,157,158,159,160,161,162,163,164,165,166,167,168,169,170,171,172,173],"inputs":[0.0,0.0,0.0,0.0,0.0,0.0,0.4,0.6,0.0,0.0],"links":204},{"id":13346,"difference":0.0,"off":{"y":[0.0,0.0,0.0,0.0,0.0],"spikes":[[22,134],[],[22,61,116,134],[28],[22,134],[61]],"readouts":[[0.0,0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0,0.0]]},"on":{"y":[0.0,0.0,0.0,0.0,0.0],"spikes":[[22,134],[],[22,61,116,134],[28],[22,134],[61]],"readouts":[[0.0,0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0,0.0]]},"ids":[15,19,22,24,25,27,28,29,30,31,32,33,36,37,38,40,41,42,43,44,45,46,47,48,50,51,53,55,56,57,58,59,61,63,64,65,67,68,70,71,72,73,74,75,76,78,79,81,82,83,84,85,86,87,88,89,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126,127,128,129,130,131,132,133,134,135,136,137,138,139,140,141,142,143,144,145,146,147,148,149,150,151,152,153,154,155,156,157,158,159,160,161,162,163,164,165,166,167,168,169,170,171,172,173],"inputs":[1.0,0.0,0.0,0.0,0.0,0.0,0.4,0.6,0.0,0.0],"links":204},{"id":13346,"difference":0.0,"off":{"y":[0.0,0.0,0.0,0.0,0.0],"spikes":[[42,134],[],[42,61,116,134],[28],[42,134],[61]],"readouts":[[0.0,0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0,0.0]]},"on":{"y":[0.0,0.0,0.0,0.0,0.0],"spikes":[[42,134],[],[42,61,116,134],[28],[42,134],[61]],"readouts":[[0.0,0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0,0.0]]},"ids":[15,19,22,24,25,27,28,29,30,31,32,33,36,37,38,40,41,42,43,44,45,46,47,48,50,51,53,55,56,57,58,59,61,63,64,65,67,68,70,71,72,73,74,75,76,78,79,81,82,83,84,85,86,87,88,89,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126,127,128,129,130,131,132,133,134,135,136,137,138,139,140,141,142,143,144,145,146,147,148,149,150,151,152,153,154,155,156,157,158,159,160,161,162,163,164,165,166,167,168,169,170,171,172,173],"inputs":[0.0,0.0,0.0,0.0,0.0,1.0,0.4,0.6,0.0,0.0],"links":204},{"id":13346,"difference":0.0,"off":{"y":[0.0,0.0,0.0,0.0,0.0],"spikes":[[134],[],[61,116,134],[28],[134],[61]],"readouts":[[0.0,0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0,0.0]]},"on":{"y":[0.0,0.0,0.0,0.0,0.0],"spikes":[[134],[],[61,116,134],[28],[134],[61]],"readouts":[[0.0,0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0,0.0]]},"ids":[15,19,22,24,25,27,28,29,30,31,32,33,36,37,38,40,41,42,43,44,45,46,47,48,50,51,53,55,56,57,58,59,61,63,64,65,67,68,70,71,72,73,74,75,76,78,79,81,82,83,84,85,86,87,88,89,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126,127,128,129,130,131,132,133,134,135,136,137,138,139,140,141,142,143,144,145,146,147,148,149,150,151,152,153,154,155,156,157,158,159,160,161,162,163,164,165,166,167,168,169,170,171,172,173],"inputs":[0.0,0.0,0.0,0.0,0.0,0.0,0.4,0.6,0.0,1.0],"links":204}],"any_tick":0,"average":0,"spike_change":0}},{"mode":"hebb","run":"V-R6-hebb-75000-75500","sha":"9c377635702b2effacacfeb784a3abb395cc283fa045075110367ca099306ee5","code":"06c23f7178697b6405e167a0eb3dfb3223f3c4bb","population":505,"eggs":1,"generation":127,"births":66,"deaths":64,"grazed":7478,"energy":286.1901,"spikes":4431785,"changed":8068,"probe":{"counts":[1,1,1,1],"affected":1,"examples":[{"id":13673,"difference":0.49866808590594086,"off":{"y":[0.0,0.0,0.0,0.0,0.0],"spikes":[[27,34,90,93,136,171],[76,167],[55,90,136,171],[27],[136,171],[]],"readouts":[[0.0,0.0,0.0,0.0,-0.22489654797064002],[-0.02882257344402739,0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0,0.0],[-0.46321643485473124,0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0,0.0]]},"on":{"y":[0.49866808590594086,0.0,0.0,0.0,0.0],"spikes":[[27,34,90,93,136,171],[46,76,167],[55,90,123,136,171],[27,163],[136,171],[42]],"readouts":[[0.0,0.0,0.0,0.0,-0.260571996853011],[-0.17962119606240884,0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0,0.0],[-0.6225285539770582,0.0,0.0,0.0,-0.260571996853011],[0.49866808590594086,0.0,0.0,0.0,0.0]]},"ids":[17,21,24,26,27,29,30,31,32,33,34,35,38,39,40,42,43,44,45,46,47,48,49,50,52,53,55,57,58,59,60,61,63,65,66,67,69,70,72,73,74,75,76,77,78,80,81,83,84,85,86,87,88,89,90,91,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,109,110,111,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126,127,128,129,130,131,132,133,134,135,136,137,138,139,140,141,142,143,144,145,146,147,148,149,150,151,152,153,154,155,156,157,158,159,160,162,163,164,165,166,167,168,169,170,171,172,173,174,175,176,177,178,179],"inputs":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.4,0.6,0.0,0.0],"links":209},{"id":13673,"difference":0.49866808590594086,"off":{"y":[0.0,0.0,0.0,0.0,0.0],"spikes":[[24,27,34,47,90,93,136,171],[63,76,167],[24,47,55,90,136,171],[27,63,142],[24,47,136,171],[63]],"readouts":[[0.0,0.0,0.0,0.0,-0.22489654797064002],[-0.02882257344402739,0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0,0.0],[-0.46321643485473124,0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0,0.0]]},"on":{"y":[0.49866808590594086,0.0,0.0,0.0,0.0],"spikes":[[24,27,34,47,90,93,136,171],[46,63,76,142,167],[24,47,55,90,123,136,171],[27,63,163],[24,47,136,171],[42,63,142]],"readouts":[[0.0,0.0,0.0,0.0,-0.260571996853011],[-0.17962119606240884,0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0,0.0],[-0.6225285539770582,0.0,0.0,0.0,-0.260571996853011],[0.49866808590594086,0.0,0.0,0.0,0.0]]},"ids":[17,21,24,26,27,29,30,31,32,33,34,35,38,39,40,42,43,44,45,46,47,48,49,50,52,53,55,57,58,59,60,61,63,65,66,67,69,70,72,73,74,75,76,77,78,80,81,83,84,85,86,87,88,89,90,91,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,109,110,111,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126,127,128,129,130,131,132,133,134,135,136,137,138,139,140,141,142,143,144,145,146,147,148,149,150,151,152,153,154,155,156,157,158,159,160,162,163,164,165,166,167,168,169,170,171,172,173,174,175,176,177,178,179],"inputs":[1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.4,0.6,0.0,0.0],"links":209},{"id":13673,"difference":0.49866808590594086,"off":{"y":[0.0,0.0,0.0,0.0,0.0],"spikes":[[27,34,90,93,136,171],[76,167],[55,90,136,171],[27],[136,171],[]],"readouts":[[0.0,0.0,0.0,0.0,-0.22489654797064002],[-0.02882257344402739,0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0,0.0],[-0.46321643485473124,0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0,0.0]]},"on":{"y":[0.49866808590594086,0.0,0.0,0.0,0.0],"spikes":[[27,34,90,93,136,171],[46,76,167],[55,90,123,136,171],[27,163],[136,171],[42]],"readouts":[[0.0,0.0,0.0,0.0,-0.260571996853011],[-0.17962119606240884,0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0,0.0],[-0.6225285539770582,0.0,0.0,0.0,-0.260571996853011],[0.49866808590594086,0.0,0.0,0.0,0.0]]},"ids":[17,21,24,26,27,29,30,31,32,33,34,35,38,39,40,42,43,44,45,46,47,48,49,50,52,53,55,57,58,59,60,61,63,65,66,67,69,70,72,73,74,75,76,77,78,80,81,83,84,85,86,87,88,89,90,91,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,109,110,111,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126,127,128,129,130,131,132,133,134,135,136,137,138,139,140,141,142,143,144,145,146,147,148,149,150,151,152,153,154,155,156,157,158,159,160,162,163,164,165,166,167,168,169,170,171,172,173,174,175,176,177,178,179],"inputs":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.4,0.6,0.0,0.0],"links":209},{"id":13673,"difference":0.49866808590594086,"off":{"y":[0.0,0.0,0.0,0.0,0.0],"spikes":[[27,34,90,93,136,171],[76,167],[55,90,136,171],[27],[136,171],[]],"readouts":[[0.0,0.0,0.0,0.0,-0.22489654797064002],[-0.02882257344402739,0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0,0.0],[-0.46321643485473124,0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0,0.0]]},"on":{"y":[0.49866808590594086,0.0,0.0,0.0,0.0],"spikes":[[27,34,90,93,136,171],[46,76,167],[55,90,123,136,171],[27,163],[136,171],[42]],"readouts":[[0.0,0.0,0.0,0.0,-0.260571996853011],[-0.17962119606240884,0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0,0.0],[-0.6225285539770582,0.0,0.0,0.0,-0.260571996853011],[0.49866808590594086,0.0,0.0,0.0,0.0]]},"ids":[17,21,24,26,27,29,30,31,32,33,34,35,38,39,40,42,43,44,45,46,47,48,49,50,52,53,55,57,58,59,60,61,63,65,66,67,69,70,72,73,74,75,76,77,78,80,81,83,84,85,86,87,88,89,90,91,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,109,110,111,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126,127,128,129,130,131,132,133,134,135,136,137,138,139,140,141,142,143,144,145,146,147,148,149,150,151,152,153,154,155,156,157,158,159,160,162,163,164,165,166,167,168,169,170,171,172,173,174,175,176,177,178,179],"inputs":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.4,0.6,0.0,1.0],"links":209}],"any_tick":19,"average":5,"spike_change":350}},{"mode":"reward","run":"V-R6-reward-75000-75500","sha":"23f384b28b62b4d20602385eb1add9ee7938a8c22fee714434b570d33e5e0a0a","code":"06c23f7178697b6405e167a0eb3dfb3223f3c4bb","population":505,"eggs":1,"generation":128,"births":65,"deaths":63,"grazed":7407,"energy":285.439763,"spikes":4235328,"changed":8013,"probe":{"counts":[0,0,0,0],"affected":0,"examples":[{"id":13822,"difference":0.00032230627249763,"off":{"y":[-0.9390384236254923,0.0,0.0,0.0,0.0],"spikes":[[26,46,117,135],[62],[72,135],[29],[26,117,135],[]],"readouts":[[0.0,0.0,0.0,0.0,0.0],[-0.9390384236254923,0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0,0.0],[-0.9390384236254923,0.0,0.0,0.0,0.0]]},"on":{"y":[-0.9393607298979899,0.0,0.0,0.0,0.0],"spikes":[[26,46,117,135],[62],[72,135],[29],[26,117,135],[]],"readouts":[[0.0,0.0,0.0,0.0,0.0],[-0.9393607298979899,0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0,0.0],[-0.9393607298979899,0.0,0.0,0.0,0.0]]},"ids":[16,20,23,25,26,28,29,30,31,32,33,34,37,38,39,41,42,43,44,45,46,47,49,51,52,54,56,57,58,59,60,62,64,65,66,68,69,71,72,73,74,75,76,77,79,80,82,83,84,85,86,87,88,89,90,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,108,109,110,111,112,113,114,115,116,117,118,119,120,121,123,124,125,126,127,128,129,130,131,132,133,134,135,136,137,138,139,140,141,142,143,144,145,146,147,148,149,150,151,152,153,154,155,156,157,158,159,160,161,162,163,164,165,166,167,168,169,170,171,172,173,174,175,176,177,178,179,180],"inputs":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.4,0.6,0.0,0.0],"links":211},{"id":13822,"difference":0.00032230627249763,"off":{"y":[-0.9390384236254923,0.0,0.0,0.0,0.0],"spikes":[[23,26,46,117,135],[62,169],[23,46,72,135],[29,62,141,169],[23,26,46,72,135],[29,62,169]],"readouts":[[0.0,0.0,0.0,0.0,0.0],[-0.9390384236254923,0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0,0.0],[-0.9390384236254923,0.0,0.0,0.0,0.0]]},"on":{"y":[-0.9393607298979899,0.0,0.0,0.0,0.0],"spikes":[[23,26,46,117,135],[62,169],[23,46,72,135],[29,62,141,169],[23,26,46,72,135],[29,62,169]],"readouts":[[0.0,0.0,0.0,0.0,0.0],[-0.9393607298979899,0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0,0.0],[-0.9393607298979899,0.0,0.0,0.0,0.0]]},"ids":[16,20,23,25,26,28,29,30,31,32,33,34,37,38,39,41,42,43,44,45,46,47,49,51,52,54,56,57,58,59,60,62,64,65,66,68,69,71,72,73,74,75,76,77,79,80,82,83,84,85,86,87,88,89,90,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,108,109,110,111,112,113,114,115,116,117,118,119,120,121,123,124,125,126,127,128,129,130,131,132,133,134,135,136,137,138,139,140,141,142,143,144,145,146,147,148,149,150,151,152,153,154,155,156,157,158,159,160,161,162,163,164,165,166,167,168,169,170,171,172,173,174,175,176,177,178,179,180],"inputs":[1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.4,0.6,0.0,0.0],"links":211},{"id":13822,"difference":0.00032230627249763,"off":{"y":[-0.9390384236254923,0.0,0.0,0.0,0.0],"spikes":[[26,46,117,135],[62],[72,135],[29],[26,117,135],[]],"readouts":[[0.0,0.0,0.0,0.0,0.0],[-0.9390384236254923,0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0,0.0],[-0.9390384236254923,0.0,0.0,0.0,0.0]]},"on":{"y":[-0.9393607298979899,0.0,0.0,0.0,0.0],"spikes":[[26,46,117,135],[62],[72,135],[29],[26,117,135],[]],"readouts":[[0.0,0.0,0.0,0.0,0.0],[-0.9393607298979899,0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0,0.0],[-0.9393607298979899,0.0,0.0,0.0,0.0]]},"ids":[16,20,23,25,26,28,29,30,31,32,33,34,37,38,39,41,42,43,44,45,46,47,49,51,52,54,56,57,58,59,60,62,64,65,66,68,69,71,72,73,74,75,76,77,79,80,82,83,84,85,86,87,88,89,90,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,108,109,110,111,112,113,114,115,116,117,118,119,120,121,123,124,125,126,127,128,129,130,131,132,133,134,135,136,137,138,139,140,141,142,143,144,145,146,147,148,149,150,151,152,153,154,155,156,157,158,159,160,161,162,163,164,165,166,167,168,169,170,171,172,173,174,175,176,177,178,179,180],"inputs":[0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.4,0.6,0.0,0.0],"links":211},{"id":13822,"difference":0.00032230627249763,"off":{"y":[-0.9390384236254923,0.0,0.0,0.0,0.0],"spikes":[[26,46,117,135],[62],[72,135],[29],[26,117,135],[]],"readouts":[[0.0,0.0,0.0,0.0,0.0],[-0.9390384236254923,0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0,0.0],[-0.9390384236254923,0.0,0.0,0.0,0.0]]},"on":{"y":[-0.9393607298979899,0.0,0.0,0.0,0.0],"spikes":[[26,46,117,135],[62],[72,135],[29],[26,117,135],[]],"readouts":[[0.0,0.0,0.0,0.0,0.0],[-0.9393607298979899,0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0,0.0],[-0.9393607298979899,0.0,0.0,0.0,0.0]]},"ids":[16,20,23,25,26,28,29,30,31,32,33,34,37,38,39,41,42,43,44,45,46,47,49,51,52,54,56,57,58,59,60,62,64,65,66,68,69,71,72,73,74,75,76,77,79,80,82,83,84,85,86,87,88,89,90,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,108,109,110,111,112,113,114,115,116,117,118,119,120,121,123,124,125,126,127,128,129,130,131,132,133,134,135,136,137,138,139,140,141,142,143,144,145,146,147,148,149,150,151,152,153,154,155,156,157,158,159,160,161,162,163,164,165,166,167,168,169,170,171,172,173,174,175,176,177,178,179,180],"inputs":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.4,0.6,0.0,1.0],"links":211}],"any_tick":0,"average":0,"spike_change":41}}]}
+const el=id=>document.getElementById(id),fmt=(v,d=0)=>v==null?'—':v.toLocaleString('tr-TR',{minimumFractionDigits:d,maximumFractionDigits:d})
+const names=['Kontrol · Sürekli','Ateşleme','Hebb','Ödüllü öğrenme']
+let chosen=2
+function draw(){
+ const group=data.groups[chosen],report=group.probe,example=report.examples[el('stim').selectedIndex],tick=+el('scrub').value
+ for(const btn of document.querySelectorAll('nav button'))btn.setAttribute('aria-pressed',String(+btn.dataset.index===chosen))
+ const {off,on}=example
+ const ids=[...new Set(off.spikes.concat(on.spikes).flat())].sort((a,b)=>a-b)
+ const height=Math.max(8,ids.length)*17+38
+ el('identity').textContent='CANLI #'+example.id+'　·　'+example.ids.length+' ARA NÖRON　·　'+example.links+' BAĞ'
+ el('raster').setAttribute('viewBox','0 0 430 '+height)
+ let svg='<rect x="'+(43+62*(tick-1))+'" y="9" width="59" height="'+(height-10)+'" rx="7" fill="#214854"/>'
+ for(let j=0;j<6;j++){
+   const x=72+62*j
+   svg+='<text text-anchor="middle" x="'+x+'" y="26">'+(j+1)+'. tur</text>'
+ }
+ ids.forEach((id,i)=>{
+   const y=42+17*i
+   svg+='<text x="3" y="'+(y+4)+'">'+id+'</text><path d="M44 '+y+'H414" stroke="#2a4852"/>'
+   for(let j=0;j<6;j++)for(const [k,z] of [off,on].entries()){
+     const x=72+62*j+(k?6:-6),active=z.spikes[j].includes(id)
+     svg+='<circle cx="'+x+'" cy="'+y+'" r="'+(active?4.2:1.6)+'" fill="'+(active?k?'#f3b75b':'#5bdcc0':'#44636a')+'"/>'
+   }
+ })
+ el('raster').innerHTML=svg
+ el('note').textContent='Bu uyaranda son tur farkı en büyük olan birey gösteriliyor. Satırlar en az bir kez ateşleyen '+ids.length+' hücreyi gösterir. Eşitlikte ilk birey seçilir.'
+ el('score').innerHTML=report.affected+' <small>/ '+group.population+' canlı</small>'
+ el('explain').textContent='En az bir uyaranda son motor çıktısı 0,05’ten fazla değişenler. Ateşleme dizisi değişen birey sayısı '+report.spike_change+'. Herhangi bir turda motor farkı eşiği aşanların sayısı '+report.any_tick+'.'
+ el('motorTitle').textContent='#'+example.id+' · Motor çıkışları'
+ el('tick').textContent=tick+'. tur'
+ el('motors').innerHTML='<div>Çıkış<span>Genetik</span><span>Öğrenme dahil</span></div>'+['Dönüş','Hız','Atılım','Feromon','Ses'].map((s,j)=>{
+   const a=off.readouts[tick-1][j],b=on.readouts[tick-1][j]
+   return '<div class="'+(a!==b?'diff':'')+'">'+s+'<span>'+fmt(a,5)+'</span><span>'+fmt(b,5)+'</span></div>'
+ }).join('')
+ el('outcome').textContent='Bu bireyin seçili uyaranda son turdaki en büyük farkı '+fmt(example.difference,6)+'.'
+ el('runs').innerHTML=data.groups.map((g,i)=>'<tr class="'+(i===chosen?'on':'')+'"><td><a href="Gecmis.html#run='+g.run+'&at=75500">'+names[i]+' ↗</a></td>'+[g.births,g.deaths,g.grazed,g.energy,g.spikes,g.changed].map((v,j)=>'<td>'+fmt(v,j===3?1:0)+'</td>').join('')+'</tr>').join('')
+}
+for(const b of document.querySelectorAll('nav button'))b.onclick=()=>{chosen=+b.dataset.index;draw()}
+el('stim').onchange=el('scrub').oninput=draw
+draw()
+</script></html>

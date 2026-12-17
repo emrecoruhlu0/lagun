@@ -798,6 +798,38 @@
     "verification": "freeze_run"
   },
   {
+    "name": "V-R6-hebb-75000-75500",
+    "kind": "experiment",
+    "version": "06c23f7178697b6405e167a0eb3dfb3223f3c4bb",
+    "limit": 506,
+    "start": 75000,
+    "end": 75500,
+    "steps": 500,
+    "animals": 505,
+    "eggs": 1,
+    "food": 3741,
+    "energy": 286.1901,
+    "generation": 127,
+    "births": 66,
+    "deaths": 64,
+    "limited": 438,
+    "peak": [
+      506,
+      75052
+    ],
+    "min_plants": [
+      3623,
+      75020
+    ],
+    "isolated": "diverged",
+    "isolation": 0.41002802865151033,
+    "rounds": 6,
+    "brain_mode": "hebb",
+    "parent": "V-R6-70000-75000",
+    "verification": "freeze_run",
+    "replayed": true
+  },
+  {
     "name": "V-R6-inherit-70000-71000",
     "kind": "experiment",
     "version": "8f5cd48214821b9134ffd9b99dadb43255391cd2",
@@ -827,6 +859,102 @@
     "brain_mode": "inherit",
     "parent": "V-R6-69000-70000",
     "verification": "freeze_run"
+  },
+  {
+    "name": "V-R6-lif-75000-75500",
+    "kind": "experiment",
+    "version": "06c23f7178697b6405e167a0eb3dfb3223f3c4bb",
+    "limit": 506,
+    "start": 75000,
+    "end": 75500,
+    "steps": 500,
+    "animals": 505,
+    "eggs": 1,
+    "food": 3739,
+    "energy": 286.394724,
+    "generation": 127,
+    "births": 66,
+    "deaths": 64,
+    "limited": 438,
+    "peak": [
+      506,
+      75052
+    ],
+    "min_plants": [
+      3629,
+      75020
+    ],
+    "isolated": "diverged",
+    "isolation": 0.4630281690140845,
+    "rounds": 6,
+    "brain_mode": "lif",
+    "parent": "V-R6-70000-75000",
+    "verification": "freeze_run",
+    "replayed": true
+  },
+  {
+    "name": "V-R6-plain-75000-75500",
+    "kind": "experiment",
+    "version": "06c23f7178697b6405e167a0eb3dfb3223f3c4bb",
+    "limit": 506,
+    "start": 75000,
+    "end": 75500,
+    "steps": 500,
+    "animals": 505,
+    "eggs": 1,
+    "food": 3738,
+    "energy": 278.145687,
+    "generation": 128,
+    "births": 69,
+    "deaths": 67,
+    "limited": 437,
+    "peak": [
+      506,
+      75017
+    ],
+    "min_plants": [
+      3683,
+      75415
+    ],
+    "isolated": "diverged",
+    "isolation": 0.48537005163511193,
+    "rounds": 6,
+    "brain_mode": "plain",
+    "parent": "V-R6-70000-75000",
+    "verification": "freeze_run",
+    "replayed": true
+  },
+  {
+    "name": "V-R6-reward-75000-75500",
+    "kind": "experiment",
+    "version": "06c23f7178697b6405e167a0eb3dfb3223f3c4bb",
+    "limit": 506,
+    "start": 75000,
+    "end": 75500,
+    "steps": 500,
+    "animals": 505,
+    "eggs": 1,
+    "food": 3737,
+    "energy": 285.439763,
+    "generation": 128,
+    "births": 65,
+    "deaths": 63,
+    "limited": 439,
+    "peak": [
+      506,
+      75052
+    ],
+    "min_plants": [
+      3629,
+      75020
+    ],
+    "isolated": "diverged",
+    "isolation": 0.3369414877623428,
+    "rounds": 6,
+    "brain_mode": "reward",
+    "parent": "V-R6-70000-75000",
+    "verification": "freeze_run",
+    "replayed": true
   },
   {
     "name": "V-R6-soft-70000-71000",
