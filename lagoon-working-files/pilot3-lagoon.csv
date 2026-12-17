@@ -1,0 +1,5 @@
+﻿seed,variant,step,prey,hunters,plants,eggs,scraps,prey_births,hunter_births,hunts,scavenged,grazed,peak_prey,peak_hunter,families,cap_steps,late_prey_births,late_hunter_births,late_hunts,late_scavenged
+62,full,3000,37,15,199,1,5,326,17,305,256,9220,8,4,6,0,92,8,110,97
+63,full,3000,100,4,5,1,3,285,6,185,144,8406,8,3,4,0,88,2,40,35
+64,full,3000,64,8,45,1,0,276,9,222,173,9301,8,2,11,0,86,1,60,56
+65,full,3000,14,0,250,0,0,151,6,156,119,5532,6,1,5,0,9,0,1,4

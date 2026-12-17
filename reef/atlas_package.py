@@ -15,7 +15,7 @@ FILES = """TAKIMADA.md Lagun-Takimada.cmd Takimada.html Takimada.mp4 Takimada.cs
 Takimada-haritalar.png Takimada-atalar.png Takimada-yogunluk.png Takimada-deneyler.png config.py agents.py brain.py world.py habitat.py arena.py arena_eval.py
 arena_free.py arena-500.pkl open-base.json ecosystem.py lagoon.py lagoon_genome.py tide.py""".split()
 MODULES = """__init__ model ocean inheritance isolation genome checkpoint playback viewer trials
-branches atlas_replay atlas_trials atlas_film check_atlas atlas_package""".split()
+branches atlas_replay atlas_trials atlas_film check_atlas atlas_package long_sea niches""".split()
 
 
 def build():

@@ -1,0 +1,10 @@
+* -text
+*.zip filter=lfs diff=lfs merge=lfs -text
+*.gz binary
+*.mp4 binary
+*.frames binary
+*.pkl binary
+*.png binary
+*.b64 binary
+/*-3D.html binary
+

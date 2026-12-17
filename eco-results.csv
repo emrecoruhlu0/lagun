@@ -1,0 +1,5 @@
+seed,delay,reward,step,prey,pred,plants,prey_births,pred_births,hunts,prey_speed,pred_speed,prey_gen,pred_gen,abundance,late_prey_births,late_pred_births,late_hunts
+62,32,22,3000,100,21,5,1118,116,851,1.007,0.859,10,32,0.1,270,27,256
+63,32,22,3000,100,27,3,1408,147,1216,0.993,0.732,10,34,0.1,370,29,358
+64,32,22,3000,100,10,5,1162,95,820,1.356,0.841,9,27,0.1,198,0,168
+65,32,22,3000,100,33,6,1322,190,1066,0.807,0.652,11,48,0.1,382,51,371

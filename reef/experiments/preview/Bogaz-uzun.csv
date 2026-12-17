@@ -1,0 +1,9 @@
+﻿seed,before,after,samples,few_encounters,clusters_missing,pending,other,final_code,gap_never_failed,episodes,first,generation,gap,alive,births
+120,True,True,381,55,0,24,0,S,True,3,38600,98,0.67616,169,9021
+121,True,True,353,57,0,49,1,S,True,4,38600,105,0.64598,145,8856
+122,True,True,427,9,0,24,0,S,True,3,38500,107,0.70056,168,9275
+123,True,True,379,32,0,49,0,S,True,6,38800,104,0.65708,174,9208
+126,True,True,359,47,0,54,0,S,True,5,38500,114,0.66228,153,9639
+127,True,True,402,22,0,36,0,S,True,4,38600,116,0.67403,158,9991
+130,False,True,394,2,40,24,0,S,False,2,59300,106,0.59516,149,7675
+131,True,True,390,25,0,45,0,S,True,4,38500,103,0.69773,161,9112

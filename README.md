@@ -1,0 +1,94 @@
+# NeuroEcosystem deney laboratuvarı
+
+**Nişler · Üç denizde 18.000 adım** · [Yan yana izle](Nisler.html) · [Canlı deney](Lagun-Nisler.cmd) · [Sonuçlar](NISLER.md) · [Doğa araştırması](DOGADAN-NISLER.md) · [Veriler](Nisler.csv)
+
+**Takımada · Açık denizde evrim** · [Dokuz koşu](Takimada-deneyler.png) · [Üç haritanın videosu](Takimada.mp4) · [Etkileşimli kayıt](Takimada.html) · [Canlı deney](Lagun-Takimada.cmd) · [Veriler](Takimada.csv) · [Kılavuz](TAKIMADA.md)
+
+**Boğaz · Eşeyli üreme ve türleşme** · [Kısa karşılaştırma](Bogaz-Gecit.mp4) · [Kayıt](Bogaz-Gecit.html) · [Canlı deney](Lagun-Gecit.cmd) · [Sonuçlar](Bogaz-sonuclar.html) · [Kılavuz](BOGAZ.md)
+
+**Serbest beslenme** · [İlk avı izle](Serbest.html) · [Deneyi çalıştır](Lagun-Serbest.cmd) · [Kurallar ve sonuçlar](SERBEST.md)
+
+**Lagün** · [Kullanım ve sonuçlar](LAGUN.md) · [Tek dosyalık kayıt](Lagun.html) · [Canlı deneyi başlat](Lagun.cmd)
+
+Yeni sürümde sürü davranışı, yumurtalar, yağ rezervleri ve leşle beslenme bulunur. Aşağıdaki eski deneyler kendi kurallarını korur.
+
+Windows üzerinde Python 3.13, NumPy ve Matplotlib ile denendi. Komutları Simu klasöründe çalıştır.
+
+```powershell
+python lab.py base.json --steps 10000 --seeds 42 --watch
+python lab.py base.json far.json --steps 2000 --seeds 41 42 43 44 45 --workers 4 --out deney.csv
+python -m unittest test_lab
+```
+
+Tek deneyde terminalde V görüntüyü açar ve kapatır, Q bitirir. Pencereyi kapatmak hesaplamayı durdurmaz. Grafikte canlıya tıklayarak beynini incele. Kaydırıcı bir çizim arasındaki adım sayısını ayarlar. Görüntüsüz başlamak için --watch seçeneğini çıkar. Çoklu deneyler görüntüsüzdür. CSV için yeni dosya adı kullan. Eski main.py ayrı bir çalışma yoludur.
+
+## Kurucu canlı tasarlama
+
+base.json dosyasını farklı adla kopyala. Her beslenme rolü için tek kurucu şablonu var. prey avı, predator avcıyı tanımlar. count adet kurucu rastgele konum ve yönde doğar. plants ilk bitki sayısı, plant_cap bitki sınırı, cap her rolün ayrı nüfus sınırıdır.
+
+| Alan | Anlam | Aralık |
+|---|---|---|
+| max_speed | Normal azami hız | 0.05–3 |
+| sight | Görüş menzili | 0.5–25 |
+| fov | Görüş açısı, derece | 5–360 |
+| rays | Soldan sağa ışın sayısı | 2–32 tam sayı |
+| max_age | Ömür, adım | başlangıçta 1–1000000 |
+| mutation_rate | Özellik mutasyonu olasılığı ve beyin mutasyonu ölçeği | 0.01–0.5 |
+| energy | Kurucunun başlangıç enerjisi | 1–300 |
+
+İlk altı özellik ile sinir ağı yapısı ve ağırlıkları yavrularda değişebilir. Enerji bir durum değişkenidir. Yavrular ebeveynden aktarılan doğum enerjisiyle başlar. Beslenme rolü, maliyetler, üreme eşikleri, ses ve koku kuralları sabittir. Nesli tükenen gruplar yeniden yaratılmaz.
+
+brain alanı [kaynak, hedef, ağırlık] üçlülerinden oluşur. Alan yoksa rastgele beyin, boş liste varsa bağlantısız beyin kurulur. r0 ilk ışındır. Beş ışında sonuncu r4 olur. Besin pozitif, tehdit ve duvar negatif sinyal verir. İç girdiler speed, energy, smell ve hearing. Çıkışlar turn, move, jump, scent ve sound. Ara düğüm adı h_ ile başlar. Örneğin ["r0","turn",-1] soldaki besine yönelmeyi ve soldaki tehlikeden uzaklaşmayı destekler. Ağ her adımda sıfırlanır ve üç tur sinyal yayar. Çok uzun bağlantı zincirleri etkisiz kalabilir.
+
+## Bulgular ve sınırlar
+
+comparison.csv içinde üç eşleştirilmiş tohumla 300 adımlık koşular bulunur. far.json yalnızca kurucu av menzilini 6 yerine 12 yapar. Sırasıyla 42, 43, 44 tohumlarında kalan av sayıları 25/3, 42/12 ve 86/53 oldu. Bunlar kısa pilot sonuçlarıdır. Görüşün neden etkili olduğunu tek başına açıklamazlar. Aynı tohum başlangıçları eşleştirir. Farklı doğum ve ölüm olayları sonraki rastgele seçimleri ayrıştırır.
+
+CSV son canlıların özellik ortalamalarını, hayattaki en ileri kuşağı ve ilk tükenme adımını verir. Boş tükenme alanı o süre içinde tükenme gözlenmediğini belirtir. steps_per_second çizim süresini de içerir. İki grubun da yok olması koşuyu erken bitirir.
+
+CPU deneylerinde 5 birimlik hücreler yakın hedefleri sınırlar. Duvar görüşü hücre başına daire yaklaşımı kullanır. Tohum 42 ile 150 adımda tam tarama 76, yerel tarama 126 adım/sn verdi. Bu tek bilgisayardaki tek ölçümdür. Eski CUDA yolu farklı algı ve hareket kuralları nedeniyle karşılaştırmalarda kullanılmıyor.
+
+## Tasarım kaynakları
+
+- [The Bibites](https://www.thebibites.com/) genler, enerji ve yapay sinir ağları arasındaki ilişkiyi gösteriyor. Yerel 13 şablonda genes, nodes ve synapses alanları ayrı. Basic bibite 47 düğüm ve 3 bağlantı, Easy herbivore 49 düğüm ve 15 bağlantı içeriyor. Resmî açık kaynak lisansını doğrulayamadım. Bu projede özgün şablonlar kullanıldı.
+- [ALIEN](https://github.com/chrxh/alien) canlı önizlemeli genom editörü ve GPU üzerinde parçacık simülasyonu sunuyor. İleride GPU için önce aynı kurallarla küçük dünyalarda doğruluk testi kurulmalı.
+- [Biosim4](https://github.com/davidrmiller/biosim4/blob/main/src/params.h) deney parametrelerini ayırıyor. Bizde senaryo ve tohum ayrı seçiliyor.
+
+Sonraki öncelik dünya, soy ağacı, bireysel beyin ve rastgele sayı üreticilerinin durumunu birlikte kaydetmek. Böylece ilginç bir soyu aynı andan iki farklı ortamda tekrar başlatabiliriz.
+
+## Duvarsız alan ve 500 turluk seçilim
+
+Yeni arena, open-base.json kurucularına 0,30 başlangıç görsel hafızası ekler. Hafıza katsayısı geçmiş sinyale verilen ağırlıktır. Örneğin 0,6 önceki izden %60, yeni sinyalden %40 alır. Yavrular katsayıyı mutasyonla devralır, ebeveynin anılarını taşımaz. Alanın karşılıklı kenarları birleşir. Her açı diliminde en yakın ilgili hedef kullanılır. Avcılar avları, avlar bitki ve avcıları görür. Önceki ışın modelinden farklı olduğu için eski sonuçlarla doğrudan kıyaslanmamalıdır.
+
+Her turda üç adet 60 adımlık karşılaşma yapılır. Güncel iki grup karşılaşır ve her grup ayrıca geçmişteki rakiplere karşı sınanır. 25 tur aralıkla rakip arşivi büyür. Karşılaşma içinde üreme kapalıdır. Avlarda yaşam süresi, sağ kalma ve enerji, avcılarda yakalama sayısı, yaşam süresi ve enerji puanlanır. Her grubun en iyisi korunur, diğer yerler üst sıralardaki bireylerin mutasyonlu yavrularına ayrılır. Bu nedenle tur sayısı biyolojik soy derinliği değildir.
+
+Simu klasöründe kayıtlı ekipleri canlı izlemek için
+
+```powershell
+python arena_free.py --watch --round 500 --seed 42 --steps 2000
+```
+
+Serbest deneyde iki rolden biri tükenince kayıt sonlanır. Kuşak sayacı serbest bırakıldıkları anda sıfırlanır. Ara ekipler için 0 ile 500 arasında 50'nin katlarını kullan. Aşağıdaki komutlar ilgili eski deney çıktılarını yeniler. Yalnızca bu projede yerel üretilmiş, güvenilir pickle kayıtlarını yükle.
+
+```powershell
+python arena.py
+python arena_eval.py
+python arena_report.py
+python open_video.py --arena
+python arena_free.py
+python -m unittest test_arena test_lab
+```
+
+arena-test.csv içinde base başlangıç, both son iki ekip, prey yalnızca gelişmiş avlar, pred yalnızca gelişmiş avcılar anlamına gelir. no_memory iki tarafın, no_prey_memory avların, no_pred_memory avcıların hafızasını sınama sırasında kapatır. round30 eski gen30.pkl kaydının yeni algı modelinde yeniden sınanmasıdır. Eğitim tohumları 5000–6499, sınama tohumları 42–61. Bunlar aynı eğitim çalışmasının farklı başlangıç düzenleridir.
+
+## Mevsim döngüsü
+
+500. tur kaydından yeni bir açık alan başlatmak için Simu klasöründe çalıştır.
+
+```powershell
+python ecosystem.py --watch --seed 62 --steps 3000
+```
+
+Av ve avcılar için sırasıyla 0,32 ve 0,45 seyir katsayısı tanımlandı. Dönüş refleksi en güçlü görüş sinyalini kullanır. İki katsayı da yavrularda mutasyona uğrayabilir. Beyin bağlantıları korunur. Avcı en yakın avı 1,05 birim mesafede yakalar. Av başına 22 enerji kazanır ve 32 adım sindirim süresi vardır. Yavrular 45 adımda olgunlaşır. Bitki yayılımı ve tohum bankasından filizlenme 400 adımlık mevsimlere bağlıdır. Her rol için üst sınır 100 bireydir. Yeni hayvan eklenmez. Bir tür tükenince deney durur.
+
+Dört koşuyu yeniden üretmek için python ecosystem.py --steps 3000 çalıştır. Bu işlem eco-results.csv ve ilk tohumun kayıtlarını günceller. eco-62-lineage.csv her doğumun ebeveynini, eco-62-history.csv her 10 adımda ölçümleri içerir. python eco_video.py 62 numaralı koşunun 3000 adımından mevsimler.mp4 üretir. Grafik ve sayaçlar 10 adımda, hareketler 4 adımda bir örneklenir.

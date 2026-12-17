@@ -1,0 +1,17 @@
+{
+  "walls": false,
+  "plants": 55, "plant_cap": 250, "cap": 100,
+  "prey": {
+    "count": 24, "energy": 120, "max_speed": 1.6, "max_age": 3000,
+    "sight": 12, "rays": 5, "fov": 160, "mutation_rate": 0.18,
+    "brain": [["energy","move",1.5],["r0","turn",-1],["r1","turn",-0.6],
+              ["r3","turn",0.6],["r4","turn",1],["r2","move",0.6]]
+  },
+  "predator": {
+    "count": 5, "energy": 145, "max_speed": 1.8, "max_age": 1800,
+    "sight": 9, "rays": 3, "fov": 80, "mutation_rate": 0.15,
+    "brain": [["energy","move",1.5],["r0","turn",-1],["r2","turn",1],
+              ["r1","h_focus",1.5],["h_focus","move",1]]
+  }
+}
+

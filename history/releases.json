@@ -1,0 +1,66 @@
+[
+  {
+    "archive": "Lagun-paket.zip",
+    "file_modified": "2026-12-15T17:17:31.824292+03:00",
+    "sha256": "ba8f24efb8328c4777b79826bf7106c28c5c5ed907bd1b05094ff7a1d61472fe",
+    "tag": "arsiv/01-paket",
+    "members": 27,
+    "changes": 27
+  },
+  {
+    "archive": "Lagun-Serbest.zip",
+    "file_modified": "2026-12-15T23:31:40.631291+03:00",
+    "sha256": "3c469b135ae21b2861194dac285d2ceee04d71952c43d01ab81b429e36c28cfb",
+    "tag": "arsiv/02-serbest",
+    "members": 46,
+    "changes": 23
+  },
+  {
+    "archive": "Lagun-Bogaz.zip",
+    "file_modified": "2026-12-16T10:49:24.035869+03:00",
+    "sha256": "c5826a6a3d124f30d77ff7c4bc6d125e901cbe6ba08147015954796e0e2be3d6",
+    "tag": "arsiv/03-bogaz",
+    "members": 246,
+    "changes": 232
+  },
+  {
+    "archive": "Lagun-Takimada.zip",
+    "file_modified": "2026-12-16T15:02:27.752248+03:00",
+    "sha256": "c2f7c9008e039e62875264bc9fc3c0660b2e1b9347a9e214a499063010772c96",
+    "tag": "arsiv/04-takimada",
+    "members": 67,
+    "changes": 40
+  },
+  {
+    "archive": "Lagun-Nisler.zip",
+    "file_modified": "2026-12-16T15:27:58.095394+03:00",
+    "sha256": "bc636916ed3642a3a75a9d48aa2b8269050d0e97a2e970b5f1666bfb0aaa1825",
+    "tag": "arsiv/05-nisler",
+    "members": 85,
+    "changes": 52
+  },
+  {
+    "archive": "Lagun-3D.zip",
+    "file_modified": "2026-12-16T22:33:53.336088+03:00",
+    "sha256": "20b1211682c520ea1f47f15b54a7137b1113a41712fad584b16b612bec1dc8fd",
+    "tag": "arsiv/06-3d",
+    "members": 135,
+    "changes": 83
+  },
+  {
+    "archive": "Lagun-AFG.zip",
+    "file_modified": "2026-12-16T23:47:58.695509+03:00",
+    "sha256": "9fc8a36df69a7b8e88f38fc8c9b918128687d5149a5aae9550c4efeb5c4ba037",
+    "tag": "arsiv/07-afg",
+    "members": 81,
+    "changes": 42
+  },
+  {
+    "archive": "Lagun-Ufuk.zip",
+    "file_modified": "2026-12-17T06:35:57.720790+03:00",
+    "sha256": "f18211263fc710f67da8fffbc2ea2dd438d8f69df967b26c34006140b72ad3eb",
+    "tag": "arsiv/08-ufuk",
+    "members": 116,
+    "changes": 73
+  }
+]
