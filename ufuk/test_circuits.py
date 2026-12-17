@@ -28,3 +28,18 @@ class Circuits(unittest.TestCase):
         self.assertEqual(new.cell.ticks[-1][1], y)
         constant = network('motor', [(0, 1, -.5)], [0, 1], 12)
         self.assertAlmostEqual(constant.forward([1.])[0], np.tanh(-.5))
+
+    def test_one_sign_per_axon_and_genetic_copy(self):
+        from types import SimpleNamespace
+        edges = [(0, 4, .9), (4, 1, .4), (4, 6, -1.), (6, 1, 1.)]
+        b = network('polarity', edges, [0, 1, 4, 6])
+        np.testing.assert_allclose(b.cell.weights, [.9, -.4, -1., 1.])
+        b.cell.reinforce(np.ones(4) * 1e5)
+        self.assertLessEqual(b.cell.weights[1] + b.cell.delta[1], 0.)
+        self.assertEqual(b.connections[4, 1], .4)
+        a = SimpleNamespace(brain=b, innovations={4: 50, 6: 51})
+        c = network('polarity', [(0, 7, 1.), (7, 1, 1.)], [0, 1, 7])
+        child = SimpleNamespace(id=12, innovations={7: 50}, mutation_rate=0)
+        c.cell.inherit(child, a, a, 42)
+        self.assertEqual(c.cell.sign[0], -1)
+        self.assertEqual(c.cell.weights[1], -1.)
