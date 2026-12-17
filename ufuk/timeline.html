@@ -60,7 +60,7 @@ footer{margin:14px 0 36px;justify-content:space-between;flex-wrap:wrap;overflow-
  <table id="details"></table>
 </section>
 </div>
-<footer class="dim"><span id="source"></span><code id="version"></code></footer>
+<footer class="dim"><span id="source"></span><a id="study" hidden>3, 6 ve 12 turu karşılaştır ↗</a><code id="version"></code></footer>
 <section class="panel" id="comparison" hidden>
 <div class="row"><h2>Nüfus sınırı ve besin</h2><small>A · 66.000 – 67.000</small></div>
 <p class="dim">Her deney aynı 505 canlı ve 1 yumurtayla başladı. Son sütundan bitkilerin en az olduğu adıma git.</p>
@@ -79,7 +79,8 @@ let rows=[],heat=null,group,idx=0,playing=null,seq=0,dotTimer,req=0
 function note(s){put('note',s);$('note').hidden=!s}
 function label(g){
  const a=g.arm+' · '+names[g.arm]+' · '+fmt(g.limit)
- return g.kind==='reconstructed'?a+' · Arşiv':catalog.trials.some(t=>t.key===g.key)?a+' · Deney':a+' · '+new Date(g.created).toLocaleString('tr-TR')
+ if(g.key.startsWith('V-R')&&g.key.endsWith('-69000-70000'))return 'V · Beyin deneyi · '+g.rounds+' tur'
+ return g.kind==='reconstructed'?a+' · Arşiv':catalog.trials.some(t=>t.key===g.key)?a+' · Deney':a+' · '+g.rounds+' tur · '+new Date(g.created).toLocaleString('tr-TR')
 }
 async function api(op,q){
  const r=await fetch('/lab',{method:'POST',headers:{'Content-Type':'application/json','X-Reef':catalog.token},body:JSON.stringify({op,...q})})
@@ -99,7 +100,7 @@ async function choose(){
  put('kind',g.kind==='reconstructed'?'ARŞİVDEN YENİDEN HESAPLANDI · DOĞRULANDI':g.kind==='experiment'?'DENEY':g.kind==='batch'?'TOPLU KOŞU':'CANLI OTURUM')
  put('title',g.arm+' · '+names[g.arm])
  const first=rows[0][0],last=rows.at(-1)[0]
- put('dates',fmt(first)+' – '+fmt(last)+' · '+fmt(rows.length)+' kayıt · '+fmt(g.limit)+' üst sınır')
+ put('dates',fmt(first)+' – '+fmt(last)+' · '+fmt(rows.length)+' kayıt · '+fmt(g.limit)+' üst sınır · '+g.rounds+' tur')
  $('step').min=first;$('step').max=last;$('slider').max=rows.length-1
  put('mapTitle',heat?'Nüfus yoğunluğu':'Canlı konumları')
  put('mapNote',heat?'Her hücre 15 × 15 birim. Açık renk daha fazla canlı gösterir.':'Üstten görünüş. Renk derinlikle birlikte maviden mora değişir.')
@@ -190,6 +191,7 @@ function show(j){
 function stop(){clearInterval(playing);playing=null;put('play','▶')}
 function seek(){stop();const k=Number($('step').value);let j=rows.findIndex(r=>r[0]>=k);show(j<0?rows.length-1:j)}
 function initialize(){
+ if(catalog.study){$('study').hidden=false;$('study').href=catalog.token?'/study':'Beyin-Deneyi.html'}
  for(const t of catalog.trials){
   const n=catalog.groups.findIndex(g=>g.key===t.key)
   if(n<0)continue
@@ -228,7 +230,13 @@ function initialize(){
   put('play','Ⅱ')
  }
  window.onresize=()=>{if(rows.length){chart();drawMap()}}
- choose().catch(e=>note(e.message))
+ const query=new URLSearchParams(location.hash.slice(1))
+ const selected=catalog.groups.findIndex(g=>g.key===query.get('run'))
+ if(selected!==-1)$('select').selectedIndex=selected
+ choose().then(()=>{
+  const at=Number(query.get('at'))
+  if(selected!==-1&&Number.isInteger(at)&&at>=rows[0][0]&&at<=rows.at(-1)[0])show(at-rows[0][0])
+ }).catch(e=>note(e.message))
 }
 initialize()
 </script></html>

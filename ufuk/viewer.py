@@ -201,6 +201,10 @@ class Local(Handler):
             self.close_connection=True
 
     def do_GET(self):
+        if self.local() and self.path=='/study' and (BASE/'Beyin-Deneyi.html').is_file():
+            html=(BASE/'Beyin-Deneyi.html').read_text(encoding='utf8')
+            self.reply(html.replace('Gecmis.html','/history'),'text/html')
+            return
         if self.local() and self.path=='/history':
             from .timeline import page as timeline
             self.reply(timeline(self.server.token,self.server.session.logs),'text/html')

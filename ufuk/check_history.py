@@ -64,6 +64,12 @@ def browse(p,url,live):
     p.select_option('#select',str(count-1))
     p.locator('#dashboard').wait_for()
     assert p.input_value('#step')=='66123'
+    p.click('#study')
+    expect(p.locator('#pick')).to_have_value('12302')
+    p.locator('#cases a').last.click()
+    expect(p.locator('#step')).to_have_value('69197',timeout=30000)
+    assert p.locator('#numbers b').first.inner_text()=='362'
+    assert '12 tur' in p.inner_text('#dates')
 
 
 if __name__=='__main__':
