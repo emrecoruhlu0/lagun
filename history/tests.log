@@ -103,16 +103,26 @@ test_ordered_pairs (ufuk.test_capacity.Capacity.test_ordered_pairs) ... ok
 test_custom_limit_and_replay (ufuk.test_journal.Replay.test_custom_limit_and_replay) ... [temporary]/branch.sqlite
 A 66004 505 109 3737 117
 ok
-test_freeze_live (ufuk.test_journal.Replay.test_freeze_live) ... A-66000-b1d0d93f488c44c6822cfb959ca44dce OK 2
+test_freeze_live (ufuk.test_journal.Replay.test_freeze_live) ... A-66000-145ccec333e648f09afa957d90ecb75c OK 2
 ok
 test_no_gap_and_integrity (ufuk.test_journal.Replay.test_no_gap_and_integrity) ... ok
-test_separate_batch (ufuk.test_journal.Replay.test_separate_batch) ... A 54000 503 926 101 0 diverged 6
-A 54002 503 991 101 3 diverged 10
-A-54000-e88a5dcf534b4c74be27478427591922 OK 2
-V 66000 505 3737 117 438 diverged 7
-V 66002 505 3744 117 437 diverged 10
-V-66000-d3fb1f8f329f4627b79f2fe35e941a5e OK 2
+test_parallel_freeze_rejects_changes (ufuk.test_journal.Replay.test_parallel_freeze_rejects_changes) ... <temp>/short.sqlite
+A 66003 505 1 3740 117
+short OK 3
 ok
+test_separate_batch (ufuk.test_journal.Replay.test_separate_batch) ... A 54000 503 926 101 0 diverged 5
+A 54002 503 991 101 3 diverged 9
+A-54000-d47f114dc7f348119d63b5c36051cb7b OK 2
+V 66000 505 3737 117 438 diverged 7
+V 66002 505 3744 117 437 diverged 11
+V-66000-2b29927e08794a54ae3a7459257912e4 OK 2
+ok
+test_birth_and_validation (ufuk.test_memory.Memory.test_birth_and_validation) ... ok
+test_cost_is_proportional_and_checkpointed (ufuk.test_memory.Memory.test_cost_is_proportional_and_checkpointed) ... ok
+test_delayed_response_and_decay (ufuk.test_memory.Memory.test_delayed_response_and_decay) ... ok
+test_inheritance_and_mutation (ufuk.test_memory.Memory.test_inheritance_and_mutation) ... ok
+test_recording_and_restore (ufuk.test_memory.Memory.test_recording_and_restore) ... ok
+test_weaker_memory_keeps_cold_start (ufuk.test_memory.Memory.test_weaker_memory_keeps_cold_start) ... ok
 test_fixed_input_comparison (ufuk.test_rounds.Rounds.test_fixed_input_comparison) ... ok
 test_long_path_and_reset (ufuk.test_rounds.Rounds.test_long_path_and_reset) ... ok
 test_round_world (ufuk.test_rounds.Rounds.test_round_world) ... ok
@@ -126,6 +136,15 @@ test_resume (ufuk.test_wide.Wide.test_resume) ... ok
 test_variation (ufuk.test_wide.Wide.test_variation) ... ok
 
 ----------------------------------------------------------------------
-Ran 117 tests in 373.433s
+Ran 124 tests in 404.024s
+
+OK
+
+Follow-up tests for lineage and inheritance
+test_starting_eggs_and_two_parents (ufuk.test_adaptation.Lineage.test_starting_eggs_and_two_parents) ... ok
+test_inheritance_and_mutation (ufuk.test_memory.Memory.test_inheritance_and_mutation) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.008s
 
 OK
