@@ -52,3 +52,21 @@ class Rounds(unittest.TestCase):
             self.assertEqual(state,pack(replay))
             self.assertEqual(replay.w.pools[0].rounds,12)
             self.assertEqual(load(raw).w.pools[0].rounds,3)
+
+    def test_fixed_input_comparison(self):
+        from .decisions import probe_input,compare
+        # Input 0, five outputs, a four-edge route, and a feedback connection.
+        g=[1,5,list(range(9)),[(0,6,1.),(6,7,1.),(7,8,1.),(8,1,1.),(1,1,-1.)]]
+        scores=probe_input(g,[1.])
+        self.assertEqual(scores[3]['paths'],0)
+        self.assertEqual(scores[6]['paths'],3)
+        self.assertEqual(len(scores[12]['effects']),3)
+        self.assertEqual(scores[3]['y'],[0.]*5)
+        self.assertEqual(probe_input(g,[0.])[12]['effects'],{})
+        a=np.array([[.8,1e-9,.5,.9,.8]])
+        b=np.array([[-.6,-.01,.51,.5,.83]])
+        pair=compare(a,b)
+        self.assertEqual(pair['large'],1)
+        self.assertEqual(pair['by_channel'],[1,0,0,1,0])
+        self.assertEqual(pair['reversals'],[1,0])
+        self.assertEqual(pair['switches'],[1,1,0])
