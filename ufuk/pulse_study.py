@@ -4,7 +4,7 @@ import copy
 import json
 
 import numpy as np
-from .journal import BASE, ROOT, ARCHIVES, metadata, readonly, sha, revision
+from .journal import BASE, ARCHIVES, metadata, readonly, sha, revision
 from .memory import configure
 from .spikes import MODES
 from .world import load, pack
@@ -31,6 +31,7 @@ def trial(b, x, learned):
 def probe(actors):
     counts = [0] * 4
     affected = 0
+    transient, averaged, trains = set(), set(), set()
     examples = [None] * 4
     for a in actors:
         b = a.brain
@@ -42,6 +43,13 @@ def probe(actors):
             x = eyes + [.4, .6, 0., float(i == 3)]
             off, on = (trial(b, x, k) for k in (False, True))
             difference = max(abs(u-v) for u, v in zip(off['y'], on['y']))
+            motor_delta = np.subtract(on['readouts'], off['readouts'])
+            if on['spikes'] != off['spikes']:
+                trains.add(a.id)
+            if np.max(np.abs(motor_delta)) > .05:
+                transient.add(a.id)
+            if np.max(np.abs(motor_delta.mean(axis=0))) > .05:
+                averaged.add(a.id)
             if difference > .05:
                 counts[i] += 1
                 any_change = True
@@ -49,7 +57,8 @@ def probe(actors):
                 examples[i] = dict(id=a.id, difference=difference, off=off, on=on,
                                    ids=b.cell.ids.tolist(), inputs=x, links=len(b.connections))
         affected += any_change
-    return dict(counts=counts, affected=affected, examples=examples)
+    return dict(counts=counts, affected=affected, examples=examples,
+                any_tick=len(transient), average=len(averaged), spike_change=len(trains))
 
 
 def analyze(mode, source):

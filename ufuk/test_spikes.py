@@ -173,3 +173,15 @@ class PulseTests(unittest.TestCase):
         for old, new in zip(before, state(b.cell), strict=True):
             np.testing.assert_array_equal(old, new)
         self.assertFalse(hasattr(b.cell, 'ticks'))
+
+    def test_probe_distinguishes_early_and_final_motor_response(self):
+        from .pulse_study import probe
+        b = brain([5, 1, list(range(7)), [(0, 6, 1.), (6, 5, .1)]])
+        b.rounds = 3
+        install(b, 'hebb')
+        b.cell.delta[1] = .5
+        result = probe([SimpleNamespace(id=1, brain=b, rays=1)])
+        self.assertEqual(result['any_tick'], 1)
+        self.assertEqual(result['average'], 1)
+        self.assertEqual(result['affected'], 0)
+        self.assertEqual(result['spike_change'], 0)
