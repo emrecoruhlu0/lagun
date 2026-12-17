@@ -114,6 +114,9 @@ class Tide(Lagoon):
         parents=np.array([a.parent or -1 for a in group])
         ids=np.array([a.id for a in group])
         target &= ids[:,None]!=parents[None,:]
+        if hasattr(group[0], 'second_parent'):
+            other=np.array([a.second_parent or -1 for a in group])
+            target &= ids[:,None]!=other[None,:]
         d2[:,:n][~(target|target.T)]=np.inf
         plant=d2[:,n:]
         plant[plant<=1]=np.inf
@@ -148,7 +151,8 @@ class Tide(Lagoon):
             nearest=math.inf
             power=strength(a)
             for b in group:
-                if not b.alive or b.parent==a.id or power<=strength(b)*1.04:
+                if (not b.alive or b.parent==a.id or getattr(b,'second_parent',None)==a.id
+                        or power<=strength(b)*1.04):
                     continue
                 d,_,_=self.get_distance_vector(a.x,a.y,b.x,b.y)
                 if d<nearest and d<=(.6*a.size+.45*b.size)**2:

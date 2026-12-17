@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Boğaz · Lagün evrim laboratuvarı</title>
+<link rel="icon" href="data:,">
+<style><!--STYLE--></style>
+</head>
+<body>
+<div class="shell">
+  <header>
+    <div class="identity">
+      <svg class="logo" viewBox="0 0 52 52" fill="none" aria-hidden="true">
+        <path d="M8 35C11 16 26 9 42 11Q37 32 15 37" stroke="#5edecd" stroke-width="3.4" stroke-linecap="round"/>
+        <path d="M10 42Q14 19 38 18" stroke="#ffc383" stroke-width="3.4" stroke-linecap="round"/>
+        <circle cx="36" cy="36" r="4.5" fill="#ffc383"/>
+      </svg>
+      <div><h1>Boğaz</h1><span class="eyebrow">LAGÜN &nbsp; / &nbsp; EVRİM LABORATUVARI</span></div>
+    </div>
+    <div class="readouts">
+      <div><small>Adım</small><b id="tick">0</b></div>
+      <div><small>Canlı</small><b id="total">0</b></div>
+      <div><small>Doğum</small><b id="births">0</b></div>
+      <div><small>En ileri nesil</small><b id="gen">0</b></div>
+    </div>
+    <div class="headBtns"><button id="explain" aria-label="Nasıl çalışır?" title="Nasıl çalışır?" class="circle">?</button>
+      <button id="settings" class="boxBtn"><svg viewBox="0 0 24 24"><path d="M3 7h4m5 0h9M3 17h9m5 0h4"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="14.5" cy="17" r="2.5"/></svg>Deney</button></div>
+  </header>
+  <main>
+    <section class="field">
+      <div class="toolbar">
+        <span class="tag" id="status">YÜKLENİYOR</span>
+        <div class="phase" id="phase">İki ayrı koy</div>
+        <button id="layers" class="bare" title="Renkleri değiştir"><span class="disc"></span><span id="layerName">Uyum özelliği</span> ▾</button>
+      </div>
+      <div class="waters">
+        <article><div class="baytop"><strong>Batı koyu</strong><span id="W">—</span></div>
+          <canvas id="west" aria-label="Batı koyundaki canlılar"></canvas><div class="goal" id="goalW"></div></article>
+        <article><div class="baytop"><strong>Doğu koyu</strong><span id="E">—</span></div>
+          <canvas id="east" aria-label="Doğu koyundaki canlılar"></canvas><div class="goal" id="goalE"></div></article>
+        <div class="gate" id="gate" title="İki koy arasındaki geçiş"></div>
+      </div>
+      <div class="legend"><span><i></i><span id="cold">Düşük uyum değeri</span></span><span><i></i><span id="hot">Yüksek uyum değeri</span></span><span><i></i>Bitki</span><span><i></i>Yumurta</span>
+        <span class="hint" id="hint">Soyunu görmek için bir canlı seç</span></div>
+      <div class="player">
+        <div class="scrubline" id="transport">
+          <span id="startLabel">0</span><div class="lane">
+            <input type="range" id="seek" min="0" max="100" value="0" aria-label="Adıma git">
+            <span id="contactMark"></span>
+          </div><span id="endLabel">48.000</span>
+        </div>
+        <div class="controls">
+          <button id="reset" aria-label="Başa dön" title="Başa dön" class="icon"><svg viewBox="0 0 24 24"><path d="M3 11A9 9 0 1 1 5 18M3 4v7h7"/></svg></button>
+          <button id="play" class="circle primary" title="Oynat veya duraklat"></button>
+          <button id="next" aria-label="Tek kare ilerle" title="Tek kare ilerle" class="icon"><svg viewBox="0 0 24 24"><path d="m4 5 11 7-11 7zM19 5v14"/></svg></button>
+          <div class="speedbox" id="speeds"></div>
+          <span class="rate" id="rate"></span>
+          <button class="boxBtn" id="chapters">Olaylar</button>
+          <button class="boxBtn" id="jump">Temasa git ↗</button>
+        </div>
+      </div>
+    </section>
+    <aside>
+      <div class="tabs"><button class="active" id="statsTab">Ayrışma</button><button id="familyTab">Soy ağacı</button></div>
+      <section id="stats">
+        <div class="panelTitle"><span class="eyebrow">ÜREME YALITIMI</span><button id="criteria" class="bare">Ölçütler ↗</button></div>
+        <h2 id="verdict">Ölçülüyor</h2>
+        <p class="support" id="detail"></p>
+        <div class="plotTitle"><b>Uyum dağılımı</b><span id="adultCount"></span></div>
+        <canvas id="histogram" aria-label="Yetişkinlerin uyum özelliği dağılımı"></canvas>
+        <div class="axis"><span>0,0</span><span>0,5</span><span>1,0</span></div>
+        <div class="plotTitle"><b>Gruplar arası fark</b><strong id="gapValue"></strong></div>
+        <canvas id="trend" aria-label="Grup ortalamaları arasındaki farkın geçmişi"></canvas>
+        <div class="axis"><span id="trendStart">0</span><span id="trendEnd"></span></div>
+        <div class="pairHeader"><b>Çiftleşme</b><span>Son 2.000 adım</span></div>
+        <div class="row"><span>Grup içinde</span><b id="within">—</b></div>
+        <div class="row"><span>Gruplar arasında</span><b id="between">—</b></div>
+        <div class="row"><span>Gözlenen yalıtım</span><b id="observed">—</b></div>
+        <div id="milestone"></div>
+        <button id="ancestry"><span class="originLine"><span>Kurucu soyları</span><span id="rootCounts"></span></span>
+          <span class="rootbar"><i></i><i></i><i></i></span></button>
+      </section>
+      <section id="family" hidden></section>
+    </aside>
+  </main>
+  <footer>
+    <div class="seed" id="seed"></div>
+    <div id="arms"><span>Temas sonrası</span>
+      <select id="arm" aria-label="Temas sonrası deney kolu">
+        <option id="opt-empty" value="" disabled hidden>Koşul seç</option><option value="linked">Uyuma göre seçim</option>
+        <option value="random">Rastgele eşleşme</option>
+        <option value="independent">Bağımsız sinyal</option>
+        <option value="gradient">Farklı çevreler</option>
+      </select>
+    </div>
+    <button id="compare" class="bare">Dört kolu karşılaştır ↗</button>
+  </footer>
+</div>
+<dialog id="modal">
+  <div class="dialogTop"><h2 id="modalTitle"></h2><button class="circle" id="close" aria-label="Kapat">×</button></div>
+  <div id="content"></div>
+</dialog>
+<div class="toast" id="notice" hidden></div>
+<div class="loading" id="loading"><span>Boğaz</span>Deney yükleniyor…</div>
+<script>const KEY=/*KEY*/null, DATA=/*DATA*/null;
+/*APP*/</script>
+</body>
+</html>
