@@ -81,3 +81,19 @@ class Memory(unittest.TestCase):
         first=weak.forward([0.])[0]
         self.assertGreater(first,0.)
         self.assertLess(first,full.forward([0.])[0])
+
+    def test_cost_is_proportional_and_checkpointed(self):
+        from collections import Counter
+        from .memory import charge,ENERGY_PER_EDGE,encode,decode
+        for rounds in (3,6,12):
+            a=SimpleNamespace(brain=toy(),energy=1.,id=7)
+            p=SimpleNamespace(tally=Counter(),prey=[a],eggs=[],rounds=rounds)
+            configure(p,'cost')
+            charge(p,a)
+            self.assertEqual(p.tally['neural_operations'],2*rounds)
+            self.assertAlmostEqual(a.energy,1.-2*rounds*ENERGY_PER_EDGE)
+            obj=encode(p)
+            decode(p,obj)
+            obj['price']=1.
+            with self.assertRaises(ValueError):
+                decode(p,obj)

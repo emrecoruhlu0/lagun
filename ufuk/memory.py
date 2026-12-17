@@ -5,7 +5,16 @@ from brain import EvolvableBrain
 
 RETENTION=.8
 GAIN=.25
-MODES=('plain','trace','soft')
+MODES=('plain','trace','soft','cost')
+PAID=('cost',)
+ENERGY_PER_EDGE=1.e-5
+
+
+def charge(p,a):
+    # Model cost per scheduled weighted transmission, even if the source is quiet.
+    operations=a.brain.rounds*len(a.brain.connections)
+    a.energy-=operations*ENERGY_PER_EDGE
+    p.tally['neural_operations']+=operations
 
 
 def gain(mode):
@@ -76,14 +85,19 @@ def configure(p,mode):
 
 
 def encode(p):
-    return dict(mode=p.brain_mode,retention=RETENTION,gain=gain(p.brain_mode),
+    data=dict(mode=p.brain_mode,retention=RETENTION,gain=gain(p.brain_mode),
         states=[[a.id,a.brain.rounds,a.brain.trace.tolist()] for a in agents(p)])
+    if p.brain_mode in PAID:
+        data['price']=ENERGY_PER_EDGE
+    return data
 
 
 def decode(p,obj):
     if obj['mode'] not in MODES[1:] or obj['retention']!=RETENTION or obj['gain']!=gain(obj['mode']):
         raise ValueError('Incompatible neural checkpoint')
     p.brain_mode=obj['mode']
+    if p.brain_mode in PAID and obj.get('price')!=ENERGY_PER_EDGE:
+        raise ValueError('Wrong energy price')
     for a,(key,n,m) in zip(agents(p),obj['states'],strict=True):
         if key!=a.id or type(n) is not int or n!=p.rounds or m is None:
             raise ValueError('Wrong brain state')
@@ -96,4 +110,7 @@ def statistics(p):
         h.update(a.id.to_bytes(8,'little'))
         h.update(bytes([a.brain.rounds]))
         h.update(a.brain.trace.astype('<f8',copy=False).tobytes())
-    return dict(mode=p.brain_mode,sha=h.hexdigest())
+    result=dict(mode=p.brain_mode,sha=h.hexdigest())
+    if p.brain_mode in PAID:
+        result['operations']=p.tally['neural_operations']
+    return result

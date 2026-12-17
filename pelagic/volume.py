@@ -207,6 +207,9 @@ class Volume(Sea):
 
     def environment(self,a):
         optimum = super().environment(a)
+        if getattr(self,'brain_mode','plain')=='cost':
+            from ufuk.memory import charge
+            charge(self,a)
         floor = self.floor(a.x,a.y)
         # Blend passive buoyancy, active search, diel migration and local upwelling.
         hot = self.habitat(a)==5
