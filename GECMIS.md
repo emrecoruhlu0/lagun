@@ -10,9 +10,11 @@
 
 [80.000. adım ve sekiz mekanizma](Devre-80000.html) · [Yöntem ve bulgular](#snn-dünyalarında-nesiller)
 
+[Kim kimi yedi?](Besin-Agi.html) · [Besin ağı deneyi](#besin-ağı-deneyi)
+
 ## İlk bakış
 
-1. `Gecmis.html` dosyasını güncel bir tarayıcıda aç. Kurulum gerektirmeyen bu kopyada 38 seri ve toplam 86.700 adım var. 39.000 adım arşivden yeniden hesaplandı. 47.700 adım yeni deneylerde kaydedildi. Başlangıç gözlemleri adım sayısına dahil değil.
+1. `Gecmis.html` dosyasını güncel bir tarayıcıda aç. Kurulum gerektirmeyen bu kopyada 40 seri ve toplam 87.900 adım var. 39.000 adım arşivden yeniden hesaplandı. 48.900 adım yeni deneylerde kaydedildi. Başlangıç gözlemleri adım sayısına dahil değil.
 2. Üst menüden **A · Referans · 1.024 · Deney** seç. Ölçümü **Bitki** yap. 66.266. adımda bitki sayısı 1.878’e iniyor. Bir adım ileri veya geri giderek olayları ve konum dağılımını karşılaştır.
 3. **Nüfus sınırı ve besin** tablosunun son sütununda 66.611’e tıkla. 4.096 sınırındaki koşuda o anda 14 bitki kalıyor. Canlı sayısındaki düşüşü görmek için ölçümü **Canlı nüfusu** yap.
 4. Yeni oturumları ve en güncel Git geçmişini görmek için `Lagun-Gecmis.cmd` dosyasını çalıştır. **Bu adımdan devam et** seçili adımdan bağımsız bir dünya açar. Ara adımların geri yüklenmesi işlemci hızına ve en yakın kontrol noktasına bağlı olarak birkaç dakika sürebilir. Tekrarı başlatınca yeni bir günlük oluşur.
@@ -84,6 +86,7 @@ V kolunda **#12475** için 140 ara nörondan 34 ve 96 numaralı düğümler ayr�
 | SNN nesilleri | Üç kolda 75.500 – 80.000 | 13.500 adım kaydedildi ve tekrarlandı |
 | Birikimli devreler | Sekiz kolda 75.500 – 75.600 | 800 adım kaydedildi ve tekrarlandı |
 | Birleşik dünya | 75.600 – 77.000 | 1.400 adım kaydedildi ve tekrarlandı |
+| Besin ağı ve kontrol | İki kolda 77.000 – 77.600 | 1.200 adım kaydedildi ve tekrarlandı |
 
 Yeniden hesaplanan her 3.000 adımlık bölümde başlangıç dahil 31 eski gözlemle karşılaştırma yapıldı. Her bölümün sonundaki tam dosya, özgün sıkıştırılmış kayda bayt bayt eşit çıktı. Aradaki her adımın özgün ölçümü mevcut değildi. Yeni 34 deneyin her adımında günlük değerleri, konumlar ve imzalar yeniden oynatılan dünyayla karşılaştırıldı. Son tam dosyalar eşleşti.
 
@@ -357,7 +360,7 @@ Windows'ta proje klasöründen `powershell.exe -NoProfile -ExecutionPolicy Bypas
 ### Başlatma ve izleme
 
 1. Masaüstünde **Lagün** simgesine çift tıkla. Tarayıcı yalnızca bu bilgisayarda çalışan giriş ekranını açar. Aynı proje için ikinci tıklama var olan sunucuya bağlanır.
-2. **Hızlı başlat** seçili başlangıçtan bağımsız bir kayıt açar. İlk ayar, 77.000. adımdaki birleşik sinir ağıyla 500 adım ve saniyede en çok 4 adımdır. Ayar satırında 100, 500, 1.000 veya 5.000 adım seçilebilir. Sakin hız saniyede bir adımla sınırlıdır. Tam hızda motor hesaplama ve kayıt işlemlerinin izin verdiği kadar ilerler.
+2. **Hızlı başlat** seçili başlangıçtan bağımsız bir kayıt açar. Kayıtlı tercih yoksa 77.600. adımdaki besin ağıyla başlar. Varsayılan süre 500 adım, hız saniyede en çok 4 adımdır. Ayar satırında 100, 500, 1.000 veya 5.000 adım seçilebilir. Sakin hız saniyede bir adımla sınırlıdır. Tam hızda motor hesaplama ve kayıt işlemlerinin izin verdiği kadar ilerler.
 3. **Canlı izle** deney sürerken veya duraklatılmışken açılır. Tek bir masaüstü deneyi çalışır. İkinci bir pencere sadece yayınlanan konumları görür. Girişten **Oturumu yönet** ile hızı değiştirebilir, duraklatabilir, sürdürebilir veya kaydedip bitirebilirsin.
 4. 3B dünyayı sürükleyerek döndür, sağ tuşla taşı ve tekerlekle yakınlaş. Canlıya tıklayıp **Takip et** ile izleyebilirsin. Seçim yoksa odak noktasına en yakın canlı seçilir. **Genel** tüm dünyaya döner. **Bitkiler** yalnızca görüntüyü değiştirir. **2B** aynı oturumun üstten görünümüdür. WebGL 2 yoksa kendiliğinden açılır.
 5. **Canlı izle** aynı zamanda `ufuk/journal` içinde günlüğü ilerleyen diğer Ufuk oturumlarını algılar. İlk okumadan sonra yeni bir kayıt görmesi gerekir. Bunlar salt okunur 2B konum haritasında izlenir. Renk derinliği gösterir. Birden fazla oturum varsa listeden seçim yapılır.
@@ -365,6 +368,8 @@ Windows'ta proje klasöründen `powershell.exe -NoProfile -ExecutionPolicy Bypas
 
 | Başlangıç | Adım | Özgün kayıt |
 |---|---:|---|
+| Besin ağı | 77.600 | V-Web-77000-77600 |
+| Besin ağı · İlk adım | 77.000 | V-R6-regions-75600-77000 üstüne yeni özellikler |
 | Beyin bölgeleri | 77.000 | V-R6-regions-75600-77000 |
 | Ödüllü öğrenme | 80.000 | V-R6-reward-75500-80000 |
 | Hebb öğrenmesi | 80.000 | V-R6-hebb-75500-80000 |
@@ -376,8 +381,55 @@ Windows'ta proje klasöründen `powershell.exe -NoProfile -ExecutionPolicy Bypas
 
 **Kaldığın yerden sürdür**, son masaüstü kaydının son adımından yeni bir günlük başlatır. Hız ve ek adım sayısı geçerli ayarlardan gelir. Son kaydın adına tıklayınca o günlüğün zaman çizgisi açılır. **Deney geçmişi** önceki kayıtları da gösterir. Yeni adımları almak için geçmiş sekmesini yenile. Ara adımdan ayrı bir kol açmak ve nöronları incelemek için [tam laboratuvarı](Lagun-Gecmis.cmd) kullan.
 
-Her oturumun `ufuk/journal/Lag-*.sqlite` günlüğünde ilk durum, her adımın gözlemleri, her 250 adımda ve bitişte tam kontrol noktası saklanır. Masaüstü oturumları yerel kalır. Eski arşivler ve 2B / 3B başlatıcılar korunur. Bu güncelleme beslenme, sinir ağı veya üreme kurallarını değiştirmedi. Arayüzü sınamak için açılan kısa oturumlar geçici klasörlerde çalıştırıldı ve deney sonuçlarına eklenmedi.
+Her oturumun `ufuk/journal/Lag-*.sqlite` günlüğünde ilk durum, her adımın gözlemleri, her 250 adımda ve bitişte tam kontrol noktası saklanır. Masaüstü oturumları yerel kalır. Eski arşivler ve 2B / 3B başlatıcılar korunur. Masaüstü uygulamasının ilk sürümü `donum/lagun-masaustu` etiketinde saklanır. Arayüzü sınamak için açılan kısa oturumlar geçici klasörlerde çalıştırıldı ve deney sonuçlarına eklenmedi.
 
 ### Doğrulama
 
 `python -X utf8 -m unittest ufuk.test_station` altı başlangıcı, eşzamanlı açılışı, dış oturumları, kaynak kaydın korunmasını ve sürdürmeyi sınar. Chrome ve Playwright bulunan ortamda `python -X utf8 -m ufuk.check_desktop` iki pencereli izlemeyi, görünüm değişimini, geçmişi ve WebGL 2 olmadığında 2B haritayı kontrol eder. Başlatma hataları Windows'ta `%LOCALAPPDATA%\Lagun\desktop.log` dosyasına yazılır.
+
+## Besin ağı deneyi
+
+[Av kayıtlarını ve enerji paylarını incele](Besin-Agi.html) · [Yeni dünya](Gecmis.html#run=V-Web-77000-77600) · [Kontrol](Gecmis.html#run=V-Base-77000-77600) · [Sayısal sonuçlar](history/food_web.json)
+
+### Başlangıç ve yöntem
+
+`d8e138c` sürümünde iki kolu aynı `V-R6-regions-75600-77000.sqlite` kaydından başlattık. 505 canlı, 1 yumurta, 3.697 bitki ve 20 leş vardı. İki kol da 300 × 180 × 30 dünyayı, 506 canlı ve yumurta sınırını, 3.752 bitki sınırını ve altı turlu bölgesel sinir ağını kullandı. Harita tohumu 53127. Kontrolün başlangıç dosyası önceki son kayda birebir eşittir. Bu kontrolün üstüne yalnızca besin ağı kurulduğunda deney kolunun başlangıç dosyası da birebir elde edilir.
+
+Her iki kol 77.000 – 77.600 arasında, bir gece-gündüz döngüsü boyunca ilerledi. İlk gözlem dahil her kolda 601 satır var. Bağımsız tekrarlar tüm adım gözlemlerini ve tam kontrol noktalarını doğruladı. Eski sürümün başlangıçtan itibaren ilk 10 adımı da kod değişikliği öncesi kaydedilen gözlemler ve son durumla eşleşti.
+
+### Modelin kuralları
+
+- 77.000. adımda mevcut canlılara ve yumurtaya ayrı bir rastgele sayı dizisiyle dokuz özellik verildi. Tohum 771205. Filtreleme, diş, hayvansal besin sindirimi, yumurta arama, koku, takip, sabır, iş birliği ve tehlike algısı bağımsız başlangıç değerleri taşır. Bu başlangıç çeşitliliği deney sırasında evrimleşmiş sayılmaz. Her yeni yavru her özelliği iki ebeveyninden birinden alır. Yavrunun mutasyon oranı değişim olasılığını belirler.
+- Besin ve tehdit sinyalleri görme ışınlarını, dönüşü ve dalışı etkiler. Sinir ağı hareketi üretir. Hedef puanlama, yakalama, kaçış ve paylaşım kuralları modelde tanımlıdır. Kalıtsal özellikler, vücut biçimi, açlık, yakınlık ve duyular bu kararları değiştirir. Başlangıç popülasyonunun avlanma yasağı kontrol kolunda korunur.
+- Fitoplankton süzülebilir veya tek tek yenebilir. Yosun ve dip bitkisi sudaki derinliğe ve konuma göre ayrılır. Bireyler leş, yumurta ve canlı av da tüketebilir. Yakın akraba kontrolü birey ve iki ebeveynin kimliklerini kullanır. Avın enerjisi paylaşılır, kalan kısmı leşe ve organik atığa aktarılır. Sindirilemeyen enerji yerel atığa katılır.
+- Takipte hareket artar. Pusuda canlı yavaşlar, dip yakınlığı gizlenmeyi kolaylaştırır. Ortak av için aynı hedefe ayrı ayrı yönelen ve yakalama uzaklığına gelen iki veya üç birey gerekir. Paylaşım ham enerjiyi eşit böler. Sindirim verimleri farklı olabilir.
+- Ayrıştırıcılar 20 × 12 hücrede yerel mikrobiyal kütle olarak temsil edilir. Her hücre 8 mineral, 1 organik atık ve 0,25 ayrıştırıcı kütlesiyle başlar. Bir yeni bitki bir mineral tüketir. Işık, mevsim ve yerel stok büyümeyi etkiler. Dışarıdan mineral girişi ve kayıplar bulunur. Model açık bir sistemdir. Sayısal katsayılar simülasyon için seçildi.
+- Canlı ekranındaki diyet, alınan enerjiye dayanır. Eski katkılar her adımda 0,995 ile çarpılır. Toplam 2 birimin altındaysa diyet belirsizdir. Bir kaynak en az %60 pay alırsa o kaynak baskındır. Dip bitkileri ve yosun bu ölçümde birlikte değerlendirilir. Fitoplankton baskınsa bunun en az yarısını süzerek alanlar filtreleyici sayılır. Geri kalan bireyler karma diyet grubundadır. Renk ve diyet etiketi davranışı belirlemez.
+- Günlük her öğünün alıcısını, türünü, varsa av veya yumurta kimliğini, kazanılan enerjiyi, yöntemi ve hücreyi kaydeder. Yumurta olayları dokuz özelliği ve mutasyona uğrayanları içerir. Tam kayıtlar sürüm 6 kullanır. Eski 1–5 biçimleri aynı kurallarla yüklenir.
+
+### Ölçülen sonuçlar
+
+| Ölçüm | Kontrol | Besin ağı |
+|---|---:|---:|
+| Son canlı + yumurta | 502 + 4 | 499 + 7 |
+| Doğum / ölüm | 92 / 95 | 315 / 321 |
+| Son ortalama enerji | 278,70 | 262,28 |
+| En düşük bitki sayısı | 3.662 | 3.180 |
+| Son ortanca nesil | 124 | 125 |
+| En yüksek nesil | 130 | 131 |
+
+240 avın 112'si takip, 127'si pusu, biri ortak avdı. Ortak av iki öğün oluşturdu. 151 farklı canlı en az bir avdan pay aldı. 37 avın daha önce kendisi de avlanmıştı. Ayrıca 62 leş öğünü ve 12 yumurta tüketimi kaydedildi. Bitkisel kaynaklar mideye giren toplam enerjinin yaklaşık %95,3'ünü sağladı. Son gözlemde yalnızca bir birey avcı ağırlıklı diyete sahipti.
+
+Dokuz yeni özellikte 464 mutasyon görüldü. Bu özelliklerin en az birinde değişim taşıyan 241 yavru yumurtadan çıktı, 179'u dönem sonunda yaşıyordu. Başlangıç bireylerini ve o sırada mevcut yumurtayı sıfır saydığımızda son nüfustaki en uzun yeni ebeveyn zinciri iki halkaydı. Tehlike algısı ortalaması 0,488'den 0,562'ye çıktı. Avlanan 164 başlangıç bireyinde 0,360, hayatta kalan 263 başlangıç bireyinde 0,543 idi. Bu özellik kaçışı ve yakalanma olasılığını doğrudan etkilediği için sonuç modelin seçim kurallarına bağlıdır.
+
+Her iki kolda 100 adım aralıklı altı ölçüm de `diverged` düzeyinde kaldı. Ayrı tür eşiği aşılmadı. Birden çok kural aynı anda değişti. Bu tek deney uzun vadeli türleşmeyi, avcılığın kalıcılığını veya tek bir özelliğin bağımsız etkisini göstermiyor.
+
+### Tekrarlama
+
+```powershell
+python -X utf8 -m ufuk.experiment --journal history/runs/V-R6-regions-75600-77000.sqlite --at 77000 --steps 600
+python -X utf8 -m ufuk.experiment --journal history/runs/V-R6-regions-75600-77000.sqlite --at 77000 --steps 600 --food-web
+python -X utf8 -m ufuk.food_study
+```
+
+İlk iki komut bağımsız yerel günlük açar. Son komut doğrulanmış iki arşiv kaydından etkileşimli raporu ve JSON özetini yeniden üretir.
