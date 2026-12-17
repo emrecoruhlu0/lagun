@@ -72,3 +72,32 @@ class PulseTests(unittest.TestCase):
         b = toy('lif', rounds=6)
         b.forward([1.])
         self.assertFalse(np.any(b.cell.delta))
+
+    def test_delayed_credit_and_opposite_reward(self):
+        b = toy('reward', 2)
+        b.forward([1.])
+        self.assertFalse(np.any(b.cell.delta))
+        first = b.cell.eligible.copy()
+        b.forward([0.])
+        np.testing.assert_allclose(b.cell.eligible, .85 * first)
+        b.cell.reinforce(b.cell.eligible, 1.)
+        positive = b.cell.delta.copy()
+        self.assertTrue(np.all(positive > 0))
+        b.cell.delta.fill(0.)
+        b.cell.reinforce(b.cell.eligible, -1.)
+        np.testing.assert_allclose(b.cell.delta, -positive)
+
+    def test_reward_factors_and_newborn(self):
+        from .spikes import settle, reward_signal
+        from reef.model import INCUBATION
+        from reef.inheritance import INVEST
+        self.assertLess(reward_signal(10, 0, False, False), 0)
+        self.assertLess(reward_signal(90, 0, False, False, .3), 0)
+        self.assertEqual(reward_signal(90, 1, True, True), 1.)
+        a = SimpleNamespace(id=8, brain=toy('reward', 2), intake=[], energy=250.-INVEST)
+        a.brain.forward([1.])
+        egg = SimpleNamespace(due=10+INCUBATION, child=SimpleNamespace(parent=8, second_parent=1))
+        p = SimpleNamespace(prey=[a, SimpleNamespace(id=9)], eggs=[egg], step=10)
+        settle(p, {8: 250.})
+        self.assertAlmostEqual(a.brain.cell.reward, .6)
+        self.assertTrue(np.any(a.brain.cell.delta > 0))

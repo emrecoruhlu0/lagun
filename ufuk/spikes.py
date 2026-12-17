@@ -2,7 +2,8 @@
 import numpy as np
 from brain import EvolvableBrain
 
-MODES = ('lif', 'hebb')
+MODES = ('lif', 'hebb', 'reward')
+ELIGIBILITY = .85
 MAX_CHANGE = .60
 FORGET = .999
 # Columns are aligned to real hidden nodes, never holes left by node deletion.
@@ -53,6 +54,8 @@ class Cells:
         self.count = 0
         src, dst, base, size = b._edges
         self.delta = np.zeros_like(base)
+        self.eligible = np.zeros_like(base)
+        self.reward = 0.
         eta = np.zeros(size)
         eta[self.ids] = self.genes[:, 4]
         # A motor readout uses the presynaptic cell's rate. Direct sensory
@@ -104,6 +107,8 @@ class PulseBrain(EvolvableBrain):
                 pairs += pre * values[dst]
         if c.mode == 'hebb':
             c.reinforce(pairs / self.rounds)
+        elif c.mode == 'reward':
+            c.eligible = ELIGIBILITY * c.eligible + (1 - ELIGIBILITY) * pairs / self.rounds
         c.count = int(counts.sum())
         c.cost = float(np.sum(counts * c.genes[:, 5]))
         return values[n:end].tolist()
@@ -113,3 +118,29 @@ def install(b, mode, genes=None):
     b.compile_edges()
     b.cell = Cells(b, mode, genes)
     b.__class__ = PulseBrain
+
+
+def reward_signal(energy, change, ate, reproduced, harm=0.):
+    """Bounded model signal. A successful mating's investment is excluded from change."""
+    nutrition = .55 * ate + .2 * max(-1., min(1., change))
+    hunger = .3 * max(0., 1 - energy / 65.)
+    return float(max(-1., min(1., nutrition + .6 * reproduced - hunger - harm)))
+
+
+def settle(pool, previous):
+    """Apply a delayed third factor after energy use, eating and mating."""
+    from reef.inheritance import INVEST
+    from reef.model import INCUBATION
+    parents = {key for egg in pool.eggs if egg.due == pool.step + INCUBATION
+               for key in (egg.child.parent, egg.child.second_parent)}
+    for a in pool.prey:
+        if a.id not in previous:  # just hatched, no decision yet
+            continue
+        c = a.brain.cell
+        reproduced = a.id in parents
+        change = float(a.energy - previous[a.id]) + INVEST * reproduced
+        ate = bool(a.intake and a.intake[-1][0] == pool.step)
+        # No nonlethal wound events in this world. Severe energy loss is a proxy.
+        harm = min(.5, max(0., -change - 2.) / 8.)
+        c.reward = reward_signal(a.energy, change, ate, reproduced, harm)
+        c.reinforce(c.eligible, c.reward)
