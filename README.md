@@ -4,6 +4,10 @@
 
 Masaüstündeki **Lagün** simgesini aç. **Hızlı başlat** yeni bir yerel kayıt açar. **Canlı izle** çalışan dünyaya bağlanır. Kayıtlı bir tercihin yoksa **Besin ağı** dünyası 77.600. adımdan başlar ve 500 adım ilerler. Düğmelerin altındaki ayar satırından dünyayı, adım sayısını ve hızı değiştirebilirsin.
 
+**[3B av anları](Av-Anlari.html)** · [26 saniyelik video](Av-Anlari.mp4) · [Kayıt ve doğrulama](GECMIS.md#gece-koşusundan-dört-av)
+
+Harici koşular **Canlı izle** ile 2B açılır. **3B** düğmesiyle deniz tabanını ve canlıların kayıtlı konumlarını görebilirsin. Girişteki **3B av anları** ile dört doğrulanmış olayı ayrı bir sekmede inceleyebilirsin. Bir sahne seçip **Temas anı** ile görüntüyü dondur. Sürükleyerek açıyı, tekerlekle uzaklığı değiştir.
+
 **[Kim kimi yedi?](Besin-Agi.html)** · [İlk 600 adımda avlar ve kalıtım](GECMIS.md#besin-ağı-deneyi) · [Öğün günlüğü](Gecmis.html#run=V-Web-77000-77600)
 
 Besin ağı panelindeki bir diyete tıklayarak örnek bir bireyi takip et. **Kaynaklar** ile üç üretici grubunu ve ayrışmayı, **2B** ile yerel mineral yoğunluğunu izle. **Besin ağı · İlk adım** yeni özelliklerin 77.000. adımda eklendiği dünyayı, **Beyin bölgeleri** önceki kuralları açar.

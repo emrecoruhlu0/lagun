@@ -433,3 +433,26 @@ python -X utf8 -m ufuk.food_study
 ```
 
 İlk iki komut bağımsız yerel günlük açar. Son komut doğrulanmış iki arşiv kaydından etkileşimli raporu ve JSON özetini yeniden üretir.
+
+## Gece koşusundan dört av
+
+[3B av anları](Av-Anlari.html) · [Video](Av-Anlari.mp4) · [Ortak avın temas karesi](history/Ortak-av-77618.png)
+
+18 Aralık 2026 gecesi ilerleyen `V-Web-77600-80000` koşusunun başından dört örnek seçildi. Turuncu avcıları, turkuaz avı gösteriyor. Sarı küre yumurta. Tablodaki enerji, öğün kaydında her avcıya ayrılan paydır.
+
+| Adım | Kayıttaki olay | Avcı | Hedef | Enerji |
+|---|---|---|---|---|
+| 77.618 | Ortak av | #14145 ve #14316 | #14522 | 36,59 ve 52,57 |
+| 77.625 | Pusu | #14367 | #13986 | 57,66 |
+| 77.636 | Takip | #14464 | #14325 | 62,83 |
+| 77.654 | Yumurta baskını | #14353 | #14615 | 44,80 |
+
+İlk olayda iki avcı aynı öğünden pay aldı. Günlük bu olayı `pack` olarak sınıflandırdı. Bu örnek tek başına bilinçli iş birliğini veya kalıtsal uzmanlaşmayı göstermez.
+
+### Görüntülerin kaynağı
+
+`V-Web-77000-77600` arşivinin 77.600. adımındaki durumdan ayrı bir süreçte ilerledik. Başlangıç özeti devam kaydıyla, 77.600–77.658 arasındaki 59 adımın doğrulama değerleri de gece günlüğüyle bire bir eşleşti. Temas sırasında hedefin konumunu kaydettik. Kimlik ve enerji paylarını öğün günlüğünden aldık. Canlı koşunun ayarları değişmedi.
+
+Her sahne temastan yedi adım önce başlar ve iki adım sonrasına kadar gider. Kamera, açıklayıcı renkler, temas anındaki duraklama ve adımlar arasındaki yumuşatılmış hareket sunum için eklendi. 3B tekrar çevrimdışı açılabilir. Canlı konum haritasından bağımsızdır.
+
+`python -X utf8 -m ufuk.moments` adım özetlerini kontrol eder ve HTML dosyasını üretir. Önce arşivi arar, arşiv henüz oluşmadıysa yerel gece günlüğünü salt okunur açar. `python -X utf8 -m ufuk.check_moments` dört sahneyi çevrimdışı sınar. Aynı komuta `--film` eklendiğinde Chrome, Playwright ve FFmpeg ile video ve kapak karesi `history/.work` içine yazılır.
