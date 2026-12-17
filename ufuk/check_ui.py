@@ -117,6 +117,16 @@ def live(p):
             # Cross-check the browser's shortest paths against independent timed propagation.
             for g,ids in p.evaluate('Object.values(data.networks).map(g=>[g,Array.from(decisionRoutes(g))])'):
                 assert set(ids)==possible(g)
+            g,x=p.evaluate('()=>[activeNet.g,Array.from(activeNet.series[0].slice(0,activeNet.g[0]))]')
+            from .decisions import brain,decision
+            b=brain(g)
+            for n in (6,12,3):
+                p.click(f'button[data-pass="{n}"]')
+                actual,ids=p.evaluate('()=>[Array.from(activeNet.series[cycle].slice(activeNet.g[0],activeNet.g[0]+5)),Array.from(activeNet.routes)]')
+                np.testing.assert_allclose(actual,decision(b,x,n),atol=1e-11,rtol=1e-11)
+                assert set(ids)==possible(g,n)
+                assert p.evaluate('data.rounds')==3
+                assert ('ÖNİZLEME' in p.inner_text('#stamp'))==(n!=3)
             for width in (390,1480):
                 p.set_viewport_size(dict(width=width,height=946))
                 assert p.evaluate("document.getElementById('mind').scrollWidth<=document.getElementById('mind').clientWidth+1")
@@ -137,7 +147,21 @@ def live(p):
             p.click('button[data-arm=V]')
             ready(p)
             assert p.evaluate('current().m.t===66100')
-            print('Live lab passed')
+            p.select_option('#rounds','6')
+            p.click('#branch')
+            ready(p)
+            assert p.evaluate('data.rounds===6&&current().m.t===66100')
+            p.evaluate('advance(2)')
+            ready(p)
+            p.click('#brain')
+            assert p.evaluate('cycle===6 && data.rounds===6')
+            p.click('#closeMind')
+            p.click('#save')
+            ready(p)
+            p.click('#load')
+            ready(p)
+            assert p.evaluate('current().m.t===66102 && data.rounds===6')
+            print('Live lab, 3/6/12 preview, branch and round-trip passed')
         finally:
             http.shutdown()
             http.session.close()

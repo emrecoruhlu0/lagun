@@ -21,7 +21,7 @@ function cards(m){
         const depth=a[3]/100
         const room=data.bed[Math.floor(a[2]/100)%180][Math.floor(a[1]/100)%300]/100-depth
         const input=current().inputs?.[a[0]],g=data.networks[a[0]]
-        const v=input?propagate(g,input)[3]:null
+        const v=input?propagate(g,input,data.rounds||3).at(-1):null
         const activity=v?Math.abs(v[g[0]])+Math.abs(v[g[0]+1]):0
         let clear=8
         for(const b of current().a)if(b!==a){
@@ -47,10 +47,10 @@ function cards(m){
 const acts=['Dönüş','İtki','Atılım','Feromon','Ses']
 let motion=null,netId,netSource,netList,cycle=3,unit=null,points=[],activeNet
 const posColor='#56e9c6',negColor='#ff977e'
-function propagate([ni,no,nodes,edges],input){
+function propagate([ni,no,nodes,edges],input,rounds=3){
   const n=Math.max(...nodes)+1,series=[new Float64Array(n)]
   if(input)series[0].set(input)
-  for(let r=0;r<3;r++){
+  for(let r=0;r<rounds;r++){
     const cur=series.at(-1),next=new Float64Array(n)
     for(const [a,b,w] of edges)next[b]+=cur[a]*w
     for(const k of nodes)next[k]=k<ni?cur[k]:Math.tanh(next[k])
@@ -59,15 +59,15 @@ function propagate([ni,no,nodes,edges],input){
   return series
 }
 // A nonzero path is necessary for influence, but its signals can still cancel.
-function decisionRoutes([ni,no,nodes,edges]){
+function decisionRoutes([ni,no,nodes,edges],rounds=3){
   const valid=edges.filter(([a,b,w])=>b>=ni&&w!==0)
   const first=new Map(nodes.filter(i=>i<ni).map(i=>[i,0]))
   const last=new Map(nodes.filter(i=>i>=ni&&i<ni+no).map(i=>[i,0]))
-  for(let d=1;d<3;d++)for(const [a,b] of valid){
+  for(let d=1;d<rounds;d++)for(const [a,b] of valid){
     if(first.get(a)===d-1&&!first.has(b))first.set(b,d)
     if(last.get(b)===d-1&&!last.has(a))last.set(a,d)
   }
-  return new Set(nodes.filter(i=>i>=ni+no&&first.get(i)+last.get(i)<=3))
+  return new Set(nodes.filter(i=>i>=ni+no&&first.get(i)+last.get(i)<=rounds))
 }
 async function openMind(){
   if(busy||!data)return
@@ -91,7 +91,7 @@ async function openMind(){
   if(!netList.length)return note('Bu karede sinir ağı kaydı yok.')
   const nearby=ocean.visible.filter(a=>netSource.inputs[a.id]).sort((a,b)=>a.pos.distanceToSquared(ocean.focus)-b.pos.distanceToSquared(ocean.focus))
   const near=nearby.slice(0,24).find(a=>{
-    const g=netSource.networks[a.id],v=propagate(g,netSource.inputs[a.id])[3]
+    const g=netSource.networks[a.id],v=propagate(g,netSource.inputs[a.id],data.rounds||3).at(-1)
     return Math.abs(v[g[0]])+Math.abs(v[g[0]+1])>.45
   })||nearby[0]
   netId=netList.includes(ocean.id)?ocean.id:(near?.id||netList[0])
@@ -101,19 +101,16 @@ async function openMind(){
 }
 function setBrain(id,keep=false){
   netId=id
-  if(!keep){stopDecisions();unit=null;cycle=3}
+  if(!keep){stopDecisions();unit=null;cycle=data.rounds||3}
   const g=netSource.networks[id],input=netSource.inputs[id]
   const [ni,no,nodes,edges]=g,meta=data.meta[id]
-  const step=current().m.t+(!token&&arm!=='V'?1:0)
-  activeNet={g,series:propagate(g,input),hasInput:!!input,routes:decisionRoutes(g)}
-  put('stamp',arm+' KOLU   /   '+fmt(meta[0])+'. NESİL   /   '+(input?fmt(step)+'. ADIMDAKİ KARAR':'YALNIZCA AĞ YAPISI'))
+  activeNet={g,series:propagate(g,input,12),hasInput:!!input}
   put('who',(arm==='V'?kinds[meta[12]]:'Canlı')+' #'+id+' · Sinir ağı')
   $('neuralStats').innerHTML=`<span><b>${nodes.length}</b> nöron</span><span><b>${edges.length}</b> bağlantı</span><span>${ni} giriş</span><span>${nodes.length-ni-no} ara nöron</span><span>${no} çıkış</span>`
   const mark=document.createElement('span')
   mark.id='routeCount'
   mark.style.color='#ffda88'
-  mark.textContent=activeNet.routes.size+' ara nöron 3 turda çıkışa ulaşabilir'
-  mark.title='Sarı halka, duyudan çıkışa en fazla üç bağlantıyla ulaşan yolları gösterir. Gerçek etki girdilere ve ağırlıklara bağlıdır.'
+  mark.title='Sarı halka, duyudan çıkışa seçilen tur sayısı içinde ulaşan yolları gösterir. Gerçek etki girdilere ve ağırlıklara bağlıdır.'
   $('neuralStats').append(mark)
   $('edgeKey').innerHTML=dot(posColor,'Pozitif ağırlık')+dot(negColor,'Negatif ağırlık')
   renderBrain()
@@ -122,6 +119,11 @@ function renderBrain(){
   if(!$('mind').open||!activeNet)return
   const {g,series,hasInput}=activeNet
   const [ni,no,nodes,edges]=g,v=series[cycle],before=series[cycle-1]
+  activeNet.routes=decisionRoutes(g,cycle)
+  const actual=data.rounds||3
+  put('routeCount',cycle+' tur · '+activeNet.routes.size+' ara nöron çıkışa ulaşabilir')
+  document.querySelector('.cycles span').textContent=cycle===actual?'Karar':'Önizleme'
+  put('stamp',arm+' KOLU   /   '+fmt(data.meta[netId][0])+'. NESİL   /   '+(hasInput?fmt(current().m.t+(!token&&arm!=='V'?1:0))+'. ADIM':'YALNIZCA YAPI')+'   /   '+(actual===cycle?'DENEY · '+actual+' TUR':'ÖNİZLEME · DENEY '+actual+' TUR'))
   const names=[...Array.from({length:ni-4},(_,j)=>'Görüş '+(j+1)),'Hız','Enerji','Koku','Ses',...acts]
   const title=k=>names[k]||'Ara #'+k
   const canvas=$('wiring'),width=canvas.clientWidth,height=canvas.clientHeight
@@ -207,7 +209,7 @@ function renderBrain(){
       <i><em style="background:${value>=0?posColor:negColor};left:${50+50*Math.min(0,value)}%;width:${50*Math.abs(value)}%"></em></i></button>`
   }).join('')
   for(let b of $('outputs').children)b.onclick=()=>{unit=Number(b.dataset.sel);renderBrain()}
-  $('unit').innerHTML='<h3>Bir nöron seç</h3><p>Sarı halkalar, 3 tur içinde duyudan çıkışa ulaşabilecek ara nöronları gösterir. Ağırlıkları görmek için bir düğüme dokun.</p><p>'+(hasInput?'Dolu alan etkinliğin büyüklüğünü gösterir. Yeşil pozitif, turuncu negatif değerleri belirtir.':'Bu canlı için henüz bir karar kaydı yok. Bir sonraki adımda tekrar bak.')+'</p>'
+  $('unit').innerHTML='<h3>Bir nöron seç</h3><p>Sarı halkalar, seçilen tur sayısında duyudan çıkışa ulaşabilecek ara nöronları gösterir. Ağırlıkları görmek için bir düğüme dokun.</p><p>'+(hasInput?'Dolu alan etkinliğin büyüklüğünü gösterir. Yeşil pozitif, turuncu negatif değerleri belirtir.':'Bu canlı için henüz bir karar kaydı yok. Bir sonraki adımda tekrar bak.')+'</p>'
   if(unit!==null){
     const incoming=edges.filter(e=>e[1]===unit),outgoing=edges.filter(e=>e[0]===unit)
     const list=(incoming.length?incoming:outgoing).slice().sort((a,b)=>Math.abs(b[2])-Math.abs(a[2]))
@@ -216,7 +218,7 @@ function renderBrain(){
   }
   if(unit!==null&&unit>=ni+no){
     const detail=document.createElement('p')
-    detail.textContent=activeNet.routes.has(unit)?'Bu ara nöron üç turda kararı etkileyebilir.':'Bu ara nöron üç turda bir duyu sinyalini çıkışa iletemiyor.'
+    detail.textContent=activeNet.routes.has(unit)?'Bu ara nöron seçilen tur sayısında kararı etkileyebilir.':'Bu ara nöron seçilen tur sayısında bir duyu sinyalini çıkışa iletemiyor.'
     $('unit').append(detail)
   }
   for(let b of document.querySelectorAll('[data-pass]'))b.classList.toggle('chosen',Number(b.dataset.pass)===cycle)

@@ -20,7 +20,7 @@ function note(msg){
 }
 function controls(locked){
   busy=locked
-  for(let b of document.querySelectorAll('nav button,.actions>*,#capacityBox button,#capacity,#options button,#legend button'))b.disabled=locked
+  for(let b of document.querySelectorAll('nav button,.actions>*,#capacityBox button,#capacity,#rounds,#options button,#legend button'))b.disabled=locked
 }
 function fail(e){
   console.error(e);pause();controls(false);$('wait').hidden=true
@@ -77,6 +77,7 @@ async function openWorld(target,source='current',t=null,extra={}){
       const sizes=[...new Set([506,768,1024,1536,2025,3072,4096,data.capacity])].sort((a,b)=>a-b)
       cap.replaceChildren(...sizes.map(n=>new Option(fmt(n),n)))
       cap.value=data.capacity
+      $('rounds').value=data.rounds
     }
     const end=last().m.t
     for(let el of document.querySelectorAll('nav button'))el.classList.toggle('on',el.dataset.arm===arm)
@@ -319,7 +320,7 @@ function show(j){
   $('seek').style.background=`linear-gradient(to right,var(--accent) ${percent}%,#234153 ${percent}%)`
   if(token){
     put('occupancy',fmt(m.pop+m.eggs)+' / '+fmt(data.capacity))
-    put('recording',data.journal?'Her adım kaydediliyor':'İlk adımda kayıt başlar')
+    put('recording',data.rounds+' tur · '+(data.journal?'Kaydediliyor':'İlk adımda kayıt'))
     for(let option of $('capacity').options)option.disabled=Number(option.value)<m.pop+m.eggs
   }
   describe(m);detail();plot();indicators(m)
@@ -431,10 +432,11 @@ async function setup(){
     if(busy||!data)return
     pause()
     const capacity=Number($('capacity').value)
-    if(capacity===data.capacity)return note('Yeni kolda denemek istediğin sınırı seç.')
+    const rounds=Number($('rounds').value)
+    if(capacity===data.capacity&&rounds===data.rounds)return note('Yeni kol için tur sayısını veya sınırı değiştir.')
     if(capacity<current().m.pop+current().m.eggs)return note('Sınır canlı ve yumurta toplamından küçük olamaz.')
-    await openWorld(arm,'current',null,{capacity})
-    if(data.capacity===capacity)note(fmt(capacity)+' üst sınırıyla yeni deney açıldı.')
+    await openWorld(arm,'current',null,{capacity,rounds})
+    if(data.capacity===capacity&&data.rounds===rounds)note(rounds+' tur ve '+fmt(capacity)+' üst sınırıyla yeni deney açıldı.')
   }
   $('step100').onclick=()=>{pause();advance(100)}
   window.addEventListener('resize',()=>{if(data)plot()})
