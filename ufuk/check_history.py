@@ -70,6 +70,12 @@ def browse(p,url,live):
     expect(p.locator('#step')).to_have_value('69197',timeout=30000)
     assert p.locator('#numbers b').first.inner_text()=='362'
     assert '12 tur' in p.inner_text('#dates')
+    p.click('#evolution')
+    p.click('button[data-n="12"]')
+    assert '477 canlı' in p.inner_text('#inherited')
+    p.locator('#pilots a').last.click()
+    expect(p.locator('#step')).to_have_value('71000',timeout=30000)
+    assert 'Kalıtsal' in p.inner_text('#dates')
 
 
 if __name__=='__main__':

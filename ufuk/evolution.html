@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lagün · V kolunda 5.000 adım</title>
+<style>
+*{box-sizing:border-box}:root{color-scheme:dark;--bg:#061720;--fg:#eaf8fd;--muted:#9cb4c1;--line:#26404c;--a:#62e0c4}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}main{max-width:1330px;margin:auto;padding:0 34px}
+header,.row,.brand,.key,.tabs,footer,.keys{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,.row,footer{justify-content:space-between}header{height:68px;border-bottom:1px solid var(--line)}.brand b{font-weight:600;font-size:21px;letter-spacing:-.7px}.brand span{font-size:13px;color:var(--muted)}
+h1,h2,p{margin:0}h1{font-size:clamp(25px,3vw,34px);font-weight:620;letter-spacing:-1px;line-height:1.2}h2{font-size:18px;font-weight:600;letter-spacing:-.3px}.intro{margin:23px 0 19px}.intro p{margin-top:6px}
+p,small,footer{color:var(--muted)}small{font-size:12px}a{color:var(--a);text-decoration:none}a:hover{text-decoration:underline}
+section{background:#0b222f;border:1px solid var(--line);padding:18px 21px;border-radius:14px;min-width:0}.pair{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:15px}.wide{margin:15px 0}
+select,button{min-width:0;color:inherit;font:inherit;font-weight:550;border-radius:7px;border:1px solid #365668;padding:7px 11px;background:#102d3b;cursor:pointer}button:hover,select:hover{background:#173748}button.on{border-color:#38a694;color:var(--a);background:#0c3938}
+.keys{gap:18px;font-size:13px;margin-top:9px}.key{gap:6px;flex-wrap:nowrap;white-space:nowrap}.key i{background:var(--c);display:inline-block;width:9px;height:9px;border-radius:50%}
+canvas{width:100%;height:207px;display:block;cursor:crosshair}input[type=range]{width:100%;accent-color:var(--a);cursor:pointer;margin:4px 0 7px}
+#cursor{font-size:21px;color:var(--a)}#bars{margin:15px 0 13px}.barrow{display:grid;grid-template-columns:62px 1fr;gap:10px;align-items:center;margin:10px 0}.bar{display:flex;overflow:hidden;border-radius:5px;height:29px}.bar span{color:#04222c;font-weight:650;font-size:12px;display:grid;place-items:center}
+.forms{display:flex;gap:8px 15px;flex-wrap:wrap;font-size:12px;color:#c6dbe4}.caption{font-size:13px;line-height:1.5;margin:12px 0 0}.label{font-size:11px;font-weight:650;letter-spacing:1.3px;color:var(--a);margin-bottom:5px}
+table{width:100%;border-collapse:collapse;text-align:right;white-space:nowrap;margin-top:12px}th,td{padding:8px 7px;border-bottom:1px solid var(--line)}tr:last-child td{border:0}td:first-child,th:first-child{text-align:left;padding-left:1px}td:last-child,th:last-child{padding-right:0}th{font-size:12px;color:var(--muted);font-weight:500}td{font-size:13px}td strong{color:var(--a);font-weight:600}.scroll{overflow-x:auto}
+#tabs{gap:6px}#tabs button{font-size:13px}#interval{max-width:100%}#inherited{color:var(--a);font-size:13px;margin-top:12px}footer{font-size:12px;margin:18px 0 32px}
+@media(max-width:990px){.pair{grid-template-columns:1fr}.intro{gap:14px}#chart{height:235px}.bar{height:34px}}
+@media(max-width:650px){main{padding:0 12px}section{padding:15px 12px}header{height:auto;padding:12px 0}.brand span{display:none}header a{font-size:12px}.intro{margin-top:17px}.barrow{grid-template-columns:48px 1fr;gap:4px}.bar span{font-size:10px}.key{font-size:11px}.keys{gap:12px}button,select{font-size:12px;padding:7px}h2{font-size:16px}.row{gap:9px}.caption,p{font-size:12px}}
+</style>
+<main>
+<header><div class="brand"><svg width="35" height="28" viewBox="0 0 40 32" fill="none" stroke="#75e7cf" stroke-width="2.2" stroke-linecap="round"><path d="M2 16h32M9 16C21 16 17 4 32 4M9 16C21 16 17 28 32 28"/><circle cx="35" cy="4" r="2.4"/><circle cx="35" cy="16" r="2.4"/><circle cx="35" cy="28" r="2.4"/></svg><b>Lagün</b><span>Evrim günlüğü</span></div>
+<div class="tabs"><a href="Beyin-Deneyi.html">Önceki deney ↗</a><a href="Gecmis.html">Tüm adımlar ↗</a></div></header>
+<div class="intro"><div class="label">V KOLU · 70.000 – 75.000</div><h1>Üç dünyada 5.000 adım daha</h1>
+<p>Her dünya kendi 70.000. adımından devam etti. Üçünde de sinirsel hafıza kapalıydı. Canlı ve yumurta toplamı 506 ile sınırlıydı.</p></div>
+<div class="pair">
+<section><div class="row"><h2>Zaman içinde</h2><select id="metric" aria-label="Grafik ölçümü"><option value="3">Ortalama enerji</option><option value="1">Canlı sayısı</option><option value="4">En ileri nesil</option><option value="6">İlk gruptan kalanlar</option><option value="5">Bitki sayısı</option><option value="7">Ok yüzgeçliler</option><option value="8">Vatozlar</option><option value="9">Şeritler</option><option value="10">Balonlar</option></select></div>
+<div class="keys" id="legend"></div><canvas id="chart" aria-label="Seçilen ölçümün üç dünyadaki seyri"></canvas>
+<input type="range" id="slider" aria-label="Simülasyon adımı" min="0" max="500" value="500" step="1">
+<div class="row"><small>70.000</small><small>Her 10 adımda bir gözlem</small><small>75.000</small></div></section>
+<section><div class="row"><h2>Gövde dağılımı</h2><b id="cursor"></b></div><div class="forms" id="forms"></div>
+<div id="bars"></div><p class="caption">Grafikteki adımı seçerek dağılımı değiştir. Renkli bölümlerde her biçimdeki canlı sayısı yazıyor.</p>
+<div class="scroll"><table><thead><tr><th>Tur</th><th>Canlı</th><th>Yumurta</th><th>İlk gruptan</th><th>Geçmiş</th></tr></thead><tbody id="now"></tbody></table></div>
+</section>
+</div>
+<section class="wide"><div class="row"><div><div class="label">SABİT TUR SAYISI</div><h2>Nesiller ve yaşam döngüsü</h2></div>
+<select id="interval" aria-label="Adım aralığı"><option value="0">Tümü · 5.000 adım</option></select></div>
+<div class="scroll"><table><thead><tr><th>Tur</th><th>Doğum</th><th>Ölüm</th><th>En az canlı</th><th>Son nüfus</th><th>Ortanca nesil</th><th>En ileri nesil</th><th>En uzun soy</th><th>Son enerji</th></tr></thead><tbody id="life"></tbody></table></div>
+<p class="caption">Ortanca nesil yaşayan bireylerden hesaplanır. En uzun soy, 70.000’den seçili dönemin sonuna kadar doğrulanmış en uzun ebeveyn–yavru zinciridir. Başlangıçtaki yumurtalar da sıfırdan sayıldı.</p></section>
+<section class="wide"><div class="row"><div><div class="label">AYRI DENEYLER · 70.000 – 71.000</div><h2>Hafıza, enerji ve kalıtım</h2></div><div id="tabs" class="tabs"><button data-n="6" class="on">6 tur</button><button data-n="12">12 tur</button></div></div>
+<p class="caption">Her satır seçilen dünyanın aynı başlangıcını kullanır. Hafif ve güçlü izlerde önceki izin %80’i korunur. Geri besleme ağırlıkları sırasıyla 0,025 ve 0,25’tir.</p>
+<div class="scroll"><table><thead><tr><th>Deney</th><th>Doğum</th><th>Ölüm</th><th>En az canlı</th><th>Son nüfus</th><th>İlk gruptan</th><th>Son enerji</th><th>Geçmiş</th></tr></thead><tbody id="pilots"></tbody></table></div>
+<p id="inherited"></p><p class="caption">Maliyetli koşullarda her bağlantının her iletimi 0,00001 enerji harcar. Kalıtsal kolda yavru iki ebeveynden birinin tur sayısını alır. %4 olasılıkla 3, 6, 12 sırasındaki komşu değere geçer. Tek koşu hangi özelliğin kalıcı üstünlük sağlayacağını göstermez.</p></section>
+<footer><span id="code"></span><a href="Gecmis.html">Deney geçmişine dön ↗</a></footer>
+</main><script>
+const D=/*DATA*/null,$=id=>document.getElementById(id),F=(v,d=0)=>v.toLocaleString('tr-TR',{maximumFractionDigits:d})
+const long=D.runs.filter(r=>r.mode==='plain'),line=['#64dfc2','#9cbbff','#ffad78'],forms=['#5cdae7','#c5afff','#fac678','#f999b4']
+const key=(text,color)=>'<span class="key" style="--c:'+color+'"><i></i>'+text+'</span>'
+const cells=xs=>'<tr>'+xs.map(a=>'<td>'+a+'</td>').join('')+'</tr>'
+const link=(r,t)=>'<a href="Gecmis.html#run='+r.name+'&at='+t+'">'+F(t)+' ↗</a>'
+const label=i=>key(long[i].n+' tur',line[i])
+$('forms').innerHTML=['Ok yüzgeçli','Vatoz','Şerit','Balon'].map((s,i)=>key(s,forms[i])).join('')
+$('code').textContent='11 deney · 23.000 yeni adım · Analiz '+D.code.slice(0,7)
+function position(){
+ const at=+$('slider').value,k=+$('metric').value,t=70000+at*10
+ $('cursor').textContent=F(t)
+ $('legend').innerHTML=long.map((r,i)=>label(i)+' <b>'+F(r.curves[at][k],1)+'</b>').join('')
+ $('bars').innerHTML=long.map((r,i)=>{
+   const values=r.curves[at]
+   return '<div class="barrow">'+label(i)+'<div class="bar">'+values.slice(7).map((q,j)=>'<span style="background:'+forms[j]+';width:'+100*q/values[1]+'%">'+q+'</span>').join('')+'</div></div>'
+ }).join('')
+ $('now').innerHTML=long.map((r,i)=>{const row=r.curves[at];return cells([label(i),row[1],row[2],row[6],link(r,t)])}).join('')
+ const c=$('chart'),w=c.clientWidth,h=c.clientHeight,d=window.devicePixelRatio||1
+ c.width=w*d;c.height=h*d;const g=c.getContext('2d');g.scale(d,d)
+ const vals=long.flatMap(r=>r.curves.map(v=>v[k]))
+ const lo=Math.min(...vals),hi=Math.max(...vals)
+ const X=i=>43+(w-58)*i/500,Y=v=>16+(h-38)*(hi-v)/Math.max(1,hi-lo)
+ g.font='11px Segoe UI';g.lineWidth=1
+ for(let j=0;j<5;j++){
+  const v=lo+(hi-lo)*j/4,yy=Y(v)
+  g.strokeStyle='#234353';g.beginPath();g.moveTo(43,yy);g.lineTo(w-12,yy);g.stroke()
+  g.fillStyle='#a1b8c4';g.textAlign='right';g.fillText(F(v,1),36,yy+4)
+ }
+ g.strokeStyle='#85a2b1';g.beginPath();g.moveTo(X(at),8);g.lineTo(X(at),h-12);g.stroke()
+ long.forEach((r,i)=>{
+  g.strokeStyle=line[i];g.lineWidth=1.65;g.beginPath()
+  r.curves.forEach((v,j)=>g.lineTo(X(j),Y(v[k])));g.stroke()
+  g.fillStyle=line[i];g.beginPath();g.arc(X(at),Y(r.curves[at][k]),3.6,0,2*Math.PI);g.fill()
+ })
+}
+function life(){
+ const u=+$('interval').value
+ $('life').innerHTML=long.map((r,i)=>{
+  const phases=u?[r.phases[u-1]]:r.phases,first=r.points[u?u-1:0],end=r.points[u||5]
+  const sum=k=>phases.reduce((s,p)=>s+p[k],0)
+  return cells([label(i),F(sum('births')),F(sum('deaths')),Math.min(...phases.map(p=>p.minPop)),end.pop,
+   F(first.genMedian,1)+' → '+F(end.genMedian,1),end.generation,'<strong>'+end.depthPeak+'</strong>',F(end.energy,1)])
+ }).join('')
+}
+function pilots(n){
+ for(const b of $('tabs').children)b.classList.toggle('on',+b.dataset.n===n)
+ const names={plain:'Hafıza kapalı',trace:'Güçlü iz',soft:'Hafif iz',cost:'Hafif iz + maliyet',inherit:'Hafif iz + maliyet + kalıtım'}
+ $('pilots').innerHTML=D.runs.filter(r=>r.n===n).map(r=>{
+  const p=r.points[1],s=r.phases[0]
+  if(p.roundCounts)$('inherited').textContent='Kalıtsal kolda 71.000. adım · '+p.roundCounts.map((v,i)=>[3,6,12][i]+' tur kullanan '+v+' canlı').join(' · ')+' · '+p.mutations+' tur mutasyonu'
+  return cells([names[r.mode],s.births,s.deaths,s.minPop,p.pop,p.survivors,F(p.energy,1),link(r,p.t)])
+ }).join('')
+}
+for(let n=1;n<=5;n++)$('interval').add(new Option(F(69000+n*1000)+' – '+F(70000+n*1000),n))
+for(const b of $('tabs').children)b.onclick=()=>pilots(+b.dataset.n)
+$('chart').onpointerdown=e=>{$('slider').value=Math.round(500*(e.offsetX-43)/($('chart').clientWidth-58));position()}
+$('slider').oninput=$('metric').onchange=window.onresize=position;$('interval').onchange=life
+position();life();pilots(6)
+</script></html>
