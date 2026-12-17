@@ -3,15 +3,18 @@ import argparse
 from contextlib import closing
 from pathlib import Path
 from .world import path,load,configure_capacity,configure_rounds,ROUNDS
+from .memory import configure,MODES
 from .journal import LOCAL,Journal,readonly,restore,metadata
 
 
-def continue_run(r,steps,*,limit=None,rounds=None,directory=LOCAL,name=None,parent=None):
+def continue_run(r,steps,*,limit=None,rounds=None,brain_mode=None,directory=LOCAL,name=None,parent=None):
     p=r.w.pools[0]
     if limit is not None:
         configure_capacity(p,limit)
     if rounds is not None:
         configure_rounds(p,rounds)
+    if brain_mode is not None:
+        configure(p,brain_mode)
     log=Journal(r,directory=directory,name=name,kind='experiment',parent=parent)
     print(log.file,flush=True)
     end=r.w.step+steps
@@ -37,6 +40,7 @@ def main():
     ap.add_argument('--at',type=int)
     ap.add_argument('--limit',type=int)
     ap.add_argument('--rounds',type=int,choices=ROUNDS)
+    ap.add_argument('--brain-mode',choices=MODES)
     ap.add_argument('--steps',type=int,default=1000)
     ap.add_argument('--journal',type=Path,help='Branch from a journal instead of an archived checkpoint')
     args=ap.parse_args()
@@ -52,7 +56,7 @@ def main():
             ap.error('No checkpoint at this step. Select a journal for intermediate steps.')
         parent=origin.name
         r=load(origin.read_bytes())
-    continue_run(r,args.steps,limit=args.limit,rounds=args.rounds,parent=parent)
+    continue_run(r,args.steps,limit=args.limit,rounds=args.rounds,brain_mode=args.brain_mode,parent=parent)
 
 
 if __name__=='__main__':

@@ -1,14 +1,15 @@
 """Record real inputs after visual memory, without changing decisions or random draws."""
 import gzip
 import json
-from brain import EvolvableBrain
+from .memory import TraceBrain
 from reef.long_sea import store
 from .world import OUT,END,path,load,ARMS
 
 
-class Probe(EvolvableBrain):
+class Probe(TraceBrain):
     def forward(self,inputs):
         self.stimulus=inputs
+        self.trace_before=getattr(self,"trace",None)
         return super().forward(inputs)
 
 
@@ -30,6 +31,9 @@ def capture(p,f,networks):
         raw=getattr(a.brain,'stimulus',None)
         if raw is not None:
             f['inputs'][a.id]=raw.tolist()
+            trace=getattr(a.brain,'trace_before',None)
+            if trace is not None:
+                f.setdefault('traces',{})[a.id]=trace.tolist()
 
 
 def endpoint(arm):

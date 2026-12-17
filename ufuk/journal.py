@@ -89,6 +89,9 @@ def observation(r,previous):
         counts=[0]*4
         for a in p.prey: counts[a.form]+=1
         events['forms']=counts
+    if getattr(p,'brain_mode','plain')!='plain':
+        from .memory import statistics
+        events['neural']=statistics(p)
     packet=bytearray(len(alive)*POSITION.size)
     exact=bytearray(len(alive)*DYNAMICS.size)
     for i,a in enumerate(p.prey):
@@ -140,7 +143,7 @@ class Journal:
             code=version or revision(),source_hash=source_hash(),python=sys.version.split()[0],
             numpy=np.__version__,scipy=scipy.__version__,platform=platform.system(),
             start=r.w.step,origin=origin,source_sha=sha(raw),parent=parent,
-            shape=p.fork['shape'],limit=p.limit,plant_limit=p.plant_limit,rounds=getattr(p,'rounds',3),
+            brain_mode=getattr(p,'brain_mode','plain'),shape=p.fork['shape'],limit=p.limit,plant_limit=p.plant_limit,rounds=getattr(p,'rounds',3),
             seed=p.fork['seed'],cuda=hasattr(p,'vision_candidates'),status='open'))
         self.db.execute('INSERT INTO anchors VALUES (?,?,?)',(r.w.step,sha(raw),None if origin else raw))
         self.alive=None
@@ -210,6 +213,8 @@ def restore(file,step=None):
         p=r.w.pools[0]
         if r.w.step!=t or p.fork['arm']!=info['arm'] or p.limit!=info['limit'] or p.rounds!=info.get('rounds',3):
             raise ValueError('Mismatched replay origin')
+        if getattr(p,'brain_mode','plain')!=info.get('brain_mode','plain'):
+            raise ValueError('Brain model mismatch')
         previous={a.id for a in p.prey}
         for expected,signature in con.execute('SELECT t,digest FROM steps WHERE t>? AND t<=? ORDER BY t',(t,step)):
             r.advance(1)

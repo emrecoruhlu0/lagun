@@ -95,6 +95,10 @@ def pack(r):
     rounds=getattr(r.w.pools[0],'rounds',3)
     # Old readers must not silently resume a 6/12-pass world with 3 passes.
     obj['ufuk']=FORMAT if rounds==3 else 2
+    if getattr(r.w.pools[0],'brain_mode','plain')!='plain':
+        from .memory import encode
+        obj['ufuk']=3
+        obj['neural']=encode(r.w.pools[0])
     if rounds!=3:
         obj['rounds']=rounds
     return gzip.compress(json.dumps(obj,allow_nan=False,separators=(',',':')).encode(),3,mtime=0)
@@ -104,7 +108,8 @@ def load(blob):
     obj=json.loads(gzip.decompress(blob))
     version=obj.pop('ufuk',None)
     rounds=obj.pop('rounds',3)
-    if (version!=(FORMAT if rounds==3 else 2) or obj['fork']['seed']!=SEED or
+    neural=obj.pop('neural',None)
+    if (version!=(3 if neural is not None else FORMAT if rounds==3 else 2) or obj['fork']['seed']!=SEED or
             obj['fork']['shape']!=[W,H,D] or obj['fork']['arm'] not in (*ARMS,'V')):
         raise ValueError('Wrong ocean checkpoint')
     capacity=obj.pop('capacity',DEFAULT_LIMIT)
@@ -116,6 +121,9 @@ def load(blob):
     r=engine.load(raw,configure=setup)
     configure_capacity(r.w.pools[0],capacity)
     configure_rounds(r.w.pools[0],rounds)
+    if neural is not None:
+        from .memory import decode
+        decode(r.w.pools[0],neural)
     if variant:
         from .fauna import install
         p=install(r.w.pools[0])

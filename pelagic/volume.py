@@ -271,7 +271,10 @@ class Volume(Sea):
 
     def lay(self,a,b):
         c = super().lay(a,b)
-        if hasattr(self,'rounds'):
+        if getattr(self,'brain_mode','plain')!='plain':
+            from ufuk.memory import newborn
+            newborn(self,c,a,b)
+        elif hasattr(self,'rounds'):
             c.brain.rounds = self.rounds
         c.z = self.bound(c,.5*(a.z+b.z))
         c.vz = 0.
