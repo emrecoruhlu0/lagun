@@ -2,7 +2,7 @@
 import numpy as np
 from .spikes import Cells, PulseBrain, MAX_CHANGE, hidden
 
-STAGES = ('motor', 'polarity', 'stdp', 'delay', 'prune', 'modulate')
+STAGES = ('motor', 'polarity', 'stdp', 'delay', 'prune', 'modulate', 'consolidate')
 QUIET = 64
 MOTOR_RETENTION = .8
 
@@ -20,6 +20,8 @@ class CircuitCells(Cells):
         # Fixed founder variation. Descendants inherit homologous axon lengths.
         self.delay = np.where(self.ids % 10 < 6, 1, np.where(self.ids % 10 < 9, 2, 3)).astype(np.int8)
         self.history = np.zeros((2, len(self.ids)), dtype=bool)
+        self.slow = np.zeros_like(self.base)
+        self.streak = np.zeros(len(self.base), dtype=np.int8)
         self.tone = np.zeros(2)  # signed reward and slowly relaxing distress
         self.silent = np.zeros(len(self.base), dtype=np.uint8)
         self.cut = np.zeros(len(self.base), dtype=bool)
@@ -116,9 +118,26 @@ class CircuitCells(Cells):
             active[j] = False
             if self.routes(active) == keep:
                 self.cut[j] = True
-                self.delta[j] = self.eligible[j] = 0.
+                self.delta[j] = self.eligible[j] = self.slow[j] = 0.
+                self.streak[j] = 0
             else:
                 active[j] = True
+
+    def consolidate(self, gain):
+        # delta includes BOTH stores. Separate the labile component to avoid
+        # counting the same experience twice when transferring to the slow store.
+        change = gain * self.rate * self.eligible
+        direction = np.sign(change).astype(np.int8)
+        persistent = direction * self.streak > 0
+        self.streak = np.where(np.abs(change) < 1.e-6, 0,
+                               np.where(persistent, np.clip(self.streak + direction, -8, 8),
+                                        direction)).astype(np.int8)
+        self.delta = np.clip(.999 * (self.delta - self.slow) + .99998 * self.slow + change,
+                             self.lo, self.hi)
+        self.slow *= .99998
+        keep = (np.abs(self.streak) == 8) & (direction * self.delta > 0)
+        self.slow[keep] += .025 * (self.delta[keep] - self.slow[keep])
+        self.slow[self.cut] = 0.
 
     def feedback(self, reward):
         # Two abstract modulators. The body supplies a signed outcome after acting.
@@ -126,7 +145,10 @@ class CircuitCells(Cells):
         self.tone[0] = .70 * self.tone[0] + .30 * reward
         self.tone[1] = .92 * self.tone[1] + .08 * max(0., -reward)
         gain = .5 * reward + .5 * self.tone[0]
-        self.reinforce(self.eligible, gain)
+        if self.stage >= 7:
+            self.consolidate(gain)
+        else:
+            self.reinforce(self.eligible, gain)
         self.delta[self.cut] = 0.
 
     def run(self, inputs, rounds):

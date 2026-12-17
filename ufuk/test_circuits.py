@@ -99,3 +99,24 @@ class Circuits(unittest.TestCase):
         c.feedback(1.)
         self.assertGreater(c.tone[0], 0)
         self.assertTrue(np.all(np.abs(c.delta) <= .6))
+
+    def test_repetition_consolidates_but_not_in_genome(self):
+        b = network('consolidate')
+        c = b.cell
+        c.eligible.fill(.8)
+        for i in range(7):
+            c.feedback(1.)
+        self.assertFalse(np.any(c.slow))
+        for i in range(120):
+            c.feedback(1.)
+        self.assertTrue(np.all(c.slow > 0.))
+        start = c.delta.copy()
+        c.eligible.fill(0.)
+        for i in range(1000):
+            c.feedback(0.)
+        self.assertTrue(np.all(c.delta > .6 * start))
+        self.assertTrue(np.all(c.delta < start))
+        child = b.copy()
+        net.install(child, 'consolidate')
+        self.assertFalse(np.any(child.cell.slow))
+        self.assertFalse(np.any(child.cell.delta))
