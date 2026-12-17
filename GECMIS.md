@@ -8,9 +8,11 @@
 
 [75.500. adım ve ateşleme dizileri](Atim-75500.html) · [Yöntem](#ateşleme-ve-öğrenme)
 
+[80.000. adım ve sekiz mekanizma](Devre-80000.html) · [Yöntem ve bulgular](#snn-dünyalarında-nesiller)
+
 ## İlk bakış
 
-1. `Gecmis.html` dosyasını güncel bir tarayıcıda aç. Kurulum gerektirmeyen bu kopyada 26 seri ve toplam 71.000 adım var. 39.000 adım arşivden yeniden hesaplandı. 32.000 adım yeni deneylerde kaydedildi. Başlangıç gözlemleri adım sayısına dahil değil.
+1. `Gecmis.html` dosyasını güncel bir tarayıcıda aç. Kurulum gerektirmeyen bu kopyada 38 seri ve toplam 86.700 adım var. 39.000 adım arşivden yeniden hesaplandı. 47.700 adım yeni deneylerde kaydedildi. Başlangıç gözlemleri adım sayısına dahil değil.
 2. Üst menüden **A · Referans · 1.024 · Deney** seç. Ölçümü **Bitki** yap. 66.266. adımda bitki sayısı 1.878’e iniyor. Bir adım ileri veya geri giderek olayları ve konum dağılımını karşılaştır.
 3. **Nüfus sınırı ve besin** tablosunun son sütununda 66.611’e tıkla. 4.096 sınırındaki koşuda o anda 14 bitki kalıyor. Canlı sayısındaki düşüşü görmek için ölçümü **Canlı nüfusu** yap.
 4. Yeni oturumları ve en güncel Git geçmişini görmek için `Lagun-Gecmis.cmd` dosyasını çalıştır. **Bu adımdan devam et** seçili adımdan bağımsız bir dünya açar. Ara adımların geri yüklenmesi işlemci hızına ve en yakın kontrol noktasına bağlı olarak birkaç dakika sürebilir. Tekrarı başlatınca yeni bir günlük oluşur.
@@ -79,8 +81,11 @@ V kolunda **#12475** için 140 ara nörondan 34 ve 96 numaralı düğümler ayr�
 | Üç uzun devam koşusu | Her birinde 70.000 – 75.000 | 15.000 adım, her 1.000 adımda tam kontrol noktası |
 | Hafıza, enerji ve kalıtım | Sekiz kolda 70.000 – 71.000 | 8.000 adım kaydedildi ve tekrarlandı |
 | Ateşleme ve plastisite | Dört kolda 75.000 – 75.500 | 2.000 adım kaydedildi ve tekrarlandı |
+| SNN nesilleri | Üç kolda 75.500 – 80.000 | 13.500 adım kaydedildi ve tekrarlandı |
+| Birikimli devreler | Sekiz kolda 75.500 – 75.600 | 800 adım kaydedildi ve tekrarlandı |
+| Birleşik dünya | 75.600 – 77.000 | 1.400 adım kaydedildi ve tekrarlandı |
 
-Yeniden hesaplanan her 3.000 adımlık bölümde başlangıç dahil 31 eski gözlemle karşılaştırma yapıldı. Her bölümün sonundaki tam dosya, özgün sıkıştırılmış kayda bayt bayt eşit çıktı. Aradaki her adımın özgün ölçümü mevcut değildi. Yeni 22 deneyin her adımında günlük değerleri, konumlar ve imzalar yeniden oynatılan dünyayla karşılaştırıldı. Son tam dosyalar eşleşti.
+Yeniden hesaplanan her 3.000 adımlık bölümde başlangıç dahil 31 eski gözlemle karşılaştırma yapıldı. Her bölümün sonundaki tam dosya, özgün sıkıştırılmış kayda bayt bayt eşit çıktı. Aradaki her adımın özgün ölçümü mevcut değildi. Yeni 34 deneyin her adımında günlük değerleri, konumlar ve imzalar yeniden oynatılan dünyayla karşılaştırıldı. Son tam dosyalar eşleşti.
 
 ### Günlükte ne var?
 
@@ -296,3 +301,51 @@ python -X utf8 -m ufuk.pulse_report --check --history
 ```
 
 İlk komut yeni günlük açar. `plain`, `lif`, `hebb` ve `reward` seçeneklerini ayrı ayrı deneyebilirsin. Son iki komut kalıcı dört arşivden analiz ve raporu yeniden üretir. Dört deney `ufuk.freeze_run` ile adım adım tekrarlandı. Tüm imzalar ve son tam kayıtlar eşleşti.
+
+## SNN dünyalarında nesiller
+
+[80.000. adıma kadar karşılaştır](Devre-80000.html) · [Sayısal sonuçlar ve SHA-256 değerleri](history/circuits.json) · [Devreler](ufuk/circuits.py) · [Soy ve deney analizi](ufuk/circuit_study.py)
+
+### Eski kurallarla 4.500 adım daha
+
+`b4863f4` sürümündeki üç dünya kendi `history/runs/V-R6-{lif,hebb,reward}-75000-75500.sqlite` son durumundan kesintisiz ilerledi. Her birinde 6 tur, 53127 tohumu, 506 sınır, 505 canlı ve bir yumurta vardı. İlk 500 adım boyunca yolları ayrılmıştı. Bitki sayıları sırasıyla 3.739, 3.741 ve 3.737 idi. Eski sürüm `donum/atesleme-75500` etiketinde duruyor.
+
+| Dünya | Ortanca nesil | En yüksek nesil | En uzun yeni zincir | Doğum | Ölüm | Son nüfus | Son ortalama enerji |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| LIF | 121 → 126 | 127 → 132 | 6 | 677 | 679 | 503 | 273,02 |
+| Hebb | 122 → 127 | 127 → 131 | 6 | 667 | 670 | 502 | 279,97 |
+| Ödüllü | 121 → 127 | 128 → 131 | 7 | 686 | 689 | 502 | 278,42 |
+
+Başlangıç bireyleri ve önceden oluşmuş yumurtalar için zincir uzunluğu sıfır. Her yeni yavruda uzun ebeveyn zincirine bir eklenir. Son durumdaki ortanca zincir üç kolda da üç halka. Başlangıç canlılarının hiçbiri kalmadı. Her kolda 100 adım aralıkla alınan 45 ölçümün tamamı `diverged` düzeyinde kaldı. Model ayrı tür eşiği saptamadı.
+
+Hebb kolunda şerit biçimi 122’den 169’a yükseldi ve vatozlar 130’dan 106’ya indi. Altı kalıtsal hücre parametresinden en az biri kurucu varsayılanından farklı olan ara nöronların payı üç kolda yaklaşık %8’den %86’ya çıktı. Bu ölçüm küçük mutasyonları da içerir. Öğrenilmiş ağırlıklar bu hesaba girmez. Tek tohum, yakın nüfus sınırı ve farklılaşmış başlangıçlar genel bir başarı sıralaması için yetersiz.
+
+### Sekiz mekanizma
+
+`553c917` sürümünde her aşamayı aynı LIF kaydından, 75.500. adımda bağımsız başlattık. Ortak genom, zar, atım ve uyum durumları ile çevre eşleşti. Her deney 100 adım sürdü. Her aşama öncekileri içerir. Süreler ve katsayılar simülasyon için seçildi.
+
+1. `motor` son turlara daha yüksek ağırlık veren, karar başına sıfırlanan normalize ortalama kullanır. Önceki katkı her tur 0,8 ile çarpılır.
+2. `polarity` ara hücrenin çıkışlarını tek işarete bağlar. İlk tip, mevcut çıkış ağırlıkları toplamından türetilir. Tip ortak köken işaretleriyle aktarılır ve mutasyona açıktır.
+3. `stdp` ara hücre çiftlerinde atım sırasına göre bağ büyüklüğünü değiştirir. İz her tur 0,72 ile azalır. Eşzamanlı çift tek başına etki yaratmaz. Duyu ve motor sınırlarında Hebb kuralı çalışır. [Atım zamanlamasıyla ilgili deneysel çalışma](https://pubmed.ncbi.nlm.nih.gov/9852584/)
+4. `delay` kalıtsal 1–3 turluk iletim gecikmesi kullanır. Yoldaki atımlar sonraki karara taşınır.
+5. `prune` 64 karar boyunca sessiz kalan ve ağırlık büyüklüğü 0,25 altındaki iç bağlantıları değerlendirir. Duyudan motor çıkışına erişim kaybolmayacaksa iletimi o yaşam boyunca kapatır.
+6. `modulate` ödül ve olumsuz sonuçların izlerini farklı sürelerde tutar. Ödül öğrenme değişimini, sıkıntı uyarılabilirliği düzenler. Bunlar soyut model sinyalleridir.
+7. `consolidate` aynı yönde sekiz tutarlı değişimden sonra güncel ağırlığın bir bölümünü yavaş unutulan belleğe taşır. Öğrenme yavruya aktarılmaz.
+8. `regions` doğrudan motor çıkışına bağlanan hücrelere motor, kalan doğrudan duyu alıcılarına duyu, diğerlerine ilişkilendirme görevi verir. Duyu hücreleri hızlı tepki verir, ilişkilendirme hücreleri daha uzun süre biriktirir. Bu görev ayrımı modelde tanımlandı.
+
+Gecikme ve budama kolları arasında 100 adımda 3 atım farkı vardı. Saklanan konumlar (0,01 birim), nüfus, yumurta, ortalama enerji, doğum, ölüm, otlanma ve bitki sayıları eşleşti. 6.435 bağlantı budandı. Uzun süreli hafıza eklendiğinde bu ölçümlerden ilk fark 75.546. adımda görüldü.
+
+### Birleşik dünya
+
+`d93e679` sürümünde sekizinci deneyi `V-R6-regions-75500-75600.sqlite` sonundan 77.000. adıma taşıdık. Başlangıçta 504 canlı, 2 yumurta ve 3.736 bitki vardı. 1.400 yeni adımda 238 doğum, 237 ölüm kaydedildi. Ortanca nesil 122’den 123’e, en yüksek nesil 127’den 130’a çıktı. 271 başlangıç bireyi kaldı. Son durumda 6.673 bağlantı budanmıştı, 8.049 bağlantıda uzun süreli ağırlık izi vardı. Bu sayılar bir öğrenme avantajını kanıtlamaz.
+
+Her deney için bağımsız tekrar, adım gözlemleri ve tam kontrol noktaları karşılaştırıldı. Yeni devreler kayıt biçimi 5 kullanır. Aynı aşamayı sürdürmek tüm bireysel durumu korur. Farklı bir yeni aşamaya geçiş zar, atım ve uyumu taşır, deneyime bağlı ağırlıkları, gecikme kuyruklarını ve budama geçmişini sıfırlar.
+
+```powershell
+python -X utf8 -m ufuk.experiment --journal history/runs/V-R6-lif-75000-75500.sqlite --at 75500 --brain-mode regions --steps 100
+python -X utf8 -m ufuk.experiment --journal history/runs/V-R6-regions-75600-77000.sqlite --at 77000 --steps 100
+python -X utf8 -m ufuk.circuit_study
+python -X utf8 -m ufuk.circuit_report --check
+```
+
+İlk iki komut ayrı yerel günlük açar. Son ikisi arşivlenmiş dünyaları analiz edip raporu yeniden üretir.

@@ -1,5 +1,9 @@
 # NeuroEcosystem deney laboratuvarı
 
+**80.000. adım · Üç uzun SNN deneyi ve sekiz yeni mekanizma** · [Etkileşimli karşılaştırma](Devre-80000.html) · [Yöntem](GECMIS.md#snn-dünyalarında-nesiller) · [Adım günlüğü](Gecmis.html)
+
+[Lagün Ufuk](Lagun-Ufuk.cmd) içinde **Sinirsel hafıza → 8 · Beyin bölgeleri** seçip **Yeni kol aç** ile başla. İlerletip **Sinir ağı** ekranında bir ara nöron seç. Aşamalar birikimli. Eski SNN dünyaları ve `donum/atesleme-75500` sürümü korundu.
+
 **75.500. adım · Ateşleyen ara nöronlar ve bireysel öğrenme** · [Bir kararın altı turu](Atim-75500.html) · [Yöntem ve sonuçlar](GECMIS.md#ateşleme-ve-öğrenme)
 
 [Lagün Ufuk](Lagun-Ufuk.cmd) içinde **Sinirsel hafıza** menüsünden bir SNN seçeneğiyle yeni kol aç. Birkaç adım ilerletip bir canlıya tıkla. **Sinir ağı** panelinde her turdaki ateşlemeleri ve bir hücrenin özelliklerini inceleyebilirsin. Önceki sürüm Git’te `donum/evrim-75000` etiketinde duruyor.
