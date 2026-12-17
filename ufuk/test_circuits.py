@@ -43,3 +43,21 @@ class Circuits(unittest.TestCase):
         c.cell.inherit(child, a, a, 42)
         self.assertEqual(c.cell.sign[0], -1)
         self.assertEqual(c.cell.weights[1], -1.)
+
+    def test_stdp_order_ties_and_decay(self):
+        def pair(early, late, gap=0):
+            c = network('stdp', [(4, 6, .5)], [0, 1, 4, 6]).cell
+            c.timing(*early)
+            for _ in range(gap):
+                c.timing(0., 0.)
+            return c.timing(*late)[0]
+        pre, post = (1., 0.), (0., 1.)
+        self.assertGreater(pair(pre, post), 0.)
+        self.assertLess(pair(post, pre), 0.)
+        self.assertEqual(pair((0., 0.), (1., 1.)), 0.)
+        self.assertLess(pair(pre, post, 5), pair(pre, post))
+        b = network('stdp', [(0, 4, 1.), (4, 6, 1.), (6, 1, 1.)], [0, 1, 4, 6])
+        b.forward([1.])
+        self.assertGreater(b.cell.delta[1], 0.)
+        b.forward([0.])
+        self.assertTrue(np.all(np.isfinite(b.cell.delta)))

@@ -2,7 +2,7 @@
 import numpy as np
 from .spikes import Cells, PulseBrain, MAX_CHANGE, hidden
 
-STAGES = ('motor', 'polarity')
+STAGES = ('motor', 'polarity', 'stdp')
 MOTOR_RETENTION = .8
 
 
@@ -16,6 +16,9 @@ class CircuitCells(Cells):
         self.weights = self.base
         # Use the pre-existing signed outgoing sum as the founder's polarity.
         net = np.bincount(self.src, weights=self.base, minlength=self.size)
+        self.recurrent = (self.src >= self.end) & (self.dst >= self.end)
+        self.pre_trace = np.zeros_like(self.base)
+        self.post_trace = np.zeros_like(self.base)
         self.sign = np.where(net[self.ids] < 0, -1, 1).astype(np.int8)
         self.rebuild()
 
@@ -51,6 +54,14 @@ class CircuitCells(Cells):
             self.sign[rng.random(len(self.ids)) < .05 * child.mutation_rate] *= -1
         self.rebuild()
 
+    def timing(self, pre, post):
+        # Both spike vectors are sampled at the same boundary before integration.
+        # Equal-time pairs do not contribute. Older events fade over several ticks.
+        pair = self.pre_trace * post - 1.05 * self.post_trace * pre
+        self.pre_trace = .72 * self.pre_trace + pre
+        self.post_trace = .72 * self.post_trace + post
+        return pair
+
     def run(self, inputs, rounds):
         values = np.zeros(self.size)
         values[:self.n] = inputs
@@ -60,6 +71,7 @@ class CircuitCells(Cells):
         mass = 0.
         counts = np.zeros(len(self.ids))
         effective = self.weights + self.delta
+        pairs = np.zeros_like(self.base)
         watch = getattr(self, 'watch', False)
         if watch:
             self.watch = False
@@ -69,6 +81,8 @@ class CircuitCells(Cells):
             self.before = self.delta.copy()
         for _ in range(rounds):
             pre = values[self.src]
+            if self.stage >= 3:
+                timing = self.timing(pre * self.recurrent, values[self.dst] * self.recurrent)
             drive = np.bincount(self.dst, weights=pre * effective, minlength=self.size)
             fired = self.integrate(drive[self.ids])
             values[self.ids] = fired
@@ -77,9 +91,15 @@ class CircuitCells(Cells):
             values[motors] = np.tanh(drive[motors])
             mass = MOTOR_RETENTION * mass + 1.
             readout = MOTOR_RETENTION * readout + values[motors]
+            if self.stage >= 3:
+                # Only recurrent spikes have event timing. Analogue interfaces use Hebb.
+                analogue = np.clip(pre, -1., 1.) * values[self.dst]
+                pairs += np.where(self.recurrent, timing * np.sign(self.weights), analogue)
             if watch:
                 self.ticks.append([self.ids[fired].tolist(), (readout / mass).tolist()])
                 self.raw.append(values[motors].tolist())
+        if self.stage >= 3:
+            self.reinforce(pairs / rounds)
         self.count = int(counts.sum())
         self.cost = float(np.sum(counts * self.genes[:, 5]))
         return (readout / mass).tolist()
