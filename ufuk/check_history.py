@@ -35,6 +35,8 @@ def browse(p,url,live):
     assert p.evaluate("document.getElementById('note').hidden")
     assert p.evaluate('''()=>{const c=document.getElementById("map");return c.getContext("2d").getImageData(0,0,c.width,c.height).data.some(x=>x>0)}''')
     if not live:
+        p.set_viewport_size(dict(width=1440,height=1320))
+        p.evaluate('window.scrollTo(0,0)')
         p.screenshot(path=str(BASE/'history'/'preview.png'))
     p.set_viewport_size(dict(width=390,height=844))
     assert p.evaluate('document.body.scrollWidth<=innerWidth')
