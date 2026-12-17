@@ -101,3 +101,64 @@ class PulseTests(unittest.TestCase):
         settle(p, {8: 250.})
         self.assertAlmostEqual(a.brain.cell.reward, .6)
         self.assertTrue(np.any(a.brain.cell.delta > 0))
+
+    def test_genome_only_at_birth_and_checkpoint_validation(self):
+        from collections import Counter
+        from .memory import configure, newborn, encode, decode, statistics
+        a = SimpleNamespace(id=1, brain=toy('reward', 6), innovations={4: 30})
+        a.brain.forward([1.])
+        c = a.brain.cell
+        c.reward = 1.
+        c.reinforce(c.eligible, c.reward)
+        self.assertTrue(np.any(c.delta))
+        child = SimpleNamespace(id=2, brain=a.brain.copy(), innovations=a.innovations, mutation_rate=0.)
+        p = SimpleNamespace(prey=[a, child], eggs=[], brain_mode='reward', rounds=6,
+                            fork={'seed': 42}, tally=Counter())
+        newborn(p, child, a, a)
+        self.assertEqual(child.brain.connections, a.brain.connections)
+        self.assertFalse(np.any(child.brain.cell.delta))
+        self.assertFalse(np.any(child.brain.cell.eligible))
+        self.assertFalse(np.any(child.brain.cell.adapt))
+        saved = encode(p)
+        check = statistics(p)
+        configure(p, 'reward')
+        self.assertEqual(encode(p), saved)
+        configure(p, 'plain')
+        self.assertFalse(hasattr(a.brain, 'cell'))
+        decode(p, saved)
+        self.assertEqual(check, statistics(p))
+        saved['states'][0][0] = 2
+        with self.assertRaises(ValueError):
+            decode(p, saved)
+
+    def test_legacy_roundtrip_and_world_replay(self):
+        from tempfile import TemporaryDirectory
+        from .memory import configure, statistics
+        from .journal import Journal, restore
+        from .world import load, pack, path, configure_rounds
+        raw = path('V', 69000).read_bytes()
+        r = load(raw)
+        p, = r.w.pools
+        configure(p, 'soft')
+        configure(p, 'lif')
+        configure(p, 'plain')
+        self.assertEqual(pack(r), raw)
+        configure_rounds(p, 6)
+        configure(p, 'reward')
+        with TemporaryDirectory() as tmp:
+            log = Journal(r, directory=tmp)
+            try:
+                log.advance(r, 4, probe=True)
+                sig = statistics(p)
+                self.assertGreater(sig['spikes'], 0)
+                self.assertGreater(sig['changed'], 0)
+                snapshot = pack(r)
+                log.advance(r, 1)
+                expected = statistics(p)
+            finally:
+                log.close()
+            other = restore(log.file, 69004)
+            self.assertEqual(statistics(other.w.pools[0]), sig)
+            self.assertEqual(pack(other), snapshot)
+            other.advance(1)
+            self.assertEqual(statistics(other.w.pools[0]), expected)

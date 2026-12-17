@@ -8,7 +8,7 @@ from .journal import ARCHIVES,BASE,metadata,readonly,sha,revision
 from .decisions import brain,decision
 from .routes import possible
 from .world import ROUNDS
-from .memory import MODES,ENERGY_PER_EDGE
+from .memory import TRACE_MODES as MODES,ENERGY_PER_EDGE
 
 if not __debug__:
     raise RuntimeError("Validation requires Python without -O")

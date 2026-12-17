@@ -2,10 +2,12 @@
 import hashlib
 import numpy as np
 from brain import EvolvableBrain
+from . import spikes
 
 RETENTION=.8
 GAIN=.25
-MODES=('plain','trace','soft','cost','inherit')
+TRACE_MODES=('plain','trace','soft','cost','inherit')
+MODES=TRACE_MODES+spikes.MODES
 PAID=('cost','inherit')
 MUTATE=.04
 OPTIONS=(3,6,12)
@@ -20,7 +22,7 @@ def charge(p,a):
 
 
 def gain(mode):
-    if mode=='plain':
+    if mode=='plain' or mode in spikes.MODES:
         return 0.
     return GAIN if mode=='trace' else GAIN/10
 
@@ -73,6 +75,8 @@ def inherited(seed,child,left,right):
 
 
 def newborn(p,c,a,b):
+    if p.brain_mode in spikes.MODES:
+        return spikes.newborn(p,c,a,b)
     n=p.rounds
     if p.brain_mode=='inherit':
         n,changed=inherited(p.fork['seed'],c.id,a.brain.rounds,b.brain.rounds)
@@ -88,23 +92,31 @@ def agents(p):
 def configure(p,mode):
     if mode not in MODES:
         raise ValueError('Unknown neural mode')
-    if mode=='inherit' and getattr(p,'brain_mode',None)==mode:
+    if mode in ('inherit',*spikes.MODES) and getattr(p,'brain_mode',None)==mode:
         # An explicit continuation in the same mode must preserve individual alleles.
         return
     p.brain_mode=mode
     for a in agents(p):
         b=a.brain
-        if mode=='plain':
+        genes = b.cell.genes if hasattr(b,'cell') else None
+        if genes is not None:
+            del b.cell
+            b.__class__=EvolvableBrain
+        if mode=='plain' or mode in spikes.MODES:
             if isinstance(b,TraceBrain):
                 b.__class__=EvolvableBrain
             for key in ('trace','trace_gain','trace_before','stimulus'):
                 b.__dict__.pop(key,None)
             b.rounds=p.rounds
+            if mode in spikes.MODES:
+                spikes.install(b,mode,genes)
         else:
             install(b,p.rounds,getattr(b,'trace',None),mode)
 
 
 def encode(p):
+    if p.brain_mode in spikes.MODES:
+        return spikes.encode(p,agents(p))
     data=dict(mode=p.brain_mode,retention=RETENTION,gain=gain(p.brain_mode),
         states=[[a.id,a.brain.rounds,a.brain.trace.tolist()] for a in agents(p)])
     if p.brain_mode=='inherit':
@@ -115,7 +127,9 @@ def encode(p):
 
 
 def decode(p,obj):
-    if obj['mode'] not in MODES[1:] or obj['retention']!=RETENTION or obj['gain']!=gain(obj['mode']):
+    if obj['mode'] in spikes.MODES:
+        return spikes.decode(p,agents(p),obj)
+    if obj['mode'] not in TRACE_MODES[1:] or obj['retention']!=RETENTION or obj['gain']!=gain(obj['mode']):
         raise ValueError('Incompatible neural checkpoint')
     p.brain_mode=obj['mode']
     if p.brain_mode in PAID and obj.get('price')!=ENERGY_PER_EDGE:
@@ -130,6 +144,8 @@ def decode(p,obj):
 
 
 def statistics(p):
+    if p.brain_mode in spikes.MODES:
+        return spikes.statistics(p,agents(p))
     h=hashlib.sha256()
     for a in agents(p):
         h.update(a.id.to_bytes(8,'little'))

@@ -15,7 +15,8 @@ class Probe(TraceBrain):
 
 def listen(p):
     for a in p.prey+[e.child for e in p.eggs]:
-        a.brain.__class__=Probe
+        if not hasattr(a.brain,"cell"):
+            a.brain.__class__=Probe
 
 
 def graph(a):

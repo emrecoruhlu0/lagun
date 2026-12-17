@@ -1,4 +1,7 @@
 """Discrete leaky integrate-and-fire hidden cells. Time is in network ticks."""
+from base64 import b64decode, b64encode
+import hashlib
+import struct
 import numpy as np
 from brain import EvolvableBrain
 
@@ -104,7 +107,7 @@ class PulseBrain(EvolvableBrain):
             values[c.ids] = fired
             counts += fired
             if plastic:
-                pairs += pre * values[dst]
+                pairs += np.clip(pre, -1., 1.) * values[dst]
         if c.mode == 'hebb':
             c.reinforce(pairs / self.rounds)
         elif c.mode == 'reward':
@@ -144,3 +147,69 @@ def settle(pool, previous):
         harm = min(.5, max(0., -change - 2.) / 8.)
         c.reward = reward_signal(a.energy, change, ate, reproduced, harm)
         c.reinforce(c.eligible, c.reward)
+
+
+def newborn(pool, child, a, b):
+    # cross_network already recombined the genetic weights. Experience is local.
+    genes = inherited_genes(child, a, b, pool.fork['seed'])
+    child.brain.rounds = pool.rounds
+    install(child.brain, pool.brain_mode, genes)
+    pool.tally['cell_births'] += 1
+
+
+def state(c):
+    # No network weights here. Those are stored only in the legacy genome.
+    return (c.genes, c.voltage, c.fired, c.adapt, c.delta, c.eligible)
+
+
+def encode(pool, agents):
+    rows = []
+    for a in agents:
+        c = a.brain.cell
+        data = [b64encode(x.astype(x.dtype.newbyteorder('<'), copy=False).tobytes()).decode('ascii')
+                for x in state(c)]
+        rows.append([a.id, c.count, c.cost, c.reward, data])
+    return dict(model=1, mode=pool.brain_mode, states=rows)
+
+
+def decode(pool, agents, obj):
+    mode = obj['mode']
+    if obj.get('model') != 1 or mode not in MODES:
+        raise ValueError('Incompatible spiking checkpoint')
+    for a, (key, count, cost, reward, data) in zip(agents, obj['states'], strict=True):
+        b = a.brain
+        head = np.empty((len(hidden(b)), len(BASE)))
+        def unpack(text, template):
+            arr = np.frombuffer(b64decode(text, validate=True), dtype=template.dtype.newbyteorder('<'))
+            if not np.isfinite(arr).all():
+                raise ValueError('Nonfinite cell state')
+            return arr.reshape(template.shape).astype(template.dtype, copy=True)
+        if key != a.id or not data:
+            raise ValueError('Missing cell identity')
+        install(b, mode, unpack(data[0], head))
+        c = b.cell
+        for target, text in zip(state(c)[1:], data[1:], strict=True):
+            target[:] = unpack(text, target)
+        if (type(count) is not int or not 0 <= count <= len(c.ids) * 12
+                or not 0 <= cost <= count * HIGH[5] + 1e-10 or not -1 <= reward <= 1
+                or np.any(c.voltage < -2.) or np.any(c.voltage > HIGH[1] + .20)
+                or np.any(c.adapt < 0) or np.any(c.adapt > 1.)
+                or np.any(c.delta < c.lo) or np.any(c.delta > c.hi)
+                or np.any(np.abs(c.eligible) > 1.000001)
+                or (mode == 'lif' and np.any(c.delta))):
+            raise ValueError('Out-of-range spiking state')
+        c.count, c.cost, c.reward = count, cost, reward
+    pool.brain_mode = mode
+
+
+def statistics(pool, agents):
+    h = hashlib.sha256()
+    changed = 0
+    for a in agents:
+        c = a.brain.cell
+        h.update(struct.pack('<QIdd', a.id, c.count, c.cost, c.reward))
+        for x in state(c):
+            h.update(x)
+        changed += int(np.count_nonzero(c.delta))
+    return dict(mode=pool.brain_mode, sha=h.hexdigest(), changed=changed,
+                spikes=pool.tally['spikes'], births=pool.tally['cell_births'])

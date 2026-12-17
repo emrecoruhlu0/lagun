@@ -205,11 +205,22 @@ class Volume(Sea):
                     if a.id not in self.pitch:
                         self.pitch[a.id] = clip(z*.6,-1,1)
 
+    def update(self):
+        if getattr(self,'brain_mode','plain') != 'reward':
+            return super().update()
+        from ufuk.spikes import settle
+        before = {a.id: float(a.energy) for a in self.prey}
+        super().update()
+        settle(self,before)
+
     def environment(self,a):
         optimum = super().environment(a)
         if getattr(self,'brain_mode','plain') in ('cost','inherit'):
             from ufuk.memory import charge
             charge(self,a)
+        elif hasattr(a.brain,'cell'):
+            a.energy -= a.brain.cell.cost
+            self.tally['spikes'] += a.brain.cell.count
         floor = self.floor(a.x,a.y)
         # Blend passive buoyancy, active search, diel migration and local upwelling.
         hot = self.habitat(a)==5

@@ -97,7 +97,8 @@ def pack(r):
     obj['ufuk']=FORMAT if rounds==3 else 2
     if getattr(r.w.pools[0],'brain_mode','plain')!='plain':
         from .memory import encode
-        obj['ufuk']=3
+        from .spikes import MODES
+        obj['ufuk']=4 if r.w.pools[0].brain_mode in MODES else 3
         obj['neural']=encode(r.w.pools[0])
     if rounds!=3:
         obj['rounds']=rounds
@@ -109,7 +110,11 @@ def load(blob):
     version=obj.pop('ufuk',None)
     rounds=obj.pop('rounds',3)
     neural=obj.pop('neural',None)
-    if (version!=(3 if neural is not None else FORMAT if rounds==3 else 2) or obj['fork']['seed']!=SEED or
+    from .spikes import MODES
+    expected = FORMAT if rounds==3 else 2
+    if neural is not None:
+        expected = 4 if neural['mode'] in MODES else 3
+    if (version!=expected or obj['fork']['seed']!=SEED or
             obj['fork']['shape']!=[W,H,D] or obj['fork']['arm'] not in (*ARMS,'V')):
         raise ValueError('Wrong ocean checkpoint')
     capacity=obj.pop('capacity',DEFAULT_LIMIT)
