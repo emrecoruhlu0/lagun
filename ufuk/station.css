@@ -156,3 +156,6 @@ progress::-webkit-progress-value{background:var(--mint);border-radius:4px}
 @media(max-height:570px){
  #webPanel{top:75px;max-height:calc(100svh - 84px);z-index:3}
 }
+#foodReport{color:var(--mint);margin-top:12px;font-size:13px}
+#foodReport:hover{text-decoration:underline}
+@media(max-width:440px){nav a:first-child{display:none}}

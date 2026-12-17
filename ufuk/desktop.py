@@ -17,7 +17,7 @@ from .station import Station
 from .viewer import Local, three
 
 SIGNATURE = 'Lagun-Web1-' + hashlib.sha256(str(BASE.resolve()).encode()).hexdigest()[:16]
-REPORTS = ('Devre-80000.html', 'Atim-75500.html', 'Evrim-75000.html', 'Gecmis.html', 'Beyin-Deneyi.html')
+REPORTS = ('Besin-Agi.html', 'Devre-80000.html', 'Atim-75500.html', 'Evrim-75000.html', 'Gecmis.html', 'Beyin-Deneyi.html')
 
 
 def page(token):

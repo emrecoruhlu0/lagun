@@ -96,7 +96,13 @@ def check():
             with owner.expect_popup() as tab:
                 owner.click('nav a:last-child')
             tab.value.wait_for_load_state()
-            assert '80.000' in tab.value.inner_text('body')
+            assert 'Kim kimi yedi?' in tab.value.inner_text('body')
+            tab.value.click('#shared')
+            assert tab.value.locator('#hunt option').count()==1
+            tab.value.click('#chosen')
+            assert ' + ' in tab.value.inner_text('#scope')
+            tab.value.click('#all')
+            assert tab.value.locator('#hunt option').count()==240
             tab.value.close()
             # A missing WebGL context must leave the real positions and controls usable.
             last_step = http.session.status['step']
