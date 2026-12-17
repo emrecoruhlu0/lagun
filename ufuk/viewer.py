@@ -21,6 +21,7 @@ from pathlib import Path
 import numpy as np
 from .journal import LOCAL,Journal,restore,find_run
 from .world import configure_capacity,configure_rounds
+from .memory import configure,gain
 
 EXPERIMENTS=(*ARMS,'V')
 
@@ -83,6 +84,7 @@ class Lab:
         source=q.get('source','current')
         limit=q.get('capacity')
         rounds=q.get('rounds')
+        brain_mode=q.get('brainMode')
         old_rng=random.getstate(),np.random.get_state()
         held=self.paused.copy()
         if self.r is not None:
@@ -112,8 +114,11 @@ class Lab:
             if limit is not None and (limit!=p.limit or type(limit) is not int):
                 configure_capacity(p,limit)
                 raw=None
-            if rounds is not None:
+            if rounds is not None and (rounds!=p.rounds or type(rounds) is not int):
                 configure_rounds(p,rounds)
+                raw=None
+            if brain_mode is not None and brain_mode!=getattr(p,'brain_mode','plain'):
+                configure(p,brain_mode)
                 raw=None
             if self.cuda and arm=='F2':
                 from .vision import visible
@@ -143,7 +148,7 @@ class Lab:
             return query(q,self.logs)
         if arm not in EXPERIMENTS:
             raise ValueError('arm')
-        if self.r is not None and q.get('rev')!=self.rev and (op!='open' or 'capacity' in q or 'rounds' in q):
+        if self.r is not None and q.get('rev')!=self.rev and (op!='open' or 'capacity' in q or 'rounds' in q or 'brainMode' in q):
             raise ValueError('stale window')
         if op=='open':
             v=self.open(q,arm)
@@ -187,6 +192,8 @@ class Lab:
         v['cuda']=hasattr(p,'vision_candidates')
         v['capacity']=p.limit
         v['rounds']=p.rounds
+        v['brainMode']=getattr(p,'brain_mode','plain')
+        v['traceGain']=gain(v['brainMode'])
         v['journal']=self.log.file.stem if self.log else None
         return v
 

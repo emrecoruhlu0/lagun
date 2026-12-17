@@ -20,7 +20,7 @@ function note(msg){
 }
 function controls(locked){
   busy=locked
-  for(let b of document.querySelectorAll('nav button,.actions>*,#capacityBox button,#capacity,#rounds,#options button,#legend button'))b.disabled=locked
+  for(let b of document.querySelectorAll('nav button,.actions>*,#capacityBox button,#capacity,#rounds,#brainMode,#options button,#legend button'))b.disabled=locked
 }
 function fail(e){
   console.error(e);pause();controls(false);$('wait').hidden=true
@@ -78,6 +78,7 @@ async function openWorld(target,source='current',t=null,extra={}){
       cap.replaceChildren(...sizes.map(n=>new Option(fmt(n),n)))
       cap.value=data.capacity
       $('rounds').value=data.rounds
+      $('brainMode').value=data.brainMode
     }
     const end=last().m.t
     for(let el of document.querySelectorAll('nav button'))el.classList.toggle('on',el.dataset.arm===arm)
@@ -345,7 +346,7 @@ async function advance(n){
     Object.assign(data.networks,more.networks)
     if(more.frames[0].m.t>last().m.t)data.frames.push(...more.frames)
     data.journal=more.journal
-    const keep=Math.min(480,Math.max(48,Math.floor(175000/data.capacity)))
+    const keep=data.traceGain?Math.min(60,Math.max(8,Math.floor(30000/data.capacity))):Math.min(480,Math.max(48,Math.floor(175000/data.capacity)))
     if(data.frames.length>keep){
       data.frames.shift()
       if(data.frames.length===keep && more.frames[0].m.t%20===0){
@@ -433,10 +434,11 @@ async function setup(){
     pause()
     const capacity=Number($('capacity').value)
     const rounds=Number($('rounds').value)
-    if(capacity===data.capacity&&rounds===data.rounds)return note('Yeni kol için tur sayısını veya sınırı değiştir.')
+    const brainMode=$('brainMode').value
+    if(capacity===data.capacity&&rounds===data.rounds&&brainMode===data.brainMode)return note('Yeni kol için bir ayarı değiştir.')
     if(capacity<current().m.pop+current().m.eggs)return note('Sınır canlı ve yumurta toplamından küçük olamaz.')
-    await openWorld(arm,'current',null,{capacity,rounds})
-    if(data.capacity===capacity&&data.rounds===rounds)note(rounds+' tur ve '+fmt(capacity)+' üst sınırıyla yeni deney açıldı.')
+    await openWorld(arm,'current',null,{capacity,rounds,brainMode})
+    if(data.capacity===capacity&&data.rounds===rounds&&data.brainMode===brainMode)note(rounds+' tur · '+fmt(capacity)+' sınır · '+$('brainMode').selectedOptions[0].text)
   }
   $('step100').onclick=()=>{pause();advance(100)}
   window.addEventListener('resize',()=>{if(data)plot()})
