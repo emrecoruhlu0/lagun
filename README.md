@@ -1,5 +1,9 @@
 # NeuroEcosystem deney laboratuvarı
 
+**Ufuk · Adım adım deney geçmişi** · [Çevrimdışı izle](Gecmis.html) · [Canlı geçmişi aç](Lagun-Gecmis.cmd) · [3B laboratuvar](Lagun-Ufuk.cmd) · [Kapasite, nöron ölçümleri ve kayıt rehberi](GECMIS.md)
+
+A, F2, G ve V kollarında doğrulanarak yeniden hesaplanan 39.000 adımı ve dört nüfus deneyindeki 4.000 yeni adımı inceleyebilirsin. Canlı geçmişte bir adım seçip o noktadan ayrı bir deney başlatabilirsin.
+
 **Nişler · Üç denizde 18.000 adım** · [Yan yana izle](Nisler.html) · [Canlı deney](Lagun-Nisler.cmd) · [Sonuçlar](NISLER.md) · [Doğa araştırması](DOGADAN-NISLER.md) · [Veriler](Nisler.csv)
 
 **Takımada · Açık denizde evrim** · [Dokuz koşu](Takimada-deneyler.png) · [Üç haritanın videosu](Takimada.mp4) · [Etkileşimli kayıt](Takimada.html) · [Canlı deney](Lagun-Takimada.cmd) · [Veriler](Takimada.csv) · [Kılavuz](TAKIMADA.md)
