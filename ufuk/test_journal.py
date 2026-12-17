@@ -49,3 +49,31 @@ class Replay(unittest.TestCase):
         self.assertEqual(pack(restored),pack(r))
         with self.assertRaises(FileExistsError):
             continue_run(r,4,directory=self.folder,name='branch')
+
+    def test_freeze_live(self):
+        from .freeze_run import publish
+        r=load(self.raw)
+        j=Journal(r,directory=self.folder)
+        self.addCleanup(j.db.close)
+        j.advance(r,2,probe=True)
+        args=(j.file.stem,self.folder,self.folder/'history')
+        with self.assertRaises(ValueError):
+            publish(*args)
+        j.close()
+        copy=publish(*args)
+        self.assertTrue(j.file.exists())
+        self.assertEqual(pack(restore(copy)),pack(r))
+        with self.assertRaises(FileExistsError):
+            publish(*args)
+
+    def test_separate_batch(self):
+        from .trials import simulate
+        from .audit import inspect
+        output=self.folder/'series'
+        for arm,first in [('A',54000),('V',66000)]:
+            raw=path(arm,first).read_bytes()
+            file=simulate((arm,first,first+2),journals=self.folder,output=output)
+            self.assertEqual(path(arm,first).read_bytes(),raw)
+            self.assertEqual(inspect(file,True)['steps'],2)
+            self.assertEqual(pack(restore(file)),(output/file.stem/path(arm,first+2).name).read_bytes())
+            self.assertTrue((output/file.stem/(arm+'.view.gz')).is_file())
