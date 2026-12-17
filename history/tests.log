@@ -101,10 +101,20 @@ test_starting_eggs_and_two_parents (ufuk.test_adaptation.Lineage.test_starting_e
 test_assay_blocks (ufuk.test_capacity.Capacity.test_assay_blocks) ... ok
 test_limit_is_explicit_and_persistent (ufuk.test_capacity.Capacity.test_limit_is_explicit_and_persistent) ... ok
 test_ordered_pairs (ufuk.test_capacity.Capacity.test_ordered_pairs) ... ok
+test_delayed_spike_crosses_decisions_once (ufuk.test_circuits.Circuits.test_delayed_spike_crosses_decisions_once) ... ok
+test_every_model_resumes_and_rejects_corrupt_queue (ufuk.test_circuits.Circuits.test_every_model_resumes_and_rejects_corrupt_queue) ... ok
+test_normalized_motor_preserves_early_signal (ufuk.test_circuits.Circuits.test_normalized_motor_preserves_early_signal) ... ok
+test_one_sign_per_axon_and_genetic_copy (ufuk.test_circuits.Circuits.test_one_sign_per_axon_and_genetic_copy) ... ok
+test_prune_preserves_last_route_and_genome (ufuk.test_circuits.Circuits.test_prune_preserves_last_route_and_genome) ... ok
+test_repetition_consolidates_but_not_in_genome (ufuk.test_circuits.Circuits.test_repetition_consolidates_but_not_in_genome) ... ok
+test_reward_and_distress_have_distinct_time_courses (ufuk.test_circuits.Circuits.test_reward_and_distress_have_distinct_time_courses) ... ok
+test_stdp_order_ties_and_decay (ufuk.test_circuits.Circuits.test_stdp_order_ties_and_decay) ... ok
+test_three_regions_change_integration_without_rewiring (ufuk.test_circuits.Circuits.test_three_regions_change_integration_without_rewiring) ... ok
+test_world_checkpoint_and_hatch (ufuk.test_circuits.Circuits.test_world_checkpoint_and_hatch) ... ok
 test_custom_limit_and_replay (ufuk.test_journal.Replay.test_custom_limit_and_replay) ... <temp>/branch.sqlite
 A 66004 505 109 3737 117
 ok
-test_freeze_live (ufuk.test_journal.Replay.test_freeze_live) ... A-66000-68e653208c004fad974febc4358df916 OK 2
+test_freeze_live (ufuk.test_journal.Replay.test_freeze_live) ... A-66000-098a9086c51a4ca48995ee2c9d906fc6 OK 2
 ok
 test_no_gap_and_integrity (ufuk.test_journal.Replay.test_no_gap_and_integrity) ... ok
 test_parallel_freeze_rejects_changes (ufuk.test_journal.Replay.test_parallel_freeze_rejects_changes) ... <temp>/short.sqlite
@@ -112,11 +122,11 @@ A 66003 505 1 3740 117
 short OK 3
 ok
 test_separate_batch (ufuk.test_journal.Replay.test_separate_batch) ... A 54000 503 926 101 0 diverged 5
-A 54002 503 991 101 3 diverged 9
-A-54000-ce26c4f63f514def8bddbccb6a9ea224 OK 2
-V 66000 505 3737 117 438 diverged 7
+A 54002 503 991 101 3 diverged 8
+A-54000-c0edc22005eb41b6bbef0718328ca289 OK 2
+V 66000 505 3737 117 438 diverged 6
 V 66002 505 3744 117 437 diverged 10
-V-66000-3c292ca4db7b4f1eb29b471aa7503522 OK 2
+V-66000-ce5f39d6682643e7971cf2e9563414e0 OK 2
 ok
 test_birth_and_validation (ufuk.test_memory.Memory.test_birth_and_validation) ... ok
 test_cost_is_proportional_and_checkpointed (ufuk.test_memory.Memory.test_cost_is_proportional_and_checkpointed) ... ok
@@ -130,27 +140,6 @@ test_round_world (ufuk.test_rounds.Rounds.test_round_world) ... ok
 test_clamped_input_and_cycle (ufuk.test_routes.Routes.test_clamped_input_and_cycle) ... ok
 test_input_specific_influence (ufuk.test_routes.Routes.test_input_specific_influence) ... ok
 test_timing (ufuk.test_routes.Routes.test_timing) ... ok
-test_delayed_credit_and_opposite_reward (ufuk.test_spikes.PulseTests.test_delayed_credit_and_opposite_reward) ... ok
-test_dynamic_threshold_and_analogue_readout (ufuk.test_spikes.PulseTests.test_dynamic_threshold_and_analogue_readout) ... ok
-test_genes_follow_label_without_touching_world_rng (ufuk.test_spikes.PulseTests.test_genes_follow_label_without_touching_world_rng) ... ok
-test_genome_only_at_birth_and_checkpoint_validation (ufuk.test_spikes.PulseTests.test_genome_only_at_birth_and_checkpoint_validation) ... ok
-test_hebb_temporal_alignment_and_bound (ufuk.test_spikes.PulseTests.test_hebb_temporal_alignment_and_bound) ... ok
-test_leak_fire_reset_and_refractory (ufuk.test_spikes.PulseTests.test_leak_fire_reset_and_refractory) ... ok
-test_legacy_roundtrip_and_world_replay (ufuk.test_spikes.PulseTests.test_legacy_roundtrip_and_world_replay) ... ok
-test_no_hebbian_change_without_a_pair (ufuk.test_spikes.PulseTests.test_no_hebbian_change_without_a_pair) ... ok
-test_reward_factors_and_newborn (ufuk.test_spikes.PulseTests.test_reward_factors_and_newborn) ... ok
-test_edges (ufuk.test_wide.Wide.test_edges) ... ok
-test_origin (ufuk.test_wide.Wide.test_origin) ... ok
-test_originals (ufuk.test_wide.Wide.test_originals) ... ok
-test_resume (ufuk.test_wide.Wide.test_resume) ... ok
-test_variation (ufuk.test_wide.Wide.test_variation) ... ok
-
-----------------------------------------------------------------------
-Ran 134 tests in 439.271s
-
-OK
-
-Follow-up tests for spiking neurons and the paired probes
 test_counterfactual_leaves_lifetime_state_untouched (ufuk.test_spikes.PulseTests.test_counterfactual_leaves_lifetime_state_untouched) ... ok
 test_delayed_credit_and_opposite_reward (ufuk.test_spikes.PulseTests.test_delayed_credit_and_opposite_reward) ... ok
 test_dynamic_threshold_and_analogue_readout (ufuk.test_spikes.PulseTests.test_dynamic_threshold_and_analogue_readout) ... ok
@@ -162,8 +151,31 @@ test_legacy_roundtrip_and_world_replay (ufuk.test_spikes.PulseTests.test_legacy_
 test_no_hebbian_change_without_a_pair (ufuk.test_spikes.PulseTests.test_no_hebbian_change_without_a_pair) ... ok
 test_probe_distinguishes_early_and_final_motor_response (ufuk.test_spikes.PulseTests.test_probe_distinguishes_early_and_final_motor_response) ... ok
 test_reward_factors_and_newborn (ufuk.test_spikes.PulseTests.test_reward_factors_and_newborn) ... ok
+test_edges (ufuk.test_wide.Wide.test_edges) ... ok
+test_origin (ufuk.test_wide.Wide.test_origin) ... ok
+test_originals (ufuk.test_wide.Wide.test_originals) ... ok
+test_resume (ufuk.test_wide.Wide.test_resume) ... ok
+test_variation (ufuk.test_wide.Wide.test_variation) ... ok
 
 ----------------------------------------------------------------------
-Ran 11 tests in 19.339s
+Ran 146 tests in 488.759s
+
+OK
+
+Follow-up tests for SNN circuits and live readout
+test_delayed_spike_crosses_decisions_once (ufuk.test_circuits.Circuits.test_delayed_spike_crosses_decisions_once) ... ok
+test_every_model_resumes_and_rejects_corrupt_queue (ufuk.test_circuits.Circuits.test_every_model_resumes_and_rejects_corrupt_queue) ... ok
+test_normalized_motor_preserves_early_signal (ufuk.test_circuits.Circuits.test_normalized_motor_preserves_early_signal) ... ok
+test_one_sign_per_axon_and_genetic_copy (ufuk.test_circuits.Circuits.test_one_sign_per_axon_and_genetic_copy) ... ok
+test_prune_preserves_last_route_and_genome (ufuk.test_circuits.Circuits.test_prune_preserves_last_route_and_genome) ... ok
+test_repetition_consolidates_but_not_in_genome (ufuk.test_circuits.Circuits.test_repetition_consolidates_but_not_in_genome) ... ok
+test_reward_and_distress_have_distinct_time_courses (ufuk.test_circuits.Circuits.test_reward_and_distress_have_distinct_time_courses) ... ok
+test_stdp_order_ties_and_decay (ufuk.test_circuits.Circuits.test_stdp_order_ties_and_decay) ... ok
+test_three_regions_change_integration_without_rewiring (ufuk.test_circuits.Circuits.test_three_regions_change_integration_without_rewiring) ... ok
+test_viewer_observation_keeps_the_same_behavior (ufuk.test_circuits.Circuits.test_viewer_observation_keeps_the_same_behavior) ... ok
+test_world_checkpoint_and_hatch (ufuk.test_circuits.Circuits.test_world_checkpoint_and_hatch) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 20.800s
 
 OK
