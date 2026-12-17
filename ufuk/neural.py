@@ -1,0 +1,49 @@
+"""Record real inputs after visual memory, without changing decisions or random draws."""
+import gzip
+import json
+from brain import EvolvableBrain
+from reef.long_sea import store
+from .world import OUT,END,path,load,ARMS
+
+
+class Probe(EvolvableBrain):
+    def forward(self,inputs):
+        self.stimulus=inputs
+        return super().forward(inputs)
+
+
+def listen(p):
+    for a in p.prey+[e.child for e in p.eggs]:
+        a.brain.__class__=Probe
+
+
+def graph(a):
+    b=a.brain
+    return [b.input_size,b.output_size,b.nodes,[[i,j,float(w)] for (i,j),w in b.connections.items()]]
+
+
+def capture(p,f,networks):
+    f['inputs']={}
+    for a in p.prey:
+        if a.id not in networks:
+            networks[a.id]=graph(a)
+        raw=getattr(a.brain,'stimulus',None)
+        if raw is not None:
+            f['inputs'][a.id]=raw.tolist()
+
+
+def endpoint(arm):
+    # These are the next decision inputs, not a reconstruction from rounded frames.
+    r=load(path(arm,END).read_bytes())
+    p,=r.w.pools
+    actors=list(p.prey)
+    listen(p)
+    r.advance(1)
+    result=dict(networks={a.id:graph(a) for a in actors},
+                inputs={a.id:a.brain.stimulus.tolist() for a in actors if hasattr(a.brain,'stimulus')})
+    store(OUT/f'{arm}.brain.gz',gzip.compress(json.dumps(result,separators=(',',':'),allow_nan=False).encode(),4,mtime=0))
+
+
+if __name__=='__main__':
+    for arm in ARMS:
+        endpoint(arm)

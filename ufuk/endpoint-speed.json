@@ -1,0 +1,23 @@
+{
+  "arm": "F2",
+  "step": 66002,
+  "steps": 50,
+  "results": [
+    {
+      "cuda": true,
+      "ms": 69.762
+    },
+    {
+      "cuda": false,
+      "ms": 46.65
+    },
+    {
+      "cuda": false,
+      "ms": 42.659
+    },
+    {
+      "cuda": true,
+      "ms": 80.424
+    }
+  ]
+}

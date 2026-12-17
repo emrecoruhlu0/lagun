@@ -38,23 +38,26 @@ def dist(dx, span):
     return dx
 
 
-def offset(a,b):
-    return dist(b.x-a.x,W),dist(b.y-a.y,H),b.z-a.z
+def offset(a,b,dims=(W,H)):
+    w,h = dims
+    return dist(b.x-a.x,w),dist(b.y-a.y,h),b.z-a.z
 
 
-def squared(a,b):
-    x,y,z = offset(a,b)
+def squared(a,b,dims=(W,H)):
+    x,y,z = offset(a,b,dims)
     return x*x+y*y+z*z
 
 
 class Volume(Sea):
+    box = BOX
+
     # One plant can be consumed per tick, within a swept feeding radius.
     def floor(self,x,y):
         # Match the diagonal of the two rendered triangles in every square.
         i,j = int(x),int(y)
         u,v = float(x-i),float(y-j)
-        row,nxt = self.bed[j],self.bed[(j+1)%H]
-        right = (i+1)%W
+        row,nxt = self.bed[j],self.bed[(j+1)%self.height]
+        right = (i+1)%self.width
         b,c = row[right],nxt[i]
         if u+v<=1:
             return (row[i]*(1-u-v)+b*u+c*v)*.01
@@ -107,7 +110,7 @@ class Volume(Sea):
     def get_sound_level(self,x,y):
         value = 0.
         for sx,sy,sz,power in self.sounds:
-            d = math.hypot(dist(sx-x,W),dist(sy-y,H),sz-self.listener.z)
+            d = math.hypot(dist(sx-x,self.width),dist(sy-y,self.height),sz-self.listener.z)
             value += power*max(0.,1-d/config.SOUND_RANGE)
         return value
 
@@ -119,7 +122,7 @@ class Volume(Sea):
             return
         i,j = np.vstack((pairs,pairs[:,::-1])).T
         delta = pts[j]-pts[i]
-        delta -= np.rint(delta/BOX)*BOX
+        delta -= np.rint(delta/self.box)*self.box
         d2 = np.einsum('ij,ij->i',delta,delta)
         w = .18-2.5*np.maximum(0.,2.25-d2)
         angles = np.asarray([a.angle for a in self.prey])
@@ -137,22 +140,24 @@ class Volume(Sea):
         self.start = {a.id:xyz(a) for a in self.prey}
         self.pitch,self.school = {},{}
         self.plant_index = cKDTree(np.array([xyz(p) for p in self.plants]).reshape(-1,3),
-                                   boxsize=BOX)
+                                   boxsize=self.box)
         if not self.prey:
             return
         pts = np.array(list(self.start.values()))
-        self.shoal(cKDTree(pts,boxsize=BOX),pts)
+        self.shoal(cKDTree(pts,boxsize=self.box),pts)
         ranges = [float(a.sight)*(.70+.52*self.sun*math.exp(-a.z*.078)+
                                    .36*a.twilight*(1-self.sun*math.exp(-a.z*.078)))
                   for a in self.prey]
-        seen = self.plant_index.query_ball_point(pts,ranges,return_sorted=True)
+        search = getattr(self,'vision_candidates',None)
+        seen = (search(self,pts,ranges) if search is not None else
+                self.plant_index.query_ball_point(pts,ranges,return_sorted=True))
         for a,ids,reach in zip(self.prey,seen,ranges):
             rays = np.zeros(a.rays)
             best = reach
             if a.genes.meat<=.8:
                 for i in ids:
                     p = self.plants[i]
-                    dx,dy,dz = offset(a,p)
+                    dx,dy,dz = offset(a,p,self.dimensions)
                     angle = (math.atan2(dy,dx)-a.angle+math.pi)%math.tau-math.pi
                     k = math.floor((angle/math.radians(a.fov)+.5)*a.rays)
                     if 0<=k<a.rays:
@@ -165,11 +170,11 @@ class Volume(Sea):
             if self.scraps and a.gut<=5 and a.energy<=115 and a.genes.meat>=.2:
                 best = 36
                 for s in self.scraps:
-                    d = squared(a,s)
+                    d = squared(a,s,self.dimensions)
                     if d<best:
                         best,target = d,s
                 if best<36:
-                    x,y,z = offset(a,target)
+                    x,y,z = offset(a,target,self.dimensions)
                     turn = (math.atan2(y,x)-a.angle+math.pi)%math.tau-math.pi
                     a.angle += .24*a.genes.meat*turn
                     if a.id not in self.pitch:
@@ -200,8 +205,8 @@ class Volume(Sea):
 
     def food_distance_sq(self,a,p):
         x,y,z = self.start[a.id]
-        dx,dy,dz = dist(a.x-x,W),dist(a.y-y,H),a.z-z
-        px,py,pz = dist(p.x-x,W),dist(p.y-y,H),p.z-z
+        dx,dy,dz = dist(a.x-x,self.width),dist(a.y-y,self.height),a.z-z
+        px,py,pz = dist(p.x-x,self.width),dist(p.y-y,self.height),p.z-z
         t = clip((dx*px+dy*py+dz*pz)/max(1e-15,dx*dx+dy*dy+dz*dz))
         return (px-t*dx)**2+(py-t*dy)**2+(pz-t*dz)**2
 
@@ -217,13 +222,13 @@ class Volume(Sea):
         for a in ready:
             x,y,z = self.start[a.id]
             centers.append((x,y,z))
-            travel = math.hypot(dist(a.x-x,W),dist(a.y-y,H),a.z-z)
+            travel = math.hypot(dist(a.x-x,self.width),dist(a.y-y,self.height),a.z-z)
             radii.append(travel+1.55*min(1.,a.size))
         candidates = self.plant_index.query_ball_point(centers,radii,return_sorted=True)
         for a,ids in zip(ready,candidates):
             if a.genes.meat>.1 and a.energy<145:
                 for s in self.scraps:
-                    if s.amount>=1 and squared(a,s)<=a.size**2:
+                    if s.amount>=1 and squared(a,s,self.dimensions)<=a.size**2:
                         self.consume(a,2,s.amount*a.genes.meat)
                         s.amount = 0.
                         self.tally['scavenged'] += 1
@@ -288,7 +293,7 @@ class Volume(Sea):
             for i, b in enumerate(ready):
                 if not a.kin.isdisjoint(b.kin):
                     continue
-                if squared(a,b) > r2:
+                if squared(a,b,self.dimensions) > r2:
                     continue
                 ready.pop(i)
                 accepted = random.random() < chance(a, b, self.lab.cfg.mode)

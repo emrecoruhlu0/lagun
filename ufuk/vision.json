@@ -1,0 +1,59 @@
+{
+  "steps": 45,
+  "start": 57002,
+  "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "F2": [
+    {
+      "mode": "cuda",
+      "ms": 68.807
+    },
+    {
+      "mode": "cpu",
+      "ms": 94.203
+    },
+    {
+      "mode": "cpu",
+      "ms": 96.082
+    },
+    {
+      "mode": "cuda",
+      "ms": 77.161
+    }
+  ],
+  "A": [
+    {
+      "mode": "cuda",
+      "ms": 66.439
+    },
+    {
+      "mode": "cpu",
+      "ms": 56.744
+    },
+    {
+      "mode": "cpu",
+      "ms": 59.25
+    },
+    {
+      "mode": "cuda",
+      "ms": 69.967
+    }
+  ],
+  "G": [
+    {
+      "mode": "cuda",
+      "ms": 71.607
+    },
+    {
+      "mode": "cpu",
+      "ms": 59.52
+    },
+    {
+      "mode": "cpu",
+      "ms": 58.479
+    },
+    {
+      "mode": "cuda",
+      "ms": 66.898
+    }
+  ]
+}

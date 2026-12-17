@@ -1,0 +1,79 @@
+{
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "torch": "2.7.1+cu118",
+  "arm": "A",
+  "samples": [
+    {
+      "method": "scalar",
+      "step_ms": 174.663,
+      "mean_step_ms": 169.093,
+      "rebuilds": 0,
+      "changes": 0,
+      "population": 504,
+      "ids_match": true,
+      "max_state_error": 0.0
+    },
+    {
+      "method": "cuda",
+      "step_ms": 195.039,
+      "mean_step_ms": 199.392,
+      "rebuilds": 12,
+      "changes": 82,
+      "population": 504,
+      "ids_match": true,
+      "max_state_error": 1.389821591146756e-11
+    },
+    {
+      "method": "numpy",
+      "step_ms": 179.752,
+      "mean_step_ms": 182.16,
+      "rebuilds": 12,
+      "changes": 82,
+      "population": 504,
+      "ids_match": true,
+      "max_state_error": 0.0
+    },
+    {
+      "method": "numpy",
+      "step_ms": 184.054,
+      "mean_step_ms": 185.343,
+      "rebuilds": 12,
+      "changes": 82,
+      "population": 504,
+      "ids_match": true,
+      "max_state_error": 0.0
+    },
+    {
+      "method": "cuda",
+      "step_ms": 180.924,
+      "mean_step_ms": 179.316,
+      "rebuilds": 12,
+      "changes": 82,
+      "population": 504,
+      "ids_match": true,
+      "max_state_error": 1.389821591146756e-11
+    },
+    {
+      "method": "scalar",
+      "step_ms": 160.36,
+      "mean_step_ms": 166.63,
+      "rebuilds": 0,
+      "changes": 0,
+      "population": 504,
+      "ids_match": true,
+      "max_state_error": 0.0
+    }
+  ],
+  "net": {
+    "arm": "A",
+    "count": 505,
+    "step": 54040,
+    "edges": 103379,
+    "scalar_max_error": 0.0,
+    "scalar_ms": 8.4395,
+    "numpy_max_error": 0.0,
+    "numpy_ms": 3.6244,
+    "cuda_max_error": 2.220446049250313e-16,
+    "cuda_ms": 0.6206
+  }
+}

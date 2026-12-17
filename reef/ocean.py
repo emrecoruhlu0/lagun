@@ -106,10 +106,10 @@ class Sea(Pool):
         for _ in range(3):
             self.prey.extend(deepcopy(founders))
         for a in self.prey:
-            a.x, a.y, a.angle = random.random()*W, random.random()*H, random.random()*math.tau
+            a.x, a.y, a.angle = random.random()*self.width, random.random()*self.height, random.random()*math.tau
 
     def side_at(self, x):
-        return int(x >= W/2)
+        return int(x >= self.width/2)
 
     def spawn_plants_initial(self):
         self.plants = []
@@ -119,7 +119,7 @@ class Sea(Pool):
     def spawn_random_plant(self):
         weights = self.atlas.cumulative
         k = bisect(weights, random.random()*weights[-1])
-        self.plants.append(Plant(k % W + random.random(), k // W + random.random()))
+        self.plants.append(Plant(k % self.width + random.random(), k // self.width + random.random()))
 
     def update_plants(self):
         rate = self.abundance * self.settings.richness
@@ -128,15 +128,15 @@ class Sea(Pool):
         for _ in range(budget):
             if self.plants and random.random() < .43:
                 p = random.choice(self.plants)
-                x = (p.x+random.gauss(0, 2.1)) % W
-                y = (p.y+random.gauss(0, 2.1)) % H
+                x = (p.x+random.gauss(0, 2.1)) % self.width
+                y = (p.y+random.gauss(0, 2.1)) % self.height
                 self.plants.append(Plant(x, y))
             else:
                 self.spawn_random_plant()
         self.decay_scraps()
 
     def habitat(self, a):
-        return self.atlas.cells[int(a.y)*W+int(a.x)][0]
+        return self.atlas.cells[int(a.y)*self.width+int(a.x)][0]
 
     def tide(self):
         return self.lab.cfg.currents*(.76+.47*math.cos(math.tau*self.step/self.settings.season))
@@ -156,9 +156,9 @@ class Sea(Pool):
     def environment(self, a):
         # Sample the pre-swim cell, then charge for the habitat actually reached.
         x, y = a.step_start
-        before, vx, vy = self.atlas.cells[int(y)*W+int(x)]
+        before, vx, vy = self.atlas.cells[int(y)*self.width+int(x)]
         scale = self.tide()*.0016
-        a.x, a.y = (a.x+vx*scale) % W, (a.y+vy*scale) % H
+        a.x, a.y = (a.x+vx*scale) % self.width, (a.y+vy*scale) % self.height
         after = self.habitat(a)
         if after != before:
             self.tally[f'enter{after}'] += 1

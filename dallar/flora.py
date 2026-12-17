@@ -5,7 +5,7 @@ import math
 from agents import Plant
 from reef.inheritance import clip
 from reef.niches import is_attached
-from pelagic.volume import Volume, W, H, day
+from pelagic.volume import Volume, day
 from .engine import mean
 
 # Every plant has its own lineage, life history and heritable allocation.
@@ -55,8 +55,8 @@ class Garden(Volume):
             genes.append(v)
         # Local dispersal plus rare transport over longer distances.
         span = (.85+6*b.reach**2)*(4.5 if rng.random()<.13 else 1.)
-        x = float((b.x+rng.gauss(0,span))%W)
-        y = float((b.y+rng.gauss(0,span))%H)
+        x = float((b.x+rng.gauss(0,span))%self.width)
+        y = float((b.y+rng.gauss(0,span))%self.height)
         self.seeds.append([self.step+2,self.step+(1200 if self.arm=='F2' else 130),x,y,b.pid,b.root,b.generation+1,*genes])
         self.counters['seeds'] += 1
         b.store -= b.cost

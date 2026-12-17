@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lagün · Ufuk Denizi</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header>
+ <div class="brand"><svg width="42" height="38" viewBox="0 0 42 38" fill="none" stroke="#76e6d5" stroke-width="2" stroke-linecap="round">
+  <path d="M3 19H10C21 19 18 6 29 6H33M3 19H33M3 19H10C21 19 18 32 29 32H33"/><circle cx="36" cy="6" r="2" fill="#78ddff" stroke="#78ddff"/><circle cx="36" cy="19" r="2" fill="#bde584" stroke="#bde584"/><circle cx="36" cy="32" r="2" fill="#ffb777" stroke="#ffb777"/>
+ </svg>Lagün</div>
+ <nav aria-label="Deney kolu">
+  <button data-arm="A"><i>A</i>Mevcut dünya</button>
+  <button data-arm="F2"><i>F2</i>Bitki evrimi</button>
+  <button data-arm="G"><i>G</i>Sosyal öğrenme</button>
+  <button data-arm="V"><i>V</i>Hayvanlar</button>
+ </nav>
+ <div class="headEnd"><select id="quality" aria-label="Görüntü kalitesi"><option value="lite">Hafif</option><option value="normal" selected>Dengeli</option><option value="high">Ayrıntılı</option></select><span id="kind">3B kayıt</span><button id="expand" aria-label="Tam ekran" title="Tam ekran"><svg viewBox="0 0 20 20"><path d="M2 7V2H7M13 2H18V7M18 13V18H13M7 18H2V13"/></svg></button></div>
+</header>
+<main>
+ <section id="stage">
+  <canvas id="water" aria-label="Ufuk Denizi. Döndürmek için sürükle, yakınlaşmak için tekerleği kullan."></canvas>
+  <div class="caption">
+   <div class="location">Ufuk Denizi <span>·</span> <span id="sun"></span></div>
+   <h1 id="title">Üç deney</h1>
+   <div id="subtitle"></div>
+  </div>
+  <div id="forms" hidden></div><div id="places"></div><div id="pin" hidden></div>
+  <div id="wait">Deniz hazırlanıyor…</div>
+  <div class="camera">
+   <button id="reset" aria-label="Kamerayı sıfırla" title="Kamerayı sıfırla"><svg viewBox="0 0 20 20"><path d="M10 1L18 5.5V14.5L10 19L2 14.5V5.5ZM2 5.5L10 10L18 5.5M10 10V19"/></svg></button>
+   <button id="topview" aria-label="Üstten" title="Üstten"><svg viewBox="0 0 20 20"><path d="M2 4H18V16H2ZM10 4V16M2 10H18"/></svg></button>
+   <button id="side" aria-label="Yandan" title="Yandan"><svg viewBox="0 0 20 20"><path d="M2 5H18M2 15L6 10L10 13L15 9L18 13V16H2Z"/></svg></button>
+   <button id="plus" aria-label="Yaklaş">+</button><button id="minus" aria-label="Uzaklaş">−</button>
+  </div>
+  <div class="tools">
+   <button id="labels" class="on">Bölgeler</button><button id="toggle" class="on">Sinyaller</button><button id="food" class="on">Besin</button>
+   <button id="traces">İzler</button><button id="brain">Nöronlar</button><button id="focus">Canlıyı izle</button>
+  </div>
+  <div id="key"></div>
+ </section>
+ <aside>
+  <section id="numbers">
+   <div class="row"><h2>Canlılar</h2><span class="tag" id="state"></span></div>
+   <div class="stats"><span><b id="pop"></b>Nüfus</span><span><b id="egg"></b>Yumurta</span><span><b id="gen"></b>En ileri nesil</span></div>
+   <div class="row muted"><span id="since">54.000’den bu yana</span><span><em id="born"></em> doğum · <em id="dead"></em> ölüm</span></div>
+  </section>
+  <section id="spec">
+   <div class="row"><h2>Üreme yalıtımı</h2><span id="isoval"></span></div>
+   <div id="ruler"><b></b><i></i></div>
+   <div id="isodetail"></div>
+   <div id="timing"></div>
+  </section>
+  <section id="study">
+   <div class="row"><h2 id="studyTitle"></h2><span id="mark"></span></div>
+
+   <div id="details"></div>
+   <p id="explain"></p>
+  </section>
+  <section id="compare">
+   <div class="row"><h2 id="comparison">Karşılaştırma</h2>
+    <select id="metric" aria-label="Karşılaştırma ölçütü">
+     <option value="outside">Yeni alan</option><option value="occupied">Dolu bölgeler</option><option value="pop">Nüfus</option><option value="plants">Bitki sayısı</option>
+     <option value="gen">Nesil</option><option value="born">Doğum</option>
+     <option value="z">Derinlik</option><option value="observed">Üreme yalıtımı</option>
+     <option value="seedbank">Canlı tohum</option><option value="guard">Bitki savunması</option><option value="growth">Bitki büyümesi</option>
+     <option value="association">Sinyal puanı farkı</option><option value="lessons">Öğrenme sayısı</option>
+     <option value="energy">Enerji</option><option value="grazed">Bitki tüketimi</option>
+    </select>
+   </div>
+   <canvas id="plot" aria-label="Deneylerin adım adım karşılaştırması"></canvas>
+   <div class="row muted"><span id="first"></span><span id="end"></span></div>
+   <div id="legend"></div>
+  </section>
+  <section id="inspect" hidden></section>
+  <section id="local"><h2>Coğrafya</h2><div id="atlaslist"></div></section>
+  <section id="depth">
+   <div class="row"><h2>Derinlik</h2><span id="mean"></span></div>
+   <div id="bars"></div>
+  </section>
+ </aside>
+</main>
+<footer>
+ <button id="play" title="Oynat veya duraklat" aria-label="Oynat veya duraklat"><svg viewBox="0 0 20 20"><path d="M5 3L17 10L5 17Z"/></svg></button>
+ <div class="time"><label>Adım</label><strong id="step">54.000</strong></div>
+ <div class="track recorded"><input id="seek" aria-label="Kaydı ilerlet" type="range" min="54000" max="66000" value="54000">
+  <div class="row"><span id="beginning">54.000 · Başlangıç</span><span id="finish"></span></div>
+ </div>
+ <button id="event" class="recorded" title="Yeterli temas olan ölçümlerden en yüksek yalıtıma git">Yalıtım zirvesi</button><button id="last" class="recorded">Son 100 adım</button>
+ <div class="actions live" hidden>
+  <select id="saved" aria-label="Başlangıç veya kayıt"></select>
+  <button id="load">Yükle</button><button id="save">Kaydet</button><button id="step100">+100 adım</button>
+ </div>
+ <select id="speed" aria-label="Hız"><option value="1">1×</option><option value="3">3×</option><option value="8">8×</option><option value="25">25×</option></select>
+</footer>
+<dialog id="mind" aria-labelledby="who">
+ <div class="mindHead"><div><div class="micro" id="stamp"></div><h2 id="who"></h2></div>
+  <div class="mindBtns"><button id="previous" aria-label="Önceki canlı">‹</button><button id="another" aria-label="Sonraki canlı">›</button><button id="closeMind" aria-label="Kapat">×</button></div>
+ </div>
+ <div id="neuralStats"></div>
+ <div id="networkBody"><div id="field"><canvas id="wiring" aria-label="Seçilen canlının gerçek sinir ağı"></canvas></div>
+ <div id="readout">
+  <div class="micro">MOTOR ÇIKIŞLARI</div><div id="outputs"></div>
+  <div id="unit"></div>
+ </div></div>
+ <div class="mindFoot"><div id="edgeKey"></div><div class="cycles"><span>İletim turu</span><button data-pass="1">1</button><button data-pass="2">2</button><button data-pass="3">3</button></div>
+ <button id="record">Kararları oynat</button><button id="probeAll">Tüm bağlantılar</button><button id="returnTo">Canlıya git</button></div>
+</dialog>
+<div id="note" role="status" hidden></div>
+<script>/*LIB*/</script><script>
+const token=/*TOKEN*/null,recordings=/*ARCHIVE*/{}
+/*JS*/
+</script>
+</body>
+</html>

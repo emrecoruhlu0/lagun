@@ -1,0 +1,129 @@
+"""Expand from original A/F2/G checkpoints without modifying any source data."""
+import gzip
+import hashlib
+import json
+from pathlib import Path
+from dallar import engine
+from pelagic.volume import seabed, D
+from .geography import W,H,SEED,basin,LANDMARKS
+
+ARMS=('A','F2','G')
+START, END=54000,66000
+ROOT=Path(__file__).resolve().parent
+OUT=ROOT/'runs'
+SHIFT=(76,46)
+FORMAT=1
+
+
+def setup(p):
+    p.dimensions=(W,H)
+    p.width,p.height=p.dimensions
+    p.box=(W,H,4*D)
+    p.plant_limit=3752
+    p.atlas=basin(p.lab.cfg.contrast)
+    p.generate_obstacles()
+    p.grid_cols,p.grid_rows=int(W/p.grid_cell_size)+1,int(H/p.grid_cell_size)+1
+
+
+def source(arm):
+    if arm not in ARMS:
+        raise ValueError('Only A, F2 and G continue')
+    return engine.save_path(arm,START)
+
+
+def fork(arm):
+    raw=source(arm).read_bytes()
+    r=engine.load(raw)
+    p,=r.w.pools
+    if (p.step!=START or r.w.step!=START or p.arm!=arm or r.monitor.active
+            or (p.width,p.height)!=(150,90)):
+        raise ValueError('Unexpected origin')
+    living=p.prey+[e.child for e in p.eggs]+p.scraps
+    rel=[(a.z-.45)/(p.floor(a.x,a.y)-.9) for a in living]
+    setup(p)
+    p.bed=seabed(p.atlas)
+    dx,dy=SHIFT
+    for a,f in zip(living,rel,strict=True):
+        a.x+=dx
+        a.y+=dy
+        a.z=p.bound(a,.45+f*(p.floor(a.x,a.y)-.9))
+    for b in p.plants:
+        b.x+=dx
+        b.y+=dy
+        p.anchor(b)
+        if arm=='F2':
+            p.prepare(b)
+    if arm=='F2':
+        for seed in p.seeds:
+            seed[2]+=dx
+            seed[3]+=dy
+    p.odor={(x+dx//2,y+dy//2,z):value for (x,y,z),value in p.odor.items()}
+    p.fork=dict(arm=arm,step=START,digest=hashlib.sha256(raw).hexdigest(),
+                pop=len(p.prey),eggs=len(p.eggs),plants=len(p.plants),serial=r.w.serial,
+                births=p.births[0],gen=p.peak[0],tally=dict(p.tally),episodes=r.monitor.episodes,
+                counters=dict(p.counters),seedbank=len(getattr(p,'seeds',())),
+                seed=SEED,shape=[W,H,D])
+    return r
+
+
+def pack(r):
+    # Keep the old decoder from silently reading large coordinates into a small sea.
+    obj=json.loads(gzip.decompress(engine.pack(r)))
+    del obj['schema']
+    obj['ufuk']=FORMAT
+    return gzip.compress(json.dumps(obj,allow_nan=False,separators=(',',':')).encode(),3,mtime=0)
+
+
+def load(blob):
+    obj=json.loads(gzip.decompress(blob))
+    if (obj.pop('ufuk',None)!=FORMAT or obj['fork']['seed']!=SEED or
+            obj['fork']['shape']!=[W,H,D] or obj['fork']['arm'] not in (*ARMS,'V')):
+        raise ValueError('Wrong ocean checkpoint')
+    variant=obj['fork']['arm']=='V'
+    if variant:
+        obj['fork']['arm']='A'
+    obj['schema']=engine.VERSION
+    raw=gzip.compress(json.dumps(obj,separators=(',',':')).encode(),1)
+    r=engine.load(raw,configure=setup)
+    if variant:
+        from .fauna import install
+        p=install(r.w.pools[0])
+        p.fork['arm']='V'
+    return r
+
+
+def extra(p,m):
+    for k in ('signals','gold','blue','listeners','approach','avoid','recognized','lessons',
+              'fed_after','care','transmissions','sprouts','expired'):
+        if k in m:
+            m[k]-=p.fork['counters'].get(k,0)
+    for metric,counters in (('released',['seeds']),('transfer',['given']),('guarded',['blocked']),('contacts',['attempts']),
+                            ('withered',['senescent','starved'])):
+        if metric in m:
+            m[metric]=round(m[metric]-sum(p.fork['counters'].get(k,0) for k in counters),4)
+    dx,dy=SHIFT
+    m['outside']=sum(not (dx<=a.x<dx+150 and dy<=a.y<dy+90) for a in p.prey)
+    m['occupied']=len({(int(a.x//15),int(a.y//15)) for a in p.prey})
+    m['sites']=[sum(1 for a in p.prey if (a.x-x)**2+(a.y-y)**2<22**2) for _,x,y in LANDMARKS]
+    return m
+
+
+def frame(r,meta):
+    f=engine.frame(r,meta)
+    p,=r.w.pools
+    if p.fork['arm']=='V':
+        from .fauna import decorate
+        decorate(p,f,meta)
+    m=extra(p,f['m'])
+    h=r.history[-1]
+    m.update(flags=h['flags'],core=h['core'],adults=h['sizes'])
+    return f
+
+
+def path(arm,t):
+    return OUT/f'{arm}-{t}.ufuk.gz'
+
+
+def views(arm):
+    return OUT/f'{arm}.view.gz'
+

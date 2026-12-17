@@ -70,7 +70,7 @@ def pack(r):
                          compresslevel=3,mtime=0)
 
 
-def load(blob):
+def load(blob,configure=None):
     data = json.loads(gzip.decompress(blob))
     if data.get('schema')!=VERSION or 'fork' not in data:
         raise ValueError('A/F/G checkpoint required')
@@ -80,6 +80,8 @@ def load(blob):
     version,seq,gauss = data['rand']
     p.extra_rng.setstate((version,tuple(seq),gauss))
     p.counters = Counter(data['counters'])
+    if configure is not None:
+        configure(p)
     if p.arm!='A':
         p.restore_state(data['extra'])
     return r

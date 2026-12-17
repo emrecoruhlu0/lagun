@@ -1,0 +1,29 @@
+{
+  "A": {
+    "cache_frame_data": 20.581,
+    "update_plants": 0.091,
+    "update_agents": 22.567,
+    "manage_population": 0.444,
+    "feed": 1.018,
+    "update_pheromones": 0.002,
+    "total": 45.654
+  },
+  "F2": {
+    "cache_frame_data": 46.345,
+    "update_plants": 3.302,
+    "update_agents": 22.538,
+    "manage_population": 0.701,
+    "feed": 1.409,
+    "update_pheromones": 0.003,
+    "total": 75.479
+  },
+  "G": {
+    "cache_frame_data": 18.474,
+    "update_plants": 0.079,
+    "update_agents": 20.946,
+    "manage_population": 0.394,
+    "feed": 1.13,
+    "update_pheromones": 0.002,
+    "total": 41.378
+  }
+}

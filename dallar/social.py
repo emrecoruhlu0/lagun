@@ -108,7 +108,7 @@ class School(Volume):
                     b = group[k]
                     if a is b:
                         continue
-                    d = squared(a,b)
+                    d = squared(a,b,self.dimensions)
                     if b.id not in candidates or d<candidates[b.id][0]:
                         candidates[b.id] = (d,a,channel)
             a.rations = 0.
@@ -126,7 +126,7 @@ class School(Volume):
             # Explore both approaches and avoidance even for established associations.
             sign = 1 if expected+rng.uniform(-.20,.20)>=0 else -1
             b.choice = [a.id,channel,sign]
-            dx,dy,dz = offset(b,a)
+            dx,dy,dz = offset(b,a,self.dimensions)
             angle = math.atan2(dy,dx)+(math.pi if sign<0 else 0.)
             turn = (angle-b.angle+math.pi)%math.tau-math.pi
             gain = b.voice[6]*(.32+min(.60,abs(expected)))
@@ -144,7 +144,7 @@ class School(Volume):
                 continue
             for pid in (child.parent,child.second_parent):
                 parent = living.get(pid)
-                if parent is None or parent.energy<140 or squared(child,parent)>6.**2:
+                if parent is None or parent.energy<140 or squared(child,parent,self.dimensions)>6.**2:
                     continue
                 amount = min(3.*parent.voice[10],110.-child.energy)
                 if amount<=0:
