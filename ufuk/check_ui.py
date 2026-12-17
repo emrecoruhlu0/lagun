@@ -132,6 +132,7 @@ def live(p):
             print('Live lab passed')
         finally:
             http.shutdown()
+            http.session.close()
             thr.join(3)
 
 

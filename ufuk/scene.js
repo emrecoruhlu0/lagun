@@ -1,4 +1,5 @@
 let quality='normal'
+const slots=4096
 const full=2*Math.PI, clamp=(v,l,h)=>Math.max(l,Math.min(h,v))
 const bands=['#ffb465','#ffe882','#79f3da','#70caff','#a39bff','#ef9eff']
 const T=THREE, V=T.Vector3
@@ -82,10 +83,10 @@ class Ocean{
     this.sun.position.set(-60,100,30);this.scene.add(this.sun)
     this.focus=new V(0,-13,0)
     this.tmp=new T.Object3D()
-    this.fish=instance(fishShape(),new T.MeshStandardMaterial({vertexColors:true,roughness:.5,side:T.DoubleSide}),520)
-    this.food=instance(new T.IcosahedronGeometry(1,0),new T.MeshBasicMaterial(),4400)
-    this.eggs=instance(new T.IcosahedronGeometry(.48,1),new T.MeshStandardMaterial({color:0xfffced,emissive:0x999066}),520)
-    this.eyes=instance(new T.SphereGeometry(.057,6,4),new T.MeshBasicMaterial({color:0x022032}),1040)
+    this.fish=instance(fishShape(),new T.MeshStandardMaterial({vertexColors:true,roughness:.5,side:T.DoubleSide}),slots)
+    this.food=instance(new T.IcosahedronGeometry(1,0),new T.MeshBasicMaterial(),3752+slots*2)
+    this.eggs=instance(new T.IcosahedronGeometry(.48,1),new T.MeshStandardMaterial({color:0xfffced,emissive:0x999066}),slots)
+    this.eyes=instance(new T.SphereGeometry(.057,6,4),new T.MeshBasicMaterial({color:0x022032}),slots*2)
     this.phase={value:0}
     this.fish.material.onBeforeCompile=shader=>{
       shader.uniforms.phase=this.phase
@@ -96,7 +97,7 @@ class Ocean{
       transformed.y+=.08*waving*smoothstep(.26,.48,abs(position.z));
       `)
     }
-    this.morphs=[0,1,2,3].map(k=>instance(fishShape(k),this.fish.material,520))
+    this.morphs=[0,1,2,3].map(k=>instance(fishShape(k),this.fish.material,slots))
     this.scene.add(this.fish,this.food,this.eggs,this.eyes,...this.morphs)
     this.halo=new T.Mesh(new T.RingGeometry(1.58,1.65,64),new T.MeshBasicMaterial({color:0xffffff,side:T.DoubleSide,transparent:true,opacity:.85,depthTest:false}))
     this.halo.renderOrder=3

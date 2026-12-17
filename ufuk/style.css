@@ -173,3 +173,8 @@ aside{display:flex;flex-direction:column}
 #record{color:#83e6cf}
 #mind:has(#record:not([hidden])) .mindFoot{gap:8px}
 @media(max-width:600px){#mind .mindFoot{position:static}#unit p{margin:4px 0}}
+.limits{margin:10px 0;gap:10px}.limits select{flex:1}.limits button{color:#91f1d2}
+#capacityBox .muted{font-size:12px;color:#95b3c2;white-space:normal}
+#occupancy,.recording a{color:#72ebc8}
+.recording{margin-top:12px;font-size:12px;color:#bbd2df}
+.recording a{text-decoration:none;font-weight:600}

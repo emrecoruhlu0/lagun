@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="tr">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lagün · Deney geçmişi</title>
+<style>
+*{box-sizing:border-box} :root{color-scheme:dark;--bg:#06151f;--t:#ebf7f8;--m:#94afbb;--b:#203c49;--a:#70e8c6;--panel:#0b202d}
+body{margin:0;background:var(--bg);color:var(--t);font:14px/1.45 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+main,header{max-width:1490px;margin:auto;padding:0 4vw}
+header,.row,nav,button,.brand,.line,footer{display:flex;align-items:center;gap:12px}
+header{height:76px;justify-content:space-between;border-bottom:1px solid var(--b)}
+.brand{font-size:22px;letter-spacing:-.7px;font-weight:650}.brand span{color:#90adba;font-size:15px;letter-spacing:0;font-weight:500;border-left:1px solid #39535d;padding-left:15px}
+h1,h2,h3,p{margin:0}h1{font-size:32px;letter-spacing:-1px;font-weight:600}h2{font-size:18px;font-weight:600;letter-spacing:-.3px}
+a{color:var(--a);text-decoration:none}button,select,input{color:inherit;border:1px solid #32505d;border-radius:7px;background:#102834;font:inherit;font-weight:550;padding:8px 12px;min-width:0}
+button,select,input[type=range]{cursor:pointer}button:hover,select:hover{background:#163644}button:disabled{opacity:.4;cursor:wait}
+.row{justify-content:space-between}#step{font-size:21px;width:126px;border-color:#387565;color:var(--a);padding:6px 10px}
+#top{margin:29px 0 21px;flex-wrap:wrap}#top select{width:min(100%,365px)}
+small,.dim{font-size:13px;color:var(--m)}.eyebrow{color:var(--a);font-weight:600;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:4px}
+.panel{background:var(--panel);padding:20px 22px;border-radius:13px;border:1px solid var(--b);min-width:0}
+#dashboard{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(335px,1fr);gap:16px}
+#numbers{display:grid;grid-template-columns:repeat(4,1fr);margin:23px 0 7px;gap:10px}
+#numbers span{font-size:12px;color:var(--m)}#numbers b{display:block;font-size:clamp(19px,2.2vw,32px);color:var(--t);font-weight:580;letter-spacing:-.75px}
+#numbers span:first-child b{color:var(--a)}
+canvas{display:block;width:100%}#chart{height:235px;cursor:crosshair}
+#map{margin:18px 0 10px;background:#061824;border-radius:8px;aspect-ratio:5/3}
+#slider{width:100%;margin:12px 0;accent-color:var(--a);padding:0}
+#tape{flex-wrap:wrap;gap:8px}#tape button{height:38px;min-width:36px;justify-content:center}#tape button:first-child{background:var(--a);color:#052421;border-color:var(--a)}
+#jump{margin-left:auto;display:flex;align-items:center;gap:9px}
+table{border-collapse:collapse;width:100%;margin-top:10px}td{padding:8px 0;border-bottom:1px solid var(--b);font-size:13px}td:last-child{text-align:right}td:first-child{color:#abbdc8}
+#events{margin-top:17px;max-height:220px;overflow:auto}#events h3{font-size:13px;font-weight:600;margin-bottom:7px}
+#events div{border-top:1px solid var(--b);font-size:13px;padding:6px 0;color:#bed5dc}
+#commits{margin-top:18px}#commits .line{display:grid;grid-template-columns:86px 100px auto;gap:16px;padding:10px 0;border-top:1px solid var(--b)}
+code{color:#9fd3ff}#changes{margin-top:15px;max-height:340px;overflow:auto}
+footer{margin:14px 0 36px;justify-content:space-between;flex-wrap:wrap;overflow-wrap:anywhere}#about{margin-top:14px}
+#note{color:#ffcb87;margin:16px 0}#open{color:var(--a);font-weight:600;font-size:13px}
+[hidden]{display:none!important}#previous,#next{font-size:16px}
+@media(max-width:970px){#dashboard{grid-template-columns:minmax(0,1fr)}#map{max-height:380px}#top{margin-top:20px}}
+@media(max-width:600px){header{height:64px}.brand{font-size:19px}.brand span{font-size:12px}.brand svg{width:26px}#right{font-size:11px}h1{font-size:26px}.panel{padding:15px 12px}#numbers{grid-template-columns:repeat(2,1fr);gap:9px}#numbers b{font-size:24px}#jump{margin:3px 0}#chart{height:196px}#commits .line{grid-template-columns:70px auto;gap:3px 10px}#changes span{grid-column:1/3}#commits small{font-size:11px}#select{max-width:100%}button,select{font-size:12px;padding:7px 9px}#metric{max-width:48%}}
+</style>
+<header><div class="brand"><svg width="40" height="32" viewBox="0 0 40 32" fill="none" stroke="#75e7cf" stroke-width="2.2" stroke-linecap="round"><path d="M2 16h32M9 16C21 16 17 4 32 4M9 16c12 0 8 12 23 12"/><circle cx="35" cy="4" r="2.4"/><circle cx="35" cy="16" r="2.4"/><circle cx="35" cy="28" r="2.4"/></svg>Lagün <span>Deney geçmişi</span></div><a id="right" href="#commits">Sürüm geçmişi ↓</a></header>
+<main>
+<div class="row" id="top"><div><div class="eyebrow" id="kind">UFUK DENİZİ</div><h1 id="title">Kayıtlar yükleniyor…</h1><p id="dates" class="dim"></p></div><select id="select" aria-label="Deney kaydı"></select></div>
+<p id="note" hidden></p>
+<div id="dashboard">
+<section class="panel">
+ <div class="row"><h2>Zaman çizgisi</h2><select id="metric" aria-label="Ölçüm"><option value="1">Canlı nüfusu</option><option value="2">Yumurta</option><option value="3">Bitki</option><option value="4">En ileri nesil</option><option value="7">Ortalama enerji</option><option value="8">Derinlik</option><option value="13">Üreme yalıtımı</option></select></div>
+ <div id="numbers"></div><canvas id="chart" aria-label="Seçili ölçümün adımlara göre değişimi"></canvas>
+ <input type="range" id="slider" aria-label="Adım seç" step="1" min="0">
+ <nav id="tape"><button id="play" aria-label="Oynat">▶</button><button id="back">−100</button><button id="previous">−1</button><button id="next">+1</button><button id="forward">+100</button><div id="jump"><label for="step" class="dim">Adım</label><input type="number" id="step"><button id="go">Git</button></div></nav>
+ <p id="about" class="dim"></p><div id="events"></div>
+</section>
+<section class="panel"><div class="row"><h2 id="mapTitle">Dağılım</h2><a id="open" hidden>Bu adımdan devam et ↗</a></div>
+ <canvas id="map" aria-label="Canlıların yatay dağılımı"></canvas><small id="mapNote"></small>
+ <table id="details"></table>
+</section>
+</div>
+<footer class="dim"><span id="source"></span><code id="version"></code></footer>
+<section class="panel" id="commits"><div class="row"><h2>Geliştirme geçmişi</h2><small id="total"></small></div>
+<p class="dim">İlk sekiz kayıt sürüm paketlerinden aktarıldı. Tarihler Git’e eklenme zamanını gösterir.</p><div id="changes"></div></section>
+<footer class="dim"><span id="hint"></span><a href="#top">Başa dön ↑</a></footer>
+</main>
+<script>
+const catalog=/*CATALOG*/null
+const $=id=>document.getElementById(id),put=(id,value)=>$(id).textContent=value
+const fmt=(n,d=0)=>n==null?'—':n.toLocaleString('tr-TR',{maximumFractionDigits:d})
+const names={A:'Referans',F2:'Bitki evrimi',G:'Sosyal öğrenme',V:'Gövde biçimleri'}
+let rows=[],heat=null,group,idx=0,playing=null,seq=0,dotTimer,req=0
+function note(s){put('note',s);$('note').hidden=!s}
+function label(g){
+ const a=g.arm+' · '+names[g.arm]+' · '+fmt(g.limit)
+ return g.kind==='reconstructed'?a+' · Arşiv':g.kind==='experiment'?a+' · Deney':a+' · '+new Date(g.created).toLocaleString('tr-TR')
+}
+async function api(op,q){
+ const r=await fetch('/lab',{method:'POST',headers:{'Content-Type':'application/json','X-Reef':catalog.token},body:JSON.stringify({op,...q})})
+ if(!r.ok)throw Error('Kayıt okunamadı.')
+ return r.json()
+}
+function bytes(s){return Uint8Array.from(atob(s),v=>v.charCodeAt(0))}
+async function choose(){
+ stop();const id=++seq,g=catalog.groups[$('select').selectedIndex]
+ if(!g)return
+ note('');$('dashboard').hidden=true
+ const blob=catalog.token?await api('timeline',{key:g.key}):await new Response(new Blob([bytes(catalog.data[g.key])]).stream().pipeThrough(new DecompressionStream('gzip'))).json()
+ if(id!==seq)return
+ group=g;rows=blob.rows;heat=blob.heat?new Uint16Array(bytes(blob.heat).buffer):null
+ $('dashboard').hidden=false
+ put('kind',g.kind==='reconstructed'?'ARŞİVDEN YENİDEN HESAPLANDI · DOĞRULANDI':g.kind==='experiment'?'NÜFUS DENEYİ':'CANLI OTURUM')
+ put('title',g.arm+' · '+names[g.arm])
+ const first=rows[0][0],last=rows.at(-1)[0]
+ put('dates',fmt(first)+' – '+fmt(last)+' · '+fmt(rows.length)+' kayıt · '+fmt(g.limit)+' üst sınır')
+ $('step').min=first;$('step').max=last;$('slider').max=rows.length-1
+ put('mapTitle',heat?'Nüfus yoğunluğu':'Canlı konumları')
+ put('mapNote',heat?'Her hücre 15 × 15 birim. Açık renk daha fazla canlı gösterir.':'Üstten görünüş. Renk derinlikle birlikte maviden mora değişir.')
+ show(rows.length-1)
+}
+function ctxFor(id){
+ const c=$(id),w=c.clientWidth,h=c.clientHeight,r=window.devicePixelRatio||1
+ c.width=w*r;c.height=h*r
+ const ctx=c.getContext('2d');ctx.scale(r,r);return [ctx,w,h]
+}
+function chart(){
+ const [c,w,h]=ctxFor('chart'),k=Number($('metric').value)
+ const valid=rows.filter(r=>r[k]!=null)
+ if(!valid.length)return
+ const lo=valid.reduce((v,r)=>Math.min(v,r[k]),Infinity),hi=valid.reduce((v,r)=>Math.max(v,r[k]),-Infinity)
+ const pad=Math.max(.02,(hi-lo)*.09),max=hi+pad,min=lo-pad
+ const x=j=>51+(w-63)*j/Math.max(rows.length-1,1),y=v=>14+(h-46)*(max-v)/(max-min)
+ c.lineWidth=1;c.font='11px Segoe UI';c.fillStyle='#94b3c2'
+ for(let j=0;j<5;j++){
+  const v=lo+(hi-lo)*j/4
+  c.beginPath();c.strokeStyle='#244151';c.moveTo(50,y(v));c.lineTo(w-10,y(v));c.stroke()
+  c.fillText(fmt(v,k===13?3:1),0,y(v)+4);if(hi===lo)break
+ }
+ c.fillText(fmt(rows[0][0]),50,h-7);c.textAlign='right';c.fillText(fmt(rows.at(-1)[0]),w-8,h-7)
+ c.beginPath();c.strokeStyle='#74edce';c.lineWidth=1.7
+ let up=true
+ for(let j=0;j<rows.length;j++){
+  if(rows[j][k]==null){if(k!==13||rows[j][14]!=null)up=true;continue}
+  if(up)c.moveTo(x(j),y(rows[j][k]));else c.lineTo(x(j),y(rows[j][k]));up=false
+ }
+ c.stroke();c.beginPath();c.strokeStyle='#dfedf2';c.lineWidth=1
+ c.moveTo(x(idx),6);c.lineTo(x(idx),h-25);c.stroke()
+ let val=rows[idx][k]
+ if(val!=null){c.fillStyle='#f9d99d';c.beginPath();c.arc(x(idx),y(val),4,0,Math.PI*2);c.fill()}
+ put('about',$('metric').selectedOptions[0].text+' · '+fmt(val,3)+(k===13?' · Ölçüm her 100 adımda bir. Eksik değerler boş bırakıldı.':''))
+}
+function drawMap(){
+ const [c,w,h]=ctxFor('map'),row=rows[idx],n=++req
+ clearTimeout(dotTimer)
+ if(heat){
+  const v=heat.subarray(240*idx,240*(idx+1))
+  for(let k=0;k<240;k++){
+   const s=Math.min(1,Math.sqrt(v[k]/14))
+   c.fillStyle=v[k]?'hsl('+(200-38*s)+' 58% '+(18+56*s)+'%)':'#102836'
+   c.fillRect((k%20)*w/20,Math.floor(k/20)*h/12,w/20-1,h/12-1)
+  }
+ }else{
+  const draw=async()=>{
+   try{
+    const dots=await api('positions',{run:group.parts[row[16]].run,t:row[0]})
+    if(req!==n)return
+    for(const [id,x,y,z] of dots){
+     c.fillStyle='hsla('+(181+3.7*z)+',83%,69%,.80)'
+     c.beginPath();c.arc(x*w/300,y*h/180,1.8,0,Math.PI*2);c.fill()
+    }
+   }catch(e){note(e.message)}
+  }
+  dotTimer=setTimeout(draw,playing?0:30)
+ }
+}
+function show(j){
+ if(!rows.length)return
+ idx=Math.max(0,Math.min(rows.length-1,Math.round(j)))
+ const r=rows[idx],f=rows[0],ev=r[15],seg=group.parts[r[16]]
+ $('slider').value=idx;$('step').value=r[0]
+ $('numbers').innerHTML=[['Canlı',r[1]],['Yumurta',r[2]],['Bitki',r[3]],['En ileri nesil',r[4]]].map(([k,v])=>'<span>'+k+'<b>'+fmt(v)+'</b></span>').join('')
+ let pairs=[['Canlı ve yumurta',fmt(r[1]+r[2])+' / '+fmt(group.limit)],['Doğum / ölüm',fmt(r[5]-f[5])+' / '+fmt(r[6]-f[6])],['Sınıra ulaşılan adım',fmt(r[10]-f[10])],['Beslenme',fmt(r[11]-f[11])],['Ortalama enerji',fmt(r[7],2)],['Ortalama derinlik',fmt(r[8],2)]]
+ if(r[9]!=null)pairs.push(['Tohum bankası',fmt(r[9])])
+ if(r[12]!=null)pairs.push(['Gönderilen sinyal',fmt(r[12]-(f[12]||0))])
+ if(ev.forms)pairs.push(['Ok / vatoz / şerit / balon',ev.forms.join(' / ')])
+ if(ev.isolation)pairs.push(['Çapraz kabul / deneme',ev.isolation.yes[1]+' / '+ev.isolation.tries[1]],['Gözlenen yalıtım',r[13]==null?'Ölçülemedi':'%'+fmt(100*r[13],2)])
+ $('details').innerHTML=pairs.map(([k,v])=>'<tr><td>'+k+'</td><td>'+v+'</td></tr>').join('')
+ const events=[]
+ for(const [key,title] of [['hatched','Yumurtadan çıktı'],['dead','Öldü']]){
+  if(ev[key])events.push(title+' · #'+ev[key].join(', #'))
+ }
+ if(ev.eggs)for(const [id,a,b,due,gen] of ev.eggs)events.push('Yumurta #'+id+' · #'+a+' × #'+b+' · '+gen+'. nesil · Beklenen çıkış '+fmt(due))
+ if(ev.mates)events.push(ev.mates.length+' deneme · '+ev.mates.filter(e=>e[1]).length+' kabul · '+ev.mates.filter(e=>e[0]===1).length+' gruplar arası deneme')
+ if(!events.length)events.push(!idx?'Başlangıç durumu':'Üreme veya ölüm olayı kaydedilmedi.')
+ $('events').innerHTML='<h3>'+fmt(r[0])+'. adımdaki olaylar</h3>'
+ for(let text of events){const div=document.createElement('div');div.textContent=text;$('events').append(div)}
+ put('source','Kayıt · '+seg.run+'  /  SHA-256 '+seg.sha.slice(0,12)+'…')
+ put('version','Git · '+seg.code.slice(0,8))
+ $('open').hidden=!catalog.token
+ if(catalog.token)$('open').href='/#'+new URLSearchParams({arm:group.arm,run:seg.run,at:r[0]})
+ chart();drawMap()
+}
+function stop(){clearInterval(playing);playing=null;put('play','▶')}
+function seek(){stop();const k=Number($('step').value);let j=rows.findIndex(r=>r[0]>=k);show(j<0?rows.length-1:j)}
+function initialize(){
+ put('hint',catalog.token?'Yerel günlükleri güncellemek için sayfayı yenile. Tam bir adıma geri dönmek için aradaki hareketler yeniden hesaplanır.':'Yeni oturumları görmek ve ara adımdan devam etmek için Lagun-Gecmis.cmd dosyasını aç.')
+ put('total',fmt(catalog.log.length)+' değişiklik')
+ for(const change of catalog.log){
+  const row=document.createElement('div');row.className='line'
+  change.forEach((v,i)=>{const el=document.createElement(['code','small','span'][i]);el.textContent=v;row.append(el)})
+  $('changes').append(row)
+ }
+ if(!catalog.groups.length){put('title','Henüz kayıt yok');$('dashboard').hidden=true;return}
+ catalog.groups.forEach((g,i)=>$('select').add(new Option(label(g),i)))
+ $('select').onchange=()=>choose().catch(e=>note(e.message))
+ $('metric').onchange=chart
+ $('chart').onclick=e=>{stop();show((e.offsetX-51)/($('chart').clientWidth-63)*(rows.length-1))}
+ $('slider').oninput=e=>{stop();show(Number(e.target.value))}
+ $('go').onclick=seek;$('step').onkeydown=e=>{if(e.key==='Enter')seek()}
+ for(const [id,d] of [['previous',-1],['next',1],['back',-100],['forward',100]])$(id).onclick=()=>{stop();show(idx+d)}
+ $('play').onclick=()=>{
+  if(playing)return stop()
+  if(idx>=rows.length-1)show(0)
+  playing=setInterval(()=>{if(idx>=rows.length-1)return stop();show(idx+1)},145)
+  put('play','Ⅱ')
+ }
+ window.onresize=()=>{if(rows.length){chart();drawMap()}}
+ choose().catch(e=>note(e.message))
+}
+initialize()
+</script></html>

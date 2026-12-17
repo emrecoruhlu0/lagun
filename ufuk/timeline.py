@@ -1,0 +1,111 @@
+"""Read-only step browser for verified historical intervals and new experiments."""
+import base64
+from contextlib import closing
+import gzip
+import json
+import sqlite3
+import subprocess
+import zlib
+import numpy as np
+from .journal import BASE,ROOT,LOCAL,ARCHIVES,readonly,metadata,find_run,positions
+
+
+def list_runs(local=LOCAL):
+    groups={}
+    for directory in (ARCHIVES,local):
+        for file in sorted(directory.glob('*.sqlite')):
+            if file.is_symlink():
+                continue
+            try:
+                with closing(readonly(file)) as db:
+                    info=metadata(db)
+                    if info.get('version')!=1:
+                        continue
+                    first,last,n=db.execute('SELECT min(t),max(t),count(*) FROM steps').fetchone()
+                    if not n or last-first+1!=n:
+                        continue
+                    old=info['kind']=='reconstructed'
+                    if old and info['status']!='verified':
+                        continue
+                    key=info['arm'] if old else file.stem
+                    groups.setdefault(key,dict(key=key,arm=info['arm'],kind=info['kind'],
+                        limit=info['limit'],created=info['created'],parts=[]))['parts'].append(
+                        dict(run=file.stem,first=first,last=last,status=info['status'],
+                             code=info['code'],sha=info['source_sha'],parent=info.get('parent')))
+            except (OSError,sqlite3.Error,KeyError,ValueError):
+                continue
+    for group in groups.values():
+        group['parts'].sort(key=lambda p:p['first'])
+    return sorted(groups.values(),key=lambda g:(g['kind']!='experiment',g['kind']!='reconstructed',g['arm'],g['created']))
+
+
+def history():
+    try:
+        log=subprocess.check_output(['git','--no-pager','log','-100','--format=%h%x09%cs%x09%s','--','.'],
+             cwd=BASE,stderr=subprocess.DEVNULL,timeout=5)
+        return [s.split('\t',2) for s in log.decode('utf8').splitlines() if s.count('\t')>=2]
+    except (OSError,subprocess.SubprocessError):
+        return []
+
+
+def table(group,local=LOCAL,heat=False):
+    rows=[]
+    counts=[]
+    for idx,part in enumerate(group['parts']):
+        with closing(readonly(find_run(part['run'],local))) as db:
+            what='t,pop,eggs,plants,generation,births,deaths,energy,depth,seedbank,cap_steps,grazed,signals,observed,state,events'
+            if heat:
+                what+=',positions'
+            for raw in db.execute(f'SELECT {what} FROM steps WHERE t<=? ORDER BY t',(part['last'],)):
+                if rows and raw[0]==rows[-1][0]:
+                    if list(raw[:15])!=rows[-1][:15]:
+                        raise ValueError('Inconsistent segment boundary')
+                    continue
+                events=json.loads(raw[15])
+                rows.append([*raw[:15],events,idx])
+                if heat:
+                    agents=np.frombuffer(zlib.decompress(raw[16]),dtype=[('id','<u4'),('x','<u2'),('y','<u2'),('z','<u2')])
+                    cell=np.minimum(agents['y']//1500,11)*20+np.minimum(agents['x']//1500,19)
+                    counts.append(np.bincount(cell,minlength=240).astype('<u2').tobytes())
+    return dict(rows=rows,heat=base64.b64encode(b''.join(counts)).decode() if heat else None)
+
+
+def query(q,local=LOCAL):
+    if q.get('op')=='positions':
+        file=find_run(q.get('run'),local)
+        if type(q.get('t')) is not int:
+            raise ValueError('step')
+        with closing(readonly(file)) as db:
+            row=db.execute('SELECT positions FROM steps WHERE t=?',(q['t'],)).fetchone()
+            if row is None:
+                raise ValueError('step')
+            return positions(row[0])
+    for group in list_runs(local):
+        if group['key']==q.get('key'):
+            return table(group,local)
+    raise ValueError('Unknown run')
+
+
+def page(token=None,local=LOCAL):
+    groups=list_runs(local)
+    catalog=dict(groups=groups,log=history(),token=token)
+    if token is None:
+        catalog['data']={}
+        for g in groups:
+            raw=json.dumps(table(g,local,heat=True),separators=(',',':'),ensure_ascii=False).encode()
+            catalog['data'][g['key']]=base64.b64encode(gzip.compress(raw,3,mtime=0)).decode()
+    payload=json.dumps(catalog,ensure_ascii=False).replace('<','\\u003c')
+    return (ROOT/'timeline.html').read_text(encoding='utf8').replace('/*CATALOG*/null',payload)
+
+
+if __name__=='__main__':
+    # Portable exports never collect private live sessions.
+    from tempfile import TemporaryDirectory
+    with TemporaryDirectory() as temp:
+        from pathlib import Path
+        result=page(local=Path(temp))
+    target=BASE/'Gecmis.html'
+    out=target.with_suffix('.partial')
+    out.write_text(result,encoding='utf8')
+    out.replace(target)
+    print(target,target.stat().st_size)

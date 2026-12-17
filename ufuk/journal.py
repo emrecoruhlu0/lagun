@@ -221,3 +221,11 @@ def restore(file,step=None):
         return r
     finally:
         con.close()
+
+
+def find_run(name,local=LOCAL):
+    for folder in (ARCHIVES,local):
+        for file in folder.glob('*.sqlite'):
+            if file.stem==name and file.is_file() and not file.is_symlink():
+                return file
+    raise ValueError('Unknown recording')

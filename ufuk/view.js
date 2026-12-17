@@ -20,7 +20,7 @@ function note(msg){
 }
 function controls(locked){
   busy=locked
-  for(let b of document.querySelectorAll('nav button,.actions>*,#options button,#legend button'))b.disabled=locked
+  for(let b of document.querySelectorAll('nav button,.actions>*,#capacityBox button,#capacity,#options button,#legend button'))b.disabled=locked
 }
 function fail(e){
   console.error(e);pause();controls(false);$('wait').hidden=true
@@ -55,13 +55,14 @@ function savedOptions(list){
   for(let t of data.points)select.add(new Option(fmt(t)+' · Deney kaydı',String(t)))
   for(let s of list)select.add(new Option(s.replace('.ufuk.gz',''),s))
 }
-async function openWorld(target,source='current',t=null){
+async function openWorld(target,source='current',t=null,extra={}){
+
   if(busy)return
   clearTimeout(noteTimer);$('note').hidden=true
   pause();controls(true);$('wait').hidden=false
   try{
     const at=t??(data&&((arm==='V')===(target==='V'))?current().m.t:Infinity)
-    const next=token?await request('open',{arm:target,source}):await decode(target)
+    const next=token?await request('open',{arm:target,source,...extra}):await decode(target)
     arm=target;data=next;floraID=null
     start=data.fork.step
     $('seek').min=start
@@ -71,7 +72,11 @@ async function openWorld(target,source='current',t=null){
     if(token){
       revision=data.rev
       savedOptions(data.saves)
-      if(source!=='current')$('saved').value=String(source)
+      if(source!=='current'&&source!=='history')$('saved').value=String(source)
+      const cap=$('capacity')
+      const sizes=[...new Set([506,768,1024,1536,2025,3072,4096,data.capacity])].sort((a,b)=>a-b)
+      cap.replaceChildren(...sizes.map(n=>new Option(fmt(n),n)))
+      cap.value=data.capacity
     }
     const end=last().m.t
     for(let el of document.querySelectorAll('nav button'))el.classList.toggle('on',el.dataset.arm===arm)
@@ -104,7 +109,7 @@ class BranchSea extends Ocean{
     super(canvas,pick)
     this.network=new T.LineSegments(new T.BufferGeometry(),new T.LineBasicMaterial({transparent:true,opacity:.77,vertexColors:true}))
     this.network.frustumCulled=false
-    this.flashes=instance(new T.IcosahedronGeometry(.34,1),new T.MeshBasicMaterial(),520)
+    this.flashes=instance(new T.IcosahedronGeometry(.34,1),new T.MeshBasicMaterial(),slots)
     this.scene.add(this.network,this.flashes)
     this.overlay=true
   }
@@ -312,6 +317,11 @@ function show(j){
   $('seek').value=m.t
   const percent=(m.t-start)*100/Math.max(1,last().m.t-start)
   $('seek').style.background=`linear-gradient(to right,var(--accent) ${percent}%,#234153 ${percent}%)`
+  if(token){
+    put('occupancy',fmt(m.pop+m.eggs)+' / '+fmt(data.capacity))
+    put('recording',data.journal?'Her adım kaydediliyor':'İlk adımda kayıt başlar')
+    for(let option of $('capacity').options)option.disabled=Number(option.value)<m.pop+m.eggs
+  }
   describe(m);detail();plot();indicators(m)
 }
 function pause(){
@@ -333,7 +343,15 @@ async function advance(n){
     Object.assign(data.meta,more.meta)
     Object.assign(data.networks,more.networks)
     if(more.frames[0].m.t>last().m.t)data.frames.push(...more.frames)
-    if(data.frames.length>480)data.frames.shift()
+    data.journal=more.journal
+    const keep=Math.min(480,Math.max(48,Math.floor(175000/data.capacity)))
+    if(data.frames.length>keep){
+      data.frames.shift()
+      if(data.frames.length===keep && more.frames[0].m.t%20===0){
+        const seen=new Set(data.frames.flatMap(f=>f.a.map(a=>String(a[0]))))
+        for(const id of Object.keys(data.networks))if(!seen.has(id))delete data.networks[id]
+      }
+    }
     show(data.frames.length-1)
     if(last().m.state==='extinct')pause()
   }catch(e){fail(e)}finally{controls(false)}
@@ -362,7 +380,10 @@ async function setup(){
     await Promise.all(arms.map(decode))
     $('metric').value='observed'
   }
-  await openWorld('V')
+  const q=new URLSearchParams(location.hash.slice(1))
+  if(token&&q.has('run')&&arms.includes(q.get('arm'))){
+    await openWorld(q.get('arm'),'history',null,{run:q.get('run'),at:Number(q.get('at'))})
+  }else await openWorld('V')
   mindControls()
   tools()
   for(let b of document.querySelectorAll('nav button'))b.onclick=()=>{
@@ -405,6 +426,15 @@ async function setup(){
   $('load').onclick=()=>{
     const source=$('saved').value
     openWorld(arm,/^\d+$/.test(source)?Number(source):source)
+  }
+  $('branch').onclick=async()=>{
+    if(busy||!data)return
+    pause()
+    const capacity=Number($('capacity').value)
+    if(capacity===data.capacity)return note('Yeni kolda denemek istediğin sınırı seç.')
+    if(capacity<current().m.pop+current().m.eggs)return note('Sınır canlı ve yumurta toplamından küçük olamaz.')
+    await openWorld(arm,'current',null,{capacity})
+    if(data.capacity===capacity)note(fmt(capacity)+' üst sınırıyla yeni deney açıldı.')
   }
   $('step100').onclick=()=>{pause();advance(100)}
   window.addEventListener('resize',()=>{if(data)plot()})
