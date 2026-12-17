@@ -1,0 +1,250 @@
+"""One autonomous, bounded desktop simulation. Browsers only consume snapshots."""
+from contextlib import closing
+from pathlib import Path
+import json
+import logging
+import secrets
+import sqlite3
+import threading
+import time
+
+from .journal import LOCAL, ARCHIVES, Journal, metadata, positions, readonly, restore
+from .world import frame, load, path
+
+PRESETS = {
+    'regions': ('Beyin bölgeleri', 'V', 77000, 'V-R6-regions-75600-77000'),
+    'reward': ('Ödüllü öğrenme', 'V', 80000, 'V-R6-reward-75500-80000'),
+    'hebb': ('Hebb öğrenmesi', 'V', 80000, 'V-R6-hebb-75500-80000'),
+    'lif': ('Yalnız ateşleme', 'V', 80000, 'V-R6-lif-75500-80000'),
+    'garden': ('Bitki evrimi', 'F2', 66000, None),
+    'social': ('Sosyal öğrenme', 'G', 66000, None),
+}
+LENGTHS = (100, 500, 1000, 5000)
+SPEEDS = (1, 4, 0)  # zero means uncapped
+ACTIVE = ('loading', 'running', 'paused', 'saving')
+PREFIX = 'Lag-'
+
+
+def journal_row(file, detailed=False):
+    with closing(readonly(file)) as db:
+        info = metadata(db)
+        if info.get('run') != file.stem or info.get('version') != 1:
+            raise ValueError('Unknown journal')
+        row = db.execute('select * from steps order by t desc limit 1').fetchone()
+        if row is None:
+            raise ValueError('Empty journal')
+        item = dict(id=file.stem, arm=info['arm'], step=row['t'], start=info['start'],
+                    pop=row['pop'], eggs=row['eggs'], plants=row['plants'],
+                    generation=row['generation'], state=info['status'],
+                    preset=info.get('desktop'), mode=info.get('brain_mode'),
+                    modified=int(file.stat().st_mtime * 1000))
+        if detailed:
+            item['positions'] = positions(row['positions'])
+            item['shape'] = info['shape']
+        return item
+
+
+def safe_file(folder, key):
+    if not isinstance(key, str) or not key.isascii() or not key.replace('-', '').replace('_','').isalnum():
+        raise ValueError('Invalid journal')
+    f = folder / (key + '.sqlite')
+    if f.is_symlink() or not f.is_file():
+        raise ValueError('Missing journal')
+    return f
+
+
+class Station:
+    def __init__(self, folder=LOCAL, presets=PRESETS, lengths=LENGTHS):
+        self.folder = Path(folder)
+        self.presets, self.lengths = presets, lengths
+        self.lock = threading.Condition()
+        self.status = dict(state='idle', id=None)
+        self.picture = self.terrain = None
+        self.worker = None
+        self.last_visit = time.monotonic()
+        self.outside = {}
+        self.sweep_at = 0.
+
+    def sources(self):
+        # Old open files can survive a crash. Only list another writer after
+        # observing a new committed step. Never infer activity from a file name.
+        recent, other = [], []
+        now = time.time()
+        files = []
+        for f in self.folder.glob('*.sqlite'):
+            try:
+                if not f.is_symlink():
+                    files.append((f.stat().st_mtime, f))
+            except OSError:
+                continue
+        for mtime, file in sorted(files, reverse=True):
+            desktop = file.stem.startswith(PREFIX)
+            if desktop and len(recent) >= 4 or not desktop and now - mtime > 25:
+                continue
+            if file.stem == self.status['id'] and self.status['state'] in ACTIVE:
+                continue
+            try:
+                item = journal_row(file)
+            except (OSError, sqlite3.Error, ValueError, KeyError):
+                continue
+            if desktop and item.get('preset') in self.presets:
+                recent.append(item)
+            elif item['state'] == 'open':
+                t, last = self.outside.get(item['id'], (item['step'], 0))
+                if item['step'] > t:
+                    last = now
+                self.outside[item['id']] = item['step'], last
+                if now - last < 20:
+                    other.append(item)
+        return dict(recent=recent, other=other)
+
+    def home(self):
+        if time.monotonic() >= self.sweep_at:
+            self.listing = self.sources()
+            self.sweep_at = time.monotonic() + 1.3
+        return {**self.listing, 'run':self.status.copy(),
+                'presets':[[k, name, step] for k, (name, arm, step, key) in self.presets.items()]}
+
+    def command(self, q):
+        with self.lock:
+            self.last_visit = time.monotonic()
+            op = q.get('op')
+            if op == 'home':
+                return self.home()
+            if op == 'other':
+                key = q.get('id')
+                if key not in self.outside:
+                    raise ValueError('Unknown observer')
+                return journal_row(safe_file(self.folder, key), True)
+            if op == 'start':
+                if self.status['state'] in ACTIVE:
+                    return dict(conflict=True, run=self.status.copy())
+                mode, length, speed = q.get('preset','regions'), q.get('steps',500), q.get('speed',4)
+                if (type(length) is not int or length not in self.lengths or type(speed) is not int
+                        or speed not in SPEEDS or mode not in self.presets):
+                    raise ValueError('Settings')
+                restart = q.get('resume')
+                if restart is not None:
+                    if not isinstance(restart, str) or not restart.startswith(PREFIX):
+                        raise ValueError('Invalid source')
+                    saved = journal_row(safe_file(self.folder, restart))
+                    mode, start = saved['preset'], saved['step']
+                    if mode not in self.presets or not (saved['pop'] or saved['eggs']):
+                        raise ValueError('No viable population')
+                else:
+                    start = self.presets[mode][2]
+                name = PREFIX + secrets.token_hex(10)
+                self.status = dict(state='loading', id=name, preset=mode, title=self.presets[mode][0],
+                                   speed=speed, start=start, step=start, target=start+length, rate=0.)
+                self.picture = self.terrain = None
+                self.sweep_at = 0.
+                self.worker = threading.Thread(target=self.simulate, args=(self.status, restart),
+                                               name='lagun-world', daemon=True)
+                self.worker.start()
+                return dict(run=self.status.copy())
+            if q.get('id') != self.status['id'] or self.status['id'] is None:
+                return dict(stale=True)
+            if op == 'watch':
+                result = dict(run=self.status.copy())
+                if self.picture is not None and (q.get('since') != self.picture['m']['t'] or q.get('first')):
+                    result['picture'] = self.picture
+                    if q.get('first'):
+                        result['terrain'] = self.terrain
+                return result
+            state = self.status['state']
+            if op == 'stop' and state in ('running','paused','loading'):
+                self.status['state'] = 'saving'
+            elif op == 'pause' and state == 'running':
+                self.status['state'] = 'paused'
+            elif op == 'play' and state == 'paused':
+                self.status['state'] = 'running'
+            elif op == 'speed' and state in ('running','paused'):
+                speed = q['speed']
+                if type(speed) is not int or speed not in SPEEDS:
+                    raise ValueError('Speed')
+                self.status['speed'] = speed
+            else:
+                return dict(run=self.status.copy(), conflict=True)
+            self.lock.notify_all()
+            return dict(run=self.status.copy())
+
+    def publish(self, r, run, rate, terrain=False):
+        # Render data is detached. Observer threads never touch a mutable world or RNG.
+        p, = r.w.pools
+        meta = {}
+        f = frame(r, meta)
+        f['meta'] = {k: [v[0], v[12] if p.fork['arm']=='V' else -1] for k,v in meta.items()}
+        f['m'] = dict(t=p.step, pop=len(p.prey), eggs=len(p.eggs), plants=len(p.plants),
+                      generation=p.peak[0], births=p.births[0], deaths=p.tally['natural'])
+        for k in list(f):
+            if k not in ('m','meta','a','b','e','s'):
+                del f[k]
+        if p.fork['arm'] == 'V':
+            f['m']['forms'] = True
+        with self.lock:
+            if terrain:
+                self.terrain = dict(atlas=p.atlas.public(r.w.cfg), bed=p.bed)
+                if run['state']=='loading':
+                    run['state']='running'
+            self.picture = f
+            run.update(step=p.step, pop=len(p.prey), generation=p.peak[0], rate=round(rate,1))
+            self.lock.notify_all()
+
+    def simulate(self, run, restart):
+        log = None
+        result = 'error'
+        try:
+            name, arm, at, origin = self.presets[run['preset']]
+            if restart:
+                r = restore(safe_file(self.folder, restart), run['start'])
+            elif origin:
+                r = restore(ARCHIVES / (origin+'.sqlite'), at)
+            else:
+                r = load(path(arm, at).read_bytes())
+            if r.w.step != run['start'] or r.w.pools[0].fork['arm'] != arm:
+                raise ValueError('Origin mismatch')
+            log = Journal(r, directory=self.folder, name=run['id'], kind='live',
+                          parent=restart or origin or path(arm, at).name)
+            log.set(desktop=run['preset'], target=run['target'])
+            log.db.commit()
+            self.publish(r, run, 0., True)
+            p, = r.w.pools
+            rate = 0.
+            while p.step < run['target'] and (p.prey or p.eggs):
+                with self.lock:
+                    while run['state'] == 'paused':
+                        self.lock.wait()
+                        rate = 0.
+                    if run['state'] == 'saving':
+                        break
+                    speed = run['speed']
+                then = time.monotonic()
+                log.advance(r, 1)
+                if (p.step-run['start']) % 250 == 0 and p.step != run['target']:
+                    log.anchor(r)
+                elapsed = max(.001, time.monotonic() - then)
+                cost = max(elapsed, 1./speed if speed else 0.)
+                rate = .8*rate + .2/cost if rate else 1./cost
+                self.publish(r, run, rate)
+                if speed and p.step < run['target']:
+                    with self.lock:
+                        if run['state']=='running':
+                            self.lock.wait(max(0., 1./speed - (time.monotonic()-then)))
+            with self.lock:
+                run['state']='saving'
+            log.anchor(r)
+            log.close('complete')
+            log = None
+            result = 'done' if p.prey or p.eggs else 'extinct'
+        except Exception:
+            logging.exception('World stopped')
+        finally:
+            if log is not None:
+                try:
+                    log.close('interrupted')
+                except Exception:
+                    logging.exception('Journal close failed')
+            with self.lock:
+                run['state'] = result
+                self.sweep_at = 0.
+                self.lock.notify_all()
