@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lagün · 3B Okyanus</title>
+<style>/*CSS*/</style>
+</head>
+<body>
+<header>
+  <div class="brand"><svg width="38" height="38" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+    <g stroke="#5cebd0" stroke-width="2.4" stroke-linecap="round">
+    <path d="M3 19C13 3 22 29 37 13M4 25C14 10 24 36 36 20M9 30C17 23 23 37 31 28"/>
+    </g><circle cx="25" cy="8" r="3.5" fill="#ffc27e"/></svg> Lagün <small>3B</small></div>
+  <nav id="maps" aria-label="Coğrafya">
+    <button data-map="atoll">İnci Atolü</button><button data-map="delta">Çatal Delta</button><button data-map="ridge">Sırtlar Denizi</button>
+  </nav>
+  <div class="right">
+    <select id="arm" aria-label="Deney kolu"><option value="niche">Niş deneyi</option><option value="control">Kontrol</option></select>
+    <button id="expand" title="Tam ekran" aria-label="Tam ekran"><svg viewBox="0 0 20 20"><path d="M2 7V2H7M13 2H18V7M18 13V18H13M7 18H2V13"/></svg></button>
+  </div>
+</header>
+<main>
+  <section id="stage">
+    <canvas id="ocean" aria-label="Üç boyutlu okyanus. Döndürmek için sürükleyin, yaklaşmak için tekerleği çevirin."></canvas>
+    <div class="hud">
+      <div class="tag"><i></i><span id="mode">DENEY KAYDI</span><span class="slash">/</span> <span id="cycle">Gündüz</span></div>
+      <h1 id="name">Sırtlar Denizi</h1><div class="dim">150 × 90 × 30 birim <span>·</span> Açık sınırlar</div>
+    </div>
+    <div class="toolbar">
+      <button id="home" title="Kamerayı sıfırla" aria-label="Kamerayı sıfırla"><svg viewBox="0 0 20 20"><path d="M10 1L18 5.5V14.5L10 19L2 14.5V5.5ZM2 5.5L10 10L18 5.5M10 10V19"/></svg></button>
+      <button id="topview" title="Üstten bak" aria-label="Üstten bak"><svg viewBox="0 0 20 20"><path d="M2 4H18V16H2ZM10 4V16M2 10H18"/></svg></button>
+      <button id="side" title="Yandan bak" aria-label="Yandan bak"><svg viewBox="0 0 20 20"><path d="M2 5H18M2 15L6 10L10 13L15 9L18 13V16H2Z"/></svg></button>
+      <div></div>
+      <button id="in" title="Yaklaş" aria-label="Yaklaş">+</button><button id="out" title="Uzaklaş" aria-label="Uzaklaş">−</button>
+    </div>
+    <div id="pin" hidden></div>
+    <div id="waiting">Deniz tabanı hazırlanıyor…</div>
+    <div class="under">
+      <div class="tools">
+        <button id="plants" class="on"><b></b>Besin</button><button id="trails"><b></b>İzler</button>
+        <button id="groups"><b></b>Gruplar</button><button id="dive">Odaklan</button>
+      </div>
+      <span class="tip">Sürükle ve döndür &nbsp;·&nbsp; Tekerlekle yakınlaş &nbsp;·&nbsp; Canlı seç</span>
+    </div>
+  </section>
+  <aside>
+    <section class="numbers">
+      <div class="row"><h2>Popülasyon</h2><span id="state"></span></div>
+      <div class="stats"><div><strong id="pop"></strong>Canlı</div><div><strong id="eggs"></strong>Yumurta</div><div><strong id="gen"></strong>En ileri nesil</div></div>
+      <div class="row small"><span>3B'de doğan</span><em id="born"></em></div>
+      <div class="row small"><span>3B'de ölen</span><em id="lost"></em></div>
+    </section>
+    <section id="detail" hidden></section>
+    <section>
+      <div class="row"><h2>Derinlik dağılımı</h2><span id="mean"></span></div>
+      <div class="bars" id="bands"></div>
+      <div class="row small"><span>Tabana 2 birimden yakın</span><em id="bottom"></em></div>
+    </section>
+    <section id="split">
+      <div class="row"><h2>Üreme yalıtımı</h2><span id="sample"></span></div>
+      <div class="row small"><span>Gözlenen / beklenen</span><em id="isolation"></em></div>
+      <div class="row small" id="statusLine"><span>Kesintisiz süre</span><em id="duration"></em></div>
+      <div id="cohorts" hidden></div>
+    </section>
+    <section id="history">
+      <div class="row"><select id="chartKind" aria-label="Grafik">
+        <option value="pop">Nüfus değişimi</option>
+        <option value="observed">Üreme yalıtımı</option>
+        <option value="z">Ortalama derinlik</option>
+        <option value="gen">En ileri nesil</option>
+      </select><span id="change"></span></div>
+      <canvas id="plot" height="80" aria-label="Canlı sayısı grafiği"></canvas>
+      <div class="row small"><span id="begin"></span><span id="end"></span></div>
+      <div id="plotKey" hidden>Kesikli çizgi %85 eşiğini, turuncu alanlar türleşme ölçütlerinin karşılandığı dönemleri gösterir.</div>
+    </section>
+    <section id="traits">
+      <div class="row"><h2>Kalıtsal özellikler</h2><span>Ortalama</span></div>
+      <div id="genes"></div>
+    </section>
+  </aside>
+</main>
+<footer>
+  <div class="controls">
+    <button id="play" aria-label="Oynat veya duraklat"><svg viewBox="0 0 20 20"><path d="M5 3L17 10L5 17Z"/></svg></button>
+    <div class="step"><label>ADIM</label><strong id="time">18.000</strong></div>
+    <div class="track recorded"><input id="seek" type="range" aria-label="Adıma git" min="18000" max="30000" value="18000">
+      <div class="row small"><span>18.000 · Aktarım</span><span id="finish"></span></div>
+    </div>
+    <button id="jump" hidden>Türleşme anı</button>
+    <button id="fork" hidden>30.000</button>
+    <button id="endclip" class="recorded" title="Son 100 adımı tek tek oynat">Son 100 adım</button>
+    <div class="live actions" hidden>
+      <select id="point" aria-label="Başlangıç kaydı"></select>
+      <button id="load">Yükle</button><button id="save">Kaydet</button><button id="next">+100 adım</button>
+    </div>
+    <select id="speed" aria-label="Oynatma hızı"><option value="1">1×</option><option value="3">3×</option><option value="8">8×</option><option value="25">25×</option></select>
+  </div>
+</footer>
+<div id="message" role="status" hidden></div>
+<script>/*LIB*/</script><script>
+const token=/*TOKEN*/null, recordings=/*DATA*/{}
+/*APP*/
+</script>
+</body></html>
