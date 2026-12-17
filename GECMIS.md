@@ -2,9 +2,11 @@
 
 [Çevrimdışı geçmiş](Gecmis.html) · [Canlı geçmiş](Lagun-Gecmis.cmd) · [3B laboratuvar](Lagun-Ufuk.cmd) · [Önceki Ufuk sonuçları](UFUK.md)
 
+[3, 6 ve 12 turu karşılaştır](Beyin-Deneyi.html) · [İletim turu deneyi](#iletim-turu-deneyi)
+
 ## İlk bakış
 
-1. `Gecmis.html` dosyasını güncel bir tarayıcıda aç. Kurulum gerektirmeyen bu kopyada 8 seri ve toplam 43.000 adım var. 39.000 adım arşivden yeniden hesaplandı. 4.000 adım yeni deneylerde kaydedildi. Başlangıç gözlemleri adım sayısına dahil değil.
+1. `Gecmis.html` dosyasını güncel bir tarayıcıda aç. Kurulum gerektirmeyen bu kopyada 11 seri ve toplam 46.000 adım var. 39.000 adım arşivden yeniden hesaplandı. 7.000 adım yeni deneylerde kaydedildi. Başlangıç gözlemleri adım sayısına dahil değil.
 2. Üst menüden **A · Referans · 1.024 · Deney** seç. Ölçümü **Bitki** yap. 66.266. adımda bitki sayısı 1.878’e iniyor. Bir adım ileri veya geri giderek olayları ve konum dağılımını karşılaştır.
 3. **Nüfus sınırı ve besin** tablosunun son sütununda 66.611’e tıkla. 4.096 sınırındaki koşuda o anda 14 bitki kalıyor. Canlı sayısındaki düşüşü görmek için ölçümü **Canlı nüfusu** yap.
 4. Yeni oturumları ve en güncel Git geçmişini görmek için `Lagun-Gecmis.cmd` dosyasını çalıştır. **Bu adımdan devam et** seçili adımdan bağımsız bir dünya açar. Ara adımların geri yüklenmesi işlemci hızına ve en yakın kontrol noktasına bağlı olarak birkaç dakika sürebilir. Tekrarı başlatınca yeni bir günlük oluşur.
@@ -46,7 +48,7 @@ Kapasite değişince görüş alanına düşen bitkiler, eşleşmeler ve üreme 
 
 ## Beyinler gerçekte kaç ara nörondan yararlanıyor?
 
-Canlı 3B izleyicide **Sinir ağı** ekranındaki sarı halkalar, bir duyudan çıkışa üç tur içinde ulaşan sıfırdan farklı bağlantı yollarındaki ara nöronları gösterir. Grafikteki bütün bağlantılar görünür. Simülasyonun karar kuralı değişmedi.
+Canlı 3B izleyicide **Sinir ağı** ekranındaki sarı halkalar, bir duyudan çıkışa seçilen tur sayısı içinde ulaşan sıfırdan farklı bağlantı yollarındaki ara nöronları gösterir. Grafikteki bütün bağlantılar görünür. Simülasyonun karar kuralı değişmedi.
 
 Bağlantı sayısından ayrı olarak, her canlı için kaydedilmiş tek bir karar girdisini sabit tutup her ara nöronun giden bağlantılarını sırayla susturduk. Beş çıkıştan en az birinde mutlak fark 0,000001’i aşarsa o nöronu etkili saydık. Toplam 280.570 ayrı deneme yapıldı. A, F2, G ağları 66.000. adıma ait. Bu ağlara verilen karar girdileri bir kopyada ilerletilen 66.001. adımdan, V girdileri ise 69.000. adımdan geliyor.
 
@@ -69,8 +71,9 @@ V kolunda **#12475** için 140 ara nörondan 34 ve 96 numaralı düğümler ayr�
 | Ufuk A, F2, G | Her birinde 54.000 – 66.000 | 12 ayrı bölüm, toplam 36.000 adım yeniden hesaplandı |
 | V gövde biçimleri | 66.000 – 69.000 | 3.000 adım yeniden hesaplandı |
 | Dört kapasite koşusu | Her birinde 66.000 – 67.000 | 4.000 adım çalışırken kaydedildi ve bağımsız tekrarlandı |
+| Üç beyin koşusu | Her birinde 69.000 – 70.000 | 3.000 adım çalışırken kaydedildi ve bağımsız tekrarlandı |
 
-Yeniden hesaplanan her 3.000 adımlık bölümde başlangıç dahil 31 eski gözlemle karşılaştırma yapıldı. Her bölümün sonundaki tam dosya, özgün sıkıştırılmış kayda bayt bayt eşit çıktı. Aradaki her adımın özgün ölçümü mevcut değildi. Yeni dört deneyin her adımında günlük değerleri, konumlar ve imzalar yeniden oynatılan dünyayla karşılaştırıldı. Son tam dosyalar eşleşti.
+Yeniden hesaplanan her 3.000 adımlık bölümde başlangıç dahil 31 eski gözlemle karşılaştırma yapıldı. Her bölümün sonundaki tam dosya, özgün sıkıştırılmış kayda bayt bayt eşit çıktı. Aradaki her adımın özgün ölçümü mevcut değildi. Yeni yedi deneyin her adımında günlük değerleri, konumlar ve imzalar yeniden oynatılan dünyayla karşılaştırıldı. Son tam dosyalar eşleşti.
 
 ### Günlükte ne var?
 
@@ -113,6 +116,59 @@ git diff --stat arsiv/06-3d arsiv/08-ufuk
 git diff donum/tasinan-proje HEAD -- ufuk/world.py pelagic/volume.py reef/isolation.py
 ```
 
-## Sonraki kararlılık deneyi
+## İletim turu deneyi
 
-İlk olarak 506 ve 1.024 sınırlarını farklı başlangıçlarla daha uzun süre izlemek, üst sınır ile üreme eşiğinin etkisini ayrı koşularda ayırmak gerekiyor. Besin dipleri, toparlanma süresi, ölüm oranı ve gruplar arası üreme birlikte izlenecek. Sinir ağı için ikinci karşılaştırma aynı girdilerde daha fazla iletim turunun sonuçları olacak. Bu iki konu ölçülmeden mevcut davranış kuralları değiştirilmedi.
+[Deney ekranı](Beyin-Deneyi.html) · [Bireylerin ham sonuçları](history/decisions.json) · [İmzalar](history/rounds.sha256) · [Karşılaştırma kodu](ufuk/decisions.py)
+
+### Aynı girdide tek karar
+
+2.013 ağın her biri için duyu girdisi, görsel bellekten gelen değerler, nöronlar ve ağırlıklar sabit. Her ölçüm sıfır ara durumdan başladı. A, F2 ve G için 66.001, V için 69.000. adımdaki girdileri kullandık. Üç turlu ara nöron etkileri önceki kaydın tamamıyla eşleşti. Tablodaki etkili nöronlar, tek tek susturulduklarında en az bir ham çıktıda 0,000001’den büyük mutlak fark oluşturan ara nöronlardır.
+
+| Tur | Çıkış yolundaki ara nöron ortancası | Etkili ara nöron ortancası | Atılım | Feromon | Ses | Son turda fark > 0,05 |
+|---:|---:|---:|---:|---:|---:|---:|
+| 3 | 2 | 1 | 0 | 0 | 1 | 601 |
+| 6 | 11 | 6 | 19 | 2 | 172 | 1.189 |
+| 12 | 57 | 38 | 236 | 2 | 467 | 1.287 |
+
+Atılım, feromon ve ses sütunları 0,5 eşiğini geçen canlı sayısını gösterir. Son sütun seçilen son turu bir önceki turla karşılaştırır. Örneğin 12. turda 1.287 canlının en az bir çıkışı 11. tura göre 0,05’ten fazla değişti. Bu tek fark, çevrim veya kalıcı kararsızlık kanıtı sayılmaz.
+
+| Karşılaştırma | Beş çıkıştan en az birinde mutlak fark > 0,05 | Dönüşte fark > 0,05 | İtkide fark > 0,05 | Atılım açıldı veya kapandı | Ses açıldı veya kapandı |
+|---|---:|---:|---:|---:|---:|
+| 3 → 6 | 1.430 (%71,0) | 1.245 | 150 | 19 | 171 |
+| 3 → 12 | 1.949 (%96,8) | 1.653 | 485 | 236 | 466 |
+| 6 → 12 | 1.881 (%93,4) | 1.454 | 395 | 225 | 437 |
+
+0,05 burada küçük sayısal değişimleri ayırmak için seçilen raporlama eşiği. Gerçek hareketi yönelim, metabolizma, gövde biçimi ve çevre de etkiler. Örneğin V kolundaki #12302 için ham dönüş sırasıyla 0, −0,559 ve +0,581 oldu. 12 turda atılım 0,904’e ulaştı. #12475 için etkili ara nöron sayısı 2, 18 ve 35 oldu.
+
+V kolunun 68.930–69.000 aralığındaki 71 kararda giriş kaydı eksiksiz olan aynı 491 canlıyı yeniden inceledik. Bu 34.861 eşlenmiş gözlemin 23.048’inde 6 tur, 33.793’ünde 12 tur, 3 tura göre 0,05’ten fazla fark verdi. Adımların çoğunda fark görülen canlı sayıları sırasıyla 333 ve 479. Tarihsel girdileri tekrar kullandık. Bu gözlemler birbirinden bağımsız örnekler sayılmaz.
+
+### Farklı kararlar birikince
+
+`V-69000.ufuk.gz` dosyasından her seferinde aynı canlılar, 2 yumurta, 3.664 bitki, 506 sınırı ve rastgele sayı üreteçlerinin aynı durumuyla başladık. Açılmış başlangıç dosyalarında biçim sürümü ve tur sayısı dışındaki alanları eşitlik için kontrol ettik. İlk hareketten itibaren çevre ve sonraki girdiler dünyalar arasında farklılaşabilir. Tur sayısı her kolda yavrular için de sabit tutuldu. Ek iletim için metabolik maliyet eklemedik.
+
+| Tur | En düşük canlı | Son canlı + yumurta | Doğum | Ölüm | İlk 504’ten yaşayan | Son ortalama enerji | En ileri nesil |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 3 | 497 | 505 + 1 | 164 | 163 | 344 | 275,91 | 121 |
+| 6 | 482 | 504 + 2 | 266 | 266 | 273 | 249,17 | 122 |
+| 12 | 362 | 497 + 7 | 748 | 755 | 95 | 173,26 | 122 |
+
+12 turda 69.197. adımda nüfus 362’ye indi. Son 497 canlının 402’si sonradan yumurtadan çıktı. Bitki sayısı bu dünyada 3.559’un altına inmedi. Bu deney ölüm nedenlerini birbirinden ayırmıyor. 12 turda en çok ara nöron etkili olurken en düşük başlangıç grubu sağkalımı görüldü. Tek V başlangıcından uzun süreli uyum sonucu çıkaramayız. Bu ağlar geçmişte üç turlu kurallar altında evrimleşti.
+
+**Öneri** olarak 3 turu referans ve varsayılan bıraktık. Daha fazla ara nöron kullanımıyla nüfus devamlılığını birlikte değerlendirmek için 6 turu ayrı kolda daha uzun izlemek uygun. 12 tur deney seçeneği olarak açık.
+
+### Ekran ve tekrar
+
+`Lagun-Ufuk.cmd` içinden **Sinir ağı** ekranını açıp 3, 6 ve 12 düğmeleri arasında geçiş yap. Önizleme seçili kararı aynı girdilerle yeniden hesaplar. Dünyayı değiştirmek için **Beyin iletimi** menüsünden tur sayısını seçip **Yeni kol aç** düğmesine bas. Yeni kayıtlar tur sayısını korur. Eski dosyalar otomatik olarak 3 turla açılır. 6 ve 12 turlu dosyalarda farklı sürüm kullanılır, böylece eski okuyucu sessizce 3 turda ilerletemez.
+
+```powershell
+New-Item -ItemType Directory -Path ufuk/experiments -Force
+python -X utf8 -m ufuk.decisions ufuk/experiments/kararlar-tekrar.json
+python -X utf8 -m ufuk.experiment --arm V --at 69000 --rounds 3 --steps 1000
+python -X utf8 -m ufuk.experiment --arm V --at 69000 --rounds 6 --steps 1000
+python -X utf8 -m ufuk.experiment --arm V --at 69000 --rounds 12 --steps 1000
+python -X utf8 -m ufuk.study
+python -X utf8 -m ufuk.timeline
+python -X utf8 -m ufuk.check_study
+```
+
+Karar analizini yeniden çalıştırırken çıktı için yeni bir dosya adı kullan. Komutlar bağımsız kayıt açar. `ufuk.study` ile `ufuk.timeline` kalıcı arşivi görüntüler.

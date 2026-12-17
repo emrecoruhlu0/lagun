@@ -1,5 +1,9 @@
 # NeuroEcosystem deney laboratuvarı
 
+**Beyin deneyi · 3, 6 ve 12 iletim turu** · [Canlı seçip kararlarını karşılaştır](Beyin-Deneyi.html) · [Yöntem ve sonuçlar](GECMIS.md#iletim-turu-deneyi) · [Deney geçmişi](Gecmis.html)
+
+2.013 canlının kaydedilmiş girdileriyle üç tur ayarını sınadık. V kolunun 69.000. adımındaki 504 canlıdan başlayan üç dünyayı 1.000’er adım izledik.
+
 **Ufuk · Adım adım deney geçmişi** · [Çevrimdışı izle](Gecmis.html) · [Canlı geçmişi aç](Lagun-Gecmis.cmd) · [3B laboratuvar](Lagun-Ufuk.cmd) · [Kapasite, nöron ölçümleri ve kayıt rehberi](GECMIS.md)
 
 A, F2, G ve V kollarında doğrulanarak yeniden hesaplanan 39.000 adımı ve dört nüfus deneyindeki 4.000 yeni adımı inceleyebilirsin. Canlı geçmişte bir adım seçip o noktadan ayrı bir deney başlatabilirsin.
