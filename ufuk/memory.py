@@ -5,8 +5,10 @@ from brain import EvolvableBrain
 
 RETENTION=.8
 GAIN=.25
-MODES=('plain','trace','soft','cost')
-PAID=('cost',)
+MODES=('plain','trace','soft','cost','inherit')
+PAID=('cost','inherit')
+MUTATE=.04
+OPTIONS=(3,6,12)
 ENERGY_PER_EDGE=1.e-5
 
 
@@ -60,8 +62,23 @@ def install(b,rounds,trace=None,mode='trace'):
     b.trace_gain=gain(mode)
 
 
+def inherited(seed,child,left,right):
+    # Stateless draws separate this trait from the two legacy random streams.
+    raw=hashlib.blake2b(f'pass-v1/{seed}/{child}'.encode(),digest_size=16).digest()
+    parent=left if raw[0]&1 else right
+    mutated=int.from_bytes(raw[1:9],'big')<MUTATE*2**64
+    if mutated:
+        parent=6 if parent!=6 else (3 if raw[9]&1 else 12)
+    return parent,mutated
+
+
 def newborn(p,c,a,b):
-    install(c.brain,p.rounds,mode=p.brain_mode)
+    n=p.rounds
+    if p.brain_mode=='inherit':
+        n,changed=inherited(p.fork['seed'],c.id,a.brain.rounds,b.brain.rounds)
+        if changed:
+            p.tally['round_mutations']+=1
+    install(c.brain,n,mode=p.brain_mode)
 
 
 def agents(p):
@@ -87,6 +104,8 @@ def configure(p,mode):
 def encode(p):
     data=dict(mode=p.brain_mode,retention=RETENTION,gain=gain(p.brain_mode),
         states=[[a.id,a.brain.rounds,a.brain.trace.tolist()] for a in agents(p)])
+    if p.brain_mode=='inherit':
+        data.update(mutation=MUTATE,inheritance=1)
     if p.brain_mode in PAID:
         data['price']=ENERGY_PER_EDGE
     return data
@@ -98,8 +117,11 @@ def decode(p,obj):
     p.brain_mode=obj['mode']
     if p.brain_mode in PAID and obj.get('price')!=ENERGY_PER_EDGE:
         raise ValueError('Wrong energy price')
+    if p.brain_mode=='inherit' and (obj.get('mutation')!=MUTATE or obj.get('inheritance')!=1):
+        raise ValueError('Wrong inheritance rules')
+    choices=OPTIONS if p.brain_mode=='inherit' else (p.rounds,)
     for a,(key,n,m) in zip(agents(p),obj['states'],strict=True):
-        if key!=a.id or type(n) is not int or n!=p.rounds or m is None:
+        if key!=a.id or type(n) is not int or n not in choices or m is None:
             raise ValueError('Wrong brain state')
         install(a.brain,n,m,p.brain_mode)
 
@@ -113,4 +135,7 @@ def statistics(p):
     result=dict(mode=p.brain_mode,sha=h.hexdigest())
     if p.brain_mode in PAID:
         result['operations']=p.tally['neural_operations']
+    if p.brain_mode=='inherit':
+        result['mutations']=p.tally['round_mutations']
+        result['rounds']=[sum(a.brain.rounds==n for a in p.prey) for n in OPTIONS]
     return result

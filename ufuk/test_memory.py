@@ -97,3 +97,30 @@ class Memory(unittest.TestCase):
             obj['price']=1.
             with self.assertRaises(ValueError):
                 decode(p,obj)
+
+    def test_inheritance_and_mutation(self):
+        from collections import Counter
+        from .memory import inherited,encode,decode
+        import random
+        state=random.getstate()
+        population=[inherited(9,j,3,12) for j in range(500)]
+        self.assertEqual(population,[inherited(9,j,3,12) for j in range(500)])
+        self.assertEqual(set(population),{(3,False),(12,False),(6,True)})
+        self.assertEqual(random.getstate(),state)
+        a=SimpleNamespace(brain=toy(),id=7)
+        b=SimpleNamespace(brain=toy(),id=8)
+        p=SimpleNamespace(prey=[a,b],eggs=[],fork={'seed':9},tally=Counter(),rounds=6)
+        configure(p,'inherit')
+        a.brain.rounds,b.brain.rounds=3,12
+        a.brain.forward([1.])
+        for i in range(500):
+            c=SimpleNamespace(brain=a.brain.copy(),id=i)
+            newborn(p,c,a,b)
+            self.assertEqual(c.brain.rounds,population[i][0])
+            self.assertFalse(np.any(c.brain.trace))
+        self.assertEqual(p.tally['round_mutations'],sum(changed for n,changed in population))
+        snapshot=encode(p)
+        configure(p,'plain')
+        decode(p,snapshot)
+        self.assertEqual((a.brain.rounds,b.brain.rounds),(3,12))
+        self.assertEqual(snapshot,encode(p))

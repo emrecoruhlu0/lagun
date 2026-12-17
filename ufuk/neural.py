@@ -25,6 +25,8 @@ def graph(a):
 
 def capture(p,f,networks):
     f['inputs']={}
+    if getattr(p,'brain_mode','plain')=='inherit':
+        f['individual']={a.id:a.brain.rounds for a in p.prey}
     for a in p.prey:
         if a.id not in networks:
             networks[a.id]=graph(a)
