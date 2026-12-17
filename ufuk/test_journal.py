@@ -77,3 +77,15 @@ class Replay(unittest.TestCase):
             self.assertEqual(inspect(file,True)['steps'],2)
             self.assertEqual(pack(restore(file)),(output/file.stem/path(arm,first+2).name).read_bytes())
             self.assertTrue((output/file.stem/(arm+'.view.gz')).is_file())
+
+    def test_parallel_freeze_rejects_changes(self):
+        from .freeze_run import publish,replay_ahead,verify_copy
+        f=continue_run(load(self.raw),3,directory=self.folder,name='short')
+        dst=publish('short',self.folder,self.folder/'closed',until=66003)
+        proof=replay_ahead(f,66003)
+        with closing(sqlite3.connect(f)) as db:
+            db.execute('update steps set energy=energy+1 where t=66002')
+            db.commit()
+        with self.assertRaisesRegex(ValueError,'66002'):
+            verify_copy(f,proof)
+        verify_copy(dst,proof)
