@@ -3,7 +3,7 @@ from pathlib import Path
 import sys
 from tempfile import TemporaryDirectory
 from threading import Thread
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright,expect
 from .viewer import BASE,Lab,server
 from .check_ui import ready
 from .journal import readonly
@@ -14,6 +14,10 @@ def browse(p,url,live):
     p.goto(url)
     # Check a real, completely logged fork.
     p.locator('#numbers b').first.wait_for(timeout=60000)
+    assert p.locator('#trials tr').count()==4
+    p.locator('#trials button').last.click()
+    expect(p.locator('#step')).to_have_value('66611')
+    assert p.locator('#numbers b').nth(2).inner_text()=='14'
     p.select_option('#select',label='A · Referans · 1.024 · Deney')
     p.locator('#dashboard').wait_for()
     assert p.input_value('#step')=='67000'

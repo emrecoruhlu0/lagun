@@ -14,7 +14,7 @@ def list_runs(local=LOCAL):
     groups={}
     for directory in (ARCHIVES,local):
         for file in sorted(directory.glob('*.sqlite')):
-            if file.is_symlink():
+            if file.is_symlink() or (directory!=ARCHIVES and (ARCHIVES/file.name).exists()):
                 continue
             try:
                 with closing(readonly(file)) as db:
@@ -86,9 +86,29 @@ def query(q,local=LOCAL):
     raise ValueError('Unknown run')
 
 
+def comparison():
+    # Only compare the original four A forks with the same horizon and source.
+    results=[]
+    for limit in (506,1024,2025,4096):
+        file=ARCHIVES/f'A-{limit}-66000-67000.sqlite'
+        if not file.exists():
+            continue
+        with closing(readonly(file)) as db:
+            info=metadata(db)
+            if info['status']!='complete' or info['limit']!=limit:
+                continue
+            minimum,when=db.execute('select plants,t from steps order by plants,t limit 1').fetchone()
+            peak=db.execute('select max(pop) from steps').fetchone()[0]
+            last=db.execute('select pop,plants,births,deaths from steps where t=67000').fetchone()
+            first=db.execute('select births,deaths from steps where t=66000').fetchone()
+            results.append(dict(key=file.stem,limit=limit,peak=peak,pop=last[0],food=last[1],
+                minimum=minimum,when=when,births=last[2]-first[0],deaths=last[3]-first[1]))
+    return results
+
+
 def page(token=None,local=LOCAL):
     groups=list_runs(local)
-    catalog=dict(groups=groups,log=history(),token=token)
+    catalog=dict(groups=groups,log=history(),token=token,trials=comparison())
     if token is None:
         catalog['data']={}
         for g in groups:

@@ -28,6 +28,13 @@ canvas{display:block;width:100%}#chart{height:235px;cursor:crosshair}
 table{border-collapse:collapse;width:100%;margin-top:10px}td{padding:8px 0;border-bottom:1px solid var(--b);font-size:13px}td:last-child{text-align:right}td:first-child{color:#abbdc8}
 #events{margin-top:17px;max-height:220px;overflow:auto}#events h3{font-size:13px;font-weight:600;margin-bottom:7px}
 #events div{border-top:1px solid var(--b);font-size:13px;padding:6px 0;color:#bed5dc}
+[hidden]{display:none!important}#comparison{margin-top:12px}
+#comparison th,#comparison td{text-align:right;padding:8px 5px}
+#comparison th{font-size:12px;color:var(--m);font-weight:500}
+#comparison th:first-child,#comparison td:first-child{text-align:left}
+#comparison td:last-child button{margin-left:auto;padding:5px 9px;color:var(--a)}
+#comparison p{margin-top:7px}#comparison .scroll{overflow:auto}#comparison table{min-width:675px}
+#comparison tr.active td{background:#123343;color:var(--a)}
 #commits{margin-top:18px}#commits .line{display:grid;grid-template-columns:86px 100px auto;gap:16px;padding:10px 0;border-top:1px solid var(--b)}
 code{color:#9fd3ff}#changes{margin-top:15px;max-height:340px;overflow:auto}
 footer{margin:14px 0 36px;justify-content:space-between;flex-wrap:wrap;overflow-wrap:anywhere}#about{margin-top:14px}
@@ -54,6 +61,11 @@ footer{margin:14px 0 36px;justify-content:space-between;flex-wrap:wrap;overflow-
 </section>
 </div>
 <footer class="dim"><span id="source"></span><code id="version"></code></footer>
+<section class="panel" id="comparison" hidden>
+<div class="row"><h2>Nüfus sınırı ve besin</h2><small>A · 66.000 – 67.000</small></div>
+<p class="dim">Her deney aynı 505 canlı ve 1 yumurtayla başladı. Son sütundan bitkilerin en az olduğu adıma git.</p>
+<div class="scroll"><table><thead><tr><th>Sınır</th><th>En çok canlı</th><th>Son nüfus</th><th>Doğum</th><th>Ölüm</th><th>Son bitki</th><th>En az bitki</th><th>İlgili adım</th></tr></thead>
+<tbody id="trials"></tbody></table></div></section>
 <section class="panel" id="commits"><div class="row"><h2>Geliştirme geçmişi</h2><small id="total"></small></div>
 <p class="dim">İlk sekiz kayıt sürüm paketlerinden aktarıldı. Tarihler Git’e eklenme zamanını gösterir.</p><div id="changes"></div></section>
 <footer class="dim"><span id="hint"></span><a href="#top">Başa dön ↑</a></footer>
@@ -67,7 +79,7 @@ let rows=[],heat=null,group,idx=0,playing=null,seq=0,dotTimer,req=0
 function note(s){put('note',s);$('note').hidden=!s}
 function label(g){
  const a=g.arm+' · '+names[g.arm]+' · '+fmt(g.limit)
- return g.kind==='reconstructed'?a+' · Arşiv':g.kind==='experiment'?a+' · Deney':a+' · '+new Date(g.created).toLocaleString('tr-TR')
+ return g.kind==='reconstructed'?a+' · Arşiv':catalog.trials.some(t=>t.key===g.key)?a+' · Deney':a+' · '+new Date(g.created).toLocaleString('tr-TR')
 }
 async function api(op,q){
  const r=await fetch('/lab',{method:'POST',headers:{'Content-Type':'application/json','X-Reef':catalog.token},body:JSON.stringify({op,...q})})
@@ -82,8 +94,9 @@ async function choose(){
  const blob=catalog.token?await api('timeline',{key:g.key}):await new Response(new Blob([bytes(catalog.data[g.key])]).stream().pipeThrough(new DecompressionStream('gzip'))).json()
  if(id!==seq)return
  group=g;rows=blob.rows;heat=blob.heat?new Uint16Array(bytes(blob.heat).buffer):null
+ for(const line of $('trials').rows)line.classList.toggle('active',line.dataset.key===g.key)
  $('dashboard').hidden=false
- put('kind',g.kind==='reconstructed'?'ARŞİVDEN YENİDEN HESAPLANDI · DOĞRULANDI':g.kind==='experiment'?'NÜFUS DENEYİ':'CANLI OTURUM')
+ put('kind',g.kind==='reconstructed'?'ARŞİVDEN YENİDEN HESAPLANDI · DOĞRULANDI':g.kind==='experiment'?'DENEY':g.kind==='batch'?'TOPLU KOŞU':'CANLI OTURUM')
  put('title',g.arm+' · '+names[g.arm])
  const first=rows[0][0],last=rows.at(-1)[0]
  put('dates',fmt(first)+' – '+fmt(last)+' · '+fmt(rows.length)+' kayıt · '+fmt(g.limit)+' üst sınır')
@@ -177,6 +190,22 @@ function show(j){
 function stop(){clearInterval(playing);playing=null;put('play','▶')}
 function seek(){stop();const k=Number($('step').value);let j=rows.findIndex(r=>r[0]>=k);show(j<0?rows.length-1:j)}
 function initialize(){
+ for(const t of catalog.trials){
+  const n=catalog.groups.findIndex(g=>g.key===t.key)
+  if(n<0)continue
+  const line=$('trials').insertRow();line.dataset.key=t.key
+  for(const k of ['limit','peak','pop','births','deaths','food','minimum'])line.insertCell().textContent=fmt(t[k])
+  const jump=document.createElement('button')
+  jump.textContent=fmt(t.when)+' ↗'
+  jump.onclick=async()=>{
+   try{
+    $('select').selectedIndex=n;$('metric').value='3';await choose()
+    if(group.key===t.key){show(t.when-rows[0][0]);$('top').scrollIntoView()}
+   }catch(e){note(e.message)}
+  }
+  line.insertCell().append(jump)
+  $('comparison').hidden=false
+ }
  put('hint',catalog.token?'Yerel günlükleri güncellemek için sayfayı yenile. Tam bir adıma geri dönmek için aradaki hareketler yeniden hesaplanır.':'Yeni oturumları görmek ve ara adımdan devam etmek için Lagun-Gecmis.cmd dosyasını aç.')
  put('total',fmt(catalog.log.length)+' değişiklik')
  for(const change of catalog.log){
