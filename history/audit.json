@@ -461,5 +461,92 @@
     ],
     "isolated": "diverged",
     "isolation": 0.4538461538461539
+  },
+  {
+    "name": "V-R12-69000-70000",
+    "kind": "experiment",
+    "version": "fafd149a1855b5cd791c5f341b4fc29474a3b083",
+    "limit": 506,
+    "start": 69000,
+    "end": 70000,
+    "steps": 1000,
+    "animals": 497,
+    "eggs": 7,
+    "food": 3740,
+    "energy": 173.259879,
+    "generation": 122,
+    "births": 748,
+    "deaths": 755,
+    "limited": 15,
+    "peak": [
+      504,
+      69000
+    ],
+    "min_plants": [
+      3559,
+      69034
+    ],
+    "isolated": "diverged",
+    "isolation": 0.5848561090066151,
+    "rounds": 12,
+    "replayed": true
+  },
+  {
+    "name": "V-R3-69000-70000",
+    "kind": "experiment",
+    "version": "fafd149a1855b5cd791c5f341b4fc29474a3b083",
+    "limit": 506,
+    "start": 69000,
+    "end": 70000,
+    "steps": 1000,
+    "animals": 505,
+    "eggs": 1,
+    "food": 3747,
+    "energy": 275.913948,
+    "generation": 121,
+    "births": 164,
+    "deaths": 163,
+    "limited": 851,
+    "peak": [
+      506,
+      69055
+    ],
+    "min_plants": [
+      3506,
+      69427
+    ],
+    "isolated": "diverged",
+    "isolation": 0.5206762441463608,
+    "rounds": 3,
+    "replayed": true
+  },
+  {
+    "name": "V-R6-69000-70000",
+    "kind": "experiment",
+    "version": "fafd149a1855b5cd791c5f341b4fc29474a3b083",
+    "limit": 506,
+    "start": 69000,
+    "end": 70000,
+    "steps": 1000,
+    "animals": 504,
+    "eggs": 2,
+    "food": 3737,
+    "energy": 249.167975,
+    "generation": 122,
+    "births": 266,
+    "deaths": 266,
+    "limited": 777,
+    "peak": [
+      506,
+      69399
+    ],
+    "min_plants": [
+      3554,
+      69427
+    ],
+    "isolated": "diverged",
+    "isolation": 0.49014318323303585,
+    "rounds": 6,
+    "replayed": true
   }
 ]
