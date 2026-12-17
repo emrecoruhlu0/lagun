@@ -106,6 +106,12 @@ class Station:
                 'presets':[[k, name, step] for k, (name, arm, step, key) in self.presets.items()]}
 
     def command(self, q):
+        if not isinstance(q, dict):
+            raise ValueError('Invalid request')
+        if q.get('op') in ('timeline', 'positions'):
+            from .timeline import query
+            self.last_visit = time.monotonic()
+            return query(q, self.folder)
         with self.lock:
             self.last_visit = time.monotonic()
             op = q.get('op')
@@ -115,7 +121,10 @@ class Station:
                 key = q.get('id')
                 if key not in self.outside:
                     raise ValueError('Unknown observer')
-                return journal_row(safe_file(self.folder, key), True)
+                try:
+                    return journal_row(safe_file(self.folder, key), True)
+                except sqlite3.Error as exc:
+                    raise ValueError('Unavailable journal') from exc
             if op == 'start':
                 if self.status['state'] in ACTIVE:
                     return dict(conflict=True, run=self.status.copy())

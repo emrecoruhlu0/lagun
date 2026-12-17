@@ -1,0 +1,148 @@
+"""Launch a single local Lagün station, reused by the desktop shortcut."""
+from contextlib import closing
+import hashlib
+import http.client
+from http.server import ThreadingHTTPServer
+import json
+import logging
+from pathlib import Path
+import secrets
+import socket
+import threading
+import time
+import webbrowser
+
+from .journal import BASE, ROOT
+from .station import Station
+from .viewer import Local, three
+
+SIGNATURE = 'Lagun-' + hashlib.sha256(str(BASE.resolve()).encode()).hexdigest()[:16]
+REPORTS = ('Devre-80000.html', 'Atim-75500.html', 'Evrim-75000.html', 'Gecmis.html', 'Beyin-Deneyi.html')
+
+
+def page(token):
+    html = (ROOT/'station.html').read_text(encoding='utf8')
+    return (html.replace('/*TOKEN*/null', json.dumps(token))
+            .replace('/*STYLE*/', (ROOT/'station.css').read_text('utf8'))
+            .replace('<!--ART-->', (ROOT/'lagoon.svg').read_text('utf8'))
+            .replace('/*APP*/', (ROOT/'station.js').read_text('utf8')))
+
+
+ALIASES = dict(zip(('/circuit', '/pulse', '/evolution', '/study'),
+                   ('Devre-80000.html', 'Atim-75500.html', 'Evrim-75000.html', 'Beyin-Deneyi.html')))
+
+
+class StationHandler(Local):
+    def send_header(self, keyword, value):
+        if keyword == 'Content-Security-Policy':
+            value = value.replace("script-src 'unsafe-inline'", "script-src 'self' 'unsafe-inline'")
+        super().send_header(keyword, value)
+
+    def do_GET(self):
+        if not self.local():
+            self.send_error(403)
+            return
+        path = self.path.split('?', 1)[0]
+        self.server.session.last_visit = time.monotonic()
+        if path == '/identity':
+            self.reply(SIGNATURE, 'text/plain')
+        elif path == '/':
+            self.reply(page(self.server.token), 'text/html')
+        elif path == '/ocean.js':
+            lib = '\n'.join([three(), (ROOT/'shelf.js').read_text('utf8'), (ROOT/'scene.js').read_text('utf8')])
+            self.reply(lib, 'text/javascript')
+        elif path in ('/history','/Gecmis.html'):
+            from .timeline import page as timeline
+            self.reply(timeline(self.server.token, self.server.session.folder, desktop=True), 'text/html')
+        elif path[1:] in REPORTS or path in ALIASES:
+            self.reply((BASE/ALIASES.get(path, path[1:])).read_text(encoding='utf8'), 'text/html')
+        elif path == '/favicon.ico':
+            self.send_response(204)
+            self.end_headers()
+        else:
+            self.send_error(404)
+
+    def do_POST(self):
+        if self.path == '/lab':
+            try:
+                super().do_POST()
+            except (BrokenPipeError, ConnectionResetError, ConnectionAbortedError):
+                self.close_connection = True
+        else:
+            self.send_error(404)
+
+
+class Loopback(ThreadingHTTPServer):
+    allow_reuse_address = False
+
+    def server_bind(self):
+        if hasattr(socket, 'SO_EXCLUSIVEADDRUSE'):
+            self.socket.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
+        super().server_bind()
+
+
+def serve(station, port=0):
+    http = Loopback(('127.0.0.1', port), StationHandler)
+    http.session = station
+    http.token = secrets.token_urlsafe(32)
+    http.lock = threading.Lock()
+    http.timeout = 2.
+    return http
+
+
+def locate(ports=range(49630, 49640)):
+    for port in ports:
+        try:
+            return serve(Station(), port), port
+        except OSError:
+            with closing(http.client.HTTPConnection('127.0.0.1', port, timeout=1.5)) as client:
+                try:
+                    client.request('GET','/identity')
+                    response = client.getresponse()
+                    if response.status == 200 and response.read(100).decode('ascii') == SIGNATURE:
+                        return None, port
+                except (OSError, http.client.HTTPException, UnicodeError):
+                    continue
+    raise OSError('Lagün için boş yerel bağlantı noktası bulunamadı.')
+
+
+def launch():
+    http, port = locate()
+    url = f'http://127.0.0.1:{port}/'
+    if http is None:
+        webbrowser.open(url)
+        return
+    with http:
+        station = http.session
+        logging.info('Lagün %s', url)
+        webbrowser.open(url)
+        try:
+            while True:
+                http.handle_request()
+                with station.lock:
+                    idle = time.monotonic() - station.last_visit
+                    state = station.status['state']
+                    if idle > 600 and state == 'paused':
+                        station.command(dict(op='stop', id=station.status['id']))
+                    if idle > 180 and state in ('idle', 'done', 'extinct', 'error'):
+                        return
+        finally:
+            if station.worker and station.worker.is_alive():
+                station.command(dict(op='stop', id=station.status['id']))
+                station.worker.join(60)
+
+
+if __name__ == '__main__':
+    import os
+    folder = Path(os.environ.get('LOCALAPPDATA', ROOT / 'saves')) / 'Lagun'
+    folder.mkdir(parents=True, exist_ok=True)
+    logging.basicConfig(filename=folder / 'desktop.log', encoding='utf-8', level=logging.INFO,
+                        format='%(asctime)s %(levelname)s %(message)s')
+    try:
+        launch()
+    except Exception:
+        logging.exception('Startup failed')
+        if os.name == 'nt':
+            import ctypes
+            ctypes.windll.user32.MessageBoxW(0, 'Lagün açılamadı. Ayrıntılar '+str(folder/'desktop.log'), 'Lagün', 16)
+        raise

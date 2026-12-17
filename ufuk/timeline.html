@@ -80,6 +80,7 @@ function note(s){put('note',s);$('note').hidden=!s}
 const modes={motor:'1 · Motor birikimi',polarity:'2 · Hücre tipleri',stdp:'3 · STDP',delay:'4 · Akson gecikmesi',prune:'5 · Budama',modulate:'6 · Nöromodülasyon',consolidate:'7 · Uzun süreli bellek',regions:'8 · Beyin bölgeleri',plain:'Hafıza kapalı',trace:'Güçlü iz',soft:'Hafif iz',cost:'Hafif iz + maliyet',inherit:'Kalıtsal tur + maliyet',lif:'SNN · Ateşleme',hebb:'SNN · Hebb',reward:'SNN · Ödüllü öğrenme'}
 function label(g){
  const a=g.arm+' · '+names[g.arm]+' · '+fmt(g.limit)
+ if(g.key.startsWith('Lag-'))return 'Masaüstü · '+(g.arm==='V'?modes[g.mode]:names[g.arm])+' · '+fmt(g.parts[0].last)+' · '+new Date(g.created).toLocaleString('tr-TR')
  if(g.key.startsWith('V-R')&&g.key.includes('-75600-'))return 'V · Tüm devreler · '+fmt(g.parts[0].last)
  if(g.key.startsWith('V-R')&&g.key.includes('-75500-'))return 'V · '+modes[g.mode]+' · '+fmt(g.parts[0].last)
  if(g.key.startsWith('V-R')&&g.key.includes('-75000-'))return 'V · '+(g.mode==='plain'?'Kontrol':modes[g.mode])+' · '+g.rounds+' tur · '+fmt(g.parts[0].last)
@@ -192,7 +193,7 @@ function show(j){
  for(let text of events){const div=document.createElement('div');div.textContent=text;$('events').append(div)}
  put('source','Kayıt · '+seg.run+'  /  SHA-256 '+seg.sha.slice(0,12)+'…')
  put('version','Git · '+seg.code.slice(0,8))
- $('open').hidden=!catalog.token
+ $('open').hidden=!catalog.token||!!catalog.desktop
  if(catalog.token)$('open').href='/#'+new URLSearchParams({arm:group.arm,run:seg.run,at:r[0]})
  chart();drawMap()
 }
@@ -219,7 +220,7 @@ function initialize(){
   line.insertCell().append(jump)
   $('comparison').hidden=false
  }
- put('hint',catalog.token?'Yerel günlükleri güncellemek için sayfayı yenile. Tam bir adıma geri dönmek için aradaki hareketler yeniden hesaplanır.':'Yeni oturumları görmek ve ara adımdan devam etmek için Lagun-Gecmis.cmd dosyasını aç.')
+ put('hint',catalog.desktop?'Yeni adımları görmek için sayfayı yenile. Ara adımdan deney başlatmak için Lagun-Gecmis.cmd dosyasını aç.':catalog.token?'Yerel günlükleri güncellemek için sayfayı yenile. Tam bir adıma geri dönmek için aradaki hareketler yeniden hesaplanır.':'Yeni oturumları görmek ve ara adımdan devam etmek için Lagun-Gecmis.cmd dosyasını aç.')
  put('total',fmt(catalog.log.length)+' değişiklik')
  for(const change of catalog.log){
   const row=document.createElement('div');row.className='line'

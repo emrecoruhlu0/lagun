@@ -5,7 +5,7 @@ from tempfile import TemporaryDirectory
 import time
 import unittest
 from .station import Station, journal_row
-from .journal import readonly, restore
+from .journal import Journal, readonly, restore
 from .world import pack
 
 
@@ -61,6 +61,35 @@ class DesktopTests(unittest.TestCase):
         with readonly(new) as db:
             self.assertEqual(db.execute('select count(*) from steps').fetchone()[0], 3)
         db.close()
+
+    def test_other_journal_requires_live_progress(self):
+        s = self.s
+        from .world import load, path
+        r = load(path('F2', 66000).read_bytes())
+        source = Journal(r, directory=s.folder)
+        key = source.file.stem
+        try:
+            self.assertFalse(s.sources()['other'])
+            source.advance(r, 1)
+            self.assertEqual(s.sources()['other'][0]['id'], key)
+            snapshot = s.command(dict(op='other', id=key))
+            self.assertEqual(snapshot['step'], 66001)
+            self.assertEqual(len(snapshot['positions']), snapshot['pop'])
+        finally:
+            source.close()
+        self.assertFalse(s.sources()['other'])
+        self.assertEqual(s.command(dict(op='other', id=key))['state'], 'closed')
+
+    def test_all_desktop_presets(self):
+        s = self.s
+        for key, (_, arm, step, _) in s.presets.items():
+            with self.subTest(preset=key):
+                s.command(dict(op='start', preset=key, steps=2, speed=0))
+                run = self.until(lambda x:x['state'] in ('done','error','extinct'))
+                self.assertEqual(run['state'], 'done')
+                self.assertEqual(run['step'], step+2)
+                self.assertEqual(journal_row(s.folder/(run['id']+'.sqlite'))['arm'], arm)
+                self.assertTrue(json.dumps(s.picture, allow_nan=False))
 
     def test_input_and_old_files(self):
         for q in [dict(steps=0), dict(speed=True), dict(preset='missing'), dict(resume='Lag-../../x')]:

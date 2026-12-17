@@ -106,11 +106,13 @@ def comparison():
     return results
 
 
-def page(token=None,local=LOCAL):
+def page(token=None,local=LOCAL,*,desktop=False):
     groups=list_runs(local)
     catalog=dict(groups=groups,log=history(),token=token,trials=comparison(),study=(BASE/'Beyin-Deneyi.html').is_file(),
                  circuit=(BASE/'Devre-80000.html').is_file(),
                  pulse=(BASE/'Atim-75500.html').is_file(),evolution=(BASE/'Evrim-75000.html').is_file())
+    if desktop:
+        catalog['desktop']=True
     if token is None:
         catalog['data']={}
         for g in groups:

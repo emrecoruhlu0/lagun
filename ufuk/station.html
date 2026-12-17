@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="tr">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lagün · Evrim simülatörü</title>
+<style>/*STYLE*/</style>
+<svg class="defs" aria-hidden="true"><defs>
+<symbol id="logo" viewBox="0 0 40 40"><path d="M2 20Q9 8 20 14T37 17Q30 34 17 27L3 34L6 24Z" fill="#8ce4d1" stroke="none"/><path d="M11 9Q17 2 27 8T39 11" stroke="#9ff4db" stroke-width="2.5"/><circle cx="27" cy="20" r="2" fill="#122c3c" stroke="none"/></symbol>
+<symbol id="right" viewBox="0 0 24 24"><path d="M4 12H20M13 5L20 12L13 19"/></symbol>
+<symbol id="go" viewBox="0 0 24 24"><path d="M7 5L19 12L7 19Z" fill="currentColor"/></symbol>
+<symbol id="eye" viewBox="0 0 24 24"><path d="M2 12Q12-3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="dial" viewBox="0 0 24 24"><path d="M3 7H6M11 7H21M3 17H13M18 17H21"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></symbol>
+<symbol id="time" viewBox="0 0 24 24"><path d="M3 4V10H9M3 10A9 9 0 1 1 4 17M12 7V12L16 14"/></symbol>
+<symbol id="plot" viewBox="0 0 24 24"><path d="M3 4V21H21M6 15L11 10L14 13L21 6"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M5 12H19M12 5V19"/></symbol>
+<symbol id="minus" viewBox="0 0 24 24"><path d="M5 12H19"/></symbol>
+<symbol id="back" viewBox="0 0 24 24"><path d="M20 12H4M11 5L4 12L11 19"/></symbol>
+</defs></svg>
+<main id="home">
+<!--ART-->
+<div class="wrap">
+<header><div class="brand"><svg><use href="#logo"/></svg>Evrim laboratuvarı</div>
+<nav><a href="/Gecmis.html" target="_blank" rel="noopener"><svg><use href="#time"/></svg>Deney geçmişi</a>
+<a href="/Devre-80000.html" target="_blank" rel="noopener"><svg><use href="#plot"/></svg>Sonuçlar</a></nav></header>
+<section id="welcome">
+<h1>Lagün</h1>
+<p id="intro">Bir dünya başlat, canlıların nesiller boyunca nasıl değiştiğini izle.</p>
+<div class="buttons">
+<button class="primary" id="start" disabled><svg><use href="#go"/></svg>Hızlı başlat</button>
+<button id="join" disabled><svg><use href="#eye"/></svg>Canlı izle</button>
+</div>
+<button id="settings" class="bare" aria-haspopup="dialog"><svg><use href="#dial"/></svg><span id="summary">Başlangıç ayarları</span></button>
+</section>
+<footer>
+<div class="block"><span class="caption"><i id="lamp"></i>Simülasyon</span><div id="homeStatus" role="status">Kontrol ediliyor…</div></div>
+<div class="block" id="latest"><span class="caption">Son kayıt</span><a id="recordText" target="_blank" rel="noopener">Kayıtlar aranıyor…</a></div>
+<div id="shortcut"><button class="small" id="resume" hidden>Kaldığın yerden sürdür <svg><use href="#right"/></svg></button>
+<button id="manage" hidden class="small">Oturumu yönet <svg><use href="#right"/></svg></button></div>
+</footer></div>
+</main>
+<dialog id="options"><form method="dialog"><div class="dialogHead"><h2>Başlangıç ayarları</h2><button class="x" value="cancel" aria-label="Kapat">×</button></div>
+<label>Başlangıç dünyası<select id="preset"></select></label>
+<label>Deney uzunluğu<select id="length"><option value="100">100 adım</option><option value="500" selected>500 adım</option><option value="1000">1.000 adım</option><option value="5000">5.000 adım</option></select></label>
+<label>Çalışma hızı<select id="rate"><option value="1">Sakin · 1 adım/sn</option><option value="4" selected>Normal · en çok 4 adım/sn</option><option value="0">Hızlandırılmış · tam hız</option></select></label>
+<p>Pencereyi kapatsan da deney hedefe kadar sürer ve kaydedilir. Başlangıç kaydı korunur.</p>
+<button class="primary" value="ok">Ayarları uygula</button></form></dialog>
+<dialog id="choices"><div class="dialogHead"><h2>Canlı oturumlar</h2><button class="x" id="closeChoices" aria-label="Kapat">×</button></div><div id="sessions"></div></dialog>
+<div id="watch" hidden>
+<div id="stage"><canvas id="water" aria-label="Canlı üç boyutlu dünya"></canvas><canvas hidden id="flat" aria-label="Canlı konum haritası"></canvas><div id="pin" hidden></div></div>
+<div id="bar"><button id="homeLink" title="Girişe dön"><svg><use href="#back"/></svg>Lagün</button>
+<div id="watchTitle"></div><span id="watchStatus" class="pill" role="status"></span><button id="full">Tam ekran</button></div>
+<div id="stats"><div><span>Adım</span><b id="step">—</b></div><div><span>Canlı</span><b id="pop">—</b></div><div><span>Bitki</span><b id="plants">—</b></div><div><span>Yumurta</span><b id="eggs">—</b></div><div><span>En yüksek nesil</span><b id="gen">—</b></div></div>
+<div id="camera">
+<button id="zoomIn" title="Yaklaş" aria-label="Yaklaş"><svg><use href="#plus"/></svg></button>
+<button id="zoomOut" title="Uzaklaş" aria-label="Uzaklaş"><svg><use href="#minus"/></svg></button>
+<button id="all">Genel</button><button id="track">Takip et</button><button id="food">Bitkiler</button><button id="mode">2B</button>
+</div>
+<div id="selected" hidden></div>
+<div id="controls">
+<div class="progress"><span id="count"></span><span id="speedInfo"></span></div>
+<progress id="progress" max="1" value="0"></progress>
+<div id="operate" hidden><button class="primary" id="pause">Duraklat</button>
+<select id="speed" aria-label="Çalışma hızı"><option value="1">Sakin</option><option value="4">Normal</option><option value="0">Tam hız</option></select>
+<button id="stop">Kaydet ve bitir</button></div>
+<div id="readOnly">İzleyici modundasın. Bu pencereyi kapatmak deneyi durdurmaz.</div>
+</div>
+<div id="waiting" role="status">Dünya yükleniyor…</div>
+</div>
+<div id="notice" role="alert" hidden></div>
+<script>const key=/*TOKEN*/null
+/*APP*/</script></html>
