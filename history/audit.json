@@ -1,0 +1,465 @@
+[
+  {
+    "name": "A-1024-66000-67000",
+    "kind": "experiment",
+    "version": "4ed79ddeb7ae20c3cf2677fb35103c4d4bef70dd",
+    "limit": 1024,
+    "start": 66000,
+    "end": 67000,
+    "steps": 1000,
+    "animals": 1023,
+    "eggs": 1,
+    "food": 3436,
+    "energy": 256.447757,
+    "generation": 118,
+    "births": 746,
+    "deaths": 228,
+    "limited": 650,
+    "peak": [
+      1024,
+      66572
+    ],
+    "min_plants": [
+      1878,
+      66266
+    ],
+    "isolated": "diverged",
+    "isolation": 0.5111734693877552,
+    "replayed": true
+  },
+  {
+    "name": "A-2025-66000-67000",
+    "kind": "experiment",
+    "version": "1251ea106e24658a369a26f88dffb47bd4139673",
+    "limit": 2025,
+    "start": 66000,
+    "end": 67000,
+    "steps": 1000,
+    "animals": 1345,
+    "eggs": 5,
+    "food": 34,
+    "energy": 87.424105,
+    "generation": 119,
+    "births": 1742,
+    "deaths": 902,
+    "limited": 0,
+    "peak": [
+      1822,
+      66564
+    ],
+    "min_plants": [
+      15,
+      66633
+    ],
+    "isolated": "diverged",
+    "isolation": 0.5278472689893444,
+    "replayed": true
+  },
+  {
+    "name": "A-4096-66000-67000",
+    "kind": "experiment",
+    "version": "1251ea106e24658a369a26f88dffb47bd4139673",
+    "limit": 4096,
+    "start": 66000,
+    "end": 67000,
+    "steps": 1000,
+    "animals": 1151,
+    "eggs": 7,
+    "food": 31,
+    "energy": 71.981089,
+    "generation": 118,
+    "births": 2014,
+    "deaths": 1368,
+    "limited": 0,
+    "peak": [
+      2002,
+      66489
+    ],
+    "min_plants": [
+      14,
+      66611
+    ],
+    "isolated": "diverged",
+    "isolation": 0.4283191485673675,
+    "replayed": true
+  },
+  {
+    "name": "A-506-66000-67000",
+    "kind": "experiment",
+    "version": "1251ea106e24658a369a26f88dffb47bd4139673",
+    "limit": 506,
+    "start": 66000,
+    "end": 67000,
+    "steps": 1000,
+    "animals": 506,
+    "eggs": 0,
+    "food": 3724,
+    "energy": 271.492851,
+    "generation": 118,
+    "births": 165,
+    "deaths": 164,
+    "limited": 849,
+    "peak": [
+      506,
+      66079
+    ],
+    "min_plants": [
+      3659,
+      66614
+    ],
+    "isolated": "diverged",
+    "isolation": 0.500909090909091,
+    "replayed": true
+  },
+  {
+    "name": "A-54000-57000",
+    "kind": "reconstructed",
+    "version": "e6d513ae3cae2531e93f88dc6f17e5478cf3e521",
+    "limit": 506,
+    "start": 54000,
+    "end": 57000,
+    "steps": 3000,
+    "animals": 504,
+    "eggs": 2,
+    "food": 3717,
+    "energy": 281.485425,
+    "generation": 105,
+    "births": 525,
+    "deaths": 524,
+    "limited": 2532,
+    "peak": [
+      506,
+      54111
+    ],
+    "min_plants": [
+      926,
+      54000
+    ],
+    "isolated": "diverged",
+    "isolation": 0.3862934362934364
+  },
+  {
+    "name": "A-57000-60000",
+    "kind": "reconstructed",
+    "version": "e6d513ae3cae2531e93f88dc6f17e5478cf3e521",
+    "limit": 506,
+    "start": 57000,
+    "end": 60000,
+    "steps": 3000,
+    "animals": 506,
+    "eggs": 0,
+    "food": 3729,
+    "energy": 280.093923,
+    "generation": 108,
+    "births": 500,
+    "deaths": 498,
+    "limited": 2540,
+    "peak": [
+      506,
+      57033
+    ],
+    "min_plants": [
+      3684,
+      58620
+    ],
+    "isolated": "diverged",
+    "isolation": 0.3439108061749572
+  },
+  {
+    "name": "A-60000-63000",
+    "kind": "reconstructed",
+    "version": "e6d513ae3cae2531e93f88dc6f17e5478cf3e521",
+    "limit": 506,
+    "start": 60000,
+    "end": 63000,
+    "steps": 3000,
+    "animals": 504,
+    "eggs": 2,
+    "food": 3744,
+    "energy": 258.884383,
+    "generation": 113,
+    "births": 485,
+    "deaths": 487,
+    "limited": 2548,
+    "peak": [
+      506,
+      60000
+    ],
+    "min_plants": [
+      3682,
+      61013
+    ],
+    "isolated": "diverged",
+    "isolation": 0.38192668371696514
+  },
+  {
+    "name": "A-63000-66000",
+    "kind": "reconstructed",
+    "version": "e6d513ae3cae2531e93f88dc6f17e5478cf3e521",
+    "limit": 506,
+    "start": 63000,
+    "end": 66000,
+    "steps": 3000,
+    "animals": 505,
+    "eggs": 1,
+    "food": 3737,
+    "energy": 260.658334,
+    "generation": 117,
+    "births": 496,
+    "deaths": 495,
+    "limited": 2548,
+    "peak": [
+      506,
+      63178
+    ],
+    "min_plants": [
+      3651,
+      65416
+    ],
+    "isolated": "diverged",
+    "isolation": 0.46207162110127065
+  },
+  {
+    "name": "F2-54000-57000",
+    "kind": "reconstructed",
+    "version": "e6d513ae3cae2531e93f88dc6f17e5478cf3e521",
+    "limit": 506,
+    "start": 54000,
+    "end": 57000,
+    "steps": 3000,
+    "animals": 502,
+    "eggs": 4,
+    "food": 3493,
+    "energy": 261.803455,
+    "generation": 110,
+    "births": 621,
+    "deaths": 620,
+    "limited": 2446,
+    "peak": [
+      506,
+      54389
+    ],
+    "min_plants": [
+      918,
+      54000
+    ],
+    "isolated": "diverged",
+    "isolation": 0.6082552544948088
+  },
+  {
+    "name": "F2-57000-60000",
+    "kind": "reconstructed",
+    "version": "e6d513ae3cae2531e93f88dc6f17e5478cf3e521",
+    "limit": 506,
+    "start": 57000,
+    "end": 60000,
+    "steps": 3000,
+    "animals": 501,
+    "eggs": 5,
+    "food": 3742,
+    "energy": 260.186902,
+    "generation": 114,
+    "births": 552,
+    "deaths": 553,
+    "limited": 2484,
+    "peak": [
+      506,
+      57050
+    ],
+    "min_plants": [
+      2464,
+      59467
+    ],
+    "isolated": "candidate",
+    "isolation": 0.7979351032448377
+  },
+  {
+    "name": "F2-60000-63000",
+    "kind": "reconstructed",
+    "version": "e6d513ae3cae2531e93f88dc6f17e5478cf3e521",
+    "limit": 506,
+    "start": 60000,
+    "end": 63000,
+    "steps": 3000,
+    "animals": 502,
+    "eggs": 4,
+    "food": 3451,
+    "energy": 259.438778,
+    "generation": 118,
+    "births": 556,
+    "deaths": 555,
+    "limited": 2504,
+    "peak": [
+      506,
+      60027
+    ],
+    "min_plants": [
+      2356,
+      60671
+    ],
+    "isolated": "single",
+    "isolation": 0.43943661971830983
+  },
+  {
+    "name": "F2-63000-66000",
+    "kind": "reconstructed",
+    "version": "e6d513ae3cae2531e93f88dc6f17e5478cf3e521",
+    "limit": 506,
+    "start": 63000,
+    "end": 66000,
+    "steps": 3000,
+    "animals": 503,
+    "eggs": 3,
+    "food": 3741,
+    "energy": 253.527297,
+    "generation": 121,
+    "births": 607,
+    "deaths": 606,
+    "limited": 2443,
+    "peak": [
+      506,
+      63021
+    ],
+    "min_plants": [
+      2345,
+      63476
+    ],
+    "isolated": "single",
+    "isolation": null
+  },
+  {
+    "name": "G-54000-57000",
+    "kind": "reconstructed",
+    "version": "e6d513ae3cae2531e93f88dc6f17e5478cf3e521",
+    "limit": 506,
+    "start": 54000,
+    "end": 57000,
+    "steps": 3000,
+    "animals": 502,
+    "eggs": 4,
+    "food": 3710,
+    "energy": 275.442233,
+    "generation": 104,
+    "births": 514,
+    "deaths": 516,
+    "limited": 2524,
+    "peak": [
+      506,
+      54015
+    ],
+    "min_plants": [
+      894,
+      54002
+    ],
+    "isolated": "diverged",
+    "isolation": 0.6026344086021506
+  },
+  {
+    "name": "G-57000-60000",
+    "kind": "reconstructed",
+    "version": "e6d513ae3cae2531e93f88dc6f17e5478cf3e521",
+    "limit": 506,
+    "start": 57000,
+    "end": 60000,
+    "steps": 3000,
+    "animals": 502,
+    "eggs": 4,
+    "food": 3741,
+    "energy": 281.873873,
+    "generation": 107,
+    "births": 508,
+    "deaths": 508,
+    "limited": 2545,
+    "peak": [
+      506,
+      57019
+    ],
+    "min_plants": [
+      3672,
+      59416
+    ],
+    "isolated": "diverged",
+    "isolation": 0.707219494453537
+  },
+  {
+    "name": "G-60000-63000",
+    "kind": "reconstructed",
+    "version": "e6d513ae3cae2531e93f88dc6f17e5478cf3e521",
+    "limit": 506,
+    "start": 60000,
+    "end": 63000,
+    "steps": 3000,
+    "animals": 505,
+    "eggs": 1,
+    "food": 3739,
+    "energy": 283.398624,
+    "generation": 112,
+    "births": 470,
+    "deaths": 467,
+    "limited": 2574,
+    "peak": [
+      506,
+      60098
+    ],
+    "min_plants": [
+      3651,
+      62609
+    ],
+    "isolated": "diverged",
+    "isolation": 0.6722826086956522
+  },
+  {
+    "name": "G-63000-66000",
+    "kind": "reconstructed",
+    "version": "e6d513ae3cae2531e93f88dc6f17e5478cf3e521",
+    "limit": 506,
+    "start": 63000,
+    "end": 66000,
+    "steps": 3000,
+    "animals": 501,
+    "eggs": 5,
+    "food": 3747,
+    "energy": 265.30854,
+    "generation": 114,
+    "births": 475,
+    "deaths": 479,
+    "limited": 2556,
+    "peak": [
+      506,
+      63151
+    ],
+    "min_plants": [
+      3650,
+      65022
+    ],
+    "isolated": "diverged",
+    "isolation": 0.638961693548387
+  },
+  {
+    "name": "V-66000-69000",
+    "kind": "reconstructed",
+    "version": "e6d513ae3cae2531e93f88dc6f17e5478cf3e521",
+    "limit": 506,
+    "start": 66000,
+    "end": 69000,
+    "steps": 3000,
+    "animals": 504,
+    "eggs": 2,
+    "food": 3664,
+    "energy": 275.819585,
+    "generation": 119,
+    "births": 492,
+    "deaths": 493,
+    "limited": 2545,
+    "peak": [
+      506,
+      66079
+    ],
+    "min_plants": [
+      3576,
+      68627
+    ],
+    "isolated": "diverged",
+    "isolation": 0.4538461538461539
+  }
+]
