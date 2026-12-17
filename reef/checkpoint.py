@@ -67,12 +67,15 @@ def encode_world(w, monitor, history):
             scraps=[asdict(r) for r in p.scraps], plants=[(v.x, v.y) for v in p.plants],
             hunters=sorted(p.lifetime_hunters), field=p.pheromone_grid.tolist(),
             ancestors=list(p.ancestors.items()), tally=p.tally))
+        if hasattr(p, 'track'):
+            payload['pools'][-1]['track'] = list(p.track)
     return gzip.compress(json.dumps(payload, allow_nan=False, separators=(',', ':')).encode(), mtime=0)
 
 
 def decode_world(blob):
     data = json.loads(gzip.decompress(blob))
-    if data['version'] != FORMAT or len(data['pools']) != 2:
+    expected = 2 if data['config'].get('terrain', 'bays') == 'bays' else 1
+    if data['version'] != FORMAT or len(data['pools']) != expected:
         raise ValueError('Unsupported checkpoint')
     w = Bays(Experiment(**data['config']))
     w.profile = data.get('profile')
@@ -94,6 +97,11 @@ def decode_world(blob):
         p.pheromone_grid[:] = row['field']
         p.ancestors = {i: tuple(parents) for i, parents in row['ancestors']}
         p.tally = Counter(row['tally'])
+        if hasattr(p, 'track'):
+            p.track.clear()
+            p.track.extend(row.get('track', []))
+            if not p.track and p.step % 20 == 0:
+                p.observe()
         # Vision, spatial bins, sound and motion start points are rebuilt on update.
     rng = data['rand']
     random.setstate((rng[0], tuple(rng[1]), rng[2]))

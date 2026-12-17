@@ -35,14 +35,21 @@ def frame(w):
         eggs = [[e.child.id, round(e.child.x*100), round(e.child.y*100), e.due] for e in p.eggs]
         scraps = [[round(r.x*10), round(r.y*10)] for r in p.scraps]
         pools.append(dict(a=animals, p=plants, e=eggs, s=scraps, optimum=round(p.optimum, 3)))
-    return dict(t=w.step, pools=pools, born=sum(p.births[0] for p in w.pools),
+    result = dict(t=w.step, pools=pools, born=sum(p.births[0] for p in w.pools),
                 gen=max(p.peak[0] for p in w.pools), events=list(w.events)[-5:])
+    if w.cfg.terrain != 'bays':
+        result['census'] = w.pools[0].census()
+    return result
 
 
 def page(session=None, payload=None):
     html = (ROOT/'static/index.html').read_text(encoding='utf8')
     for key, path in [('<!--STYLE-->', 'lab.css'), ('/*APP*/', 'lab.js')]:
-        html = html.replace(key, (ROOT/'static'/path).read_text(encoding='utf8'))
+        extra = 'atlas.' + path.split('.')[-1]
+        html = html.replace(key, '\n'.join((ROOT/'static'/f).read_text(encoding='utf8')
+                                         for f in (path, extra)))
+    if payload and 'maps' in payload:
+        html = html.replace('<span>Boğaz</span>Deney', '<span>Takımada</span>Deney')
     return html.replace('/*KEY*/null', json.dumps(session)).replace('/*DATA*/null',
                                                                   json.dumps(payload))
 
@@ -87,9 +94,12 @@ class Run:
         return None
 
     def state(self, since=0, seen=0):
-        return dict(config=asdict(self.w.cfg), contact=self.w.contact_at,
+        result = dict(config=asdict(self.w.cfg), contact=self.w.contact_at,
                     meta={k: self.w.archive[k] for k in range(max(1, since+1), self.w.serial+1)},
                     serial=self.w.serial, frames=[frame(self.w)], history=self.history[seen:])
+        if not since and self.w.cfg.terrain != 'bays':
+            result['atlas'] = self.w.pools[0].atlas.public(self.w.cfg)
+        return result
 
 
 class Session:
@@ -119,6 +129,7 @@ class Session:
         if not isinstance(data, dict):
             raise ValueError('Command')
         op = data['op']
+        prev = self.run.w.step
         seen = since = 0
         stopped = None
         if op == 'validate':
@@ -161,7 +172,11 @@ class Session:
             raise ValueError('Command')
         if op in ('new', 'fork', 'load', 'mature'):
             self.version += 1
-        return dict(**self.run.state(since, seen), arm=self.active, version=self.version, stopped=stopped,
+        state = self.run.state(since, seen)
+        if self.run.w.cfg.terrain != 'bays':
+            p = self.run.w.pools[0]
+            state['track'] = [s for s in p.track if not since or s[0] > prev]
+        return dict(**state, arm=self.active, version=self.version, stopped=stopped,
                     delta=bool(since), saved=self.save_path.exists(), ready=self.reference.exists(), mature=MATURE.exists(),
                     default_arm='channel' if self.reference==CHANNEL_REFERENCE else 'linked',
                     profile=None if since else getattr(self.run.w, 'profile', None))

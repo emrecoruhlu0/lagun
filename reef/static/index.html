@@ -32,7 +32,24 @@
       <div class="toolbar">
         <span class="tag" id="status">YÜKLENİYOR</span>
         <div class="phase" id="phase">İki ayrı koy</div>
+        <select id="mapChoice" aria-label="Kayıtlı harita" hidden></select>
         <button id="layers" class="bare" title="Renkleri değiştir"><span class="disc"></span><span id="layerName">Uyum özelliği</span> ▾</button>
+      </div>
+      <div id="seascape" hidden>
+        <div id="viewport">
+          <canvas id="sea" aria-label="Deniz tabanı, canlılar ve yumurtalar"></canvas>
+          <div class="mapZoom"><button id="far" aria-label="Uzaklaştır">−</button><button id="fit" title="Tüm haritaya dön">1×</button><button id="near" aria-label="Yakınlaştır">+</button></div>
+          <div id="heatScale" hidden><span id="periodLabel"></span><i></i><span id="heatTop"></span></div>
+          <output id="location" hidden></output>
+        </div>
+        <div id="overlays">
+          <button id="namesOn" aria-pressed="true">Adlar</button>
+          <button id="driftOn" aria-pressed="false">Akıntılar</button>
+          <button id="plantsOn" aria-pressed="true">Besin</button>
+          <button id="lifeOn" aria-pressed="true">Canlılar</button>
+          <button id="heatOn" aria-pressed="false">Yoğunluk</button>
+          <small id="mapSize"></small>
+        </div>
       </div>
       <div class="waters">
         <article><div class="baytop"><strong>Batı koyu</strong><span id="W">—</span></div>
@@ -62,7 +79,15 @@
       </div>
     </section>
     <aside>
-      <div class="tabs"><button class="active" id="statsTab">Ayrışma</button><button id="familyTab">Soy ağacı</button></div>
+      <div class="tabs"><button id="bioTab" hidden>Coğrafya</button><button class="active" id="statsTab">Ayrışma</button><button id="familyTab">Soy ağacı</button></div>
+      <section id="bio" hidden>
+        <div class="panelTitle"><span class="eyebrow">YAŞAM ALANLARI</span><button class="bare" id="clearZone">Tümü</button></div>
+        <div class="zoneGrid colHead"><span>Habitat</span><span>Canlı</span><span>Bitki</span><span>Doğum</span></div>
+        <div id="zones"></div>
+        <div id="report"></div>
+        <button id="cohort" hidden>20 canlının soyunu incele ↗</button>
+        <button class="bare" id="mapHelp">Harita rehberi ↗</button>
+      </section>
       <section id="stats">
         <div class="panelTitle"><span class="eyebrow">ÜREME YALITIMI</span><button id="criteria" class="bare">Ölçütler ↗</button></div>
         <h2 id="verdict">Ölçülüyor</h2>

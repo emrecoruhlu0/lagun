@@ -18,8 +18,7 @@ class Wall:
 class World:
     experiment = False
     def __init__(self):
-        self.width = config.WIDTH
-        self.height = config.HEIGHT
+        self.width, self.height = getattr(self, "dimensions", (config.WIDTH, config.HEIGHT))
         self.predators = []
         self.prey = []
         self.plants = []

@@ -31,6 +31,9 @@ class Experiment:
     founder_energy: float = 120.
     mixing: float = 1.
     hunt_interval: int = 32
+    terrain: str = 'bays'
+    map_seed: int = 17
+    currents: float = 1.
 
     def __post_init__(self):
         if type(self.seed) is not int or not 0 <= self.seed <= 2**31-1:
@@ -39,9 +42,13 @@ class Experiment:
             raise ValueError('contact')
         if type(self.hunt_interval) is not int or not 1 <= self.hunt_interval <= 600:
             raise ValueError('hunt_interval')
+        if self.terrain not in ('bays', 'atoll', 'delta', 'ridge'):
+            raise ValueError('terrain')
+        if type(self.map_seed) is not int or not 0 <= self.map_seed <= 2**31-1:
+            raise ValueError('map_seed')
         if self.mode not in MODES:
             raise ValueError('mode')
-        for name, lo, hi in [('contrast', 0., 1.), ('mixing', 0., 1.), ('selection', 0., 3.), ('width', .045, .5),
+        for name, lo, hi in [('currents', 0., 2.), ('contrast', 0., 1.), ('mixing', 0., 1.), ('selection', 0., 3.), ('width', .045, .5),
                              ('radius', 1., 15.), ('richness', .25, 2.), ('founder_energy', 80., 240.)]:
             v = getattr(self, name)
             if type(v) not in (int, float) or not lo <= v <= hi:
@@ -75,17 +82,29 @@ class Pool(Tide):
         self.digestion = cfg.hunt_interval
         self.optimum = .5 + (side - .5) * cfg.contrast
         self.ancestors = {}
+        self.prepare_founders()
         for a in self.population:
+            side = self.side_at(a.x)
             a.id = a.family = lab.new_id()
             a.energy = float(cfg.founder_energy)
             mark_founder(a, side, cfg.width)
             self.ancestors[a.id] = ()
             lab.register(a, side, 0)
 
+    def prepare_founders(self):
+        pass
+
+    def side_at(self, x):
+        return self.side
+
+    def environment(self, a):
+        return self.optimum
+
     def update_agents(self):
         super().update_agents()
         for a in self.population:
-            a.energy -= self.lab.cfg.selection * (a.eco - self.optimum)**2
+            target = self.environment(a)
+            a.energy -= self.lab.cfg.selection * (a.eco - target)**2
             if a.energy <= 0:
                 a.alive = False
 
@@ -100,8 +119,8 @@ class Pool(Tide):
             p.spawn_after = self.step + FERTILITY_DELAY
         self.eggs.append(Egg(c, self.step + INCUBATION))
         self.tally['laid'] += 1
-        self.lab.register(c, self.side, self.step + INCUBATION)
-        self.lab.events.append((self.step, self.side, a.id, b.id, c.id, category(a, b)))
+        self.lab.register(c, self.side_at(c.x), self.step + INCUBATION)
+        self.lab.events.append((self.step, self.side_at(c.x), a.id, b.id, c.id, category(a, b)))
         return c
 
     def manage_population(self):
@@ -166,11 +185,17 @@ class Bays:
         self.hatch = [0, 0]
         self.events = deque(maxlen=24)
         self.archive = {} if archive else None
-        self.pools = [Pool(self, side) for side in range(2)]
+        if cfg.terrain == 'bays':
+            self.pools = [Pool(self, side) for side in range(2)]
+        else:
+            from .ocean import Sea
+            self.in_contact = True
+            self.contact_at = 0
+            self.pools = [Sea(self)]
 
     @property
     def animals(self):
-        return self.pools[0].prey + self.pools[1].prey
+        return [a for pool in self.pools for a in pool.prey]
 
     def new_id(self):
         self.serial += 1
@@ -223,7 +248,7 @@ class Bays:
 
     def update(self):
         self.step += 1
-        if self.step >= self.contact_at:
+        if len(self.pools) == 2 and self.step >= self.contact_at:
             self.in_contact = True
             if (self.step - self.contact_at) % REMIX == 0:
                 self.mix()

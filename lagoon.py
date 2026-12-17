@@ -133,6 +133,9 @@ class Lagoon(Ecosystem):
                 self.plants.append(Plant(x, y))
             else:
                 self.spawn_random_plant()
+        self.decay_scraps()
+
+    def decay_scraps(self):
         for r in self.scraps:
             r.age += 1
             r.amount *= .975

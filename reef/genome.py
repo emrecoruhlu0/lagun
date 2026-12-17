@@ -39,12 +39,12 @@ def found(w, source):
         for a in p.prey:
             a.family = a.id
             a.energy = float(w.cfg.founder_energy)
-            mark_founder(a, p.side, w.cfg.width)
+            mark_founder(a, p.side_at(a.x), w.cfg.width)
             a.eco_loci = source.eco_loci
             a.signal_loci = source.signal_loci
             a.eco = sum(a.eco_loci)/LOCI
             a.signal = sum(a.signal_loci)/LOCI
-            w.register(a,p.side,0)
+            w.register(a,p.side_at(a.x),0)
     w.profile = pack(source)
     w.profile['reef']['width'] = w.cfg.width
 

@@ -83,16 +83,21 @@ async function command(op,params={}){
     if(!res.ok)throw Error('İşlem uygulanamadı. Ayarları kontrol et.')
     let x=await res.json()
     if(x.delta){
-      x.profile=sim.profile
+      x.profile=sim.profile;x.atlas=sim.atlas
+      if(x.atlas)x.track=sim.track.concat(x.track).slice(-20)
       Object.assign(sim.meta,x.meta);x.meta=sim.meta
       sim.history.push(...x.history);x.history=sim.history
     }
-    if(['load','new','fork','mature'].includes(op)){chosen=null;tab='stats'}
+    if(['load','new','fork','mature','state'].includes(op)){
+      chosen=null;tab=x.atlas?'bio':'stats'
+      if(x.atlas)resetAtlas(x)
+    }
     if(!x.delta||x.serial!==sim.serial)collectChildren(x.meta)
     const old=sim&&at()
     sim=x;current=0;arm=x.arm
     $('arm').value=arm||''
-    $('arms').hidden=!x.ready
+    $('arms').hidden=!!x.atlas||!x.ready
+    if(sim.atlas&&sim.track)chart.track=sim.track
     if(op==='advance'&&old)interpolate(old,at(),90)
     else tween=null
     refresh()
@@ -222,6 +227,7 @@ function animal(c,x,y,angle,r,color,s,selected,match){
 }
 function drawWaters(canvases=['west','east']){
   if(!sim)return
+  if(sim.atlas)return drawOcean()
   const f=at(), relatives=sim.meta[chosen]?.parents||[]
   for(let side=0;side<2;side++){
     const dim=surface($(canvases[side]))
@@ -315,7 +321,7 @@ function stats(m,all){
   const counts=m.tries,hits=m.yes
   const rate=(a,b)=>b?n(a)+' / '+n(b)+'  ·  '+pct(a/b):'—'
   let why={
-    extinct:'İki koyda da canlı ya da yumurta kalmadı.',
+    extinct:'Canlı ya da yumurta kalmadı.',
     single:'İki kalıcı grup için yeterli kanıt yok. Ortalama fark ve eşleşmeler izleniyor.',
     diverged:'Özellikler ayrışıyor. Kalıcı üreme yalıtımı henüz doğrulanmadı.',
     candidate:m.contact?'İki grup var. Gerçek eşleşmeler ve sonraki nesiller izleniyor.':'İki grup belirginleşti. Eşleşmeyi sınamak için koyların karışması gerekiyor.',
@@ -350,22 +356,23 @@ function family(f,all){
   if(!chosen){el.innerHTML='<p>Henüz görüntülenecek bir soy yok.</p>';return}
   const a=sim.meta[chosen],p=all.find(x=>x[0]===chosen)
   let kids=(idIndex[chosen]||[]).filter(id=>sim.meta[id].hatch<=now+16)
-  const where=p?(f.pools[0].a.includes(p)?'Batı koyu':'Doğu koyu'):a.hatch>now?'Kuluçkada':'Soy kaydı'
+  const where=p?(sim.atlas?habitatAt(p[1]/100,p[2]/100):(f.pools[0].a.includes(p)?'Batı koyu':'Doğu koyu')):a.hatch>now?'Kuluçkada':'Soy kaydı'
   const born=a.parents.length
   const link=id=>`<button data-animal="${id}" class="relative" style="color:${tone(sim.meta[id])}">#${id}<small>${sim.meta[id].gen}. nesil · ${dec(sim.meta[id].eco)}</small></button>`
   const b=a.mask.toString(2).split('').filter(c=>c==='1').length
   el.innerHTML=`<div class="panelTitle"><span class="eyebrow">${where.toLocaleUpperCase('tr')}</span><button id="recent" class="bare" ${f.events.length?'':'disabled'}>Son yumurta ↗</button></div>
     <h2 style="color:${tone(a)}">#${chosen} <small>· ${a.gen}. nesil</small></h2>
     <div class="relations">${a.parents.map(link).join('')}</div>
-    <p class="support">${born?'13 özellikten '+(13-b)+' tanesi ilk, '+b+' tanesi ikinci ebeveynden geldi. İkinci ebeveyn '+n(a.donor)+' bağlantıya ağırlık verdi.':'İlk kuşaktan bir kurucu. İki koyun başlangıç özellikleri aynı.'}</p>
+    <p class="support">${born?'13 özellikten '+(13-b)+' tanesi ilk, '+b+' tanesi ikinci ebeveynden geldi. İkinci ebeveyn '+n(a.donor)+' bağlantıya ağırlık verdi.':'İlk kuşaktan bir kurucu. Tüm kurucular aynı özelliklerle başladı.'}</p>
     <div>${row('Çıkış adımı',a.hatch?n(a.hatch):'Kurucu')+row('Doğu soyunun payı',pct(a.origin))+row('Uyum değeri',dec(a.eco,3))+row('Eş toleransı',dec(a.width,3))+row('Bağımsız sinyal',dec(a.signal,3))}</div>
-    <small>Soy · ${['','Yalnız batı','Yalnız doğu','Her iki koy'][roots[chosen]]}</small>
+    <small>Soy · ${['','Yalnız batı','Yalnız doğu','İki köken de var'][roots[chosen]]}</small>
     <div class="loci">${a.loci.map((v,i)=>`<i style="background:${tint(v)}" title="${i+1}. bileşen · ${dec(v,3)}"></i>`).join('')}</div>
     <small>Uyumu belirleyen altı kalıtsal değer</small>
     <div>${row('Beden / hız',dec(a.size)+' / '+dec(a.speed))+row('Görüş / ışın',dec(a.sight)+' / '+a.rays)+row('Ağ bağlantısı',n(a.wires))+
       (p?row('Yaş / enerji',n(p[6])+' / '+n(p[5])):'')}</div>
     <b class="rule">Yavrular ve yumurtalar · ${kids.length}</b>
     <div class="relatives">${kids.map(id=>`<button data-animal="${id}">#${id}</button>`).join('')||'<small>Bu adımda kayıtlı yavrusu yok.</small>'}</div>`
+  if(sim.atlas)tracePanel(el)
   if(live&&(p||a.hatch>now)){
     const id=chosen
     el.insertAdjacentHTML('beforeend','<div class="flex geneActions"><button id="breedFrom">Bu genomla başlat</button><button id="downloadGene">Genomu indir</button></div>')
@@ -407,7 +414,9 @@ function refresh(){
   $('statsTab').classList.toggle('active',tab==='stats')
   $('familyTab').classList.toggle('active',tab==='family')
   $('stats').hidden=tab!=='stats';$('family').hidden=tab!=='family'
-  if(tab==='family')family(f,all)
+  if(sim.atlas)refreshAtlas(f)
+  if(tab==='bio')bioPanel(f)
+  else if(tab==='family')family(f,all)
   else stats(m,all)
   drawWaters()
 }
@@ -426,6 +435,7 @@ function criteria(){
 }
 
 async function compare(){
+  if(sim.atlas)return compareMaps()
   stop()
   dialog('Dört kolun son durumu','<p>Kayıtlar okunuyor…</p>')
   let rows=''
@@ -445,6 +455,7 @@ async function compare(){
   $('content').querySelectorAll('[data-arm]').forEach(b=>b.onclick=()=>{$('modal').close();armAt(b.dataset.arm,head.end)})
 }
 function help(){
+  if(sim.atlas)return mapGuide()
   dialog('İki koy, ortak bir başlangıç',`<p>İki koyda aynı özelliklere sahip 29’ar kurucu var. Batıdaki çevre daha düşük, doğudaki daha yüksek uyum değerini destekleyebilir. Hedeften uzaklaştıkça hareketten bağımsız bir enerji gideri oluşur.</p>
     <h3>İki ebeveyn, tek yumurta</h3><p>Yakındaki iki uygun yetişkin 40’ar enerji verir. 16 adım sonra yumurtadan 80 enerjili bir yavru çıkar. Ebeveynlerin özellikleri ve eşleşen sinir ağı bağlantıları kalıtılır. Mutasyonlar yeni farklar yaratabilir.</p>
     <h3>Renkler neyi gösteriyor?</h3><p>Üstteki renk düğmesi uyum değerini, doğu koyundan gelen soy payını ve bağımsız eş sinyalini sırayla gösterir. Açık sarı ara değerleri temsil eder. Bir canlıya tıklayarak ebeveynlerini görebilirsin.</p>
@@ -455,6 +466,7 @@ function help(){
 }
 async function settings(chosenProfile=null){
   const c={mixing:1,hunt_interval:32,...sim.config}
+  if(sim.atlas&&!live)return mapGuide()
   if(!live){
     dialog('Kayıt bilgileri',`<p>Çevrimdışı oynatılan gerçek simülasyon kaydı. Alt menüden aynı geçmişe sahip dört koşula geçebilirsin.</p>
       ${row('Başlangıç tohumu',c.seed)+row('Temas adımı',n(sim.contact))+row('Koşul',names[arm])+row('Karışmaya katılım',pct(c.mixing))+row('Kurucu enerjisi',n(c.founder_energy))+row('Eş bulma yarıçapı',dec(c.radius))+row('Tolerans',dec(c.width,3))+row('Çevre etkisi',dec(c.selection))+row('Avcılık',c.hunts?'Açık':'Kapalı')}
@@ -464,24 +476,30 @@ async function settings(chosenProfile=null){
   stop()
   let profile=chosenProfile??sim.profile??null
   if(chosenProfile)c.width=chosenProfile.reef.width
-  const fields=[
+  let fields=[
     ['hunt_interval','Av sonrası bekleme (adım)',1,600,1],['mixing','Karışmaya katılım (0–1)',0,1,'any'],['seed','Başlangıç tohumu',0,2147483647,1],['contact','Temas adımı',1,1000000,1],
     ['width','Başlangıç toleransı',.045,.5,'any'],['radius','Eş bulma yarıçapı',1,15,'any'],
     ['contrast','Koyların hedef farkı',0,1,'any'],['selection','Çevre etkisi',0,3,'any'],
     ['richness','Bitki bolluğu',.25,2,'any'],['founder_energy','Kurucu enerjisi',80,240,'any']]
+  if(sim.atlas){
+    fields=fields.filter(([k])=>!['contact','mixing'].includes(k))
+    fields.find(([k])=>k==='contrast')[1]='Habitatlar arası fark'
+    fields.unshift(['map_seed','Harita tohumu',0,2147483647,1],['currents','Akıntı gücü (0–2)',0,2,'any'])
+  }
   dialog('Deney ayarları',`<div class="flex">
     <button id="save">Bu anı kaydet</button><button id="load" ${sim.saved?'':'disabled'}>Kaydı aç</button>
-    ${sim.ready?'<button id="ref">Temas öncesini aç</button>':''}
-      ${sim.mature?'<button id="mature">100.000. adımı aç</button>':''}</div>
-    <p>Tek kayıt alanı kullanılır. Kaydetmek önceki kaydın yerini alır. Yeni deney aynı özelliklerle 58 canlıdan başlar.</p>
+    ${!sim.atlas&&sim.ready?'<button id="ref">Temas öncesini aç</button>':''}
+      ${!sim.atlas&&sim.mature?'<button id="mature">100.000. adımı aç</button>':''}</div>
+    <p>Tek kayıt alanı kullanılır. Kaydetmek önceki kaydın yerini alır. Yeni deney aynı özelliklerle ${sim.atlas?116:58} canlıdan başlar.</p>
     <form id="builder"><div class="form">
+      ${sim.atlas?`<label>Coğrafya<select id="f-terrain">${mapOptions(c.terrain)}</select></label>`:''}
       ${fields.map(([k,label,min,max,step])=>`<label>${label}<input type="number" required id="f-${k}" min="${min}" max="${max}" step="${step}" value="${c[k]}"></label>`).join('')}
       <label>Eş seçimi<select id="f-mode">${['linked','random','independent'].map(k=>`<option value="${k}" ${c.mode===k?'selected':''}>${names[k]}</option>`).join('')}</select></label>
       <label class="check"><input type="checkbox" id="f-hunts" ${c.hunts?'checked':''}>Aktif avcılık</label>
-      <label class="check"><input type="checkbox" id="f-common" ${c.common?'checked':''}>Temasta hedefleri eşitle</label>
+      <label class="check" ${sim.atlas?'hidden':''}><input type="checkbox" id="f-common" ${c.common?'checked':''}>Temasta hedefleri eşitle</label>
     </div><details class="custom" id="geneDetails">
       <summary>Kurucu özellikleri ve sinir ağı</summary>
-      <p>İki koyda aynı genom kullanılır. Yaş ve soy bilgisi sıfırlanır. İstersen Lagün, Serbest veya Boğaz genomu seç.</p>
+      <p>Kurucularda aynı genom kullanılır. Yaş ve soy bilgisi sıfırlanır. İstersen Lagün, Serbest veya Boğaz genomu seç.</p>
       <div class="flex"><button type="button" id="uploadGene">Genom aç</button>
         <input type="file" id="geneFile" accept="application/json,.json" hidden>
         <button type="button" id="baseGene">İlk genoma dön</button></div>
@@ -518,6 +536,7 @@ async function settings(chosenProfile=null){
   $('builder').onsubmit=e=>{
     e.preventDefault()
     let config={mode:$('f-mode').value,hunts:$('f-hunts').checked,common:$('f-common').checked}
+    if(sim.atlas)config.terrain=$('f-terrain').value
     for(const [k] of fields)config[k]=Number($('f-'+k).value)
     if(profile){
       updateGenome(profile)
@@ -578,6 +597,8 @@ async function init(){
     await command('state')
     $('arms').querySelector('span').textContent='Temas öncesinden başlat'
     $('reset').title='Deneyi yeniden başlat'
+  }else if(DATA.maps){
+    await loadMap('atoll',0)
   }else{
     head=await inflate(DATA.before)
     if(channelReplay){
@@ -589,7 +610,8 @@ async function init(){
   $('loading').hidden=true
   requestAnimationFrame(updateTime)
 }
-init().catch(err=>{show('loading','Kayıt açılamadı. Güncel bir tarayıcıyla yeniden dene.');console.error(err)})
+queueMicrotask(initApp)
+function initApp(){init().catch(err=>{show('loading','Kayıt açılamadı. Güncel bir tarayıcıyla yeniden dene.');console.error(err)})}
 
 function originCounts(all){
   const counts=[0,0,0]
@@ -611,9 +633,9 @@ function ancestry(){
   const msg=lostWest&&lostEast?'Hiçbir soy kalmadı.':lostWest?'Batı kurucularının soyu kalmadı.':lostEast?'Doğu kurucularının soyu kalmadı.':'İki kurucu grubunun da soyundan gelen canlı veya yumurta var.'
   dialog('Kurucu soyları',`<p><b>${msg}</b></p>
     <table><thead><tr><th>Soy ağacı</th><th>Canlı</th><th>Yumurta</th></tr></thead>
-    ${['Yalnız batı','Her iki koy','Yalnız doğu'].map((name,i)=>`<tr><td style="color:${['#62e3ce','#fae9b0','#ffc07c'][i]}">${name}</td><td>${g[i]}</td><td>${e[i]}</td></tr>`).join('')}</table>
-    <p>Karışma başladıktan sonra yalnızca batı ve yalnızca doğu kökenli ebeveynlerin birlikte oluşturduğu yumurta sayısı <b>${n(crossed.length)}</b>. İki soyu da taşıyan toplam yumurta sayısı, yavruların sonraki nesilleriyle birlikte <b>${n(mixed.length)}</b>.</p>
-    <p>Bu sayım iki ebeveynin bütün atalarını izler. Bir canlının soyunda iki koyun da görülmesi, ikisinden de aynı miktarda özellik aldığı anlamına gelmez. Uyum değerinin 0,5 sınırını aşması soy bilgisini değiştirmez.</p>
+    ${['Yalnız batı','İki köken de var','Yalnız doğu'].map((name,i)=>`<tr><td style="color:${['#62e3ce','#fae9b0','#ffc07c'][i]}">${name}</td><td>${g[i]}</td><td>${e[i]}</td></tr>`).join('')}</table>
+    <p>Yalnızca batı ve yalnızca doğu kökenli ebeveynlerin birlikte oluşturduğu yumurta sayısı <b>${n(crossed.length)}</b>. İki soyu da taşıyan toplam yumurta sayısı, yavruların sonraki nesilleriyle birlikte <b>${n(mixed.length)}</b>.</p>
+    <p>Bu sayım iki ebeveynin bütün atalarını izler. Bir canlının soyunda iki kurucu grubun da görülmesi, ikisinden de aynı miktarda özellik aldığı anlamına gelmez. Uyum değerinin 0,5 sınırını aşması soy bilgisini değiştirmez.</p>
     <div class="flex"><button id="toLayer">Soy rengini göster</button>
     ${crossed.length?'<button id="toCross">İlk ortak yumurtayı incele</button>':''}</div>`)
   $('toLayer').onclick=()=>{$('modal').close();mode=0;$('layers').click()}
@@ -626,26 +648,34 @@ function chapters(){
   const drop=first&&sim.history.find(m=>m.step>first.step&&m.state!=='split')
   const firstPair=Object.keys(roots).find(k=>roots[k]===3)
   function add(t,label,id=null){if(t!=null)events.push({t,label,id})}
-  add(0,'İki koyda aynı başlangıç')
+  add(0,sim.atlas?'116 kurucu':'İki koyda aynı başlangıç')
   if(firstEgg){
     const eggID=Object.keys(sim.meta).find(id=>sim.meta[id]===firstEgg)
     add(firstEgg.hatch-16,'İlk yumurta · ebeveynler',eggID)
     add(firstEgg.hatch,'İlk yavru',eggID)
   }
   add(sim.history.find(m=>m.state==='candidate')?.step,'İlk iki aday grup')
-  add(sim.contact-1,'Son ayrı an')
-  add(sim.contact,'İlk karışma')
-  if(firstPair)add(sim.meta[firstPair].hatch-16,'İki koydan ilk ortak soy',firstPair)
+  if(!sim.atlas){
+    add(sim.contact-1,'Son ayrı an')
+    add(sim.contact,'İlk karışma')
+  }else{
+    if(sim.record==='recovery'){
+      add(1900,'Toparlanma öncesi · 20 canlı')
+      add(4000,'Nüfus 304 canlıya ulaştı')
+    }
+    for(const t of [2980,5880])if(t<sim.frames.at(-1).t)add(t,'Yakın izleme · '+n(t)+'. adım')
+  }
+  if(firstPair)add(sim.meta[firstPair].hatch-16,'İlk ortak soy',firstPair)
   add(first?.step,'İlk türleşme doğrulaması')
   add(drop?.step,'Ölçütlerin ilk kaybı')
   add(sim.frames.at(-1).t,'Son durum')
   events.sort((a,b)=>a.t-b.t)
-  dialog('Deneydeki olaylar',`<p>Seçili koşul · <b>${names[arm]}</b>. Kayıt, olay anını veya hemen sonraki ilk kareyi açar.</p>
+  dialog('Deneydeki olaylar',`<p>Seçili koşul · <b>${sim.atlas?sim.atlas.name+' · Tohum '+sim.config.seed:names[arm]}</b>. Kayıt, olay anını veya hemen sonraki ilk kareyi açar.</p>
     <div class="chapterList">${events.map((e,i)=>`<button data-idx="${i}"><span>${e.label}</span><b>${n(e.t)} ↗</b></button>`).join('')}</div>`)
   $('content').querySelectorAll('[data-idx]').forEach(el=>el.onclick=()=>{
     const e=events[Number(el.dataset.idx)]
     $('modal').close()
-    tab=e.id?'family':'stats'
+    tab=e.id?'family':sim.atlas?'bio':'stats'
     chosen=e.id?Number(e.id):null
     seekIndex(sim.frames.findIndex(f=>f.t>=e.t))
   })
@@ -707,7 +737,7 @@ function setGoal(){
     <div class="chapterList">
     <button data-go="egg">Bir sonraki yumurta <b>↗</b></button>
     <button data-go="generation">Nesil rekoru yükselince <b>↗</b></button>
-    <button data-go="contact" ${at().t>=sim.contact?'disabled':''}>Planlanan ilk temas <b>↗</b></button>
+    <button data-go="contact" ${sim.atlas?"hidden":""} ${at().t>=sim.contact?'disabled':''}>Planlanan ilk temas <b>↗</b></button>
     <button data-go="split" ${latest().state==='split'?'disabled':''}>Türleşme doğrulanınca <b>↗</b></button>
     <button data-go="">Tüm adımları hesapla <b>↗</b></button>
     </div>`)
