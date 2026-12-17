@@ -1,8 +1,7 @@
 """Cumulative SNN experiments. The original PulseBrain stays independently replayable."""
 import numpy as np
-from .spikes import Cells, PulseBrain, MAX_CHANGE, hidden
+from .spikes import Cells, PulseBrain, MAX_CHANGE, hidden, STAGES
 
-STAGES = ('motor', 'polarity', 'stdp', 'delay', 'prune', 'modulate', 'consolidate', 'regions')
 QUIET = 64
 MOTOR_RETENTION = .8
 
@@ -44,6 +43,25 @@ class CircuitCells(Cells):
             leak = self.genes[:, 0]
             self.regional_leak[:] = np.choose(self.area - 1, [.60, (.5 + .5 * leak) / leak, .9])
         self.rebuild()
+
+    def extra_state(self):
+        return (self.sign, self.delay, self.pre_trace, self.post_trace, self.history,
+                self.silent, self.cut, self.tone, self.streak, self.slow)
+
+    def validate(self):
+        self.rebuild()
+        if (np.any(self.silent > QUIET) or np.any(self.cut & ~self.recurrent)
+                or np.any(self.cut & (self.delta != 0))
+                or np.any((self.pre_trace < 0.) | (self.pre_trace > 4.))
+                or np.any((self.post_trace < 0.) | (self.post_trace > 4.))
+                or not (-1. <= self.tone[0] <= 1. and 0. <= self.tone[1] <= 1.)
+                or np.any(self.streak < -8) or np.any(self.streak > 8)
+                or np.any(self.slow < self.lo) or np.any(self.slow > self.hi)):
+            raise ValueError('Invalid circuit state')
+        inactive = [(3, self.delta), (4, self.history), (5, self.cut), (6, self.tone),
+                    (7, self.slow)]
+        if any(self.stage < limit and np.any(value) for limit, value in inactive):
+            raise ValueError('State from a later model')
 
     def hereditary(self):
         return self.sign, self.delay

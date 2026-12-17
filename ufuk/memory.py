@@ -98,7 +98,8 @@ def configure(p,mode):
     p.brain_mode=mode
     for a in agents(p):
         b=a.brain
-        genes = b.cell.genes if hasattr(b,'cell') else None
+        prior = getattr(b,'cell',None)
+        genes = prior.genes if prior is not None else None
         if genes is not None:
             del b.cell
             b.__class__=EvolvableBrain
@@ -110,6 +111,15 @@ def configure(p,mode):
             b.rounds=p.rounds
             if mode in spikes.MODES:
                 spikes.install(b,mode,genes)
+                if prior is not None and mode in spikes.STAGES:
+                    # Transfer the membrane across experimental branches. New rules
+                    # start with empty learning traces and no pruned connections.
+                    for name in ('voltage','fired','adapt'):
+                        setattr(b.cell,name,getattr(prior,name).copy())
+                    if prior.mode in spikes.STAGES:
+                        b.cell.sign[:] = prior.sign
+                        b.cell.delay[:] = prior.delay
+                        b.cell.rebuild()
         else:
             install(b,p.rounds,getattr(b,'trace',None),mode)
 

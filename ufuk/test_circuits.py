@@ -130,3 +130,56 @@ class Circuits(unittest.TestCase):
         self.assertLess(b.cell.voltage[0], b.cell.voltage[2])
         self.assertLess(b.cell.voltage[2], b.cell.voltage[1])
         self.assertEqual(len(b.connections), len(edges))
+
+    def test_every_model_resumes_and_rejects_corrupt_queue(self):
+        from types import SimpleNamespace
+        from collections import Counter
+        from .memory import MODES, configure, encode, decode, statistics
+        from .spikes import STAGES
+        for mode in STAGES:
+            with self.subTest(mode=mode):
+                self.assertIn(mode, MODES)
+                b = network(mode, [(0, 4, 1.), (4, 6, .8), (6, 1, .5)], [0, 1, 4, 6])
+                a = SimpleNamespace(id=1, brain=b)
+                p = SimpleNamespace(prey=[a], eggs=[], brain_mode=mode, rounds=3, tally=Counter())
+                b.forward([1.])
+                if b.cell.stage >= 6:
+                    b.cell.feedback(.5)
+                saved, sig = encode(p), statistics(p)
+                expected = b.forward([0.])
+                configure(p, 'plain')
+                decode(p, saved)
+                self.assertEqual(statistics(p), sig)
+                self.assertEqual(b.forward([0.]), expected)
+                saved['states'][0][-1][7] = 'AAA='
+                with self.assertRaises(ValueError):
+                    decode(p, saved)
+
+    def test_world_checkpoint_and_hatch(self):
+        from tempfile import TemporaryDirectory
+        from .memory import configure, statistics
+        from .journal import Journal, restore, ARCHIVES
+        from .world import pack, load
+        r = restore(ARCHIVES/'V-R6-lif-75000-75500.sqlite')
+        p, = r.w.pools
+        old = p.prey[0].brain.cell.voltage.copy()
+        configure(p, 'regions')
+        np.testing.assert_array_equal(p.prey[0].brain.cell.voltage, old)
+        with TemporaryDirectory() as tmp:
+            j = Journal(r, directory=tmp)
+            try:
+                j.advance(r, 4, probe=True)
+                sig = statistics(p)
+                self.assertTrue(any(a.brain.cell.reward for a in p.prey))
+                snapshot = pack(r)
+                j.advance(r, 2)
+                expected = statistics(p)
+            finally:
+                j.close()
+            other = restore(j.file, 75504)
+            self.assertEqual(sig, statistics(other.w.pools[0]))
+            other.advance(2)
+            self.assertEqual(expected, statistics(other.w.pools[0]))
+            fresh = load(snapshot)
+            self.assertEqual(sig, statistics(fresh.w.pools[0]))
+            self.assertEqual(pack(fresh), snapshot)

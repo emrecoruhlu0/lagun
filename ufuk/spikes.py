@@ -5,7 +5,9 @@ import struct
 import numpy as np
 from brain import EvolvableBrain
 
-MODES = ('lif', 'hebb', 'reward')
+LEGACY = ('lif', 'hebb', 'reward')
+STAGES = ('motor', 'polarity', 'stdp', 'delay', 'prune', 'modulate', 'consolidate', 'regions')
+MODES = LEGACY + STAGES
 ELIGIBILITY = .85
 MAX_CHANGE = .60
 FORGET = .999
@@ -127,6 +129,9 @@ class PulseBrain(EvolvableBrain):
 
 
 def install(b, mode, genes=None):
+    if mode in STAGES:
+        from .circuits import install as advanced
+        return advanced(b, mode, genes)
     b.compile_edges()
     b.cell = Cells(b, mode, genes)
     b.__class__ = PulseBrain
@@ -155,7 +160,10 @@ def settle(pool, previous):
         # No nonlethal wound events in this world. Severe energy loss is a proxy.
         harm = min(.5, max(0., -change - 2.) / 8.)
         c.reward = reward_signal(a.energy, change, ate, reproduced, harm)
-        c.reinforce(c.eligible, c.reward)
+        if c.mode in STAGES:
+            c.feedback(c.reward)
+        else:
+            c.reinforce(c.eligible, c.reward)
 
 
 def newborn(pool, child, a, b):
@@ -163,12 +171,15 @@ def newborn(pool, child, a, b):
     genes = inherited_genes(child, a, b, pool.fork['seed'])
     child.brain.rounds = pool.rounds
     install(child.brain, pool.brain_mode, genes)
+    if pool.brain_mode in STAGES:
+        child.brain.cell.inherit(child, a, b, pool.fork['seed'])
     pool.tally['cell_births'] += 1
 
 
 def state(c):
     # No network weights here. Those are stored only in the legacy genome.
-    return (c.genes, c.voltage, c.fired, c.adapt, c.delta, c.eligible)
+    common = (c.genes, c.voltage, c.fired, c.adapt, c.delta, c.eligible)
+    return common + c.extra_state() if c.mode in STAGES else common
 
 
 def encode(pool, agents):
@@ -178,12 +189,12 @@ def encode(pool, agents):
         data = [b64encode(x.astype(x.dtype.newbyteorder('<'), copy=False).tobytes()).decode('ascii')
                 for x in state(c)]
         rows.append([a.id, c.count, c.cost, c.reward, data])
-    return dict(model=1, mode=pool.brain_mode, states=rows)
+    return dict(model=2 if pool.brain_mode in STAGES else 1, mode=pool.brain_mode, states=rows)
 
 
 def decode(pool, agents, obj):
     mode = obj['mode']
-    if obj.get('model') != 1 or mode not in MODES:
+    if obj.get('model') != (2 if mode in STAGES else 1) or mode not in MODES:
         raise ValueError('Incompatible spiking checkpoint')
     for a, (key, count, cost, reward, data) in zip(agents, obj['states'], strict=True):
         b = a.brain
@@ -199,6 +210,8 @@ def decode(pool, agents, obj):
         c = b.cell
         for target, text in zip(state(c)[1:], data[1:], strict=True):
             target[:] = unpack(text, target)
+        if mode in STAGES:
+            c.validate()
         if (type(count) is not int or not 0 <= count <= len(c.ids) * 12
                 or not 0 <= cost <= count * HIGH[5] + 1e-10 or not -1 <= reward <= 1
                 or np.any(c.voltage < -2.) or np.any(c.voltage > HIGH[1] + .20)
@@ -220,5 +233,9 @@ def statistics(pool, agents):
         for x in state(c):
             h.update(x)
         changed += int(np.count_nonzero(c.delta))
-    return dict(mode=pool.brain_mode, sha=h.hexdigest(), changed=changed,
-                spikes=pool.tally['spikes'], births=pool.tally['cell_births'])
+    result = dict(mode=pool.brain_mode, sha=h.hexdigest(), changed=changed,
+                  spikes=pool.tally['spikes'], births=pool.tally['cell_births'])
+    if pool.brain_mode in STAGES:
+        result.update(pruned=sum(int(np.count_nonzero(a.brain.cell.cut)) for a in agents),
+                      consolidated=sum(int(np.count_nonzero(a.brain.cell.slow)) for a in agents))
+    return result

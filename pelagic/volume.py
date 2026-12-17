@@ -206,7 +206,7 @@ class Volume(Sea):
                         self.pitch[a.id] = clip(z*.6,-1,1)
 
     def update(self):
-        if getattr(self,'brain_mode','plain') != 'reward':
+        if getattr(self,'brain_mode','plain') not in ('reward','modulate','consolidate','regions'):
             return super().update()
         from ufuk.spikes import settle
         before = {a.id: float(a.energy) for a in self.prey}

@@ -6,7 +6,7 @@ import json
 import numpy as np
 from .journal import BASE, ARCHIVES, metadata, readonly, sha, revision
 from .memory import configure
-from .spikes import MODES
+from .spikes import LEGACY as MODES
 from .world import load, pack
 
 ORIGIN = 'V-R6-70000-75000'

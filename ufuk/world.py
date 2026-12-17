@@ -85,6 +85,11 @@ def fork(arm):
     return r
 
 
+def brain_format(mode):
+    from .spikes import MODES, STAGES
+    return 5 if mode in STAGES else 4 if mode in MODES else 3
+
+
 def pack(r):
     # Keep the old decoder from silently reading large coordinates into a small sea.
     obj=json.loads(gzip.decompress(engine.pack(r)))
@@ -97,8 +102,7 @@ def pack(r):
     obj['ufuk']=FORMAT if rounds==3 else 2
     if getattr(r.w.pools[0],'brain_mode','plain')!='plain':
         from .memory import encode
-        from .spikes import MODES
-        obj['ufuk']=4 if r.w.pools[0].brain_mode in MODES else 3
+        obj['ufuk']=brain_format(r.w.pools[0].brain_mode)
         obj['neural']=encode(r.w.pools[0])
     if rounds!=3:
         obj['rounds']=rounds
@@ -110,10 +114,9 @@ def load(blob):
     version=obj.pop('ufuk',None)
     rounds=obj.pop('rounds',3)
     neural=obj.pop('neural',None)
-    from .spikes import MODES
     expected = FORMAT if rounds==3 else 2
     if neural is not None:
-        expected = 4 if neural['mode'] in MODES else 3
+        expected = brain_format(neural['mode'])
     if (version!=expected or obj['fork']['seed']!=SEED or
             obj['fork']['shape']!=[W,H,D] or obj['fork']['arm'] not in (*ARMS,'V')):
         raise ValueError('Wrong ocean checkpoint')
