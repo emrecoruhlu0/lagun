@@ -16,7 +16,7 @@ from .journal import BASE, ROOT
 from .station import Station
 from .viewer import Local, three
 
-SIGNATURE = 'Lagun-Straits3-' + hashlib.sha256(str(BASE.resolve()).encode()).hexdigest()[:16]
+SIGNATURE = 'Lagun-Web2-' + hashlib.sha256(str(BASE.resolve()).encode()).hexdigest()[:16]
 REPORTS = ('Turler-150000.html', 'Turler.html', 'Av-Anlari.html', 'Besin-Agi.html', 'Devre-80000.html', 'Atim-75500.html', 'Evrim-75000.html', 'Gecmis.html', 'Beyin-Deneyi.html')
 
 

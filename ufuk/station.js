@@ -285,6 +285,7 @@ function loadOcean(){
   })
 }
 const foodNames=['Fitoplankton','Yosun','Dip bitkisi','Leş','Yumurta','Canlı av','Zooplankton','Küçük yüzücü','Küçük leşçil','Ayrıştırıcı']
+const smallColors=['#a1d9ff','#ffaa53','#cf9dff','#e99b8c']
 const plantColors=['#9af2dc','#82df56','#ecc55a']
 const dietNames=['Henüz belirsiz','Filtreleyici','Plankton yiyen','Otlayıcı','Karma diyet','Leşçil','Yumurta yiyen','Avcı','Küçük av yiyen']
 const palette=['#a2b5c7','#63eadd','#70b4ff','#a4e866','#ffa967','#c8a2ff','#ffe075','#ff6682','#85d9fb']
@@ -331,8 +332,10 @@ groupRows(['Ekotip A','Ekotip B'],['#74e3ee','#ffb374'],'ecoList',true,8)
 groupRows(['Ok yüzgeçli','Vatoz','Şerit','Balon'],shades,'formList',true,1)
 groupRows(dietNames,palette,'dietList',true)
 groupRows(foodNames.slice(0,3),plantColors,'producerList',false)
+groupRows(foodNames.slice(6),smallColors,'smallList',false)
 function paintWeb(v,w,seen){
   el('webToggle').hidden=false
+  set('food',w.small?'Besinler':'Bitkiler')
   if(!seen){
     showPanel(innerWidth>900)
     panelTab(false)
@@ -350,7 +353,12 @@ function paintWeb(v,w,seen){
       })
     }
   }
-  el('dietList8').parentNode.hidden=!w.small
+  el('dietList8').parentNode.hidden=el('smallWeb').hidden=!w.small
+  if(w.small){
+    w.small.pop.forEach((n,i)=>set('smallList'+i,fmt(n)))
+    set('smallEaten',fmt(w.meals.slice(6).reduce((x,y)=>x+y,0)))
+    set('nutrients','Ortalama depolar · Protein, yağ, mineral '+w.nutrition.map(v=>'%'+fmt(Math.round(100*v))).join(' / '))
+  }
   w.diets.forEach((n,i)=>{
     set('dietList'+i,fmt(n))
     el('dietList'+i).parentNode.disabled=!n||v.flat
@@ -372,6 +380,7 @@ function cameraUI(v){
   el('flat').hidden=!v.flat
   el('camera').hidden=v.external&&failed3D
   el('food').hidden=v.external
+  set('food',v.frame?.micro?'Besinler':'Bitkiler')
   const places=el('landmarks'),atlas=v.terrain?.atlas
   places.hidden=v.flat||!atlas?.geography
   if(!places.hidden&&places.source!==atlas){
@@ -412,6 +421,10 @@ function inspect(v){
     info+=`\n${dietNames[role]} · Besin düzeyi ${last<0?'—':fmt(level)}`
     if(last>=0)info+=`\nSon öğün · ${foodNames[last]} (${verbs[action]})`
     info+=`\n\nKalıtsal özellikler · 0–100\nFiltre ${filter} · Diş ${fang} · Sindirim ${gut}\nYumurta arama ${raid} · Koku ${nose}\nTakip ${chase} · Sabır ${patience} · İş birliği ${team}\nTehlike algısı ${alert}`
+  }
+  if(v.frame.meta[id][10]){
+    const [protein,lipid,mineral]=v.frame.meta[id][10]
+    info+='\nHayvansal sindirim dokusu %'+v.frame.meta[id][9]+'\nProtein %'+protein+' · Yağ %'+lipid+' · Mineral %'+mineral
   }
   set('selected',info)
 }
@@ -614,6 +627,12 @@ function renderMap(v){
   }
   for(let y=0;y<6;y++)for(let x=0;x<10;x++)ctx.strokeRect(x*size,y*size,size,size)
   if(!v.external&&v.plants){
+    for(const [x,y,,k,angle] of f.micro||[]){
+      ctx.fillStyle=smallColors[k]
+      ctx.beginPath()
+      ctx.ellipse(x*scale/100,y*scale/100,k===1?2.3:1.5,1.1,angle/100,0,2*Math.PI)
+      ctx.fill()
+    }
     ctx.fillStyle='#89e78088'
     for(const [x,y,,k] of f.b){
       if(f.m.web)ctx.fillStyle=plantColors[k]+'99'

@@ -93,7 +93,7 @@ function note(s){put('note',s);$('note').hidden=!s}
 const modes={motor:'1 · Motor birikimi',polarity:'2 · Hücre tipleri',stdp:'3 · STDP',delay:'4 · Akson gecikmesi',prune:'5 · Budama',modulate:'6 · Nöromodülasyon',consolidate:'7 · Uzun süreli bellek',regions:'8 · Beyin bölgeleri',plain:'Hafıza kapalı',trace:'Güçlü iz',soft:'Hafif iz',cost:'Hafif iz + maliyet',inherit:'Kalıtsal tur + maliyet',lif:'SNN · Ateşleme',hebb:'SNN · Hebb',reward:'SNN · Ödüllü öğrenme'}
 function mapName(g){return g.geography==='straits-v1'?'Boğazlar Denizi':'Ufuk Denizi · Kontrol'}
 function label(g){
- if(g.geography)return (g.key.startsWith('Lag-')?'Masaüstü':'V')+' · '+mapName(g)+' · '+fmt(g.parts.at(-1).last)+' · '+new Date(g.created).toLocaleString('tr-TR')
+ if(g.geography)return (g.key.startsWith('Lag-')?'Masaüstü':'V')+' · '+mapName(g)+(g.webVersion===2?' · Yeni besin ağı':g.key.startsWith('V-Web1-')?' · İlk besin ağı':'')+' · '+fmt(g.parts.at(-1).last)+' · '+new Date(g.created).toLocaleString('tr-TR')
  const a=g.arm+' · '+names[g.arm]+' · '+fmt(g.limit)
  if(g.web)return (g.key.startsWith('Lag-')?'Masaüstü':'V')+' · Besin ağı · '+fmt(g.parts[0].last)+' · '+new Date(g.created).toLocaleString('tr-TR')
  if(g.key.startsWith('V-Base-'))return 'V · Besin ağı kontrolü · '+fmt(g.parts[0].last)
@@ -255,6 +255,10 @@ function show(j){
  if(ev.forms)pairs.push(['Ok / vatoz / şerit / balon',ev.forms.join(' / ')])
  if(ev.web){
   const w=ev.web
+  if(w.small)pairs.push(['Zooplankton / küçük yüzücü / leşçil / ayrıştırıcı',w.small.pop.map(v=>fmt(v)).join(' / ')],
+    ['Yakalanan küçük av · 150.000’den beri',fmt(w.meals.slice(6).reduce((a,b)=>a+b,0))],
+    ['Protein / yağ / mineral deposu',w.nutrition.map(v=>'%'+fmt(100*v,1)).join(' / ')],
+    ['Kalıtsal boyut · en küçük / ortalama / en büyük',w.body.map(v=>fmt(v,2)).join(' / ')])
   pairs.push(['Fitoplankton / yosun / dip bitkisi',w.producers.map(n=>fmt(n)).join(' / ')],
     ['Takip / pusu / ortak av',w.tactics.map(n=>fmt(n)).join(' / ')],
     ['Leş / yumurta öğünleri',w.meals.slice(3,5).map(n=>fmt(n)).join(' / ')],

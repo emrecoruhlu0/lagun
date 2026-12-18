@@ -25,15 +25,20 @@ PRESETS = {
 }
 # Preserve the previous preset IDs, including those saved by the desktop client.
 for key,title,step,run_id in (
-    ('straits-150000','Boğazlar Denizi · Son kayıt',150000,'V-Straits-147000-150000'),
-    ('reference-150000','Ufuk Denizi · Son kontrol',150000,'V-Reference-147000-150000'),
+    ('straits-web2-end','Boğazlar · Yeni besin ağı',155000,'V-Web2-Straits-150000-155000'),
+    ('reference-web2-end','Ufuk · Yeni besin ağı',155000,'V-Web2-Reference-150000-155000'),
+    ('straits-web2','Boğazlar · Yeni besin ağı',150000,'V-Straits-147000-150000'),
+    ('reference-web2','Ufuk · Yeni besin ağı',150000,'V-Reference-147000-150000'),
+    ('straits-150000','Boğazlar Denizi · İlk besin ağı',150000,'V-Straits-147000-150000'),
+    ('reference-150000','Ufuk Denizi · İlk besin ağı',150000,'V-Reference-147000-150000'),
     ('straits-latest','Boğazlar Denizi · İlk dönem',102400,'V-Straits-100000-102400'),
     ('reference-latest','Ufuk Denizi · İlk kontrol',102400,'V-Reference-100000-102400'),
 ):
     if (ARCHIVES/(run_id+'.sqlite')).is_file():
         PRESETS[key]=(title,'V',step,run_id)
 WEB_PRESETS = ('web','web-late','reference','straits','straits-latest','reference-latest',
-               'straits-150000','reference-150000')
+               'straits-150000','reference-150000','straits-web2','reference-web2',
+               'straits-web2-end','reference-web2-end')
 LENGTHS = (100, 500, 1000, 5000)
 SPEEDS = (1, 4, 0)  # zero means uncapped
 ACTIVE = ('loading', 'running', 'paused', 'saving')
@@ -287,8 +292,13 @@ class Station:
                 f['meta'][a.id].extend([p.diets.index(diet(a)),a.last_food,round(a.level,2),
                     [round(getattr(a,k)*100) for k in TRAITS],a.last_action,
                     [round(x,1) for x in a.receipts],side])
+                if 'small' in web:
+                    f['meta'][a.id].extend([round(a.gland*100),[round(v*100) for v in a.nutrition]])
+            if 'small' in web:
+                f['micro']=[[round(b.x*100),round(b.y*100),round(b.z*100),b.kind,
+                             round(b.angle*100)] for b in p.micro]
         for k in list(f):
-            if k not in ('m','meta','a','b','e','s','minerals'):
+            if k not in ('m','meta','a','b','e','s','minerals','micro'):
                 del f[k]
         if p.fork['arm'] == 'V':
             f['m']['forms'] = True
@@ -320,6 +330,9 @@ class Station:
             if run['preset'] in ('straits','reference') and not restart:
                 from .straits import start_survey, STRAITS, ORIGINAL
                 start_survey(r,STRAITS if run['preset']=='straits' else ORIGINAL)
+            if run['preset'] in ('straits-web2','reference-web2') and not restart:
+                from .web2 import install
+                install(r.w.pools[0])
             if (run['preset'] in WEB_PRESETS) != hasattr(r.w.pools[0],'web_rng'):
                 raise ValueError('Wrong food web checkpoint')
             log = Journal(r, directory=self.folder, name=run['id'], kind='live',

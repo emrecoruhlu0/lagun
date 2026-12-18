@@ -337,6 +337,15 @@ class Ocean{
         this.food.setMatrixAt(this.food.count,o.matrix)
         this.food.setColorAt(this.food.count++,col.set(0xfa8466))
       }
+      for(let [x,y,z,k,angle] of f.micro||[]){
+        o.position.set(x/100-150,-z/100,y/100-90)
+        o.rotation.set(0,-angle/100,0)
+        o.scale.set(k===1?.48:.27,.14,k===0?.15:.21)
+        o.updateMatrix()
+        this.food.setMatrixAt(this.food.count,o.matrix)
+        this.food.setColorAt(this.food.count++,col.set([0xa1d9ff,0xffaa53,0xcf9dff,0xe99b8c][k]))
+      }
+      o.rotation.set(0,0,0)
       for(let [,x,y,z] of f.e){
         o.position.set(x/100-150,-z/100,y/100-90);o.scale.setScalar(1);o.updateMatrix()
         this.eggs.setMatrixAt(this.eggs.count++,o.matrix)
