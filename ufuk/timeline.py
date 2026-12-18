@@ -52,7 +52,7 @@ def list_runs(local=LOCAL):
                     key=info['arm'] if old else file.stem
                     groups.setdefault(key,dict(key=key,arm=info['arm'],kind=info['kind'],
                         geography=info.get('survey',{}).get('geography'),
-                        webVersion=info.get('food_web'),
+                        webVersion=info.get('food_web'),mobileStage=len(info.get('web3',{}).get('rules',[])),
                         limit=info['limit'],rounds=info.get('rounds',3),mode=info.get('brain_mode','plain'),web=bool(info.get('food_web')),created=info['created'],parts=[]))['parts'].append(
                         dict(run=file.stem,first=first,last=last,status=info['status'],
                              code=info['code'],sha=info['source_sha'],parent=info.get('parent')))

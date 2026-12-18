@@ -91,7 +91,11 @@ const names={A:'Referans',F2:'Bitki evrimi',G:'Sosyal öğrenme',V:'Gövde biçi
 let rows=[],heat=null,group,idx=0,playing=null,seq=0,dotTimer,req=0
 function note(s){put('note',s);$('note').hidden=!s}
 const modes={motor:'1 · Motor birikimi',polarity:'2 · Hücre tipleri',stdp:'3 · STDP',delay:'4 · Akson gecikmesi',prune:'5 · Budama',modulate:'6 · Nöromodülasyon',consolidate:'7 · Uzun süreli bellek',regions:'8 · Beyin bölgeleri',plain:'Hafıza kapalı',trace:'Güçlü iz',soft:'Hafif iz',cost:'Hafif iz + maliyet',inherit:'Kalıtsal tur + maliyet',lif:'SNN · Ateşleme',hebb:'SNN · Hebb',reward:'SNN · Ödüllü öğrenme'}
-function mapName(g){return g.geography==='straits-v1'?'Boğazlar Denizi':'Ufuk Denizi · Kontrol'}
+function mapName(g){
+ const name=g.geography==='straits-v1'?'Boğazlar Denizi':'Ufuk Denizi'
+ return g.mobileStage?name+' · '+['','Üreme','Üreme ve sığınak','Sınırlı algı','Sığınaklar'][g.mobileStage]:
+        name+(g.geography==='straits-v1'?'':' · Kontrol')
+}
 function label(g){
  if(g.geography)return (g.key.startsWith('Lag-')?'Masaüstü':'V')+' · '+mapName(g)+(g.webVersion===2?' · Yeni besin ağı':g.key.startsWith('V-Web1-')?' · İlk besin ağı':'')+' · '+fmt(g.parts.at(-1).last)+' · '+new Date(g.created).toLocaleString('tr-TR')
  const a=g.arm+' · '+names[g.arm]+' · '+fmt(g.limit)
@@ -121,6 +125,22 @@ async function choose(){
  const blob=catalog.token?await api('timeline',{key:g.key}):await new Response(new Blob([bytes(catalog.data[g.key])]).stream().pipeThrough(new DecompressionStream('gzip'))).json()
  if(id!==seq)return
  group=g;rows=blob.rows;heat=blob.heat?new Uint16Array(bytes(blob.heat).buffer):null
+ const metric=$('metric'),oldMetric=metric.value
+ for(const opt of [...metric.options])if(+opt.value>=17)opt.remove()
+ if(rows[0][15].web?.small){
+  const series=['Küçük canlılar','Zooplankton','Küçük yüzücü','Leşçil','Ayrıştırıcı','Küçük av · adım başına','Ana av · adım başına']
+  if(rows[0][15].web.small.sheltered)series.push('Sığınaktaki canlılar')
+  series.forEach((name,i)=>metric.add(new Option(name,17+i)))
+  rows.forEach((r,i)=>{
+   const w=r[15].web,prev=rows[i-1]?.[15].web||w,total=a=>a.reduce((x,y)=>x+y,0)
+   r[17]=total(w.small.pop)
+   w.small.pop.forEach((n,k)=>r[18+k]=n)
+   r[22]=total(w.meals.slice(6))-total(prev.meals.slice(6))
+   r[23]=total(w.tactics)-total(prev.tactics)
+   if(w.small.sheltered)r[24]=total(w.small.sheltered)
+  })
+ }
+ metric.value=[...metric.options].some(o=>o.value===oldMetric)?oldMetric:'1'
  for(const line of $('trials').rows)line.classList.toggle('active',line.dataset.key===g.key)
  $('dashboard').hidden=false
  put('kind',g.kind==='reconstructed'?'ARŞİVDEN YENİDEN HESAPLANDI · DOĞRULANDI':g.kind==='experiment'?'DENEY':g.kind==='batch'?'TOPLU KOŞU':'CANLI OTURUM')
@@ -259,6 +279,8 @@ function show(j){
     ['Yakalanan küçük av · 150.000’den beri',fmt(w.meals.slice(6).reduce((a,b)=>a+b,0))],
     ['Protein / yağ / mineral deposu',w.nutrition.map(v=>'%'+fmt(100*v,1)).join(' / ')],
     ['Kalıtsal boyut · en küçük / ortalama / en büyük',w.body.map(v=>fmt(v,2)).join(' / ')])
+  if(w.small?.sheltered)pairs.push(['Sığınakta / toplam küçük canlı',fmt(r[24])+' / '+fmt(r[17])],
+    ['Sığınakla kurtulma · 150.000’den beri',fmt(w.small.counts.shelter_escape||0)])
   pairs.push(['Fitoplankton / yosun / dip bitkisi',w.producers.map(n=>fmt(n)).join(' / ')],
     ['Takip / pusu / ortak av',w.tactics.map(n=>fmt(n)).join(' / ')],
     ['Leş / yumurta öğünleri',w.meals.slice(3,5).map(n=>fmt(n)).join(' / ')],
