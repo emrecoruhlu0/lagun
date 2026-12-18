@@ -23,6 +23,13 @@ PRESETS = {
     'garden': ('Bitki evrimi', 'F2', 66000, None),
     'social': ('Sosyal öğrenme', 'G', 66000, None),
 }
+for key,title,run_id in (
+    ('straits-latest','Boğazlar Denizi · Son kayıt','V-Straits-100000-102400'),
+    ('reference-latest','Ufuk Denizi · Son kontrol','V-Reference-100000-102400'),
+):
+    if (ARCHIVES/(run_id+'.sqlite')).is_file():
+        PRESETS[key]=(title,'V',102400,run_id)
+WEB_PRESETS = ('web','web-late','reference','straits','straits-latest','reference-latest')
 LENGTHS = (100, 500, 1000, 5000)
 SPEEDS = (1, 4, 0)  # zero means uncapped
 ACTIVE = ('loading', 'running', 'paused', 'saving')
@@ -309,7 +316,7 @@ class Station:
             if run['preset'] in ('straits','reference') and not restart:
                 from .straits import start_survey, STRAITS, ORIGINAL
                 start_survey(r,STRAITS if run['preset']=='straits' else ORIGINAL)
-            if (run['preset'] in ('web','web-late','reference','straits')) != hasattr(r.w.pools[0],'web_rng'):
+            if (run['preset'] in WEB_PRESETS) != hasattr(r.w.pools[0],'web_rng'):
                 raise ValueError('Wrong food web checkpoint')
             log = Journal(r, directory=self.folder, name=run['id'], kind='live',
                           parent=restart or origin or path(arm, at).name)
