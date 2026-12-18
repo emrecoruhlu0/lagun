@@ -218,6 +218,7 @@ async function poll(v){
         if(r.chart)v.relief=atob(r.chart)
         v.prior=v.frame
         v.frame=r
+        if(r.web)paintWeb(v,r.web,!!v.prior?.web)
         stats(r)
         v.dirty=true
       }
@@ -337,10 +338,11 @@ function paintWeb(v,w,seen){
   el('webToggle').hidden=false
   set('food',w.small?'Besinler':'Bitkiler')
   if(!seen){
-    showPanel(innerWidth>900)
-    panelTab(false)
+    showPanel(!v.external&&innerWidth>900)
+    panelTab(v.external)
   }
   const c=w.census
+  el('webGroups').hidden=!c
   if(c){
     set('splitNote',c.split?'İki tür · Üreme yalıtımı doğrulandı':'Tek popülasyon · İki ekolojik grup')
     set('isolationNote',fmt(c.at)+'. adımda yalıtım '+(c.isolation==null?'ölçülemedi':'%'+fmt(Math.round(c.isolation*1000)/10))+' · Eşik %85')
@@ -358,11 +360,21 @@ function paintWeb(v,w,seen){
   if(w.small){
     w.small.pop.forEach((n,i)=>set('smallList'+i,fmt(n)))
     set('smallEaten',fmt(w.meals.slice(6).reduce((x,y)=>x+y,0)))
+    const s=w.small
+    el('shelterStats').hidden=!s.sheltered
+    if(s.sheltered){
+      const total=key=>fmt(Object.entries(s.counts).reduce((n,[k,v])=>n+(k.startsWith(key+'_')?v:0),0))
+      set('sheltered',fmt(s.sheltered.reduce((a,b)=>a+b,0))+' / '+fmt(s.pop.reduce((a,b)=>a+b,0)))
+      set('escape',fmt(s.counts.shelter_escape||0))
+      set('buds',total('born'))
+      set('losses',total('starved')+' / '+total('age'))
+      set('smallGeneration','En ileri kuşak · '+s.generation.map(n=>n==null?'—':fmt(n)).join(' / '))
+    }
     set('nutrients','Ortalama depolar · Protein, yağ, mineral '+w.nutrition.map(v=>'%'+fmt(Math.round(100*v))).join(' / '))
   }
   w.diets.forEach((n,i)=>{
     set('dietList'+i,fmt(n))
-    el('dietList'+i).parentNode.disabled=!n||v.flat
+    el('dietList'+i).parentNode.disabled=!n||v.flat||v.external
   })
   w.producers.forEach((n,i)=>set('producerList'+i,fmt(n)))
   ;['pursued','ambushed','shared'].forEach((key,i)=>set(key,fmt(w.tactics[i])))
@@ -373,7 +385,7 @@ function paintWeb(v,w,seen){
   set('wasteCount',fmt(Math.round(w.waste)))
   set('bioCount',fmt(Math.round(w.microbes)))
   set('minCount',fmt(Math.round(w.minerals)))
-  set('webHint','Av sayıları '+fmt(w.start)+'. adımdan beri. '+(v.flat?
+  set('webHint','Av sayıları '+fmt(w.start)+'. adımdan beri. '+(v.external?'Küçük canlıların sayıları kayıttan gelir. Haritada ana canlılar gösterilir.':v.flat?
     'Yeşil zemin mineral stokunu gösterir.':'Renkler son beslenmeye göre değişir. Takip için bir diyete tıkla.'))
 }
 function cameraUI(v){

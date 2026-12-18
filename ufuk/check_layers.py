@@ -1,4 +1,4 @@
-"""Smoke-test Lagün with a disposable version 8 journal and the real mobile food population."""
+"""Smoke-test Lagün with disposable mobile food journals and the real mobile food population."""
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from threading import Thread
@@ -9,7 +9,7 @@ from .journal import BASE
 from .station import Station
 
 
-def check():
+def check(preset='straits-web2'):
     with TemporaryDirectory() as tmp, serve(Station(Path(tmp))) as http, sync_playwright() as pw:
         Thread(target=http.serve_forever,daemon=True).start()
         browser=pw.chromium.launch(channel='chrome',args=['--enable-gpu','--use-angle=d3d11'])
@@ -20,7 +20,7 @@ def check():
         try:
             p.goto(f'http://127.0.0.1:{http.server_port}/')
             p.click('#settings')
-            p.select_option('#preset','straits-web2')
+            p.select_option('#preset',preset)
             p.select_option('#length','100')
             p.select_option('#rate','1')
             p.click('#options .primary')
@@ -34,7 +34,13 @@ def check():
             assert p.is_visible('#water')
             assert len(http.session.picture['micro'])==sum(http.session.picture['m']['web']['small']['pop'])
             assert int(p.inner_text('#smallList0'))>0
-            p.screenshot(path=BASE/'history/.work/web2-lagun.png')
+            if 'web3' in preset:
+                expect(p.locator('#shelterStats')).to_be_visible()
+                expect(p.locator('#sheltered')).to_contain_text('/')
+                expect(p.locator('#smallGeneration')).to_contain_text('kuşak')
+            else:
+                expect(p.locator('#shelterStats')).to_be_hidden()
+            p.screenshot(path=BASE/f'history/.work/{preset}-lagun.png')
             p.click('#mode')
             expect(p.locator('#flat')).to_be_visible()
             p.click('#food')
@@ -57,3 +63,4 @@ def check():
 
 if __name__=='__main__':
     check()
+    check('reference-web3')

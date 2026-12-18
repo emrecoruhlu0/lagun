@@ -23,6 +23,15 @@ PRESETS = {
     'garden': ('Bitki evrimi', 'F2', 66000, None),
     'social': ('Sosyal öğrenme', 'G', 66000, None),
 }
+# Each completed 5k survival segment gets its own immutable starting option.
+for key,label,sea in (('straits','Straits','Boğazlar'),('reference','Reference','Ufuk')):
+    title=sea+' · Sığınaklar'
+    source=f'V-{label}-147000-150000'
+    if (ARCHIVES/(source+'.sqlite')).is_file():
+        PRESETS[key+'-web3']=(title,'V',150000,source)
+    for file in sorted(ARCHIVES.glob(f'V-Web3-{label}-*-*.sqlite')):
+        end=int(file.stem.rsplit('-',1)[1])
+        PRESETS[f'{key}-web3-{end}']=(title,'V',end,file.stem)
 # Preserve the previous preset IDs, including those saved by the desktop client.
 for key,title,step,run_id in (
     ('straits-web2-end','Boğazlar · Yeni besin ağı',155000,'V-Web2-Straits-150000-155000'),
@@ -38,7 +47,7 @@ for key,title,step,run_id in (
         PRESETS[key]=(title,'V',step,run_id)
 WEB_PRESETS = ('web','web-late','reference','straits','straits-latest','reference-latest',
                'straits-150000','reference-150000','straits-web2','reference-web2',
-               'straits-web2-end','reference-web2-end')
+               'straits-web2-end','reference-web2-end') + tuple(k for k in PRESETS if '-web3' in k)
 LENGTHS = (100, 500, 1000, 5000)
 SPEEDS = (1, 4, 0)  # zero means uncapped
 ACTIVE = ('loading', 'running', 'paused', 'saving')
@@ -58,6 +67,10 @@ def journal_row(file, detailed=False, since=None):
                     generation=row['generation'], state=info['status'],
                     preset=info.get('desktop'), mode=info.get('brain_mode'),
                     modified=int(file.stat().st_mtime * 1000))
+        if info.get('food_web')==3:
+            sea='Boğazlar' if info['survey']['geography']=='straits-v1' else 'Ufuk'
+            stage=len(info['web3']['rules'])
+            item['title']=sea+' · '+('Üreme','Üreme ve sığınak','Sınırlı algı','Sığınaklar')[stage-1]
         if 'survey' in info:
             item['geography'] = info['survey']['geography']
             if detailed and since is None:
@@ -68,6 +81,10 @@ def journal_row(file, detailed=False, since=None):
             item['shape'] = info['shape']
             if since != item['step']:
                 item['positions'] = positions(row['positions'])
+                if info.get('food_web') in (2,3):
+                    web=json.loads(row['events'])['web']
+                    web['small'].pop('events',None)
+                    item['web']=web
             if info['status']=='complete':
                 anchor = db.execute('select sha from anchors where t=?',(row['t'],)).fetchone()
                 if anchor:
@@ -332,6 +349,9 @@ class Station:
                 start_survey(r,STRAITS if run['preset']=='straits' else ORIGINAL)
             if run['preset'] in ('straits-web2','reference-web2') and not restart:
                 from .web2 import install
+                install(r.w.pools[0])
+            if run['preset'] in ('straits-web3','reference-web3') and not restart:
+                from .web3 import install
                 install(r.w.pools[0])
             if (run['preset'] in WEB_PRESETS) != hasattr(r.w.pools[0],'web_rng'):
                 raise ValueError('Wrong food web checkpoint')

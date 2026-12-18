@@ -100,11 +100,13 @@ class DesktopTests(unittest.TestCase):
                     self.assertNotIn('chart',journal_row(file,True,step))
                 if key.startswith(('web','straits','reference')):
                     self.assertEqual(s.picture['m']['web']['start'],77000)
-                    if '-web2' in key:
+                    if '-web2' in key or '-web3' in key:
                         w=s.picture['m']['web']
                         self.assertEqual(sum(w['small']['pop']),len(s.picture['micro']))
                         self.assertEqual(len(w['nutrition']),3)
                         self.assertEqual(len(w['meals']),10)
+                        self.assertEqual('sheltered' in w['small'],'-web3' in key)
+                        self.assertEqual(journal_row(file,True)['web']['small']['pop'],w['small']['pop'])
                         self.assertTrue(all(len(item[10])==3 for item in s.picture['meta'].values()))
                     if key=='web-late':
                         self.assertGreaterEqual(sum(s.picture['m']['web']['tactics']),240)
