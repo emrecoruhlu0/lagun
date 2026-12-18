@@ -143,7 +143,7 @@ function draw(){
      if(idx<a.length)svg+='<circle cx="'+x(idx)+'" cy="'+y(a[idx])+'" r="4.8" fill="'+c+'" stroke="white" stroke-width="1.6"/>'
    }
    const name=data.worlds[j].name+' Denizi'
-   return '<div class="card"><div class="head"><h3>'+name+'</h3><span><b class="big">'+f(fresh[idx])+'</b> <small> / önceki '+f(base[idx])+'</small></span></div><svg role="img" aria-label="'+name+' · '+f(step)+' · '+f(fresh[idx])+'" viewBox="0 0 '+width+' 211">'+svg+'</svg></div>'
+   return '<div class="card"><div class="head"><h3>'+name+'</h3><span><b class="big">'+f(fresh[idx])+'</b> <small>'+(idx<base.length?' / önceki '+f(base[idx]):' / tek koşu')+'</small></span></div><svg role="img" aria-label="'+name+' · '+f(step)+' · '+f(fresh[idx])+'" viewBox="0 0 '+width+' 211">'+svg+'</svg></div>'
  }).join('')
  document.querySelectorAll('#charts svg').forEach(el=>el.onclick=e=>{
    const r=el.getBoundingClientRect()
@@ -247,6 +247,7 @@ $('step').oninput=draw
 tabs('modes',mode,i=>{mode=i;draw()})
 tabs('seas',sea,i=>{sea=i;details()})
 stageTables()
+$('extent').value=String(data.end)
 setEnd()
 </script>
 </html>
