@@ -28,6 +28,10 @@ td:first-child,th:first-child{text-align:left;padding-left:6px}tbody tr:last-chi
 .pill{color:var(--new);background:var(--soft);font-size:13px;padding:3px 8px;border-radius:6px}
 #moments{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}#moments a{background:var(--paper);padding:9px 13px;border-radius:9px;border:1px solid var(--seam);text-decoration:none}#moments a:hover{border-color:var(--new)}
 #family{color:var(--ink);line-height:1.65}.warn{color:var(--old)}summary{cursor:pointer;font-weight:650}details{margin-top:18px}
+.map{background:#103539;color:#e1fff4;border-radius:14px;overflow:hidden;min-width:0}
+.map .head{padding:14px 17px}.map small{color:#ade0d1}.map strong{color:#fff}
+canvas{display:block;width:100%;height:auto}.key{display:inline-block;width:10px;height:10px;margin:0 6px 0 14px;background:#ffe08b;border-radius:50%}
+.key.other{background:#86ffeb}
 @media(max-width:860px){.grid{grid-template-columns:1fr}nav{gap:8px}nav span{display:none}section{margin-top:20px}.slider{gap:5px}.card{padding:12px}button,select{padding:7px 9px}td,th{padding:8px 10px}.head{gap:3px}.big{font-size:18px}#intro{font-size:15px}}
 </style>
 <header><nav><strong>Lagün</strong><span>İki deniz · Besin ağı</span><a href="Avcilik-155000.html">Önceki avcılık deneyi ↗</a></nav></header>
@@ -49,6 +53,15 @@ td:first-child,th:first-child{text-align:left;padding-left:6px}tbody tr:last-chi
 <div class="row"><h2>Hangi aşamada ne değişti?</h2><span class="pill">İlk 1.000 adım</span></div>
 <p>Her koşu aynı noktadan başlar ve önceki aşamanın kurallarını içerir. Tablolar 151.000. adımı gösteriyor.</p>
 <div class="grid" id="stages"></div>
+</section>
+<section id="mapPanel">
+<div class="row"><h2>Küçük canlıların soyları</h2><select id="mapTime" aria-label="Harita adımı"></select></div>
+<p>İki harita seçilen grubun kayıt anındaki konumlarını gösterir. Her soy 150.000. adımdaki tek bir kurucuya dayanır. Eşitlikte en kalabalık soylardan biri sarı gösterilir.</p>
+<div class="row" style="margin-top:16px"><div class="tabs" id="kinds"></div><select id="layer" aria-label="Harita zemini"><option value="depth">Taban derinliği</option><option value="cover">Sığınak örtüsü</option></select></div>
+<div class="grid" id="maps"></div>
+<p id="mapInfo" class="faint"></p>
+<div class="table" id="genes"></div>
+<p>Yüzme ve algı, 0 ile 1 arasındaki kalıtsal özelliklerin ortalamasıdır. Algı değeri küçük canlıların yaş sınırını da etkiler. Her iki denizin başlangıç değerleri aynıydı. Soy sayısı genetik çeşitliliğin tamamını ölçmez.</p>
 </section>
 <section>
 <div class="row"><h2>Besin ağının dengesi</h2><div id="seas" class="tabs"><button>Boğazlar</button><button>Ufuk</button></div></div>
@@ -170,7 +183,47 @@ function details(){
  const keys=[1,2,5,6,7,8]
  table('traits',['Ana nüfus','Diş','Et sindirimi','Takip','Sabır','İş birliği','Tetiklik','Hayvansal sindirim dokusu'],a.samples.filter(s=>s.t%5000===0).map(s=>[f(s.t),...keys.map(k=>pct(s.traits[k],2)),pct(s.gland,2)]))
 }
+let kind=1
 const complete=data.worlds[0].arms[4]
+function drawMaps(){
+ const j=+$('mapTime').value,layer=$('layer').value
+ const genes=[]
+ const time=complete.descent.maps[j].t
+ const initial=complete.descent.maps[0].groups[kind]
+ $('mapInfo').textContent=(layer==='depth'?'Açık tonlar sığ, koyu tonlar derin tabanı gösterir.':'Açık tonlar daha güçlü taban örtüsünü gösterir.')+' Bir canlının saklanma avantajı tabandan uzaklaştıkça azalır. Noktalar üst üste gelebilir.'
+ $('maps').innerHTML=data.worlds.map((w,i)=>{
+   const d=w.arms[4].descent,s=d.maps[j].groups[kind]
+   const n=s.points.length
+   genes.push([w.name,f(n),f(s.maxGen),f(s.founders)+' / '+f(initial.founders),n?f(s.dominant)+' ('+pct(s.dominant/n)+')':'—',f(initial.swim,3)+' → '+f(s.swim,3),f(initial.sense,3)+' → '+f(s.sense,3),f(s.depth,1),f(s.points.filter(p=>p[2]).length)])
+   return '<div class="map"><div class="head"><h3>'+w.name+' · '+f(time)+'</h3><small><i class="key"></i>En kalabalık <strong>'+f(s.dominant)+'</strong><i class="key other"></i>Diğer <strong>'+f(n-s.dominant)+'</strong></small></div><canvas id="bed'+i+'" width="1200" height="720" aria-label="'+w.name+' · '+data.groups[kind]+' · '+f(n)+' birey"></canvas></div>'
+ }).join('')
+ data.worlds.forEach((w,i)=>{
+  const d=w.arms[4].descent,pts=d.maps[j].groups[kind].points
+  const ctx=$('bed'+i).getContext('2d'),bg=document.createElement('canvas')
+  bg.width=300;bg.height=180
+  const c=bg.getContext('2d'),img=c.createImageData(300,180),grid=atob(d[layer])
+  for(let k=0;k<grid.length;k++){
+    const v=layer==='depth'?1-grid.charCodeAt(k)/255:grid.charCodeAt(k)/255
+    img.data.set([8+60*v,33+82*v,51+68*v,255],4*k)
+  }
+  c.putImageData(img,0,0)
+  ctx.drawImage(bg,0,0,1200,720)
+  const family=new Map()
+  pts.forEach(q=>family.set(q[3],(family.get(q[3])||0)+1))
+  const top=[...family].sort((a,b)=>b[1]-a[1]||b[0]-a[0])[0]?.[0]
+  for(const focus of [false,true])for(const [x,y,,root] of pts){
+   if((root===top)!==focus)continue
+   ctx.beginPath();ctx.arc(4*x,4*y,kind===0?5:7,0,Math.PI*2)
+   ctx.fillStyle=focus?'#ffe08b':'#86ffeb';ctx.strokeStyle='#092330';ctx.lineWidth=2
+   ctx.fill();ctx.stroke()
+  }
+ })
+ table('genes',['Deniz','Birey','En ileri kuşak','Kalan soy','En kalabalık soy','Yüzme · ilk → son','Algı · ilk → son','Ort. derinlik','Sığınakta'],genes)
+}
+$('kinds').innerHTML=data.groups.map(k=>'<button>'+k+'</button>').join('')
+tabs('kinds',kind,i=>{kind=i;drawMaps()})
+complete.descent.maps.forEach((m,j)=>$('mapTime').add(new Option(f(m.t)+'. adım',j)))
+$('mapTime').onchange=$('layer').onchange=drawMaps()
 complete.periods.forEach((p,i)=>$('period').add(new Option(span(p)+(i===0?' · Tümü':''),String(i))))
 $('period').onchange=details
 $('extent').add(new Option('Karşılaştırma · '+f(data.match),data.match))
@@ -178,6 +231,8 @@ if(data.end>data.match)$('extent').add(new Option('Uzun koşu · '+f(data.end),d
 else $('extent').hidden=true
 function setEnd(){
  end=+$('extent').value
+ $('mapTime').value=String((end-data.start)/1000)
+ drawMaps()
  $('step').max=end
  $('step').value=end
  $('period').value=String(complete.periods.findIndex(p=>p.hi===end&&p.lo===data.start))

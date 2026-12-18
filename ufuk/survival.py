@@ -15,6 +15,7 @@ from .straits import straits, STRAITS
 from .survey import ARMS
 from .web2 import KINDS, CAP, INITIAL, SEED
 from .web3 import STAGES
+from .mobile_traits import Descent
 
 GROUPS = ['Zooplankton','Küçük yüzücü','Küçük leşçil','Ayrıştırıcı']
 RULES = ['Önceki ağ','Üreme','+ Sığınak','+ Algılama','+ Enerji']
@@ -50,10 +51,11 @@ def normalized(raw,stage):
     return sha(json.dumps(obj,separators=(',',':'),allow_nan=False).encode())
 
 
-def chain(folder,arm,baseline,signature,until):
+def chain(folder,arm,baseline,signature,until,atlas):
     stage=arm['stage']
     parent=baseline['parent']
     previous=None
+    descent=Descent(atlas) if stage==4 else None
     for name,lo,hi in parts(arm['label'],stage,until):
         with closing(readonly(folder/(name+'.sqlite'))) as db:
             m=metadata(db)
@@ -78,10 +80,17 @@ def chain(folder,arm,baseline,signature,until):
                 if row['t']!=lo+count:
                     raise ValueError('Missing observation '+name)
                 count+=1
-                if count>1 or lo==START:
-                    yield row
+                if count==1 and lo>START:
+                    continue
+                if descent:
+                    t=row['t']
+                    full=json.loads(gzip.decompress(anchor(db,t)[1])) if t%1000==0 else None
+                    descent.update(t,json.loads(row['events']),full)
+                yield row
             if count!=hi-lo+1:
                 raise ValueError('Incomplete branch '+name)
+    if descent:
+        arm['descent']=descent.export()
 
 
 def analyze(rows,atlas,stage,until=END):
@@ -174,7 +183,7 @@ def collect(until=END,folder=ARCHIVES):
         arms=[]
         for stage in range(5):
             arm=dict(label=label,stage=stage,parts=[])
-            arm.update(analyze(chain(folder,arm,base,signature,until),atlas,stage,until))
+            arm.update(analyze(chain(folder,arm,base,signature,until,atlas),atlas,stage,until))
             arms.append(arm)
         worlds.append(dict(name=NAMES[i],founders=signature,arms=arms))
     return dict(start=START,match=END,end=until,worlds=worlds,rules=RULES,groups=GROUPS,cap=CAP,keys=KINDS)
@@ -191,6 +200,16 @@ def export(data,folder=BASE):
         return '' if n is None else str(round(n,4)).replace('.',',')
     def pct(share):
         return dec(100*share) if share is not None else ''
+    with (history/'siginaklar_soy.csv').open('w',encoding='utf-8-sig',newline='') as output:
+        table=csv.writer(output,delimiter=';',lineterminator='\n')
+        table.writerow(['Deniz','Adım','Grup','Nüfus','Kurucu soy','En geniş soy','En ileri kuşak',
+                        'Ort. yüzme','Ort. algı','Ort. derinlik','Ort. enerji','Sığınakta'])
+        for world in data['worlds']:
+            for snapshot in world['arms'][4]['descent']['maps']:
+                for name,g in zip(GROUPS,snapshot['groups'],strict=True):
+                    table.writerow([world['name'],snapshot['t'],name,len(g['points']),g['founders'],
+                        g['dominant'],g['maxGen'],dec(g['swim']),dec(g['sense']),dec(g['depth']),
+                        dec(g['energy']),sum(p[2] for p in g['points'])])
     for mobile in (True,False):
         file=history/('siginaklar_kucuk.csv' if mobile else 'siginaklar_av.csv')
         with file.open('w',encoding='utf-8-sig',newline='') as output:

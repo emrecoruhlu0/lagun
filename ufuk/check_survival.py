@@ -13,7 +13,20 @@ from .survival import CAP, INITIAL, KINDS
 def verify(data):
     for world in data['worlds']:
         for stage,arm in enumerate(world['arms']):
-            main,*windows=arm['periods']
+            main=arm['periods'][0]
+            if stage==4:
+                maps=arm['descent']['maps']
+                assert len(maps)==1+(main['hi']-main['lo'])//1000
+                for i,s in enumerate(maps):
+                    sample=arm['samples'][10*i]
+                    assert s['t']==sample['t']
+                    for k,g in enumerate(s['groups']):
+                        assert len(g['points'])==sample['small'][k]
+                        roots={v[3] for v in g['points']}
+                        assert len(roots)==g['founders']
+                        if i:
+                            assert roots<={v[3] for v in maps[i-1]['groups'][k]['points']}
+                        assert sum(v[2] for v in g['points'])==sample['hidden'][k]
             assert stage==arm['stage']
             assert arm['samples'][0]['small']==list(INITIAL)
             assert len({(p['lo'],p['hi']) for p in arm['periods']})==len(arm['periods'])
@@ -60,6 +73,14 @@ def check(folder=BASE):
         box=p.locator('#overview').bounding_box()
         p.screenshot(path=folder/'history/Siginaklar.png',
                      clip=dict(x=0,y=0,width=1400,height=box['y']+box['height']+22))
+        p.locator('#mapPanel').screenshot(path=folder/'history/Soylar.png')
+        expect(p.locator('#maps canvas')).to_have_count(2)
+        p.select_option('#layer','cover')
+        p.select_option('#mapTime','0')
+        for j in (0,2,3,1):
+            p.locator('#kinds button').nth(j).click()
+            expect(p.locator('#genes tbody tr').first).to_contain_text(str(INITIAL[j])+' / '+str(INITIAL[j]))
+        p.select_option('#layer','depth')
         for j in (1,2,3,0):
             p.locator('#modes button').nth(j).click()
             assert p.locator('#charts svg path').count()>=4
