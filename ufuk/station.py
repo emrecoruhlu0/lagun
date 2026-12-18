@@ -23,13 +23,17 @@ PRESETS = {
     'garden': ('Bitki evrimi', 'F2', 66000, None),
     'social': ('Sosyal öğrenme', 'G', 66000, None),
 }
-for key,title,run_id in (
-    ('straits-latest','Boğazlar Denizi · Son kayıt','V-Straits-100000-102400'),
-    ('reference-latest','Ufuk Denizi · Son kontrol','V-Reference-100000-102400'),
+# Preserve the previous preset IDs, including those saved by the desktop client.
+for key,title,step,run_id in (
+    ('straits-150000','Boğazlar Denizi · Son kayıt',150000,'V-Straits-147000-150000'),
+    ('reference-150000','Ufuk Denizi · Son kontrol',150000,'V-Reference-147000-150000'),
+    ('straits-latest','Boğazlar Denizi · İlk dönem',102400,'V-Straits-100000-102400'),
+    ('reference-latest','Ufuk Denizi · İlk kontrol',102400,'V-Reference-100000-102400'),
 ):
     if (ARCHIVES/(run_id+'.sqlite')).is_file():
-        PRESETS[key]=(title,'V',102400,run_id)
-WEB_PRESETS = ('web','web-late','reference','straits','straits-latest','reference-latest')
+        PRESETS[key]=(title,'V',step,run_id)
+WEB_PRESETS = ('web','web-late','reference','straits','straits-latest','reference-latest',
+               'straits-150000','reference-150000')
 LENGTHS = (100, 500, 1000, 5000)
 SPEEDS = (1, 4, 0)  # zero means uncapped
 ACTIVE = ('loading', 'running', 'paused', 'saving')

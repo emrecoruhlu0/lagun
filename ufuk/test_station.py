@@ -90,7 +90,7 @@ class DesktopTests(unittest.TestCase):
                 self.assertEqual(run['step'], step+2)
                 self.assertEqual(journal_row(s.folder/(run['id']+'.sqlite'))['arm'], arm)
                 self.assertTrue(json.dumps(s.picture, allow_nan=False))
-                if key in ('straits','reference','straits-latest','reference-latest'):
+                if key.startswith(('straits','reference')):
                     from .station import observer_terrain
                     file=s.folder/(run['id']+'.sqlite')
                     terrain=observer_terrain(file)
@@ -98,7 +98,7 @@ class DesktopTests(unittest.TestCase):
                     self.assertEqual(terrain['atlas']['name'],'Boğazlar Denizi' if key.startswith('straits') else 'Ufuk Denizi')
                     self.assertTrue(journal_row(file,True)['chart'])
                     self.assertNotIn('chart',journal_row(file,True,step))
-                if key in ('web','web-late','straits','reference','straits-latest','reference-latest'):
+                if key.startswith(('web','straits','reference')):
                     self.assertEqual(s.picture['m']['web']['start'],77000)
                     if key=='web-late':
                         self.assertGreaterEqual(sum(s.picture['m']['web']['tactics']),240)
