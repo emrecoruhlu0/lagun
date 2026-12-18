@@ -37,6 +37,7 @@ def summarize(rows,atlas,version):
     # shared. The event recipients are counted separately from the target.
     log={}
     extinction={}
+    peakGen=[0]*len(KINDS)
     packs=[]
     events=[]
     small_ids=set()
@@ -57,6 +58,7 @@ def summarize(rows,atlas,version):
             if version==2:
                 check_micro(w)
                 for k,count in enumerate(w['small']['pop']):
+                    peakGen[k]=max(peakGen[k],w['small']['generation'][k] or 0)
                     if not count:
                         extinction.setdefault(KINDS[k],t)
                     elif KINDS[k] in extinction:
@@ -135,8 +137,20 @@ def summarize(rows,atlas,version):
         attempts=delta(b['attempts'],a['attempts'])
         if sum(kills)!=groups[0]['hunts'] or any(k>n for k,n in zip(kills,attempts)):
             raise ValueError('Inconsistent kill count')
+        small=[]
+        if version==2:
+            dif=Counter(log[hi]['small']['counts'])
+            dif.subtract(log[lo]['small']['counts'])
+            for k,token in enumerate(KINDS):
+                total=a['small'][k]+dif['born_'+token]
+                taken=b['meals'][6+k]-a['meals'][6+k]
+                other=dif['minnow_zoo'] if k==0 else 0
+                lost=dif['lost_'+token]
+                if total!=b['small'][k]+taken+other+lost:
+                    raise ValueError('Mobile cohort ledger mismatch')
+                small.append(dict(born=dif['born_'+token],eaten=taken,other=other,lost=lost))
         later=[ident for ident in counts if ident in hatched]
-        return dict(lo=lo,hi=hi,groups=groups,attempts=attempts,kills=kills,
+        return dict(lo=lo,hi=hi,groups=groups,attempts=attempts,kills=kills,mobile=small,
                     later=len(later),laterRepeat=sum(counts[i]>1 for i in later),
                     exposure=exposure,rate=100000*sum(kills)/exposure if exposure else None,
                     participants=len(counts),repeat=sum(v>1 for v in counts.values()),
@@ -161,7 +175,7 @@ def summarize(rows,atlas,version):
         members=sorted(ids)
         return dict(n=len(members),traits=[round(sum(traits[i][k] for i in members)/len(members),5)
                                            for k in range(9)] if members else [])
-    return dict(samples=series,periods=periods,packs=packs,extinction=extinction,family=family,
+    return dict(samples=series,periods=periods,packs=packs,extinction=extinction,family=family,peakGen=peakGen if version==2 else None,
                 offspring=cohort(hatched),offspringHunters=cohort(hatched&hunters),
                 smallCounts=log[last].get('small',{}).get('counts',{}))
 

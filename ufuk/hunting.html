@@ -56,9 +56,9 @@ h3{font-size:17px;margin:14px 0 2px}
 <p class="hint">¹ Ana popülasyondan alınan av enerjisinin bütün besinlere oranı. Kayıp, avlanarak ölen grup üyelerini gösterir. Ortak avda bir hedef birden çok grubun satırına girebilir. Toplamda her hedef bir kez sayılır.</p>
 </section>
 <section><h3>Küçük canlıların değişimi</h3>
-<table><thead><tr><th>Grup</th><th>Başlangıç</th><th>Son</th><th>Yenilen²</th><th>İlk sıfır</th></tr></thead><tbody id="layer"></tbody></table>
-<p class="hint">² Ana popülasyonun yediği küçük canlılar. Küçük yüzücülerin yediği zooplankton ayrı sayılır. Hareketli ayrıştırıcılar ile mikrobiyal kütle ayrı izlenir.</p>
-<h3>Kalıtsal özellikler</h3>
+<table><thead><tr><th>Grup</th><th>Baş → son</th><th>Doğum</th><th>Av²</th><th>Diğer</th><th>İlk sıfır</th></tr></thead><tbody id="layer"></tbody></table>
+<p class="hint">² Av sütunu tüm avcıların yediği küçük canlıları, diğer kayıplar yaş ve enerji tükenmesini gösterir. Hareketli ayrıştırıcılar ile mikrobiyal kütle ayrı izlenir.</p>
+<p id="fate"></p><h3>Kalıtsal özellikler</h3>
 <table><thead><tr><th>Ortalama · 0–1</th><th>Önceki kol</th><th>Yeni kol</th></tr></thead><tbody id="traits"></tbody></table>
 </section></div>
 </section>
@@ -163,8 +163,10 @@ function draw(){
   const names=['Zooplankton','Küçük yüzücü','Küçük leşçil','Ayrıştırıcı']
   $('layer').innerHTML=rows(['zooplankton','minnow','scavenger','decomposer'].map((k,i)=>{
     const t=b.extinction[k]
-    return [names[i],fmt(base.small[i]),fmt(s.small[i]),fmt(p.meals[6+i]),t&&t<=q.hi?fmt(t):'—']
+    const m=p.mobile[i]
+    return [names[i],fmt(base.small[i])+' → '+fmt(s.small[i]),fmt(m.born),fmt(m.eaten+m.other),fmt(m.lost),t&&t<=q.hi?fmt(t):'—']
   }))
+  $('fate').textContent='Ana popülasyon '+fmt(p.groups[0].small)+' küçük canlı yedi. Küçük yüzücüler '+fmt(p.mobile[0].other)+' zooplankton yedi.'
   $('traits').innerHTML=rows(['Süzme','Diş','Et sindirimi','Yumurta arama','Koku','Takip','Sabır','İş birliği','Tehlike algısı'].map((n,i)=>[n,...[a,b].map(v=>fmt(first(v,q.lo).traits[i],2)+' → '+fmt(first(v,q.hi).traits[i],2))]))
   $('energy').innerHTML=rows(['Fitoplankton','Yosun','Dip bitkisi','Leş','Yumurta','Ana av',...names].map((n,i)=>[n,...[a,b].map(v=>pct(v.periods[period].groups[0].energy?.[i]))]))
   const href=(v,t)=>'Gecmis.html#run='+v.name+'&at='+t
