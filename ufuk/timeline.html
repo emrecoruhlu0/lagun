@@ -298,7 +298,14 @@ function show(j){
  if(ev.web){
   const food=['Fitoplankton','Yosun','Dip bitkisi','Leş','Yumurta','Av','Zooplankton','Küçük yüzücü','Küçük leşçil','Ayrıştırıcı']
   const method={snap:'yakalama',filter:'süzme',pluck:'toplama',graze:'otlama',scavenge:'leş',raid:'baskın',pack:'ortak av',ambush:'pusu',pursuit:'takip'}
+  if(!idx&&(ev.links.length||ev.web.small?.events.length))events.push('Başlangıç kaydındaki son olaylar · Sayaçlara tekrar eklenmez')
   for(const [a,k,b,g,action] of ev.links)events.push('#'+a+' · '+food[k]+(b?' #'+b:'')+' · '+method[action]+' · '+fmt(g,2)+' enerji')
+  for(const [kind,a,b,k,generation] of ev.web.small?.events||[]){
+   if(kind==='bud')events.push(food[k+6]+' · #'+a+' bölündü · #'+b+' · '+generation+'. kuşak')
+   if(kind==='eat')events.push('Küçük yüzücü #'+a+' zooplankton #'+b+' yakaladı')
+   if(kind==='lost')events.push(food[b+6]+' #'+a+' · Açlık veya yaş sınırı')
+   if(kind==='scrap')events.push('Küçük leşçil #'+a+' · '+fmt(b,2)+' birim leş tüketti')
+  }
  }
  if(ev.mates)events.push(ev.mates.length+' deneme · '+ev.mates.filter(e=>e[1]).length+' kabul · '+ev.mates.filter(e=>e[0]===1).length+' gruplar arası deneme')
  if(!events.length)events.push(!idx?'Başlangıç durumu':'Üreme veya ölüm olayı kaydedilmedi.')

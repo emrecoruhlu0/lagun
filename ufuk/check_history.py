@@ -49,6 +49,20 @@ def browse(p,url,live):
             if p.evaluate('!!group.geography'):
                 assert p.evaluate("rows.every((line,j)=>census[j].groups[0][0]===line[1] && census[j].groups.slice(3).every((q,k)=>q[0]===line[15].forms[k]))")
                 expect(p.locator('#populationPanel')).to_be_visible()
+                if p.evaluate('group.webVersion>=2'):
+                    p.select_option('#metric','17')
+                    assert p.evaluate('rows.every(r=>r[17]===r[15].web.small.pop.reduce((a,n)=>a+n,0))')
+                    assert p.evaluate('rows[0][22]===0&&rows[0][23]===0')
+                    if p.evaluate('group.mobileStage>=2'):
+                        p.select_option('#metric','24')
+                        assert p.evaluate('rows.every(r=>r[24]<=r[17])')
+                    if p.evaluate("group.key==='V-Web3-Straits-150000-155000'"):
+                        p.evaluate("show(rows.findIndex(r=>r[15].web.small.events.some(e=>e[0]==='bud')))")
+                        expect(p.locator('#events')).to_contain_text('bölündü')
+                        p.evaluate("show(1818)")
+                        expect(p.locator('#events')).to_contain_text('#39183')
+                        expect(p.locator('#events')).to_contain_text('#38945')
+                    p.select_option('#metric','1')
                 p.select_option('#breakdown','form')
                 expect(p.locator('#cohortTable tr')).to_have_count(5)
                 p.select_option('#breakdown','eco')

@@ -142,7 +142,7 @@ def page(token=None,local=LOCAL,*,desktop=False):
         catalog['data']={}
         for g in groups:
             raw=json.dumps(table(g,local,heat=True),separators=(',',':'),ensure_ascii=False).encode()
-            catalog['data'][g['key']]=base64.b64encode(gzip.compress(raw,3,mtime=0)).decode()
+            catalog['data'][g['key']]=base64.b64encode(gzip.compress(raw,6,mtime=0)).decode()
     payload=json.dumps(catalog,ensure_ascii=False).replace('<','\\u003c')
     return (ROOT/'timeline.html').read_text(encoding='utf8').replace('/*CATALOG*/null',payload)
 
