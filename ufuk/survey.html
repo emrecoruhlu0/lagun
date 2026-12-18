@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="tr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lagün · Türler ve haritalar</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#061f2a;--deep:#041a24;--sea:#0c303b;--line:#27505a;--ink:#f6f3df;--muted:#acc7cb;--mint:#94edcb;--gold:#ffbe78;font:15px/1.43 "Segoe UI",system-ui,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font-variant-numeric:tabular-nums}
+main{max-width:1610px;width:94%;margin:auto;padding:22px 0 48px}
+header,.row,.controls,.brand,.actions,.legend,.tabs,.clock,.key{display:flex;align-items:center;gap:12px}
+header,.row,.clock{justify-content:space-between}
+header{margin-bottom:22px}
+.brand{color:var(--mint);font-size:19px;font-weight:600}
+.brand svg{width:35px}
+.brand small{border-left:1px solid var(--line);padding-left:14px;color:var(--muted);font-weight:500}
+h1,h2,p{margin:0}
+h1{font:normal clamp(34px,3.5vw,60px)/1.1 Georgia,serif;letter-spacing:-.035em}
+h2{font-size:18px;font-weight:600}
+button,a{border:1px solid var(--line);border-radius:9px;padding:9px 14px;line-height:1.35;color:var(--ink);background:transparent;text-decoration:none;cursor:pointer;font-family:inherit;font-size:14px;font-weight:550}
+button:hover,a:hover{border-color:var(--mint);color:var(--mint)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.tabs{background:var(--deep);padding:4px;border-radius:11px;gap:2px}
+.tabs button{border:0;padding:8px 14px;color:var(--muted);white-space:nowrap}
+.tabs button[aria-pressed=true],#play{background:var(--mint);color:#063039}
+.hint,small,.legend,.key,summary{color:var(--muted);font-size:13px}
+.headline{margin-bottom:18px;align-items:flex-end}
+#subtitle{margin-top:7px}
+.grid{display:grid;grid-template-columns:minmax(0,1.48fr) minmax(425px,1fr);gap:clamp(20px,2vw,42px)}
+#map{display:block;width:100%;aspect-ratio:5/3;background:#04202b;border-radius:14px;cursor:crosshair;touch-action:pan-y}
+.mapBox{position:relative;isolation:isolate;overflow:hidden;border:1px solid #3e6970;border-radius:14px}
+#readout{position:absolute;top:12px;left:12px;border-radius:8px;background:#021824e8;color:#f8f6ec;padding:7px 12px;pointer-events:none;font-size:13px}
+.clock{margin:14px 0 9px;gap:9px}
+.clock button{padding:7px 11px;min-width:36px;font-size:15px}
+#play{min-width:82px}
+#step{white-space:nowrap;font-size:17px}
+input{min-width:40px;flex:1;accent-color:var(--mint);cursor:pointer}
+#key{gap:14px;flex-wrap:wrap}
+.key span,.legend span,.marker{display:inline-flex;align-items:center;gap:7px}
+.dot{display:inline-block;border-radius:50%;width:10px;height:10px;flex:none}
+#labels{padding:5px 9px;font-size:12px;margin-left:auto}
+#labels[aria-pressed=true]{color:var(--mint);border-color:#519f90}
+.side{min-width:0}
+.side .row{flex-wrap:wrap}
+#status{font-size:14px;color:var(--mint);font-weight:600}
+table{border-collapse:collapse;width:100%;margin:10px 0 6px;text-align:right;font-size:14px}
+th{font-weight:500;color:var(--muted);font-size:13px}
+th,td{padding:9px 7px;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+td:first-child{font-weight:600}
+td button{padding:0;color:inherit;border:none;font-weight:inherit;text-align:left}
+tr[data-group]{cursor:pointer}
+tr.active,tr[data-group]:hover{background:#124755;color:white}
+.survey{margin:17px 0 12px;border-top:1px solid var(--line);padding-top:15px}
+#values{display:grid;grid-template-columns:repeat(3,1fr);margin:10px 0 12px;gap:10px}
+#values div{border-left:1px solid var(--line);padding-left:12px}
+#values div:first-child{padding-left:0;border:0}
+#values b{display:block;font-size:23px;font-weight:550}
+#bars{display:flex;gap:3px;height:9px;border-radius:5px;overflow:hidden;margin:10px 0}
+#bars span{min-width:0}
+#diet{line-height:1.7}
+.lower{border-top:1px solid var(--line);padding-top:21px;margin-top:24px}
+.legend{margin:8px 0 6px;flex-wrap:wrap}
+.graph{display:block;width:100%;height:172px;cursor:pointer}
+#compare th,#compare td{padding:6px 5px}
+details{border-top:1px solid var(--line);margin-top:21px;padding-top:15px}
+summary{cursor:pointer;font-size:15px;color:var(--mint)}
+details p{max-width:85ch;color:#c2dadd;margin:12px 0}
+@media(max-width:1150px){.grid{grid-template-columns:minmax(0,1.25fr) minmax(370px,1fr)}.side .tabs button{padding:7px 11px}.clock{flex-wrap:wrap}.clock input{order:5;flex-basis:100%}th,td{padding:8px 4px}.tabs button{padding:7px}}
+@media(max-width:940px){.grid{grid-template-columns:minmax(0,1fr)}main{max-width:780px}.headline{align-items:flex-start;flex-wrap:wrap}.clock input{flex-basis:35%;order:0}header{margin-bottom:14px}}
+@media(max-width:560px){main{padding-top:13px}.clock input{flex-basis:100%;order:5}.brand{font-size:17px}.brand small{display:none}#step{font-size:15px}.clock{justify-content:flex-start}#step{margin-left:auto}.actions a{padding:7px 11px;font-size:13px}th,td{padding:8px 3px;font-size:12px}#values b{font-size:20px}.side .tabs button{font-size:13px}#key{gap:9px}.key span{font-size:12px}.lower{margin-top:18px}.mapBox{border-radius:9px}#readout{top:5px;left:5px;font-size:11px;padding:4px 6px}.graph{height:150px}}
+</style>
+<main>
+<header><div class="brand"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 19Q15 4 27 16L37 10V30L27 24Q14 36 3 19Z"/><circle cx="12" cy="18" r="1.2"/><path d="M8 33Q17 37 27 32"/></svg>Lagün <small>Türler ve haritalar</small></div>
+<div class="actions"><a id="history" href="Gecmis.html" target="_blank" rel="noopener">Adım günlüğü ↗</a></div></header>
+<div class="row headline"><div><h1 id="title"></h1><p id="subtitle" class="hint"></p></div>
+<div class="tabs"><button id="new">Boğazlar Denizi</button><button id="control">Ufuk Denizi · Kontrol</button></div></div>
+<div class="grid">
+<section>
+<div class="mapBox"><canvas id="map" aria-label="Kayıttaki canlıların konumları ve sabit deniz tabanı"></canvas>
+<div id="readout" hidden></div></div>
+<div class="clock">
+<button id="play">Oynat</button><button id="prev" aria-label="Önceki örnek">‹</button>
+<input type="range" min="0" step="1" id="seek" aria-label="Deney adımı">
+<button id="next" aria-label="Sonraki örnek">›</button>
+<b id="step"></b></div>
+<div class="key"><div id="key" class="key"></div><button id="labels" aria-pressed="true">Yer adları</button></div>
+</section>
+<section class="side">
+<div class="row"><h2 id="status"></h2><div class="tabs"><button id="eco">Türler</button><button id="form">Gövde biçimleri</button></div></div>
+<table aria-label="Grup sonuçları"><thead><tr><th id="which">Grup</th><th>Canlı</th><th>Doğum</th><th>Ölüm</th><th>Av</th><th>Av kaybı</th></tr></thead><tbody id="groups"></tbody></table>
+<p class="hint" id="definition"></p>
+<div class="survey">
+<h2 id="detail"></h2><div id="values"></div><div id="bars"></div><p id="diet" class="hint"></p>
+</div>
+<div class="row"><h2>Üreme yalıtımı</h2><b id="isoval"></b></div>
+<p id="reason" class="hint"></p>
+<p id="pairing" class="hint"></p>
+</section>
+</div>
+<div class="grid lower">
+<section>
+<div class="row"><h2 id="trend"></h2><div class="tabs"><button id="pop">Nüfus</button><button id="iso">Yalıtım</button></div></div>
+<div class="legend"><span><i class="dot" style="background:#94edcb"></i>Boğazlar Denizi</span><span><i class="dot" style="background:#ffbe78"></i>Ufuk Denizi</span></div>
+<canvas id="curve" class="graph" aria-label="İki dünyanın zaman içindeki değişimi"></canvas></section>
+<section><h2 id="comparison"></h2><table id="compare"><thead><tr><th>Ölçüm</th><th>Boğazlar</th><th>Ufuk</th></tr></thead><tbody></tbody></table></section>
+</div>
+<details><summary>Grupları ve sonuçları nasıl okumalıyım?</summary>
+<p>İki koşu aynı 503 canlı ve 3 yumurtayla başlıyor. Harita boyutu, tohumlar, nüfus ve besin sınırları aynı. Boğazlar Denizi’nde deniz tabanı, akıntı yolları ve bitkilerin yetişme olasılıkları farklı. Canlıların yatay koordinatları korunuyor. Derinlikleri yeni zemine orantılı taşınıyor. Coğrafya sabit.</p>
+<p>Ekotip A, ekolojik özelliği 0,5’in altında olan canlıları, B ise diğerlerini kapsar. Türleşme testini geçen gruplar Tür A ve Tür B olarak gösterilir. Test yetişkinlerde yapılır. Nüfus tüm yaşları içerir. Gövde biçimi ayrı bir kalıtsal özelliktir.</p>
+<p>Harita ve nüfus seçili andaki kaydı gösterir. Doğum, ölüm, av ve besin enerjisi 100.000. adımdan sonra seçili ana kadar birikir. Doğum yumurtadan çıkıştır. Av kaybı avlanarak ölen bireylerin sayısıdır. Birlikte avlanan iki grup kendi satırlarında aynı hedeften pay alabilir. Toplamda her hedef bir kez sayılır.</p>
+<p>Baskın habitat, seçilen grubun en çok bireyinin bulunduğu bölge türüdür. Konumlar iki ondalıkla kaydedildiği için sınırdaki birkaç bireyin bölgesi değişebilir. Gruplar arası eşleşmelerde ilk sayı kabul edilen, ikincisi toplam deneme sayısıdır.</p>
+<p>Her 100 adımda son 2.000 adımlık çiftleşme kayıtları incelenir. İlk 2.000 adımda ölçüm önceki dünyadan karşılaşmalar da içerir. Üreme yalıtımı, 1’den gruplar arası başarı oranının grup içi başarı oranına bölümünün çıkarılmasıyla hesaplanır. Hem gözlenen hem beklenen yalıtım en az %85 olmalı. Ekolojik ayrışma, temas ve yavru koşullarıyla birlikte 1.200 adım sürmesi gerekir.</p>
+<p id="source" class="hint"></p>
+</details>
+</main>
+<script>
+'use strict'
+const full=2*Math.PI,clamp=(v,l,h)=>Math.max(l,Math.min(h,v))
+/*SHELF*/
+const arms=/*SURVEY*/null
+const $=id=>document.getElementById(id)
+const fmt=(v,d=0)=>v==null?'—':v.toLocaleString('tr-TR',{maximumFractionDigits:d})
+const pct=v=>v==null?'—':'%'+fmt(100*v,2)
+const colors=['#f8f5ec','#87f7ff','#ffc477','#7af5ff','#dfafff','#ffd269','#ff938e']
+const sources=['Fitoplankton','Yosun','Dip bitkisi','Leş','Yumurta','Canlı av']
+const food=['#81e4da','#a2dd61','#5ab67d','#fa8767','#ffe8b2','#f479a4']
+const end=arms[0].series.length-1
+let arm=0,group=0,at=end,forms=false,labels=true,timer=null,metric='pop'
+$('seek').max=end
+const current=(k=arm)=>arms[k].series[at]
+const marker=(color,name)=>'<span class="marker"><i class="dot" style="background:'+color+'"></i>'+name+'</span>'
+const pressed=(id,yes)=>$(id).setAttribute('aria-pressed',String(yes))
+function surface(canvas){
+  const r=Math.min(devicePixelRatio,2),w=canvas.clientWidth,h=canvas.clientHeight
+  canvas.width=w*r;canvas.height=h*r
+  const c=canvas.getContext('2d')
+  c.scale(r,r)
+  return [c,w,h]
+}
+function chart(){
+  const a=arms[arm],s=current()
+  if(!a.background){
+    const src={...a.atlas,pixels:6}
+    for(const k of ['relief','zone'])src[k]=Uint8Array.from(atob(src[k]),ch=>ch.charCodeAt(0))
+    a.background=paintShelf(53127,src)
+  }
+  const [c,w,h]=surface($('map'))
+  c.drawImage(a.background,0,0,w,h)
+  c.fillStyle=group?'#00142266':'#00142230'
+  c.fillRect(0,0,w,h)
+  for(const [,x,y,,eco,form] of s.animals){
+    const g=forms?3+form:1+eco
+    if(group&&g!==group)continue
+    c.fillStyle=colors[g];c.strokeStyle='#001924';c.lineWidth=.9
+    c.beginPath();c.arc(w*x/30000,h*y/18000,clamp(w/270,1.45,3.8),0,full);c.fill();c.stroke()
+  }
+  if(!labels)return
+  c.font='600 '+clamp(w/62,10,15)+'px Segoe UI'
+  c.textAlign='center';c.textBaseline='middle'
+  for(const [j,[name,x,y]] of a.atlas.landmarks.entries()){
+    if(w<580&&j%2)continue
+    const l=c.measureText(name).width+12
+    const xx=clamp(x*w/300,l/2+3,w-l/2-3),yy=y*h/180
+    c.fillStyle='#001d2bd9';c.beginPath();c.roundRect(xx-l/2,yy-10,l,20,5);c.fill()
+    c.fillStyle='#fff4db';c.fillText(name,xx,yy)
+  }
+}
+function curve(){
+  const [c,w,h]=surface($('curve')),iso=metric==='iso'
+  const values=arms.map(a=>a.series.map(s=>iso?s.observed:s.groups[group].pop))
+  const lo=iso?Math.min(0,...values.flat().filter(Number.isFinite)):Math.max(0,Math.min(...values.flat())-3)
+  const hi=iso?1:Math.max(...values.flat())+3
+  const x=j=>44+(w-60)*j/end,y=v=>h-32-(h-49)*(v-lo)/(hi-lo)
+  c.font='12px Segoe UI';c.textAlign='right';c.lineWidth=1
+  for(let j=0;j<=4;j++){
+    const level=lo+(hi-lo)*j/4,mark=iso?level:Math.round(level)
+    c.fillStyle='#bad4da';c.fillText(iso?pct(mark):fmt(mark),39,y(mark)+4)
+    c.strokeStyle='#234651';c.beginPath();c.moveTo(x(0),y(mark));c.lineTo(x(end),y(mark));c.stroke()
+  }
+  if(iso){
+    c.strokeStyle='#d8958d';c.setLineDash([5,4]);c.beginPath();c.moveTo(44,y(.85));c.lineTo(x(end),y(.85));c.stroke();c.setLineDash([])
+    c.fillStyle='#ffc9b8';c.fillText('Eşik %85',x(end),y(.85)-4)
+  }
+  c.fillStyle='#bad4da'
+  for(let j=0;j<=4;j++){
+    c.textAlign=j===4?'right':j===0?'left':'center'
+    const i=Math.round(end*j/4)
+    c.fillText(fmt(arms[0].series[i].t),x(i),h-8)
+  }
+  c.strokeStyle='#fdf7dc9e';c.beginPath();c.moveTo(x(at),10);c.lineTo(x(at),h-29);c.stroke()
+  values.forEach((points,j)=>{
+    c.strokeStyle=c.fillStyle=j?'#ffbe78':'#94edcb';c.lineWidth=2.3;c.beginPath()
+    let connected=false
+    points.forEach((n,i)=>{
+      if(n==null){connected=false;return}
+      if(!connected)c.moveTo(x(i),y(n))
+      else c.lineTo(x(i),y(n))
+      connected=true
+    })
+    c.stroke()
+    if(points[at]!=null)disk(c,x(at),y(points[at]),4.4,c.fillStyle)
+  })
+}
+function fillGroups(){
+  const s=current(),ids=forms?[3,4,5,6]:[1,2],box=$('groups')
+  const parts=[0,...ids]
+  if(box.dataset.mode!==String(forms)){
+    box.dataset.mode=String(forms)
+    box.replaceChildren()
+    for(const id of parts){
+      const tr=box.insertRow()
+      tr.dataset.group=id
+      const b=document.createElement('button')
+      tr.insertCell().append(b)
+      for(let i=0;i<5;i++)tr.insertCell()
+      tr.onclick=()=>{group=id;update()}
+    }
+  }
+  for(const [i,id] of parts.entries()){
+    const tr=box.rows[i],b=tr.querySelector('button'),m=s.groups[id]
+    b.innerHTML=marker(colors[id],s.labels[id])
+    b.setAttribute('aria-pressed',String(group===id))
+    tr.classList.toggle('active',id===group)
+    ;[m.pop,m.born,m.died,m.hunts,m.prey].forEach((v,j)=>tr.cells[j+1].textContent=fmt(v))
+  }
+  $('key').innerHTML=ids.map(i=>marker(colors[i],s.labels[i])).join('')
+  $('definition').textContent=(forms?'Gövde biçimleri aynı türde birlikte bulunabilir.':s.state==='split'?'İki ekolojik grup türleşme eşiğini geçti.':'A ve B aynı popülasyonun ekolojik gruplarıdır.')+' Satırı seçerek haritada incele.'
+}
+function update(){
+  const a=arms[arm],s=current(),m=s.groups[group],iso=s.isolation
+  $('readout').hidden=true
+  $('title').textContent=a.atlas.name
+  $('subtitle').textContent=fmt(s.groups[0].pop)+' canlı · '+fmt(s.eggs)+' yumurta · '+fmt(s.plants)+' bitki · En yüksek nesil '+fmt(s.generation)
+  $('history').href='Gecmis.html#run='+a.name+'&at='+s.t
+  $('step').textContent=fmt(s.t)+'. adım'
+  $('seek').value=at
+  $('status').textContent=s.state==='split'?'İki tür':s.state==='extinct'?'Soy tükendi':'Tek popülasyon'
+  $('source').textContent=a.name+' · '+a.params.rounds+' iletim turu · Harita tohumu '+a.params.seed+' · Besin tohumu '+a.params.web_seed+' · Sürüm '+a.params.code.slice(0,7)
+  for(const [id,on] of Object.entries({new:arm===0,control:arm===1,eco:!forms,form:forms,labels,pop:metric==='pop',iso:metric==='iso'}))pressed(id,on)
+  fillGroups()
+  $('detail').textContent=s.labels[group]+' · Beslenme'
+  $('values').innerHTML=[['Avdan enerji',pct(m.share)],['Ortanca nesil',fmt(m.generation,1)],['Ort. derinlik',fmt(m.depth,2)]].map(([n,v])=>'<div><small>'+n+'</small><b>'+v+'</b></div>').join('')
+  const total=m.gain.reduce((sum,v)=>sum+v,0)
+  $('bars').innerHTML=m.gain.map((n,i)=>'<span style="background:'+food[i]+';flex:'+n+'"></span>').join('')
+  $('diet').innerHTML=total?m.gain.map((n,i)=>marker(food[i],sources[i]+' '+pct(n/total))).join(' &ensp; '):'İlk öğünler bir sonraki örnekte görünecek.'
+  $('isoval').textContent=pct(s.observed)
+  $('reason').textContent='Beklenen '+pct(iso.expected)+' · Eşik %85 · Kesintisiz süre '+fmt(iso.duration)+' / 1.200 adım'
+  const success=j=>fmt(iso.yes[j])+'/'+fmt(iso.tries[j])
+  $('pairing').textContent='Eşleşme · A içi '+success(0)+' · Gruplar arası '+success(1)+' · B içi '+success(2)
+  $('trend').textContent=metric==='iso'?'Üreme yalıtımı':s.labels[group]+' · Nüfus'
+  $('comparison').textContent=s.labels[group]+' · '+fmt(s.t)
+  const habitat=q=>q.pop?arms[arm].atlas.labels[q.habitats.indexOf(Math.max(...q.habitats))]:'—'
+  const rows=[['Canlı',q=>fmt(q.pop)],['Doğum / ölüm',q=>fmt(q.born)+' / '+fmt(q.died)],['Av / av kaybı',q=>fmt(q.hunts)+' / '+fmt(q.prey)],['Avdan enerji',q=>pct(q.share)],['Ort. derinlik',q=>fmt(q.depth,2)],['Ortanca nesil',q=>fmt(q.generation,1)],['Baskın habitat',habitat],['Genel yalıtım',(_,s)=>pct(s.observed)]]
+  $('compare').tBodies[0].innerHTML=rows.map(([label,fn])=>'<tr><td>'+label+'</td>'+arms.map(a=>'<td>'+fn(a.series[at].groups[group],a.series[at])+'</td>').join('')+'</tr>').join('')
+  chart();curve()
+}
+function stop(){
+  clearInterval(timer);timer=null;$('play').textContent='Oynat'
+}
+function seek(i){
+  stop();at=clamp(i,0,end);update()
+}
+$('seek').oninput=e=>seek(+e.target.value)
+$('prev').onclick=()=>seek(at-1)
+$('next').onclick=()=>seek(at+1)
+$('play').onclick=()=>{
+  if(timer)return stop()
+  if(at===end)at=0
+  update()
+  $('play').textContent='Durdur'
+  timer=setInterval(()=>{at++;update();if(at===end)stop()},700)
+}
+$('new').onclick=()=>{arm=0;update()}
+$('control').onclick=()=>{arm=1;update()}
+$('eco').onclick=()=>{forms=false;group=0;update()}
+$('form').onclick=()=>{forms=true;group=0;update()}
+$('pop').onclick=()=>{metric='pop';update()}
+$('iso').onclick=()=>{metric='iso';update()}
+$('labels').onclick=()=>{labels=!labels;update()}
+$('curve').onclick=e=>seek(Math.round(end*(e.offsetX-44)/($('curve').clientWidth-60)))
+$('map').onpointermove=e=>{
+  const s=current(),w=e.target.clientWidth,h=e.target.clientHeight
+  let nearest,distance=15
+  for(const a of s.animals){
+    if(group&&group!==(forms?a[5]+3:a[4]+1))continue
+    const d=Math.hypot(a[1]*w/30000-e.offsetX,a[2]*h/18000-e.offsetY)
+    if(d<distance){nearest=a;distance=d}
+  }
+  $('readout').hidden=!nearest
+  if(nearest)$('readout').textContent='#'+nearest[0]+' · '+s.labels[1+nearest[4]]+' · '+s.labels[3+nearest[5]]+' · Nesil '+fmt(nearest[6])+' · Derinlik '+fmt(nearest[3]/100,2)
+}
+$('map').onpointerleave=()=>{$('readout').hidden=true}
+window.addEventListener('resize',()=>{chart();curve()})
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()})
+update()
+</script></html>
