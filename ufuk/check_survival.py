@@ -16,7 +16,8 @@ def verify(data):
             main,*windows=arm['periods']
             assert stage==arm['stage']
             assert arm['samples'][0]['small']==list(INITIAL)
-            short=[p for p in windows if p['hi']-p['lo']==1000]
+            assert len({(p['lo'],p['hi']) for p in arm['periods']})==len(arm['periods'])
+            short=[p for p in arm['periods'] if p['hi']-p['lo']==1000]
             assert len(short)*1000==main['hi']-main['lo']
             assert sum(p['exposure'] for p in short)==main['exposure']
             assert sum(p['fullSteps'] for p in short)==main['fullSteps']
@@ -66,7 +67,8 @@ def check(folder=BASE):
         expect(p.locator('#stamp')).to_have_text('151.000')
         expect(p.locator('.big').first).to_have_text('620')
         expect(p.locator('.big').last).to_have_text('664')
-        p.select_option('#period','1')
+        if p.locator('#period option').count()>1:
+            p.select_option('#period','1')
         expect(p.locator('#hunt tbody tr')).to_have_count(2)
         p.locator('#seas button').last.click()
         expect(p.locator('#which')).to_contain_text('Ufuk')

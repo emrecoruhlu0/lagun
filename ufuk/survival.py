@@ -132,6 +132,9 @@ def analyze(rows,atlas,stage,until=END):
         completed=len(complete),majority=len(majority),majorityRepeat=sum(small_hunts[i]>1 for i in majority),
         generations=max((chain_depth.get(i,1) for i in small_hunts),default=0),
         later=sum(i in hatched for i in small_hunts),laterRepeat=sum(i in hatched and n>1 for i,n in small_hunts.items()))
+    # A one-window branch has no separate "total" row in exports.
+    if len(data['periods'])==2 and data['periods'][0]==data['periods'][1]:
+        data['periods'].pop()
     for sample in data['samples']:
         sample['hidden']=metrics[sample['t']][1] if stage>=2 else None
     for period in data['periods']:
@@ -199,7 +202,8 @@ def export(data,folder=BASE):
             for world in data['worlds']:
                 for a in world['arms']:
                     for p in a['periods']:
-                        head=[world['name'],RULES[a['stage']],p['lo'],p['hi']]
+                        name=RULES[a['stage']].lstrip('+ ')
+                        head=[world['name'],f"{a['stage']} · {name}",p['lo'],p['hi']]
                         if mobile:
                             for group,g in zip(GROUPS,p['mobile'],strict=True):
                                 table.writerow(head+[group,g['start'],g['end'],g['born'],g['eaten'],g['other'],
