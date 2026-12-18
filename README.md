@@ -4,6 +4,10 @@
 
 Masaüstündeki **Lagün** simgesini aç. **Hızlı başlat** yeni bir yerel kayıt açar. **Canlı izle** çalışan dünyaya bağlanır. Kayıtlı bir tercihin yoksa **Besin ağı** dünyası 77.600. adımdan başlar ve 500 adım ilerler. Düğmelerin altındaki ayar satırından dünyayı, adım sayısını ve hızı değiştirebilirsin.
 
+**[Sığınaklar · 160.000](Siginaklar.html)** · [Küçük canlılar](history/siginaklar_kucuk.csv) · [Kurucu soylar](history/siginaklar_soy.csv) · [Avlar ve ekotipler](history/siginaklar_av.csv) · [Yöntem ve kayıtlar](GECMIS.md#sığınaklar-ve-küçük-canlıların-devamlılığı)
+
+**Lagün → Başlangıç ayarları → Boğazlar · Sığınaklar** veya **Ufuk · Sığınaklar** içinden 150.000, 155.000 ve 160.000 seçilebilir. İlk kayıt dört grubun eklendiği anı açar. Diğer kayıtlar hayatta kalanları, soylarını ve değişen özelliklerini korur. **Besin ağı → Kaynaklar** bölümünde doğum, açlık, yaş sınırı ve sığınak sayaçlarını görebilirsin. Harici canlı izleme küçük canlı sayılarını kayıttan okur, konum haritası ana canlıları gösterir. **Deney geçmişi** menüsündeki ölçüm listesinden küçük grupları tek tek seçebilirsin.
+
 **[Avcılık deneyi · 155.000](Avcilik-155000.html)** · [Grup verileri](history/avcilik_155000.csv) · [Yöntem ve kayıtlar](GECMIS.md#avcılık-deneyi)
 
 **Lagün → Başlangıç ayarları** içinden her iki deniz için **Yeni besin ağı** seçilebilir. 150.000'den başlatmak yeni kuralların eklendiği ana döner. 155.000'den başlatmak son canlıların durumunu, küçük canlı kayıplarını ve besin döngüsünü korur. **İlk besin ağı** seçeneği 150.000'deki özgün dünyayı açar. **Besin ağı → Kaynaklar** sekmesinde küçük canlıların sayısı ve ortalama besin depoları yer alır.
