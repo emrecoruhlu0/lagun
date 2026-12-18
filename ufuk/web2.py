@@ -7,7 +7,7 @@ import random
 from scipy.spatial import cKDTree
 from pelagic.volume import xyz, offset, squared
 from reef.inheritance import clip
-from .foodweb import FoodWeb, FOODS, DIETS, ENERGY
+from .foodweb import FoodWeb, FOODS, DIETS, ENERGY, meat
 
 SEED = 155027
 KINDS = ('zooplankton','minnow')
@@ -58,9 +58,14 @@ def install(p,state=None):
                                      18.,rng.random(),rng.random()))
         for a in p.prey+[e.child for e in p.eggs]:
             a.receipts.extend([0.]*len(KINDS))
+            # No reroll of anatomy at the fork. Existing traits set initial allocation.
+            a.gland=float(meat(a))
     else:
         if p.fork['web2']['seed']!=SEED or p.fork['web2']['extra']!=len(KINDS):
             raise ValueError('Unknown mobile food configuration')
+        for a in p.prey+[e.child for e in p.eggs]:
+            if not 0<=a.gland<=1:
+                raise ValueError('Invalid digestive allocation')
         p.small_serial=state['serial']
         p.micro=[Small(*row) for row in state['animals']]
         p.small_events=state['events']
@@ -86,7 +91,23 @@ class Web2(FoodWeb):
     def lay(self,a,b):
         c=super().lay(a,b)
         c.receipts.extend([0.]*len(KINDS))
+        c.gland=self.small_rng.choice((a.gland,b.gland))
+        if self.small_rng.random()<c.mutation_rate:
+            c.gland=clip(self.small_rng.gauss(c.gland,.13))
+        self.small_events.append(['gland',c.id,round(c.gland,5)])
         return c
+
+    def yield_fraction(self,a,k):
+        # Fixed gut budget: a larger animal-digestion gland leaves less
+        # fermenting tissue. Small soft prey are easier to break down.
+        base=super().yield_fraction(a,k)
+        if k<3:
+            return clip(base*(1.02-.36*a.gland),.06,.98)
+        return clip(.68*base+.31*a.gland+(.15 if k>=6 else .045),.08,.98)
+
+    def digest(self,a):
+        super().digest(a)
+        a.energy-=.009*(a.gland**2+(1.-a.gland)**2)
 
     def split_small(self,b):
         rng=self.small_rng
@@ -201,6 +222,7 @@ class Web2(FoodWeb):
     def web_stats(self):
         result=super().web_stats()
         counts=Counter(b.kind for b in self.micro)
+        result['gland']=round(sum(a.gland for a in self.prey)/len(self.prey),5) if self.prey else None
         result['small']=dict(pop=[counts[k] for k in range(len(KINDS))],
                              generation=max((b.generation for b in self.micro),default=0),
                              counts=dict(self.small_counts),events=self.small_events)

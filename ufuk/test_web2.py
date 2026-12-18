@@ -40,6 +40,15 @@ class LayerTests(unittest.TestCase):
                                16+36-(.032+.028*b.swim**2+.019*b.sense**2))
         self.assertEqual(len({a.id for a in p.micro}),2)
 
+    def test_digestive_tradeoff(self):
+        a=Item(genes=Item(meat=.5),sieve=.45,form=2,jaw=.5,eco=.5,
+               protease=.5,fang=.5,raid=.5,gland=0.)
+        plant=[self.p.yield_fraction(a,k) for k in range(len(self.p.foods))]
+        a.gland=1.
+        animal=[self.p.yield_fraction(a,k) for k in range(len(self.p.foods))]
+        self.assertTrue(all(0<min(x,y)<max(x,y)<1 and (x>y)==(k<3)
+                            for k,(x,y) in enumerate(zip(plant,animal))))
+
     def test_no_drive_cliff(self):
         from .foodweb import FoodWeb
         a=Item(size=1.,team=.3)
