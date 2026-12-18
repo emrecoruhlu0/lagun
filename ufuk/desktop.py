@@ -17,18 +17,21 @@ from .station import Station
 from .viewer import Local, three
 
 SIGNATURE = 'Lagun-Web2-' + hashlib.sha256(str(BASE.resolve()).encode()).hexdigest()[:16]
-REPORTS = ('Turler-150000.html', 'Turler.html', 'Av-Anlari.html', 'Besin-Agi.html', 'Devre-80000.html', 'Atim-75500.html', 'Evrim-75000.html', 'Gecmis.html', 'Beyin-Deneyi.html')
+REPORTS = ('Avcilik-155000.html', 'Turler-150000.html', 'Turler.html', 'Av-Anlari.html', 'Besin-Agi.html', 'Devre-80000.html', 'Atim-75500.html', 'Evrim-75000.html', 'Gecmis.html', 'Beyin-Deneyi.html')
 
 
 def page(token):
     html = (ROOT/'station.html').read_text(encoding='utf8')
     replay = ('<a href="/Av-Anlari.html" target="_blank" rel="noopener">'
               '<svg><use href="#go"/></svg>3B av anları</a>')
+    experiment = ('<a href="/Avcilik-155000.html" target="_blank" rel="noopener">'
+                  '<svg><use href="#plot"/></svg>Avcılık deneyi</a>')
     report = 'Turler-150000.html' if (BASE/'Turler-150000.html').is_file() else 'Turler.html'
     survey = (f'<a href="/{report}" target="_blank" rel="noopener">'
               '<svg><use href="#eye"/></svg>Türler ve haritalar</a>')
     return (html.replace('/*TOKEN*/null', json.dumps(token))
             .replace('<!--SURVEY-->', survey if (BASE/report).is_file() else '')
+            .replace('<!--HUNTING-->', experiment if (BASE/'Avcilik-155000.html').is_file() else '')
             .replace('<!--REPLAY-->', replay if (BASE/'Av-Anlari.html').is_file() else '')
             .replace('/*STYLE*/', (ROOT/'station.css').read_text('utf8'))
             .replace('<!--ART-->', (ROOT/'lagoon.svg').read_text('utf8'))

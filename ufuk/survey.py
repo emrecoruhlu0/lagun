@@ -19,9 +19,9 @@ def labels(state):
     return ['Tüm canlılar'] + (['Tür A','Tür B'] if state=='split' else ['Ekotip A','Ekotip B']) + FORMS
 
 
-def aggregate(rows, atlas, *, start=START, pairing=False):
+def aggregate(rows, atlas, *, start=START, pairing=False, foods=6):
     # Rows 1/2 and 3/4/5/6 are two independent partitions of row zero.
-    ledger=[dict(born=0,died=0,prey=0,hunts=0,energy=[0]*6) for _ in range(7)]
+    ledger=[dict(born=0,died=0,prey=0,hunts=0,small=0,energy=[0]*foods) for _ in range(7)]
     founders={}
     series=[]
     attacks=set()
@@ -65,6 +65,8 @@ def aggregate(rows, atlas, *, start=START, pairing=False):
             for i,k,target,gain,action,_ in ev['links']:
                 for g in groups(i):
                     ledger[g]['energy'][k]+=round(gain*10000)
+                    if k>=6:
+                        ledger[g]['small']+=1
                 if k==5:
                     if target not in dead or target in attacks:
                         raise ValueError('Invalid hunt')
@@ -104,6 +106,9 @@ def aggregate(rows, atlas, *, start=START, pairing=False):
                               hunts=acc['hunts'],prey=acc['prey'],
                               gain=[x/10000 for x in energy],
                               share=energy[5]/sum(energy) if sum(energy) else None))
+        if foods>6:
+            for group,stats in zip(table,ledger,strict=True):
+                group['small']=stats['small']
         if [q['pop'] for q in table[3:]]!=ev['forms']:
             raise ValueError('Morph census mismatch')
         for g,stats in enumerate(table):
