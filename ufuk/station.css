@@ -167,6 +167,6 @@ progress::-webkit-progress-value{background:var(--mint);border-radius:4px}
 @media(max-width:440px){nav a:first-child{display:none}}
 
 #landmarks{grid-column:span 2;width:112px;font-size:13px;padding:0 6px;min-height:38px}
-@media(max-width:1100px){header nav{gap:14px}header nav svg{display:none}}
-@media(max-width:850px){header{flex-wrap:wrap}header nav{flex-wrap:wrap}}
+@media(max-width:1370px){header nav{gap:14px}header nav svg{display:none}}
+@media(max-width:1000px){header{flex-wrap:wrap}header nav{flex-wrap:wrap}}
 @media(max-width:540px){header nav{row-gap:0}#landmarks{width:94px}}

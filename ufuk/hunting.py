@@ -32,7 +32,7 @@ def check_micro(w):
             raise ValueError('Mobile food imbalance '+token)
 
 
-def summarize(rows,atlas,version):
+def summarize(rows,atlas,version,*,extra_periods=()):
     # Every event belongs to exactly one interval (lo, hi]. A kill can be
     # shared. The event recipients are counted separately from the target.
     log={}
@@ -55,7 +55,7 @@ def summarize(rows,atlas,version):
             t=row['t']
             ev=json.loads(row['events'])
             w=ev['web']
-            if version==2:
+            if version>=2:
                 check_micro(w)
                 for k,count in enumerate(w['small']['pop']):
                     peakGen[k]=max(peakGen[k],w['small']['generation'][k] or 0)
@@ -102,14 +102,14 @@ def summarize(rows,atlas,version):
             previous=row
             yield row
 
-    series=aggregate(stream(),atlas,start=START,foods=10 if version==2 else 6)
+    series=aggregate(stream(),atlas,start=START,foods=10 if version>=2 else 6)
     for s in series:
         w=log[s['t']]
         del s['animals']
         s['meals']=delta(w['meals'],log[START]['meals'])
         for key in ('traits','diets','levels','nutrition','body','gland'):
             if key in w:s[key]=w[key]
-        if version==2:
+        if version>=2:
             s['small']=w['small']['pop']
             s['smallGen']=w['small']['generation']
             if sum(s['meals'][6:])!=s['groups'][0]['small']:
@@ -138,7 +138,7 @@ def summarize(rows,atlas,version):
         if sum(kills)!=groups[0]['hunts'] or any(k>n for k,n in zip(kills,attempts)):
             raise ValueError('Inconsistent kill count')
         small=[]
-        if version==2:
+        if version>=2:
             dif=Counter(log[hi]['small']['counts'])
             dif.subtract(log[lo]['small']['counts'])
             for k,token in enumerate(KINDS):
@@ -161,6 +161,10 @@ def summarize(rows,atlas,version):
     if last<=START or last%1000:
         raise ValueError('Expected whole observation windows')
     periods=[period(START,last)]+[period(a,b) for a,b in pairwise(range(START,last+1,1000))]
+    for lo,hi in extra_periods:
+        if not (START<=lo<hi<=last and lo%1000==hi%1000==0):
+            raise ValueError('Invalid comparison window')
+        periods.append(period(lo,hi))
     hunters=set(hunts)
     # Exact observed lifetimes only. The whole-life energy share is distinct
     # from the simulator's moving diet label. Count all hunted animals once.
@@ -175,7 +179,7 @@ def summarize(rows,atlas,version):
         members=sorted(ids)
         return dict(n=len(members),traits=[round(sum(traits[i][k] for i in members)/len(members),5)
                                            for k in range(9)] if members else [])
-    return dict(samples=series,periods=periods,packs=packs,extinction=extinction,family=family,peakGen=peakGen if version==2 else None,
+    return dict(samples=series,periods=periods,packs=packs,extinction=extinction,family=family,peakGen=peakGen if version>=2 else None,
                 offspring=cohort(hatched),offspringHunters=cohort(hatched&hunters),
                 smallCounts=log[last].get('small',{}).get('counts',{}))
 
