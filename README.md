@@ -4,11 +4,15 @@
 
 Masaüstündeki **Lagün** simgesini aç. **Hızlı başlat** yeni bir yerel kayıt açar. **Canlı izle** çalışan dünyaya bağlanır. Kayıtlı bir tercihin yoksa **Besin ağı** dünyası 77.600. adımdan başlar ve 500 adım ilerler. Düğmelerin altındaki ayar satırından dünyayı, adım sayısını ve hızı değiştirebilirsin.
 
+**[Avcılık deneyi · 155.000](Avcilik-155000.html)** · [Grup verileri](history/avcilik_155000.csv) · [Yöntem ve kayıtlar](GECMIS.md#avcılık-deneyi)
+
+**Lagün → Başlangıç ayarları** içinden her iki deniz için **Yeni besin ağı** seçilebilir. 150.000'den başlatmak yeni kuralların eklendiği ana döner. 155.000'den başlatmak son canlıların durumunu, küçük canlı kayıplarını ve besin döngüsünü korur. **İlk besin ağı** seçeneği 150.000'deki özgün dünyayı açar. **Besin ağı → Kaynaklar** sekmesinde küçük canlıların sayısı ve ortalama besin depoları yer alır.
+
 **[Türler ve haritalar · 150.000](Turler-150000.html)** · [İki denizin grafikleri](history/Iki-Deniz-150000.png) · [Grup verileri](history/turler_150000.csv) · [İlk dönem](Turler.html) · [3B görüntü](history/Bogazlar-100545.png)
 
 İki deniz 100.000. adımda aynı kayıttan ayrıldı. Her biri kendi 102.400. adımından 150.000'e ilerledi. [Deney sonuçlarında](GECMIS.md#iki-denizde-türleşme-takibi) A ve B arasındaki üreme yalıtımını ve dört gövde biçiminin değişimini inceleyebilirsin.
 
-**Türler** veya **Gövde biçimleri** tablosunda bir satır seç. Harita, beslenme ve nüfus grafiği seçtiğin gruba geçer. **Adım günlüğü** her adımı gösterir. Lagün'deki **Başlangıç ayarları** menüsünden iki denizin de 100.000, 102.400 ve 150.000. adım kayıtlarını açabilirsin. **Son kayıt** ve **Son kontrol** seçenekleri 150.000'den bağımsız bir koşu başlatır.
+**Türler** veya **Gövde biçimleri** tablosunda bir satır seç. Harita, beslenme ve nüfus grafiği seçtiğin gruba geçer. **Adım günlüğü** her adımı gösterir. Lagün'deki **Başlangıç ayarları** menüsünden iki denizin de 100.000, 102.400 ve 150.000. adım kayıtlarını açabilirsin. Her yeni koşu kendi günlüğünü açar.
 
 **[3B av anları](Av-Anlari.html)** · [26 saniyelik video](Av-Anlari.mp4) · [Kayıt ve doğrulama](GECMIS.md#gece-koşusundan-dört-av)
 

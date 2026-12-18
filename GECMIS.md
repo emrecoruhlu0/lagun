@@ -655,3 +655,84 @@ Ortak başlangıç `V-Web-98000-100000.sqlite`. Yeni koşular `history/runs/V-St
 - Toplam 32 dosya `ufuk.freeze_run --until` ile bağımsız yeniden oynatıldı. Kayıtlar, kontrol noktaları ve önceki kaydın bitiş özeti doğrulandı. İki son durum tekrar açılıp paketlendi ve SHA-256 eşleşti. Yeni serilerin her birinde başlangıç dahil 47.601 benzersiz adım var. Birleşimlerde tekrarlanan ilk satır atlanır.
 - [Boğazlar günlüğü](Gecmis.html#run=V-Straits-102400-150000&at=150000) ve [Ufuk günlüğü](Gecmis.html#run=V-Reference-102400-150000&at=150000) her adımı gösterir. **Lagün → Türler ve haritalar** iki denizi 100 adım aralıkla karşılaştırır. **İlk dönem** önceki raporu açar.
 - Rapor, CSV ve JSON için `python -X utf8 -m ufuk.paired`, grafik için Matplotlib ile `python -X utf8 -m ufuk.paired_plot`, çevrimdışı günlük için `python -X utf8 -m ufuk.timeline` çalıştırılır.
+
+## Avcılık deneyi
+
+18 Aralık 2026 · [Etkileşimli rapor](Avcilik-155000.html) · [Grup tablosu](history/avcilik_155000.csv) · [Ölçümler](history/avcilik_155000.json) · [150.000. adımdaki iki dünya](Turler-150000.html)
+
+### Başlangıç ve yöntem
+
+Her deniz kendi 150.000. adımından iki kez devam etti. Boğazlar için `history/runs/V-Straits-147000-150000.sqlite` içindeki 222 canlı, 3 yumurta ve 363 bitki kullanıldı. Ufuk için `history/runs/V-Reference-147000-150000.sqlite` içindeki 250 canlı, 8 yumurta ve 481 bitki kullanıldı. İki denizin coğrafyası sabit kaldı. Karşılaştırma her denizin kendi başlangıcına göre yapıldı.
+
+Önceki kurallar `7efd585` (etiket `donum/iki-deniz-150000`), altı değişikliğin birlikte çalıştığı sürüm `bca47d5`. Her kolda V dünyası, altı iletim turlu bölgesel sinir ağı, 300 × 180 × 30 hacim, 506 canlı ve yumurta toplam sınırı, 3.752 üretici sınırı, 0,8 kontrast ve 53.127 dünya tohumu korundu. Besin ağı 77.000'de 771.205 tohumu ile kurulmuştu. Mevcut rastgele diziler yeniden başlatılmadı. Yeni katman için ayrı 155.027 tohumu kullanıldı. Kalıtsal yeni özelliklerin başlangıç değerleri ve küçük canlıların başlangıç enerjisi deney müdahalesine dahildir.
+
+1. **Zooplankton ve küçük yüzücüler** – Zooplankton fitoplanktonla beslenir. Küçük yüzücüler üreticileri ve zooplanktonu tüketebilir. Ana popülasyon her ikisini ayrı hedef olarak algılayabilir.
+2. **Av seçimi** – Eski koldaki 0,53 alt sınırı ve boyut oranına dayalı eleme yeni kolda kaldırıldı. İstek, göreli boyut, hedefin uyanıklığı, iş birliği ve olasılıklı seçim birlikte kullanılır. Yetişkinlik, görüş mesafesi, yakın akrabalık ve yakalama kontrolleri korunur.
+3. **Sindirim** – İlk dokunun dağılımı mevcut diş, et sindirimi ve et tercihi özelliklerinden hesaplandı. Yeni yavrular iki ebeveynden birinin dağılımını alır. Mutasyon bu değeri değiştirebilir. Hayvansal besin verimi ile bitkisel besin verimi arasında ödünleşim vardır.
+4. **Besin depoları** – Protein, yağ ve mineral yeterliliği başlangıçta %65'tir. Besin bileşimi depoları etkiler. Eksiklik hedef seçimini ve enerji maliyetini değiştirir. Her ebeveyn yumurtaya kendi deposunun %12'sini aktarır. Depolar doğrudan enerji üretmez.
+5. **Gövde boyutu** – Yeni yavruların erişkin boyut aralığı 0,65–1,55'ten 0,48–2,15'e, mutasyonun standart sapması 0,075'ten 0,145'e çıktı. Başlangıç bireyleri ve kayıttaki yumurtaların boyutları korundu.
+6. **Leşçiller ve ayrıştırıcılar** – Hareketli küçük leşçiller leşlere yönelir. İki dip grubu da yerel organik atık tüketebilir ve mineral açığa çıkarabilir. Önceki 240 hücreli mikrobiyal ayrışma ayrıca çalışır.
+
+Yeni kola yalnız başlangıçta 160 zooplankton, 48 küçük yüzücü, 32 küçük leşçil ve 56 hareketli ayrıştırıcı eklendi. Her birine 18 enerji birimi verildi. Bu 296 küçük canlı, 506 ana canlı ve yumurta sınırından ayrı sayıldı. Grup sınırları sırasıyla 360, 120, 72 ve 112. Bu bireyler basit hareket, algılama ve enerji kurallarıyla yaşar. Bölünmede enerji iki birey arasında paylaşılır. Yüzme ve algılama özellikleri kalıtsaldır ve mutasyona uğrayabilir. Ana popülasyonun eşeyli üreme ve sinir ağı modeli bu dört ek gruba uygulanmaz. Soyu tükenen gruplar tekrar eklenmez.
+
+### Ölçümleri okuma
+
+Ana av, ana popülasyondan yakalanan tek bir hedeftir. İki veya üç bireyin aynı hedefi yakalaması bir ortak av sayılır. Bu ölçüm planlı iş birliğini kanıtlamaz. Küçük av, ana popülasyonun dört yeni gruptan yakaladığı bireylerdir. Yumurta, leş ve küçük yüzücülerin yediği zooplankton ayrıca sayılır. Başlangıç satırındaki eski öğünler ve sayımlar yeni olay olarak alınmaz.
+
+Bir avcı en az bir ana ava katılmıştır. Ardışık avcı kuşağında, ebeveynin yumurtanın bırakıldığı ana kadar, yavrunun ise çıkışından sonra başarılı bir ana ava katılması gerekir. Geçici avcı diyeti yakın geçmişteki enerjinin en az %60'ının ana avdan gelmesidir. Ömürlük oran ayrı hesaplanır. Yalnız yumurta, çıkış ve ölüm kayıtları deney içinde bulunan avcıların tüm kazanımları kullanılır. Kısa ömürlü bir birey tek avla bu orana ulaşabilir. Bu nedenle birden çok avı olanlar ayrıca gösterilir.
+
+### Sonuçlar
+
+![Başarılı avların 100 adımlık dönemlerde değişimi](history/Avcilik-155000.png)
+
+| 150.000–155.000 | Boğazlar önceki | Boğazlar yeni | Ufuk önceki | Ufuk yeni |
+|---|---:|---:|---:|---:|
+| Ana popülasyon sonu | 326 | 220 | 402 | 222 |
+| Yumurta | 18 | 15 | 12 | 13 |
+| En ileri nesil | 226 | 230 | 221 | 227 |
+| Ana av / deneme | 0 / 0 | 421 / 3.626 | 12 / 133 | 261 / 3.002 |
+| 100.000 canlı-adım başına ana av | 0 | 35,32 | 0,71 | 20,46 |
+| Takip / pusu / ortak av | 0 / 0 / 0 | 33 / 386 / 2 | 12 / 0 / 0 | 78 / 180 / 3 |
+| Avcı / tekrar avlanan | 0 / 0 | 332 / 73 | 5 / 3 | 222 / 35 |
+| Ana avdan enerji | %0 | %0,722 | %0,047 | %0,594 |
+| Küçük avdan enerji | — | %1,040 | — | %0,801 |
+| Yeni türleşme | 0 | 0 | 0 | 0 |
+
+Denemeler, vurma mesafesine gelmiş avcıların saldırılarını sayar. Her adımın başındaki ana nüfuslar toplanarak canlı-adım hesaplandı. Sonuçlar bir anlık avcı sayısı ile dönem boyunca en az bir av yakalamış farklı bireylerin sayısını ayırır. Önceki ve yeni dünyalarda nüfus dalgalandı. Son sayım dönem ortalamasını temsil etmez.
+
+| Yeni ağda ana avlar | 150–151 bin | 151–152 bin | 152–153 bin | 153–154 bin | 154–155 bin |
+|---|---:|---:|---:|---:|---:|
+| Boğazlar | 77 | 93 | 98 | 49 | 104 |
+| Ufuk | 53 | 50 | 64 | 43 | 51 |
+
+İki denizde de son 1.000 adım boyunca küçük canlı kalmamışken ana popülasyondaki avlanma sürdü. Boğazlar'da [150.603](Gecmis.html#run=V-Web2-Straits-150000-155000&at=150603) ve [150.648](Gecmis.html#run=V-Web2-Straits-150000-155000&at=150648) adımlarındaki ortak avların ikisine de 37664 numaralı canlı farklı eşlikçilerle katıldı. Ufuk'taki [154.528. adımda](Gecmis.html#run=V-Web2-Reference-150000-155000&at=154528) 37438 ve 37058 numaralı bireyler aynı hedefi yakaladı.
+
+### Yeni kuşaklar ve uzmanlaşma
+
+Boğazlar'da deney sırasında oluşup çıkan 1.703 yavrunun 281'i ana ava katıldı, 58'i tekrar avlandı. Ufuk'ta 2.003 yavrunun 181'i ava katıldı ve 25'i tekrar avlandı. İki denizde de art arda dört avcı kuşağı kaydedildi. Avcı ebeveyni gözlenen avcı sayısı sırasıyla 104 ve 67. Bu kayıtlar davranışın birkaç kuşakta görüldüğünü gösterir. Kalıtsal bir avcı soyunun seçildiğini göstermek için daha fazla kanıt gerekir.
+
+Boğazlar'da ömrü tam gözlenen 255 avcının hiçbiri enerjisinin %60'ını ana avdan almadı. Ufuk'ta 149 avcının 6'sı bu orana ulaştı, altısının da yalnız bir başarılı avı vardı. Deney sonunda iki denizde de geçici avcı diyeti taşıyan birey kalmadı. Ana ava katılma yaygınlaştı, sürekli avcılıkla beslenen ayrı bir grup görülmedi.
+
+Yeni kolda 150.000'den 155.000'e ortalama diş özelliği Boğazlar'da 0,053'ten 0,040'a ve Ufuk'ta 0,153'ten 0,088'e indi. Pusuyu etkileyen sabır iki denizde de yükseldi (0,451 → 0,527 ve 0,363 → 0,442). Hayvansal besin sindirimine ayrılan doku ortalaması 0,073 → 0,040 ve 0,155 → 0,114 oldu. Başlangıçtaki en büyük kalıtsal erişkin boyutu 1,55'ti. Son nüfuslardaki en büyük değerler 1,99 ve 1,79 oldu. Sonuçlar gözlenen nüfus ortalamalarıdır. Tek bir özelliğin avlanmadaki artışa neden olduğu sonucuna varılamaz.
+
+### Küçük canlıların akıbeti
+
+Dört grup da başlangıçtan sonra yeni bireyler üretti. Ana popülasyon Boğazlar'da 1.913, Ufuk'ta 1.085 küçük canlı yedi. Küçük yüzücüler ayrıca sırasıyla 363 ve 303 zooplankton tüketti. Yaş sınırı veya enerjinin tükenmesiyle 298 ve 102 küçük canlı öldü. Her iki denizde küçük canlıların sayısı sıfıra indi. Başlangıçtaki bireyler ve doğumlar, kayıplarla birebir eşleşti. Mikrobiyal kütle hareketli gruplardan bağımsız kaldı.
+
+| Grup | Boğazlar doğum | Boğazlar ilk sıfır | Ufuk doğum | Ufuk ilk sıfır |
+|---|---:|---:|---:|---:|
+| Zooplankton | 1.442 | 153.332 | 791 | 151.982 |
+| Küçük yüzücü | 785 | 153.517 | 382 | 152.345 |
+| Küçük leşçil | 1 | 151.051 | 4 | 150.389 |
+| Hareketli ayrıştırıcı | 50 | 151.977 | 17 | 151.447 |
+
+Dolayısıyla küçük canlılar iki haritada da kalıcı bir besin kaynağı oluşturamadı. Özellikle küçük leşçillerde çok az doğum oldu. Yaş ve enerji kaybıyla avlanma ayrı kaydedildi. Bu gözlemler tek başına av baskısının, avların üreme hızının veya kaynak kıtlığının etkisini birbirinden ayıramaz. Aynı anda altı değişiklik uygulandı ve her denizde birer tekrar var.
+
+### Yeniden üretim ve izleme
+
+Dört kol da `python -X utf8 -m ufuk.experiment --journal <başlangıç> --at 150000 --steps 5000 --name <yeni-ad>` ile kaydedildi. Yeni kolların ilk açılışında ayrıca `--web2` kullanıldı. Sürüm 8, hareketli küçük canlıları, depoları ve rastgele sayı dizisini saklar. Önceki dosyalar kendi kurallarıyla açılır. Her kol `python -X utf8 -m ufuk.freeze_run <yeni-ad> --until 155000` ile bağımsız olarak tekrarlandı. Başlangıç dahil 5.001 satır ve altı tam kayıt noktası vardır. Her adım karşılaştırıldı. Dört kolda toplam 20.000 yeni adım var.
+
+- [Boğazlar kontrolü](Gecmis.html#run=V-Web1-Straits-150000-155000&at=155000) · [Boğazlar yeni ağ](Gecmis.html#run=V-Web2-Straits-150000-155000&at=155000)
+- [Ufuk kontrolü](Gecmis.html#run=V-Web1-Reference-150000-155000&at=155000) · [Ufuk yeni ağ](Gecmis.html#run=V-Web2-Reference-150000-155000&at=155000)
+- Raporu ve tabloları yeniden oluşturmak için `python -X utf8 -m ufuk.hunting` çalıştırılır. `python -X utf8 -m ufuk.check_hunting` etkileşimleri sınar ve grafik görüntüsünü üretir. `python -X utf8 -m ufuk.timeline` çevrimdışı günlüğü yeniler.
+- Lagün'de **Başlangıç ayarları → Yeni besin ağı** ile 150.000 veya 155.000 seçilebilir. İlk kaydı açınca dört küçük grup yeniden deney başlangıcından gelir. Son kayıt açılınca tükenmiş gruplar eklenmez. **Besin ağı → Kaynaklar** küçük canlıları ve besin depolarını gösterir. Büyük canlı panelindeki ana av sayaçları 77.000'den, küçük av sayaçları 150.000'den itibaren birikir. Karşılaştırmada yalnız 150.000 sonrası olaylar vardır.
