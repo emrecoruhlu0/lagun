@@ -42,6 +42,11 @@ footer{margin:14px 0 36px;justify-content:space-between;flex-wrap:wrap;overflow-
 [hidden]{display:none!important}#previous,#next{font-size:16px}
 @media(max-width:970px){#dashboard{grid-template-columns:minmax(0,1fr)}#map{max-height:380px}#top{margin-top:20px}}
 @media(max-width:600px){header{height:64px}.brand{font-size:19px}.brand span{font-size:12px}.brand svg{width:26px}#right{font-size:11px}h1{font-size:26px}.panel{padding:15px 12px}#numbers{grid-template-columns:repeat(2,1fr);gap:9px}#numbers b{font-size:24px}#jump{margin:3px 0}#chart{height:196px}#commits .line{grid-template-columns:70px auto;gap:3px 10px}#changes span{grid-column:1/3}#commits small{font-size:11px}#select{max-width:100%}button,select{font-size:12px;padding:7px 9px}#metric{max-width:48%}}
+#populationPanel{grid-column:1/-1}
+#populationPanel .row{flex-wrap:wrap}
+#populationPanel th,#populationPanel td{padding:8px 5px;text-align:right;font-size:13px}
+#populationPanel th:first-child,#populationPanel td:first-child{text-align:left}
+#populationPanel .scroll{overflow-x:auto}
 </style>
 <header><div class="brand"><svg width="40" height="32" viewBox="0 0 40 32" fill="none" stroke="#75e7cf" stroke-width="2.2" stroke-linecap="round"><path d="M2 16h32M9 16C21 16 17 4 32 4M9 16c12 0 8 12 23 12"/><circle cx="35" cy="4" r="2.4"/><circle cx="35" cy="16" r="2.4"/><circle cx="35" cy="28" r="2.4"/></svg>Lagün <span>Deney geçmişi</span></div><a id="right" href="#commits">Sürüm geçmişi ↓</a></header>
 <main>
@@ -58,6 +63,14 @@ footer{margin:14px 0 36px;justify-content:space-between;flex-wrap:wrap;overflow-
 <section class="panel"><div class="row"><h2 id="mapTitle">Dağılım</h2><a id="open" hidden>Bu adımdan devam et ↗</a></div>
  <canvas id="map" aria-label="Canlıların yatay dağılımı"></canvas><small id="mapNote"></small>
  <table id="details"></table>
+</section>
+<section class="panel" id="populationPanel" hidden>
+<div class="row"><h2 id="speciesTitle">Türler</h2>
+<select id="breakdown" aria-label="Nüfusu gruplandır"><option value="eco">Türler ve ekotipler</option><option value="form">Gövde biçimleri</option></select>
+<a id="surveyLink" target="_blank" rel="noopener" hidden>Haritaları karşılaştır ↗</a></div>
+<div class="scroll"><table><thead><tr><th>Grup</th><th>Canlı</th><th>Doğum</th><th>Ölüm</th><th>Av</th><th>Av kaybı</th><th>Avdan enerji</th></tr></thead>
+<tbody id="cohortTable"></tbody></table></div>
+<small id="speciesNote"></small>
 </section>
 </div>
 <footer class="dim"><span id="source"></span><a id="circuit" hidden>80.000. adım ve devreler ↗</a><a id="pulse" hidden>Ateşleme ve öğrenme ↗</a><a id="evolution" hidden>75.000. adım ve hafıza ↗</a><a id="study" hidden>3, 6 ve 12 turu karşılaştır ↗</a><code id="version"></code></footer>
@@ -78,7 +91,9 @@ const names={A:'Referans',F2:'Bitki evrimi',G:'Sosyal öğrenme',V:'Gövde biçi
 let rows=[],heat=null,group,idx=0,playing=null,seq=0,dotTimer,req=0
 function note(s){put('note',s);$('note').hidden=!s}
 const modes={motor:'1 · Motor birikimi',polarity:'2 · Hücre tipleri',stdp:'3 · STDP',delay:'4 · Akson gecikmesi',prune:'5 · Budama',modulate:'6 · Nöromodülasyon',consolidate:'7 · Uzun süreli bellek',regions:'8 · Beyin bölgeleri',plain:'Hafıza kapalı',trace:'Güçlü iz',soft:'Hafif iz',cost:'Hafif iz + maliyet',inherit:'Kalıtsal tur + maliyet',lif:'SNN · Ateşleme',hebb:'SNN · Hebb',reward:'SNN · Ödüllü öğrenme'}
+function mapName(g){return g.geography==='straits-v1'?'Boğazlar Denizi':'Ufuk Denizi · Kontrol'}
 function label(g){
+ if(g.geography)return (g.key.startsWith('Lag-')?'Masaüstü':'V')+' · '+mapName(g)+' · '+fmt(g.parts[0].last)+' · '+new Date(g.created).toLocaleString('tr-TR')
  const a=g.arm+' · '+names[g.arm]+' · '+fmt(g.limit)
  if(g.web)return (g.key.startsWith('Lag-')?'Masaüstü':'V')+' · Besin ağı · '+fmt(g.parts[0].last)+' · '+new Date(g.created).toLocaleString('tr-TR')
  if(g.key.startsWith('V-Base-'))return 'V · Besin ağı kontrolü · '+fmt(g.parts[0].last)
@@ -109,7 +124,9 @@ async function choose(){
  for(const line of $('trials').rows)line.classList.toggle('active',line.dataset.key===g.key)
  $('dashboard').hidden=false
  put('kind',g.kind==='reconstructed'?'ARŞİVDEN YENİDEN HESAPLANDI · DOĞRULANDI':g.kind==='experiment'?'DENEY':g.kind==='batch'?'TOPLU KOŞU':'CANLI OTURUM')
- put('title',g.arm+' · '+names[g.arm])
+ put('title',g.arm+' · '+(g.geography?mapName(g):names[g.arm]))
+ census=g.geography?censusRows(rows):[]
+ $('populationPanel').hidden=!census.length
  const first=rows[0][0],last=rows.at(-1)[0]
  put('dates',fmt(first)+' – '+fmt(last)+' · '+fmt(rows.length)+' kayıt · '+fmt(g.limit)+' üst sınır · '+(g.mode==='inherit'?'Başlangıç ':'')+g.rounds+' tur · '+modes[g.mode])
  $('step').min=first;$('step').max=last;$('slider').max=rows.length-1
@@ -172,11 +189,63 @@ function drawMap(){
   dotTimer=setTimeout(draw,playing?0:30)
  }
 }
+let census=[]
+// Derived only from immutable cohort labels and events, never used in the simulation.
+function censusRows(lines){
+ const ids=new Map(),counts=Array.from({length:7},()=>[0,0,0,0,0,0,0])
+ let split=false
+ return lines.map((line,j)=>{
+  const e=line[15]
+  if(line[14])split=line[14]==='split'
+  for(const [id,side,form] of e.cohorts){
+   const keys=[0,side+1,form+3]
+   ids.set(id,keys)
+   for(const k of keys){counts[k][0]++;if(j)counts[k][1]++}
+  }
+  if(j){
+   for(const id of e.dead||[])for(const k of ids.get(id)){
+    counts[k][0]--;counts[k][2]++
+   }
+   const attacks=new Map()
+   for(const [id,type,target,gain] of e.links){
+    for(const k of ids.get(id)){
+     counts[k][6]+=Math.round(gain*10000)
+     if(type!==5)continue
+     if(!attacks.has(target))attacks.set(target,new Set())
+     attacks.get(target).add(k)
+     counts[k][5]+=Math.round(gain*10000)
+    }
+   }
+   for(const [victim,hunters] of attacks){
+    for(const k of hunters)counts[k][3]++
+    for(const k of ids.get(victim))counts[k][4]++
+   }
+   for(const id of e.dead||[])ids.delete(id)
+  }
+  return {split,groups:counts.map(q=>q.slice())}
+ })
+}
+function showGroups(){
+ if(!census.length)return
+ const {groups,split}=census[idx],form=$('breakdown').value==='form'
+ const names=['Toplam',...(split?['Tür A','Tür B']:['Ekotip A','Ekotip B']),'Ok yüzgeçli','Vatoz','Şerit','Balon']
+ put('speciesTitle',split?'Türleşme doğrulandı':'Tek popülasyon')
+ $('cohortTable').innerHTML=(form?[0,3,4,5,6]:[0,1,2]).map(i=>{
+  const q=groups[i]
+  return '<tr><td>'+names[i]+'</td>'+q.slice(0,5).map(n=>'<td>'+fmt(n)+'</td>').join('')+
+   '<td>'+(q[6]?'%'+fmt(q[5]*100/q[6],2):'—')+'</td></tr>'
+ }).join('')
+ put('speciesNote','Sayaçlar '+fmt(rows[0][0])+'. adımdan sonra başlar. Ortak avlar toplamda bir kez sayılır. '+(form?'Biçimler ayrı birer tür sayılmaz.':split?'A ve B türleşme testini geçti.':'A ve B ekolojik gruplardır.'))
+ $('surveyLink').hidden=(catalog.token&&!catalog.desktop)||!['V-Straits-100000-102400','V-Reference-100000-102400'].includes(group.key)
+ $('surveyLink').href='Turler.html#run='+group.key+'&at='+rows[idx][0]
+}
+$('breakdown').onchange=showGroups
 function show(j){
  if(!rows.length)return
  idx=Math.max(0,Math.min(rows.length-1,Math.round(j)))
  const r=rows[idx],f=rows[0],ev=r[15],seg=group.parts[r[16]]
  $('slider').value=idx;$('step').value=r[0]
+ showGroups()
  $('numbers').innerHTML=[['Canlı',r[1]],['Yumurta',r[2]],['Bitki',r[3]],['En ileri nesil',r[4]]].map(([k,v])=>'<span>'+k+'<b>'+fmt(v)+'</b></span>').join('')
  let pairs=[['Canlı ve yumurta',fmt(r[1]+r[2])+' / '+fmt(group.limit)],['Doğum / ölüm',fmt(r[5]-f[5])+' / '+fmt(r[6]-f[6])],['Sınıra ulaşılan adım',fmt(r[10]-f[10])],[ev.web?'Bitkisel öğün':'Beslenme',fmt(r[11]-f[11])],['Ortalama enerji',fmt(r[7],2)],['Ortalama derinlik',fmt(r[8],2)]]
  if(r[9]!=null)pairs.push(['Tohum bankası',fmt(r[9])])

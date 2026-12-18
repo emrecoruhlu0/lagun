@@ -46,6 +46,24 @@ def browse(p,url,live):
             p.select_option('#select',str(i))
             p.locator('#dashboard').wait_for()
             assert p.evaluate('rows.length>0 && rows.every((x,j)=>!j||x[0]===rows[j-1][0]+1)')
+            if p.evaluate('!!group.geography'):
+                assert p.evaluate("rows.every((line,j)=>census[j].groups[0][0]===line[1] && census[j].groups.slice(3).every((q,k)=>q[0]===line[15].forms[k]))")
+                expect(p.locator('#populationPanel')).to_be_visible()
+                p.select_option('#breakdown','form')
+                expect(p.locator('#cohortTable tr')).to_have_count(5)
+                p.select_option('#breakdown','eco')
+                expect(p.locator('#cohortTable tr')).to_have_count(3)
+                p.set_viewport_size(dict(width=390,height=844))
+                assert p.evaluate('document.body.scrollWidth<=innerWidth')
+                p.set_viewport_size(dict(width=1440,height=950))
+                if p.is_visible('#surveyLink'):
+                    with p.expect_popup() as popup:
+                        p.click('#surveyLink')
+                    report=popup.value
+                    expect(report.locator('#step')).to_have_text('102.400. adım')
+                    assert report.evaluate('arms[arm].name')==p.evaluate('group.key')
+                    assert report.evaluate('current().groups.map(q=>[q.pop,q.born,q.died,q.hunts,q.prey])')==p.evaluate('census[idx].groups.map(q=>q.slice(0,5))')
+                    report.close()
         return
     p.goto(url.replace('/history','')+p.get_attribute('#open','href'))
     ready(p)

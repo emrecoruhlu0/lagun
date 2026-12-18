@@ -127,6 +127,11 @@ const sources=['Fitoplankton','Yosun','Dip bitkisi','Leş','Yumurta','Canlı av'
 const food=['#81e4da','#a2dd61','#5ab67d','#fa8767','#ffe8b2','#f479a4']
 const end=arms[0].series.length-1
 let arm=0,group=0,at=end,forms=false,labels=true,timer=null,metric='pop'
+const query=new URLSearchParams(location.hash.slice(1))
+if(query.get('run')===arms[1].name)arm=1
+const requested=Number(query.get('at'))
+if(requested>=arms[arm].series[0].t&&requested<=arms[arm].series[end].t)
+  at=Math.floor((requested-arms[arm].series[0].t)/100)
 $('seek').max=end
 const current=(k=arm)=>arms[k].series[at]
 const marker=(color,name)=>'<span class="marker"><i class="dot" style="background:'+color+'"></i>'+name+'</span>'

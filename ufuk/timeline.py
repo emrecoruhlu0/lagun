@@ -29,6 +29,7 @@ def list_runs(local=LOCAL):
                         continue
                     key=info['arm'] if old else file.stem
                     groups.setdefault(key,dict(key=key,arm=info['arm'],kind=info['kind'],
+                        geography=info.get('survey',{}).get('geography'),
                         limit=info['limit'],rounds=info.get('rounds',3),mode=info.get('brain_mode','plain'),web=bool(info.get('food_web')),created=info['created'],parts=[]))['parts'].append(
                         dict(run=file.stem,first=first,last=last,status=info['status'],
                              code=info['code'],sha=info['source_sha'],parent=info.get('parent')))
