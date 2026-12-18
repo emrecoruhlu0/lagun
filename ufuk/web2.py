@@ -207,6 +207,9 @@ class Web2(FoodWeb):
             b.energy+=float(48*.68*amount)
             self.small_counts['released']+=float(.32*amount)
 
+    def small_food_visible(self,b,item):
+        return b.kind==1 or (not isinstance(item,Small) and item.kind==0)
+
     def update_small(self):
         self.small_events=[]
         rng=self.small_rng
@@ -230,7 +233,7 @@ class Web2(FoodWeb):
                 target=min(options,key=lambda c:squared(b,c,self.dimensions),default=None)
             elif b.kind<2 and b.energy<29:
                 options=(food[j] for j in indices if food[j].alive and
-                         (b.kind==1 or (not isinstance(food[j],Small) and food[j].kind==0)))
+                         self.small_food_visible(b,food[j]))
                 target=min(options,key=lambda c:squared(b,c,self.dimensions),default=None)
             self.move_small(b,target)
             if not b.alive or b.age>=650+int(430*b.sense):

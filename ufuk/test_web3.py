@@ -82,3 +82,26 @@ class SurvivalTests(unittest.TestCase):
         b.energy=0.
         p.update_small()
         self.assertFalse(p.micro)
+
+    def test_detection_is_conditional(self):
+        import math
+        p,b=self.p,self.b
+        p.stage=3
+        p.refuges=[[.8]*300 for _ in range(180)]
+        a=Item(sight=8.,twilight=.3,chase=.5,fang=.2)
+        p.step=150000
+        radius=p.detection(a,b)
+        self.assertTrue(0.<radius<8.)
+        self.assertTrue(math.isfinite(p.small_score(a,b,.3,radius-.1)[0]))
+        self.assertEqual(p.small_score(a,b,.3,radius+.1)[0],-math.inf)
+        p.step+=300
+        self.assertLess(p.detection(a,b),radius)
+        b.z=19.
+        self.assertLess(p.detection(a,b),.6*radius)
+        fish=Item(x=299.88,y=b.y,z=b.z,kind=1,sense=.5)
+        self.assertTrue(p.small_food_visible(fish,b))
+        fish.x=3.
+        self.assertFalse(p.small_food_visible(fish,b))
+        p.stage=2
+        self.assertTrue(p.small_food_visible(fish,b))
+        self.assertGreater(p.small_score(a,b,.3,7.)[0],0.)

@@ -1,14 +1,17 @@
 """Cumulative mobile food experiments. Stage 0 remains in web2."""
+import math
+
 import numpy as np
+from pelagic.volume import day, squared
 from scipy.ndimage import maximum_filter, minimum_filter
 
-from .web2 import Web2, install as populate
+from .web2 import Small, Web2, install as populate
 
 # Each parent and daughter has half of the pre-division reserve.
 # All budgets exceed the 18 units of each founder.
 MATURITY = (9, 18, 14, 12)
 DIVISION = (22., 27., 22., 21.)
-STAGES = ('division', 'shelter')
+STAGES = ('division', 'shelter', 'detection')
 
 
 def habitat(bed, zone):
@@ -53,7 +56,6 @@ class Web3(Web2):
         if self.stage >= 2 and target is None:
             # While foraging, choose the more sheltered of two nearby paths.
             # Nothing is solid, and pursuit of food has priority.
-            import math
             def cover(angle):
                 x = (b.x+1.6*math.cos(angle))%self.width
                 y = (b.y+1.6*math.sin(angle))%self.height
@@ -81,3 +83,23 @@ class Web3(Web2):
                     hidden[b.kind]+=1
             result['small']['sheltered'] = hidden
         return result
+
+    def small_food_visible(self,b,item):
+        if self.stage>=3 and b.kind==1 and isinstance(item,Small):
+            reach = (.9+1.15*b.sense) * (1.-.57*self.shelter(item))
+            return squared(b,item,self.dimensions)<=reach*reach
+        return super().small_food_visible(b,item)
+
+    def detection(self,a,b):
+        # Small prey subtend a smaller angle. Contrast fades in deep or dark
+        # water. Dim-light sensitivity and motion partly offset this.
+        light = day(self.step)*math.exp(-.055*b.z)
+        visibility = .55+.45*(light+(1.-light)*a.twilight)
+        outline = (1.,1.60,1.25,1.05)[b.kind]
+        extent = outline*(1.28+.9*b.swim+.4*a.chase)*visibility
+        return min(a.sight,extent*(1.-.68*self.shelter(b)))
+
+    def small_score(self,a,b,drive,distance):
+        if self.stage>=3 and distance>=self.detection(a,b):
+            return -math.inf,'snap'
+        return super().small_score(a,b,drive,distance)
