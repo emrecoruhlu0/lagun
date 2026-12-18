@@ -3,6 +3,7 @@ from collections import Counter, defaultdict
 from contextlib import closing
 import json
 from statistics import fmean, median
+from reef.model import TRIAL_WINDOW
 
 from .journal import BASE, ARCHIVES, ROOT, readonly, metadata, positions
 from .geography import basin
@@ -18,7 +19,7 @@ def labels(state):
     return ['Tüm canlılar'] + (['Tür A','Tür B'] if state=='split' else ['Ekotip A','Ekotip B']) + FORMS
 
 
-def aggregate(rows, atlas):
+def aggregate(rows, atlas, *, start=START, pairing=False):
     # Rows 1/2 and 3/4/5/6 are two independent partitions of row zero.
     ledger=[dict(born=0,died=0,prey=0,hunts=0,energy=[0]*6) for _ in range(7)]
     founders={}
@@ -27,9 +28,10 @@ def aggregate(rows, atlas):
     methods=Counter()
     first_web=None
     live=set()
+    tries,yes=[0]*3,[0]*3
     for index,row in enumerate(rows):
         t=row['t']
-        if t!=START+index:
+        if t!=start+index:
             raise ValueError('Gap in survey')
         ev=json.loads(row['events'])
         born=ev.get('hatched',[])
@@ -53,6 +55,12 @@ def aggregate(rows, atlas):
                 for i in ids:
                     for g in groups(i):
                         ledger[g][key]+=1
+            if pairing:
+                for k,ok,a,b in ev.get('mates',[]):
+                    if k!=founders[a][0]+founders[b][0] or ok not in (0,1):
+                        raise ValueError('Invalid pairing')
+                    tries[k]+=1
+                    yes[k]+=ok
             hunted=defaultdict(set)
             for i,k,target,gain,action,_ in ev['links']:
                 for g in groups(i):
@@ -111,6 +119,15 @@ def aggregate(rows, atlas):
                     isolation=ev['isolation'],observed=row['observed'],tactics=tactics,
                     attempts=attempts,plants=row['plants'],eggs=row['eggs'],producers=web['producers'],
                     labels=labels(row['state']))
+        if pairing:
+            sample['mates']=dict(tries=tries.copy(),yes=yes.copy())
+            # Cross-check cumulative counters against the simulator's rolling window.
+            if t-start>=TRIAL_WINDOW:
+                past=series[-(TRIAL_WINDOW//100)]['mates']
+                for k in ('tries','yes'):
+                    counts=[v-u for u,v in zip(past[k],sample['mates'][k],strict=True)]
+                    if counts!=sample['isolation'][k]:
+                        raise ValueError(f'Pair counts diverged at {t}')
         series.append(sample)
     return series
 

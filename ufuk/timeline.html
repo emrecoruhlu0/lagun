@@ -93,7 +93,7 @@ function note(s){put('note',s);$('note').hidden=!s}
 const modes={motor:'1 · Motor birikimi',polarity:'2 · Hücre tipleri',stdp:'3 · STDP',delay:'4 · Akson gecikmesi',prune:'5 · Budama',modulate:'6 · Nöromodülasyon',consolidate:'7 · Uzun süreli bellek',regions:'8 · Beyin bölgeleri',plain:'Hafıza kapalı',trace:'Güçlü iz',soft:'Hafif iz',cost:'Hafif iz + maliyet',inherit:'Kalıtsal tur + maliyet',lif:'SNN · Ateşleme',hebb:'SNN · Hebb',reward:'SNN · Ödüllü öğrenme'}
 function mapName(g){return g.geography==='straits-v1'?'Boğazlar Denizi':'Ufuk Denizi · Kontrol'}
 function label(g){
- if(g.geography)return (g.key.startsWith('Lag-')?'Masaüstü':'V')+' · '+mapName(g)+' · '+fmt(g.parts[0].last)+' · '+new Date(g.created).toLocaleString('tr-TR')
+ if(g.geography)return (g.key.startsWith('Lag-')?'Masaüstü':'V')+' · '+mapName(g)+' · '+fmt(g.parts.at(-1).last)+' · '+new Date(g.created).toLocaleString('tr-TR')
  const a=g.arm+' · '+names[g.arm]+' · '+fmt(g.limit)
  if(g.web)return (g.key.startsWith('Lag-')?'Masaüstü':'V')+' · Besin ağı · '+fmt(g.parts[0].last)+' · '+new Date(g.created).toLocaleString('tr-TR')
  if(g.key.startsWith('V-Base-'))return 'V · Besin ağı kontrolü · '+fmt(g.parts[0].last)
@@ -236,8 +236,10 @@ function showGroups(){
    '<td>'+(q[6]?'%'+fmt(q[5]*100/q[6],2):'—')+'</td></tr>'
  }).join('')
  put('speciesNote','Sayaçlar '+fmt(rows[0][0])+'. adımdan sonra başlar. Ortak avlar toplamda bir kez sayılır. '+(form?'Biçimler ayrı birer tür sayılmaz.':split?'A ve B türleşme testini geçti.':'A ve B ekolojik gruplardır.'))
- $('surveyLink').hidden=(catalog.token&&!catalog.desktop)||!['V-Straits-100000-102400','V-Reference-100000-102400'].includes(group.key)
- $('surveyLink').href='Turler.html#run='+group.key+'&at='+rows[idx][0]
+ const first=['V-Straits-100000-102400','V-Reference-100000-102400'].includes(group.key)
+ const paired=['V-Straits-102400-150000','V-Reference-102400-150000'].includes(group.key)
+ $('surveyLink').hidden=(catalog.token&&!catalog.desktop)||!(first||paired)
+ $('surveyLink').href=(paired?'Turler-150000.html':'Turler.html')+'#run='+group.key+'&at='+rows[idx][0]
 }
 $('breakdown').onchange=showGroups
 function show(j){
@@ -328,7 +330,7 @@ function initialize(){
  }
  window.onresize=()=>{if(rows.length){chart();drawMap()}}
  const query=new URLSearchParams(location.hash.slice(1))
- const selected=catalog.groups.findIndex(g=>g.key===query.get('run'))
+ const selected=catalog.groups.findIndex(g=>g.key===query.get('run')||g.parts.some(p=>p.run===query.get('run')))
  if(selected!==-1)$('select').selectedIndex=selected
  choose().then(()=>{
   const at=Number(query.get('at'))

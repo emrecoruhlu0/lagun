@@ -10,6 +10,28 @@ import numpy as np
 from .journal import BASE,ROOT,LOCAL,ARCHIVES,readonly,metadata,find_run,positions
 
 
+def join_surveys(groups):
+    """Offer each complete, archived 102400–150000 series as one continuous timeline."""
+    from .paired import ARMS, key, parts
+    for label,world in ARMS:
+        chain=[]
+        parent=f'V-{label}-100000-102400'
+        for name,lo,hi in parts(label):
+            g=groups.get(name)
+            if not g or g['geography']!=world or not (ARCHIVES/(name+'.sqlite')).is_file():
+                break
+            p,=g['parts']
+            if (p['parent'],p['first'],p['last'],p['status'])!=(parent,lo,hi,'complete'):
+                break
+            chain.append(p)
+            parent=name
+        else:
+            merged=dict(groups[chain[0]['run']],key=key(label),parts=chain)
+            for p in chain:
+                del groups[p['run']]
+            groups[merged['key']]=merged
+
+
 def list_runs(local=LOCAL):
     groups={}
     for directory in (ARCHIVES,local):
@@ -35,6 +57,7 @@ def list_runs(local=LOCAL):
                              code=info['code'],sha=info['source_sha'],parent=info.get('parent')))
             except (OSError,sqlite3.Error,KeyError,ValueError):
                 continue
+    join_surveys(groups)
     for group in groups.values():
         group['parts'].sort(key=lambda p:p['first'])
     return sorted(groups.values(),key=lambda g:(g['kind']!='experiment',g['kind']!='reconstructed',g['arm'],g['created']))

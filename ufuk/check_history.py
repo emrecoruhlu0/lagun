@@ -60,7 +60,9 @@ def browse(p,url,live):
                     with p.expect_popup() as popup:
                         p.click('#surveyLink')
                     report=popup.value
-                    expect(report.locator('#step')).to_have_text('102.400. adım')
+                    end=p.evaluate('rows.at(-1)[0]')
+                    assert end in (102400,150000)
+                    expect(report.locator('#step')).to_have_text(f'{end:,}. adım'.replace(',','.'))
                     assert report.evaluate('arms[arm].name')==p.evaluate('group.key')
                     assert report.evaluate('current().groups.map(q=>[q.pop,q.born,q.died,q.hunts,q.prey])')==p.evaluate('census[idx].groups.map(q=>q.slice(0,5))')
                     report.close()

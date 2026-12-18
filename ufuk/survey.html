@@ -69,10 +69,17 @@ details p{max-width:85ch;color:#c2dadd;margin:12px 0}
 @media(max-width:1150px){.grid{grid-template-columns:minmax(0,1.25fr) minmax(370px,1fr)}.side .tabs button{padding:7px 11px}.clock{flex-wrap:wrap}.clock input{order:5;flex-basis:100%}th,td{padding:8px 4px}.tabs button{padding:7px}}
 @media(max-width:940px){.grid{grid-template-columns:minmax(0,1fr)}main{max-width:780px}.headline{align-items:flex-start;flex-wrap:wrap}.clock input{flex-basis:35%;order:0}header{margin-bottom:14px}}
 @media(max-width:560px){main{padding-top:13px}.clock input{flex-basis:100%;order:5}.brand{font-size:17px}.brand small{display:none}#step{font-size:15px}.clock{justify-content:flex-start}#step{margin-left:auto}.actions a{padding:7px 11px;font-size:13px}th,td{padding:8px 3px;font-size:12px}#values b{font-size:20px}.side .tabs button{font-size:13px}#key{gap:9px}.key span{font-size:12px}.lower{margin-top:18px}.mapBox{border-radius:9px}#readout{top:5px;left:5px;font-size:11px;padding:4px 6px}.graph{height:150px}}
+#period[hidden]{display:none}
+#period h2{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+#period .hint{line-height:1.6}
+#period th,#period td{padding:6px 4px}
+#period td:first-child{font-weight:500}
+#result{color:var(--mint)}
+@media(max-width:640px){header,.actions{flex-wrap:wrap;gap:8px}.actions a{font-size:12px;padding:7px 9px}#period h2{flex-wrap:wrap;gap:4px}}
 </style>
 <main>
 <header><div class="brand"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 19Q15 4 27 16L37 10V30L27 24Q14 36 3 19Z"/><circle cx="12" cy="18" r="1.2"/><path d="M8 33Q17 37 27 32"/></svg>Lagün <small>Türler ve haritalar</small></div>
-<div class="actions"><a id="history" href="Gecmis.html" target="_blank" rel="noopener">Adım günlüğü ↗</a></div></header>
+<div class="actions"><a href="Turler.html" id="earlier" hidden>İlk dönem ↗</a><a id="history" href="Gecmis.html" target="_blank" rel="noopener">Adım günlüğü ↗</a></div></header>
 <div class="row headline"><div><h1 id="title"></h1><p id="subtitle" class="hint"></p></div>
 <div class="tabs"><button id="new">Boğazlar Denizi</button><button id="control">Ufuk Denizi · Kontrol</button></div></div>
 <div class="grid">
@@ -105,12 +112,20 @@ details p{max-width:85ch;color:#c2dadd;margin:12px 0}
 <canvas id="curve" class="graph" aria-label="İki dünyanın zaman içindeki değişimi"></canvas></section>
 <section><h2 id="comparison"></h2><table id="compare"><thead><tr><th>Ölçüm</th><th>Boğazlar</th><th>Ufuk</th></tr></thead><tbody></tbody></table></section>
 </div>
+<div class="grid lower" id="period" hidden>
+<section><h2>Grup nüfusları <small id="span"></small></h2>
+<table aria-label="Grup nüfuslarının değişimi"><thead><tr><th>Grup</th><th>Boğazlar</th><th>Ufuk</th></tr></thead><tbody id="changes"></tbody></table>
+<p class="hint">Soldaki sayı dönem başını, sağdaki seçili adımı gösterir. Ekotip ve gövde biçimi aynı canlıların iki ayrı sınıflandırmasıdır.</p></section>
+<section><h2>Türleşme testi <small id="result"></small></h2>
+<table aria-label="Dönem boyunca türleşme ve eşleşme"><thead><tr><th>Ölçüm</th><th>Boğazlar</th><th>Ufuk</th></tr></thead><tbody id="tests"></tbody></table>
+<p class="hint">Eşleşme satırları dönem başından seçili ana kadar kabul edilen ve denenen eşleşmeleri gösterir. Yalıtımın her ölçümü son 2.000 adımı kapsar.</p></section>
+</div>
 <details><summary>Grupları ve sonuçları nasıl okumalıyım?</summary>
-<p>İki koşu aynı 503 canlı ve 3 yumurtayla başlıyor. Harita boyutu, tohumlar, nüfus ve besin sınırları aynı. Boğazlar Denizi’nde deniz tabanı, akıntı yolları ve bitkilerin yetişme olasılıkları farklı. Canlıların yatay koordinatları korunuyor. Derinlikleri yeni zemine orantılı taşınıyor. Coğrafya sabit.</p>
+<p>İki koşu 100.000. adımda aynı 503 canlı ve 3 yumurtayla başladı. <span id="restart"></span> Harita boyutu, tohumlar, nüfus ve besin sınırları aynı. Boğazlar Denizi’nde deniz tabanı, akıntı yolları ve bitkilerin yetişme olasılıkları farklı. Canlıların yatay koordinatları korunuyor. Derinlikleri yeni zemine orantılı taşınıyor. Coğrafya sabit.</p>
 <p>Ekotip A, ekolojik özelliği 0,5’in altında olan canlıları, B ise diğerlerini kapsar. Türleşme testini geçen gruplar Tür A ve Tür B olarak gösterilir. Test yetişkinlerde yapılır. Nüfus tüm yaşları içerir. Gövde biçimi ayrı bir kalıtsal özelliktir.</p>
-<p>Harita ve nüfus seçili andaki kaydı gösterir. Doğum, ölüm, av ve besin enerjisi 100.000. adımdan sonra seçili ana kadar birikir. Doğum yumurtadan çıkıştır. Av kaybı avlanarak ölen bireylerin sayısıdır. Birlikte avlanan iki grup kendi satırlarında aynı hedeften pay alabilir. Toplamda her hedef bir kez sayılır.</p>
+<p>Harita ve nüfus seçili andaki kaydı gösterir. Doğum, ölüm, av ve besin enerjisi <span id="start"></span>. adımdan sonra seçili ana kadar birikir. Doğum yumurtadan çıkıştır. Av kaybı avlanarak ölen bireylerin sayısıdır. Birlikte avlanan iki grup kendi satırlarında aynı hedeften pay alabilir. Toplamda her hedef bir kez sayılır.</p>
 <p>Baskın habitat, seçilen grubun en çok bireyinin bulunduğu bölge türüdür. Konumlar iki ondalıkla kaydedildiği için sınırdaki birkaç bireyin bölgesi değişebilir. Gruplar arası eşleşmelerde ilk sayı kabul edilen, ikincisi toplam deneme sayısıdır.</p>
-<p>Her 100 adımda son 2.000 adımlık çiftleşme kayıtları incelenir. İlk 2.000 adımda ölçüm önceki dünyadan karşılaşmalar da içerir. Üreme yalıtımı, 1’den gruplar arası başarı oranının grup içi başarı oranına bölümünün çıkarılmasıyla hesaplanır. Hem gözlenen hem beklenen yalıtım en az %85 olmalı. Ekolojik ayrışma, temas ve yavru koşullarıyla birlikte 1.200 adım sürmesi gerekir.</p>
+<p>Her 100 adımda son 2.000 adımlık çiftleşme kayıtları incelenir. Dönemin ilk 2.000 adımındaki ölçümlere başlangıç kaydından önceki karşılaşmalar da girer. Üreme yalıtımı, 1’den gruplar arası başarı oranının grup içi başarı oranına bölümünün çıkarılmasıyla hesaplanır. Hem gözlenen hem beklenen yalıtım en az %85 olmalı. Ekolojik ayrışma, temas ve yavru koşullarıyla birlikte 1.200 adım sürmesi gerekir.</p>
 <p id="source" class="hint"></p>
 </details>
 </main>
@@ -126,6 +141,13 @@ const colors=['#f8f5ec','#87f7ff','#ffc477','#7af5ff','#dfafff','#ffd269','#ff93
 const sources=['Fitoplankton','Yosun','Dip bitkisi','Leş','Yumurta','Canlı av']
 const food=['#81e4da','#a2dd61','#5ab67d','#fa8767','#ffe8b2','#f479a4']
 const end=arms[0].series.length-1
+const start=arms[0].series[0].t,continued=!!arms[0].summary
+$('start').textContent=fmt(start)
+if(continued){
+  $('period').hidden=$('earlier').hidden=false
+  $('restart').textContent=fmt(start)+'. adımda her deniz kendi canlıları ve yumurtalarıyla devam etti.'
+  document.title+=' · '+fmt(start)+'–'+fmt(arms[0].series[end].t)
+}
 let arm=0,group=0,at=end,forms=false,labels=true,timer=null,metric='pop'
 const query=new URLSearchParams(location.hash.slice(1))
 if(query.get('run')===arms[1].name)arm=1
@@ -232,6 +254,26 @@ function fillGroups(){
   $('key').innerHTML=ids.map(i=>marker(colors[i],s.labels[i])).join('')
   $('definition').textContent=(forms?'Gövde biçimleri aynı türde birlikte bulunabilir.':s.state==='split'?'İki ekolojik grup türleşme eşiğini geçti.':'A ve B aynı popülasyonun ekolojik gruplarıdır.')+' Satırı seçerek haritada incele.'
 }
+function period(){
+  const title=(id)=>current(0).labels[id]===current(1).labels[id]?current(0).labels[id]:'Grup '+(id===1?'A':'B')
+  const row=(label,values)=>'<tr><td>'+label+'</td>'+values.map(v=>'<td>'+v+'</td>').join('')+'</tr>'
+  $('span').textContent=fmt(start)+' → '+fmt(current().t)
+  $('changes').innerHTML=current().groups.map((_,i)=>row(title(i),arms.map(a=>
+    fmt(a.series[0].groups[i].pop)+' → '+fmt(a.series[at].groups[i].pop)))).join('')
+  const samples=arms.map(a=>a.series.slice(1,at+1))
+  const peak=(series,fn)=>{
+    const values=series.map(fn).filter(Number.isFinite)
+    return values.length?pct(Math.max(...values)):'—'
+  }
+  const accepted=k=>s=>fmt(s.mates.yes[k])+' / '+fmt(s.mates.tries[k])
+  const episodes=arms.map(a=>a.series[at].isolation.episodes-a.series[0].isolation.episodes)
+  $('result').textContent=at?fmt(at)+' yeni ölçüm / dünya':'Başlangıç'
+  $('tests').innerHTML=row('Yeni türleşme',episodes)+
+    row('En yüksek gözlenen yalıtım',samples.map(ss=>peak(ss,s=>s.observed)))+
+    row('En yüksek beklenen yalıtım',samples.map(ss=>peak(ss,s=>s.isolation.expected)))+
+    row('Koşulların birlikte sağlandığı en uzun süre',samples.map(ss=>fmt(Math.max(0,...ss.map(s=>s.isolation.duration)))+' adım'))+
+    ['A × A','A × B','B × B'].map((label,k)=>row(label,arms.map(a=>accepted(k)(a.series[at])))).join('')
+}
 function update(){
   const a=arms[arm],s=current(),m=s.groups[group],iso=s.isolation
   $('readout').hidden=true
@@ -252,12 +294,13 @@ function update(){
   $('isoval').textContent=pct(s.observed)
   $('reason').textContent='Beklenen '+pct(iso.expected)+' · Eşik %85 · Kesintisiz süre '+fmt(iso.duration)+' / 1.200 adım'
   const success=j=>fmt(iso.yes[j])+'/'+fmt(iso.tries[j])
-  $('pairing').textContent='Eşleşme · A içi '+success(0)+' · Gruplar arası '+success(1)+' · B içi '+success(2)
+  $('pairing').textContent='Son 2.000 adım · A içi '+success(0)+' · Gruplar arası '+success(1)+' · B içi '+success(2)
   $('trend').textContent=metric==='iso'?'Üreme yalıtımı':s.labels[group]+' · Nüfus'
-  $('comparison').textContent=s.labels[group]+' · '+fmt(s.t)
-  const habitat=q=>q.pop?arms[arm].atlas.labels[q.habitats.indexOf(Math.max(...q.habitats))]:'—'
+  $('comparison').textContent=(s.labels[group]===current(1-arm).labels[group]?s.labels[group]:'Grup '+(group===1?'A':'B'))+' · '+fmt(s.t)
+  const habitat=(q,_,a)=>q.pop?a.atlas.labels[q.habitats.indexOf(Math.max(...q.habitats))]:'—'
   const rows=[['Canlı',q=>fmt(q.pop)],['Doğum / ölüm',q=>fmt(q.born)+' / '+fmt(q.died)],['Av / av kaybı',q=>fmt(q.hunts)+' / '+fmt(q.prey)],['Avdan enerji',q=>pct(q.share)],['Ort. derinlik',q=>fmt(q.depth,2)],['Ortanca nesil',q=>fmt(q.generation,1)],['Baskın habitat',habitat],['Genel yalıtım',(_,s)=>pct(s.observed)]]
-  $('compare').tBodies[0].innerHTML=rows.map(([label,fn])=>'<tr><td>'+label+'</td>'+arms.map(a=>'<td>'+fn(a.series[at].groups[group],a.series[at])+'</td>').join('')+'</tr>').join('')
+  $('compare').tBodies[0].innerHTML=rows.map(([label,fn])=>'<tr><td>'+label+'</td>'+arms.map(a=>'<td>'+fn(a.series[at].groups[group],a.series[at],a)+'</td>').join('')+'</tr>').join('')
+  if(continued)period()
   chart();curve()
 }
 function stop(){
