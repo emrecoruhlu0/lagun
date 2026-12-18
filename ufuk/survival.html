@@ -82,7 +82,7 @@ canvas{display:block;width:100%;height:auto}.key{display:inline-block;width:10px
 </section>
 <section><h2>Kuşaklar ve uzmanlaşma</h2>
 <p id="family"></p><div id="specialists" class="table"></div>
-<p>Uzman sütunu, ömrü tam gözlenen ve aynı av sınıfından birden çok hedef yakalayıp toplam enerjisinin en az %60’ını o sınıftan kazanan bireyleri sayar. Hayatta kalanlar bu ölçümün dışında. İki satırda da yer alan avcılar olabilir.</p><div id="traits" class="table"></div>
+<p>Uzman sütunu, ömrü tam gözlenen ve aynı av sınıfından birden çok hedef yakalayıp toplam enerjisinin en az %60’ını o sınıftan kazanan bireyleri sayar. Hayatta kalanlar bu ölçümün dışında. İki satırda da yer alan avcılar olabilir.</p><p id="pairedDiet"></p><div id="traits" class="table"></div>
 <p>Yüzdeler ana nüfusun ortalama kalıtsal özelliklerini gösterir. Kuşak zincirinde ebeveyn yumurtlamadan önce, yavru ise yumurtadan çıktıktan sonra avlanmış olmalı. Bu ölçüt tek başına kalıtımı kanıtlamaz.</p>
 </section>
 <section>
@@ -180,6 +180,9 @@ function details(){
  table('specialists',['Av sınıfı','Avcı','Tekrar','Yeni yavru avcı','Art arda kuşak','Tam ömür','Uzman'],[
    ['Ana av',...[all.participants,all.repeat,all.later,s.generations,s.completed,s.majorityRepeat].map(v=>f(v))],
    ['Küçük av',...[m.participants,m.repeat,m.later,m.generations,m.completed,m.majorityRepeat].map(v=>f(v))]])
+ const prior=b.smallMatched,recent=a.smallMatched
+ const ratio=r=>f(r.majorityRepeat)+' / '+f(r.completed)+' ('+pct(r.completed?r.majorityRepeat/r.completed:null)+')'
+ $('pairedDiet').textContent='İlk 5.000 adımda, küçük canlı avlayan ve ömrü tam izlenen bireyler arasında uzman ölçütünü karşılayanların oranı önceki ağda '+ratio(prior)+', Sığınaklar koşusunda '+ratio(recent)+'.'
  const keys=[1,2,5,6,7,8]
  table('traits',['Ana nüfus','Diş','Et sindirimi','Takip','Sabır','İş birliği','Tetiklik','Hayvansal sindirim dokusu'],a.samples.filter(s=>s.t%5000===0).map(s=>[f(s.t),...keys.map(k=>pct(s.traits[k],2)),pct(s.gland,2)]))
 }

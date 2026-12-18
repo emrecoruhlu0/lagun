@@ -36,6 +36,8 @@ def verify(data):
             assert sum(p['fullSteps'] for p in short)==main['fullSteps']
             assert len(arm['packs'])==main['kills'][2]
             m=arm['smallFamily']
+            if main['hi']==data['match']:
+                assert all(m[k]==v for k,v in arm['smallMatched'].items())
             assert m['participants']+m['repeat']<=main['groups'][0]['small']
             assert 0<=m['majorityRepeat']<=m['majority']<=m['completed']<=m['participants']
             for p in arm['periods']:

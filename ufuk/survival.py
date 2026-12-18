@@ -105,6 +105,13 @@ def analyze(rows,atlas,stage,until=END):
     gain=Counter()
     small_gain=Counter()
     chain_depth={}
+    first_window={}
+    def specialists():
+        complete=[i for i in hatched & dead if small_hunts[i] and gain[i]>0]
+        majority=[i for i in complete if 5*small_gain[i]>=3*gain[i]]
+        return dict(completed=len(complete),majority=len(majority),
+                    majorityRepeat=sum(small_hunts[i]>1 for i in majority))
+
     def observe():
         for row in rows:
             t=row['t']
@@ -121,6 +128,8 @@ def analyze(rows,atlas,stage,until=END):
                 for child,a,b,due,generation in event.get('eggs',()):
                     laid.add(child)
                     chain_depth[child]=1+max((chain_depth.get(i,1) for i in (a,b) if small_hunts[i]),default=0)
+            if t==END:
+                first_window.update(specialists())
             pop=s['pop']
             if len(pop)!=4 or any(not 0<=n<=cap for n,cap in zip(pop,CAP,strict=True)):
                 raise ValueError('Mobile limit')
@@ -133,12 +142,12 @@ def analyze(rows,atlas,stage,until=END):
             yield row
     windows=[(t,t+WIDTH) for t in range(START,until,WIDTH)] if stage==4 and until>END else []
     data=summarize(observe(),atlas,3 if stage else 2,extra_periods=windows)
-    complete=sorted(i for i in hatched & dead if small_hunts[i] and gain[i]>0)
-    majority=[i for i in complete if 5*small_gain[i]>=3*gain[i]]
+    if first_window:
+        data['smallMatched']=first_window
     if sum(small_hunts.values())!=data['periods'][0]['groups'][0]['small']:
         raise ValueError('Small prey events disagree')
     data['smallFamily']=dict(participants=len(small_hunts),repeat=sum(n>1 for n in small_hunts.values()),
-        completed=len(complete),majority=len(majority),majorityRepeat=sum(small_hunts[i]>1 for i in majority),
+        **specialists(),
         generations=max((chain_depth.get(i,1) for i in small_hunts),default=0),
         later=sum(i in hatched for i in small_hunts),laterRepeat=sum(i in hatched and n>1 for i,n in small_hunts.items()))
     # A one-window branch has no separate "total" row in exports.
