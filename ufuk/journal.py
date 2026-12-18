@@ -162,6 +162,8 @@ class Journal:
             self.set(survey=p.fork['survey'],contrast=r.w.cfg.contrast)
             if 'web2' in p.fork:
                 self.set(food_web=2,web2=p.fork['web2'])
+                if 'web3' in p.fork:
+                    self.set(food_web=3,web3=p.fork['web3'])
         self.db.execute('INSERT INTO anchors VALUES (?,?,?)',(r.w.step,sha(raw),None if origin else raw))
         self.alive=None
         self.t=r.w.step-1

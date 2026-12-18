@@ -142,6 +142,9 @@ class Web2(FoodWeb):
         maintenance(a)
         a.energy-=.009*(a.gland**2+(1.-a.gland)**2)
 
+    def can_split(self,b):
+        return b.age>=15 and b.energy>=30
+
     def split_small(self,b):
         rng=self.small_rng
         def inherit(x):
@@ -243,7 +246,7 @@ class Web2(FoodWeb):
         self.micro=[b for b in order if b.alive]
         counts=Counter(b.kind for b in self.micro)
         for b in self.micro[:]:
-            if b.age>=15 and b.energy>=30 and counts[b.kind]<CAP[b.kind]:
+            if self.can_split(b) and counts[b.kind]<CAP[b.kind]:
                 self.micro.append(self.split_small(b))
                 counts[b.kind]+=1
         self.plants=[b for b in self.plants if b.alive]

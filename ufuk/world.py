@@ -116,7 +116,7 @@ def pack(r):
             obj['web_types']=scalar_types(r.w.pools[0])
             obj['ufuk']=7
             if 'web2' in r.w.pools[0].fork:
-                obj['ufuk']=8
+                obj['ufuk']=9 if 'web3' in r.w.pools[0].fork else 8
                 obj['layers']=r.w.pools[0].export_layers()
     if rounds!=3:
         obj['rounds']=rounds
@@ -146,6 +146,10 @@ def load(blob):
             raise ValueError('Missing food web layers')
         expected=8
         layers=obj.pop('layers')
+    if 'web3' in obj['fork']:
+        if expected!=8:
+            raise ValueError('Missing parent food web')
+        expected=9
     if (version!=expected or obj['fork']['seed']!=SEED or
             obj['fork']['shape']!=[W,H,D] or obj['fork']['arm'] not in (*ARMS,'V')):
         raise ValueError('Wrong ocean checkpoint')
@@ -174,7 +178,10 @@ def load(blob):
             if survey['geography']==STRAITS and pool.bed!=pool.atlas.bed:
                 raise ValueError('Mismatched seabed')
             restore_types(pool,types)
-            if version==8:
+            if version==9:
+                from .web3 import install
+                install(pool,layers)
+            elif version==8:
                 from .web2 import install
                 install(pool,layers)
     return r

@@ -49,7 +49,11 @@ def main():
     ap.add_argument('--food-web',action='store_true',help='Enable trophic dynamics for V and descendants')
     ap.add_argument('--steps',type=int,default=1000)
     ap.add_argument('--survey',choices=['ufuk','straits-v1'],help='Survey the original or fixed straits map from 100000')
-    ap.add_argument('--web2',action='store_true',help='Extend a 150000 survey with a second food web')
+    from .web3 import STAGES
+    mobile=ap.add_mutually_exclusive_group()
+    mobile.add_argument('--web3',type=int,nargs='?',const=len(STAGES),choices=range(1,len(STAGES)+1),
+                        help='Restart at 150000 with cumulative mobile food changes')
+    mobile.add_argument('--web2',action='store_true',help='Extend a 150000 survey with a second food web')
     ap.add_argument('--name',help='Unique local journal name')
     ap.add_argument('--journal',type=Path,help='Branch from a journal instead of an archived checkpoint')
     args=ap.parse_args()
@@ -72,6 +76,9 @@ def main():
     if args.survey:
         from .straits import start_survey
         start_survey(r,args.survey)
+    if args.web3:
+        from .web3 import install
+        install(r.w.pools[0],stage=args.web3)
     if args.web2:
         from .web2 import install
         install(r.w.pools[0])
