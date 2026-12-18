@@ -53,3 +53,32 @@ class SurvivalTests(unittest.TestCase):
         p.micro=[replace(b,id=-1-i) for i in range(CAP[0])]
         p.update_small()
         self.assertEqual(len(p.micro),CAP[0])
+
+    def test_refuge_wrap_terrain_and_depth(self):
+        import numpy as np
+        from .web3 import habitat
+        bed=np.full((10,16),2000)
+        zone=np.ones_like(bed)
+        bed[0,0]=400
+        zone[5,8]=3
+        original=bed.copy()
+        grid=habitat(bed,zone)
+        self.assertGreater(grid[9][15],grid[5][1])
+        self.assertTrue(np.array_equal(bed,original))
+        p,b=self.p,self.b
+        p.stage,p.refuges=2,grid
+        b.x,b.y=8.,5.
+        self.assertEqual(p.shelter(b),0.)
+        b.z=19.4
+        self.assertAlmostEqual(p.shelter(b),.78)
+        from unittest.mock import patch
+        p.food_distance_sq=lambda a,b:0.
+        with patch.object(p.small_rng,'random',return_value=.1):
+            self.assertTrue(p.catch_small(Item(size=1.),b))
+        self.assertTrue(b.alive)
+        self.assertEqual(p.small_counts['shelter_escape'],1)
+        p.micro=[b]
+        p.plants=[]
+        b.energy=0.
+        p.update_small()
+        self.assertFalse(p.micro)
