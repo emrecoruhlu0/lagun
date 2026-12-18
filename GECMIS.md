@@ -456,3 +456,80 @@ python -X utf8 -m ufuk.food_study
 Her sahne temastan yedi adım önce başlar ve iki adım sonrasına kadar gider. Kamera, açıklayıcı renkler, temas anındaki duraklama ve adımlar arasındaki yumuşatılmış hareket sunum için eklendi. 3B tekrar çevrimdışı açılabilir. Canlı konum haritasından bağımsızdır.
 
 `python -X utf8 -m ufuk.moments` adım özetlerini kontrol eder ve HTML dosyasını üretir. Önce arşivi arar, arşiv henüz oluşmadıysa yerel gece günlüğünü salt okunur açar. `python -X utf8 -m ufuk.check_moments` dört sahneyi çevrimdışı sınar. Aynı komuta `--film` eklendiğinde Chrome, Playwright ve FFmpeg ile video ve kapak karesi `history/.work` içine yazılır.
+
+## Besin ağı dünyasında 100.000 adım
+
+**18 Aralık 2026 · V kolu** — [100.000. adıma git](Gecmis.html#run=V-Web-98000-100000) · [Ölçümler ve bireyler](history/food_web_100000.json) · [Dört avın 3B tekrarı](Av-Anlari.html)
+
+Koşu İstanbul saatiyle 08.29'da 100.000. adıma ulaştı. **Avcılar kısa süreli uzmanlaştı, 23 ortak av gerçekleşti ve yeni bir türleşme saptanmadı.** Bu sonuçlar aynı dünyanın tek devamına ait. Kalıtsal bir avcı soyunun oluştuğunu ya da grupların önceden iş bölümü yaptığını göstermek için yeterli kanıt yok.
+
+Başlangıç noktası `history/runs/V-Web-77000-77600.sqlite` dosyasının 77.600. adımıydı. `donum/besin-agi-77600` sürümündeki 300 × 180 × 30 dünyada harita tohumu 53127, besin ağı tohumu 771205, canlı ve yumurta sınırı 506, bitki sınırı 3.752 idi. Beyin altı iletim turlu bölgesel SNN olarak kaldı. Tek süreç, aynı dünya ve aynı rastgele sayı dizileriyle devam etti.
+
+| Ölçüm | 77.600 | 100.000 |
+|---|---:|---:|
+| Canlı | 499 | 503 |
+| Yumurta | 7 | 3 |
+| Bitki | 3.738 | 2.807 |
+| Yaşayanların ortanca nesli | 125 | 153 |
+| En yüksek nesil | 131 | 159 |
+| Ortalama tehlike algısı | 0,562 | 0,968 |
+| Gözlenen üreme yalıtımı | 0,463 | 0,246 |
+
+77.601–100.000 arasındaki 22.400 adımda 5.678 yavru çıktı, 5.674 canlı öldü. Nüfus 491–506, bitki sayısı 2.281–3.750 arasında kaldı. Kapasite sayacı 17.160 adım arttı. Avlanmadaki değişimi tek başına tehlike algısına bağlayamayız.
+
+### Avdan kazanılan enerji ve kalıcılık
+
+Canlı avdan gelen enerji, kaydedilen altı besin kaynağının toplamına bölündü. Leş ve yumurta ayrı tutuldu. Paylaşılan bir avda her bireye yalnızca kendi enerji payı yazıldı. 324.224 beslenme kaydındaki toplam 9.003.851,42 enerji biriminin 205.228,82'si (%2,28) canlı avdan geldi.
+
+| Dönem | Ayrı av | Avdan pay alan birey | Avın enerji payı | Adım başına ortalama avcı sayısı | Ortalama gözlenen yalıtım |
+|---|---:|---:|---:|---:|---:|
+| 77.601–83.200 | 1.291 | 520 | %2,81 | 1,40 | 0,443 |
+| 83.201–88.800 | 908 | 361 | %2,10 | 0,75 | 0,397 |
+| 88.801–94.400 | 844 | 364 | %2,01 | 0,43 | 0,287 |
+| 94.401–100.000 | 965 | 412 | %2,18 | 0,45 | 0,273 |
+
+Bireyler birden çok dönemde görünebilir. Tüm aralıkta 1.490 farklı birey avdan enerji aldı. Bunların 37'si en az 10 başarılı ava katıldı. En çok ava katılan #15275, 19 avdan toplam besin enerjisinin %41,02'sini elde etti.
+
+- **Yakın geçmiş.** Model her adımda eski besin paylarını 0,995 ile çarpar. Toplam ağırlıklı enerji en az 2, canlı avın payı en az %60 ise birey avcı sayılır. 77.600'deki başlangıç değerleriyle öğünleri birleştirince 22.400 adımın tamamında kaydedilen avcı sayısı yeniden elde edildi. Öğünlerin dört ondalığa yuvarlanması hiçbir sınıflandırmayı belirsiz bırakmadı.
+- **Kesintisiz süre.** 145 birey toplam 194 dönemde avcı sınıfındaydı. Bu aralıkta gözlenen ortanca süre 64 adımdı. Yalnızca iki dönem 400 adımı geçti. #13972, 78.284–78.781 arasında 498 adım, #15275 ise 80.260–80.663 arasında 404 adım boyunca avcı kaldı. 100.000. adımdaki tek avcı #19692'nin tüm gözlem aralığındaki enerji payı %32,49'du.
+- **Tüm dönem ve yaşam boyu.** Tek öğünle %100 çıkan bireyleri ayırmak için en az 10 beslenme kaydı aradık. Bu koşulu sağlayan 5.452 birey arasında en yüksek pay 29 öğünde 13 avla #13972'ye aitti (%56,94). Hiçbiri dönem toplamında %60'a ulaşmadı. Bu bireylerin 4.660'ı hem yumurtadan çıktı hem öldü. Bu alt grubun bütün yaşamı kayda girdi.
+- **Zaman içinde değişim.** #13972'nin art arda 400'er adımlık dört dönemdeki payları %16,72, %68,55, %63,79 ve %75,31 oldu. #16467'nin 85.201'den itibaren beş dönemdeki payları %60,07, %61,75, %0, %67,24 ve %60,07 idi. Bu iki birey, en az beş öğün ve iki av koşuluyla arka arkaya iki dönemde %60'a ulaşan tek örneklerdi. Pencereleri 200 adım kaydırınca yine iki örnek çıktı, fakat ikincisi #14652 oldu. Bu nedenle kalıcılığı değerlendirirken kesintisiz süre ve yaşam boyu payı birlikte kullandık.
+
+### Avların sonuçları
+
+| Yöntem | Başarı | Deneme | Başarı oranı |
+|---|---:|---:|---:|
+| Takip | 1.876 | 15.567 | %12,05 |
+| Pusu | 2.109 | 8.615 | %24,48 |
+| Ortak av | 23 | 44 | %52,27 |
+| Toplam | 4.008 | 24.226 | %16,54 |
+
+77.600'deki birikimli 240 av (112 takip, 127 pusu, 1 ortak) ve 1.072 deneme başlangıç olarak çıkarıldı. 100.000'deki sayaç 4.248 av gösterdi. Her hedefin öldüğü adımı ve kimliğini kontrol ettik. Tek avcının gerçekleştirdiği 3.985 av ve iki canlının paylaştığı 23 av, toplam 4.031 bireysel enerji kaydı oluşturdu.
+
+Ortak avlarda 44 farklı bireyden 23 farklı ikili oluştu. #14145 ve #17535 ikişer kez başarılı oldu, her seferinde eşleri değişti. İlk ortak avda #14145 ve #14316, 77.618'de #14522'yi avladı. Sonuncusunda #20447 ve #19326, 99.748'de #20179'u avladı. Günlük başarısız denemelerin katılımcılarını ayrı ayrı kaydetmiyor. Modelde aynı hedefi bağımsız algılayan yeterince yakın bireyler, takım eğilimleri 0,44'ü geçince güçlerini birleştirebiliyor. Yalnızca 44 deneme ve modelin güç avantajı nedeniyle gözlenen yüksek oran öğrenilmiş koordinasyonu kanıtlamıyor.
+
+### Üreme yalıtımı
+
+Her 100 adımda bir ölçülen **224 örneğin tamamı `diverged`** durumundaydı. Bu durum ekolojik ayrışmayı gösterir. Beş koşulun birlikte sağlandığı süre sıfırdı. Sayaçta görülen tek eski türleşme olayı 36.400. adımdan geliyor.
+
+| Ölçüt | Model eşiği | Gece sonucu |
+|---|---|---|
+| Ekolojik kümeler | Her grupta en az 6 yetişkin, ortalama farkı ≥ 0,35, çekirdek aralığı ≥ 0,08 | Ortalama farkı en çok 0,295. Çekirdek aralığı en çok 0,081. Birlikte geçilmedi. |
+| Akraba olmayan bireylerde beklenen yalıtım | ≥ 0,85 | En çok 0,602. Sonda 0,314. |
+| Gözlenen yalıtım | ≥ 0,85 | En çok 0,476 (77.800). Sonda 0,246. |
+| Karşılaşma | Temas, en az 20 gruplar arası deneme, 12 farklı çift, her iki grup içinde en az 8 başarı | 224 ölçümde de sağlandı. |
+| Yavru zinciri | Her iki grupta temas sonrası en az 2 nesil | 224 ölçümde de sağlandı. |
+| Kalıcılık | Bütün koşullar kesintisiz 1.200 adım | 0 adım |
+
+Gözlenen yalıtım, gruplar arası kabul oranının grup içi kabul oranına bölümünü 1'den çıkarır. Son 2.000 adımda gruplar arasında 231/341 (%67,74), grup içinde 276/307 (%89,90) eşleşme başarılıydı. Tüm gece boyunca doğrudan olay kayıtlarında 3.083 gruplar arası denemenin 1.743'ü başarılıydı. Örtüşen ölçüm pencereleri toplanmadı.
+
+### Gece kaydının doğrulanması
+
+Sekiz dosyanın sınırları 77.600, 80.000, 83.000, 86.000, 89.000, 92.000, 95.000, 98.000 ve 100.000. Önceki 600 adımlık kaydın sonu dahil her başlangıçta ebeveyn adı, SHA-256, sayaçlar ve konumlar karşılaştırıldı. Her dosyanın ilk satırı komşu bölümle ortak olduğundan sonuçlara ikinci kez eklenmedi. İlk başlangıç özeti `165157b03772d87bd12c7f12ac8314d7878525aab8adec19b94956b8b00a5c52`, son durum özeti `f4125bd3784b` ile başlıyor.
+
+Gece 01.00'de açılan süreçte ilk dosyanın sürümü `2ac92b2`. Daha sonra açılan dosyalardaki Git sürümü `1f997ab`. Bu arada Lagün izleyicisi, video tekrarı ve testler kayda girdi. Simülasyon kuralları değişmedi. Koşu yeni bir tohumla başlatılmadı.
+
+1. Gece `ufuk.freeze_run --until` ilk bölümü doğruladı. Sonraki yedi bölümün denetimi kontrol noktası uyuşmazlığı bildirdi. Sabah bu yedi bölümü normal `python -X utf8 -m ufuk.freeze_run KAYIT_ADI` ile ayrı ayrı yeniden oynattık. Her adımın gözlemi, özeti ve konumları eşleşti. Normal denetim 89.000–92.000 ve 98.000–100.000 bölümlerini de arşivledi. Diğer beşinde son durumun paketlenmiş baytları ilk denemede uyuşmadı.
+2. JSON'da bazı listelerin sayı türü korunmuyor. Örneğin 81.000'de #15395'in besin düzeyi aynıyken `as_np` listesindeki `level` işareti farklıydı. Bazı örneklerde son basamakta yaklaşık 4,44 × 10⁻¹⁶ fark vardı. Bunun için doğruluk eşiğini gevşetmedik.
+3. Ayrı doğrulama süreçlerinde başlangıç değerlerini koruyarak eksik sayı türlerini sınadık. [Ölçüm dosyasındaki](history/food_web_100000.json) `float64_replay` listesi her eşleşmenin başlangıcını, sonunu ve yöntemini gösterir. `m` mikrop dizisi elemanlarını, `s` leş miktarlarını, `r` besin düzeyi NumPy tipinde olup leş payı pozitif olan bireylerin o payını bellekte `numpy.float64` olarak okur. Bu denetimlerin her birinde başlangıç tekrar paketlendiğinde özgün baytları vermesi gerekiyordu.
+4. 84.000 ve 90.000'e kadar olan son biner adım `mr`, 93.000'e kadar olan son bin adım `msr` ile de oynatıldı. Bu üç ek denetim, tek başına `m` ile farklı çıkan ara durumları birebir üretti. Her kontrol noktası için tam SHA-256 eşleşmesi ve her adımda satır eşitliği aradık. Kopyalarda SQLite bütünlük denetimi, kaynakla tüm tabloların eşitliği ve sınır kontrolleri uygulandı. Sekiz bölüm `88c7c63` ile arşivlendi. Yerel ve arşivlenmiş kayıtlardan ayrı ayrı hesaplanan sonuçlar birebir eşleşti. Ham kayıtlar, çalışma kodu ve simülasyon kuralları değiştirilmedi. Standart okuyucunun tek başına bu sayı türlerini her zaman geri getirememesi tekrar üretim açısından bir sınırlama olarak duruyor.
