@@ -589,3 +589,69 @@ Ekotiplerle gövde biçimleri aynı canlıların farklı sınıflandırmalarıd�
 Lagün girişindeki **Türler ve haritalar** iki dünyanın 100 adımlık örneklerini karşılaştırır. **Deney geçmişi** içinde bu iki koşuda ve onların yeni kayıtlarında her adımda ekotip ya da biçim seçilebilir. Canlı masaüstü oturumlarında **Besin ağı → Türler** gruptan birey seçmeye yarar. **Başlangıç ayarları** menüsündeki Boğazlar ve kontrol seçenekleri 100.000 veya 102.400'den bağımsız kayıt açar.
 
 İki deney günlüğünde başlangıç dahil 2.401'er satır ve dört kontrol noktası bulunuyor. Her iki koşu `ufuk.freeze_run --until 102400` ile bağımsız olarak yeniden oynatıldı. Tüm adımlar ve kontrol noktaları eşleşti. Arşiv kopyalarının veritabanı bütünlüğü ve yerel kayıtlarla satır eşitliği sınandı. Yeni deneylerin 7. sürüm kaydı sayısal dizi elemanlarının NumPy türlerini saklar. Önceki kayıtların okuma yolu korundu. Sonuçlar `python -X utf8 -m ufuk.survey` ile yeniden üretilebilir.
+
+## İki denizde türleşme takibi
+
+18 Aralık 2026 · [Etkileşimli karşılaştırma](Turler-150000.html) · [Grup tablosu](history/turler_150000.csv) · [Ölçümler ve kayıt zinciri](history/straits_150000.json) · [İlk dönem](Turler.html)
+
+**102.400–150.000 arasında iki denizde de yeni türleşme doğrulanmadı.** A ve B, her dünyada aynı popülasyonun iki ekotipi olarak kaldı. Test yalnızca bu iki ekolojik grubu sınar. İki deniz birbirinden bağımsız çalıştığı için farklı denizlerden gelen bireylerin birbirleriyle üreyip üreyemeyeceği ölçülmedi.
+
+![İki dünya için ekotip nüfusu, gövde biçimi payları ve üreme yalıtımı](history/Iki-Deniz-150000.png)
+
+### Yalıtım ve eşleşme
+
+Her dünyada 476 yeni ölçüm alındı. Başlangıçtaki eski türleşme sayacı her ikisinde de 1'di ve 1 kaldı. Boğazlar'da 68, Ufuk'ta 64 ölçümde ekolojik ayrışma görüldü. Kalan ölçümlerde durum tek popülasyondu. Temas ve yavru koşulları her ölçümde sağlandı. İki ayrı ekolojik küme koşulu, gözlenen yalıtım ve beklenen yalıtım eşikleri hiçbir ölçümde sağlanmadı. Doğrulama için tüm koşulların 1.200 adım kesintisiz sürmesi gerekiyor.
+
+| Ölçüm | Boğazlar Denizi | Ufuk Denizi |
+|---|---:|---:|
+| Gözlenen yalıtım, başlangıç → son | %36,51 → %15,34 | %29,70 → %19,96 |
+| Gözlenen en yüksek yalıtım ve adımı | %37,39 · 103.600 | %35,19 · 116.300 |
+| Beklenen en yüksek yalıtım ve adımı | %33,58 · 102.800 | %27,68 · 102.900 |
+| Beklenen son yalıtım | %15,55 | %22,99 |
+| A içi kabul / deneme | 3.979 / 4.269 | 4.632 / 5.086 |
+| B içi kabul / deneme | 5.405 / 6.031 | 3.619 / 3.954 |
+| A ile B arası kabul / deneme | 7.877 / 11.246 | 6.641 / 9.665 |
+| Grup içi kabul oranı | %91,11 | %91,27 |
+| Gruplar arası kabul oranı | %70,04 | %68,71 |
+
+Eşleşme sayıları 102.400'den sonra gerçekleşen bütün denemeleri birer kez içerir. Yalıtım 100 adımda bir ölçülür. Gözlenen yalıtımda son 2.000 adımdaki gruplar arası kabul oranı, grup içi kabul oranına bölünür ve sonuç 1'den çıkarılır. İlk 2.000 adımda önceki dönemin karşılaşmaları da bu pencereye girer. Beklenen yalıtım akraba olmayan yetişkin çiftlerinin eş tercihinden hesaplanır. İki ölçümün de en az %85 olması gerekir. Son pencerede A ile B arasında sırasıyla 308 / 392 ve 220 / 304 kabul vardı.
+
+### Gruplar ve beslenme
+
+Nüfus bütün yaşları kapsar, yumurtalar ayrıca sayılır. Ekotipler ve gövde biçimleri aynı nüfusu farklı özelliklere göre böler. Her satırdaki av sayısı o grubun katıldığı farklı avları, av kaybı ise o gruptan avlanan bireyleri gösterir. Ortak bir av iki grubun da satırına girebilir. Toplamda her hedef bir kez sayılır.
+
+| Grup | Boğazlar baş → son | Ufuk baş → son | Boğazlar av / kayıp | Ufuk av / kayıp |
+|---|---:|---:|---:|---:|
+| Tümü | 506 → 222 | 504 → 250 | 2.555 / 2.555 | 2.054 / 2.054 |
+| Ekotip A | 267 → 108 | 267 → 140 | 1.324 / 1.331 | 1.065 / 1.029 |
+| Ekotip B | 239 → 114 | 237 → 110 | 1.247 / 1.224 | 995 / 1.025 |
+| Ok yüzgeçli | 270 → 0 | 281 → 0 | 1.301 / 1.138 | 1.145 / 990 |
+| Vatoz | 47 → 54 | 38 → 94 | 157 / 254 | 259 / 286 |
+| Şerit | 96 → 23 | 111 → 4 | 762 / 733 | 408 / 464 |
+| Balon | 93 → 145 | 74 → 152 | 349 / 430 | 246 / 314 |
+
+125.000. adımda Boğazlar'da 337 canlının 205'i şerit, Ufuk'ta 402 canlının 230'u vatoz biçimindeydi. Son sayımda balon biçimi iki denizde de çoğunluğa ulaştı (%65,32 ve %60,80). Ok yüzgeçliler ilk kez 128.500 ve 143.765'te sıfıra indi. Daha sonra yeniden görüldüler. Son gözlemleri 149.832 ve 149.423'teydi. Son sayımda yoklukları kalıcı yok oluşu göstermiyor.
+
+| Ölçüm | Boğazlar Denizi | Ufuk Denizi |
+|---|---:|---:|
+| En düşük canlı sayısı ve adımı | 171 · 109.195 | 185 · 113.988 |
+| Son 5.000 adımda ortalama canlı sayısı¹ | 304,28 | 343,52 |
+| Yumurta, başlangıç → son | 0 → 3 | 2 → 8 |
+| Bitki, başlangıç → son | 2.586 → 363 | 2.653 → 481 |
+| En düşük bitki sayısı ve ilk adımı | 0 · 138.989 | 4 · 135.410 |
+| En ileri nesil, başlangıç → son | 161 → 222 | 162 → 215 |
+| Son canlıların ortanca nesli | 216 | 211 |
+| Yumurtadan çıkış / ölüm | 12.452 / 12.736 | 13.570 / 13.824 |
+| Takip / pusu / ortak av | 1.492 / 1.038 / 25 | 1.293 / 751 / 10 |
+| Besin enerjisinde canlı avın payı | %1,23 | %0,92 |
+
+¹ 145.100–150.000 arasında 100 adım aralıklı 50 sayımın ortalaması. Nüfus dalgalandığı için 150.000. adımdaki sayım tek başına dönemin ortalamasını temsil etmiyor. Her haritada yalnız bir koşu var. Harita etkisini rastlantısal değişimden ayırmak için tekrarlar gerekir.
+
+### Kaynak ve doğrulama
+
+Ortak başlangıç `V-Web-98000-100000.sqlite`. Yeni koşular `history/runs/V-Straits-100000-102400.sqlite` ve `history/runs/V-Reference-100000-102400.sqlite` sonundan başladı. 102.400'de iki popülasyon zaten farklıydı. Boğazlar sabit `straits-v1`, kontrol sabit `ufuk` coğrafyasını korudu. İkisinde de V kolu, 300 × 180 × 30 dünya, 506 canlı ve yumurta toplam sınırı, 3.752 bitki sınırı, 53.127 dünya tohumu, 771.205 besin ağı tohumu, 0,8 kontrast ve 6 iletim turlu bölgesel sinir ağı kullanıldı. Besin ağı 77.000'de etkinleşmişti. Rastgele sayı üreteçleri sıfırlanmadı.
+
+- Simülasyon sürümü `fc1e4de`, koruma etiketi `donum/sabit-cografya-102400`. Yeni gözlemler `0e9fb8d` içinde. Dünya başına 47.600 yeni adımın ilk 2.600'ü bir dosyada, kalanı 3.000'er adımlık 15 dosyada. Her dosya `ufuk.experiment --journal` ile önceki dosyanın bitişinden sürdürüldü.
+- Toplam 32 dosya `ufuk.freeze_run --until` ile bağımsız yeniden oynatıldı. Kayıtlar, kontrol noktaları ve önceki kaydın bitiş özeti doğrulandı. İki son durum tekrar açılıp paketlendi ve SHA-256 eşleşti. Yeni serilerin her birinde başlangıç dahil 47.601 benzersiz adım var. Birleşimlerde tekrarlanan ilk satır atlanır.
+- [Boğazlar günlüğü](Gecmis.html#run=V-Straits-102400-150000&at=150000) ve [Ufuk günlüğü](Gecmis.html#run=V-Reference-102400-150000&at=150000) her adımı gösterir. **Lagün → Türler ve haritalar** iki denizi 100 adım aralıkla karşılaştırır. **İlk dönem** önceki raporu açar.
+- Rapor, CSV ve JSON için `python -X utf8 -m ufuk.paired`, grafik için Matplotlib ile `python -X utf8 -m ufuk.paired_plot`, çevrimdışı günlük için `python -X utf8 -m ufuk.timeline` çalıştırılır.
