@@ -354,6 +354,7 @@ function paintWeb(v,w,seen){
     }
   }
   el('dietList8').parentNode.hidden=el('smallWeb').hidden=!w.small
+  if(!w.small)el('dietList8').parentNode.disabled=true
   if(w.small){
     w.small.pop.forEach((n,i)=>set('smallList'+i,fmt(n)))
     set('smallEaten',fmt(w.meals.slice(6).reduce((x,y)=>x+y,0)))
