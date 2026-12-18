@@ -105,3 +105,67 @@ class SurvivalTests(unittest.TestCase):
         p.stage=2
         self.assertTrue(p.small_food_visible(fish,b))
         self.assertGreater(p.small_score(a,b,.3,7.)[0],0.)
+
+    def test_microbes_depleted_locally_and_no_free_energy(self):
+        p,b=self.p,self.b
+        p.microbes=[0.]*240
+        p.stage=4
+        p.filter_microbes(b)
+        self.assertEqual(b.energy,18.)
+        p.microbes[:2]=[.02,.1]
+        p.filter_microbes(b)
+        self.assertGreater(b.energy,18.)
+        self.assertEqual(p.microbes[1],.1)
+        self.assertAlmostEqual(18.+48*.02,b.energy+48*(p.microbes[0]+p.detritus[0]))
+        self.assertTrue(0.<p.small_cost(b)<Web2.small_cost(p,b))
+        b.energy=.00001
+        p.micro=[b]
+        p.update_small()
+        self.assertFalse(p.micro)
+        self.assertEqual(p.small_counts['starved_zooplankton'],1)
+        b.energy,b.age=5.,1100
+        p.micro=[b]
+        p.update_small()
+        self.assertFalse(p.micro)
+        self.assertEqual(p.small_counts['age_zooplankton'],1)
+        self.assertEqual(p.small_counts['lost_zooplankton'],2)
+
+    def test_recent_receipts_only(self):
+        from unittest.mock import patch
+        a=Item(receipts=[4.]*10)
+        with patch.object(Web2,'digest'):
+            self.p.stage=3
+            self.p.digest(a)
+            self.assertEqual(a.receipts,[4.]*10)
+            self.p.stage=4
+            self.p.digest(a)
+            self.assertEqual(a.receipts,[4.]*6+[3.98]*4)
+
+
+class Compatibility(unittest.TestCase):
+    def test_same_founders_and_deterministic_restart(self):
+        from contextlib import closing
+        from tempfile import TemporaryDirectory
+        from .journal import ARCHIVES, Journal, metadata, readonly, restore, sha
+        from .world import pack, load
+        from .web3 import install
+        for label in ('Straits','Reference'):
+            with self.subTest(label=label), TemporaryDirectory() as folder:
+                v2=ARCHIVES/f'V-Web2-{label}-150000-155000.sqlite'
+                with closing(readonly(v2)) as db:
+                    source=metadata(db)['source_sha']
+                # Confirm that even the random streams match the original fork.
+                r=restore(ARCHIVES/f'V-{label}-147000-150000.sqlite',150000)
+                p=install(r.w.pools[0])
+                rules=p.fork.pop('web3')
+                self.assertEqual(sha(pack(r)),source)
+                p.fork['web3']=rules
+                self.assertEqual(pack(load(pack(r))),pack(r))
+                log=Journal(r,directory=folder)
+                try:
+                    log.advance(r,6)
+                finally:
+                    log.close()
+                self.assertEqual(pack(restore(log.file,150006)),pack(r))
+                # The previous archive still replays without the new rules.
+                self.assertIs(type(restore(v2,150002).w.pools[0]),Web2)

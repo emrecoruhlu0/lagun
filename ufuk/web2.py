@@ -173,7 +173,10 @@ class Web2(FoodWeb):
         if b.kind>=2 and target is None:
             dz=clip(self.floor(b.x,b.y)-.75-b.z,-speed,speed)
         b.z=self.bound(b,b.z+dz)
-        b.energy-=.032+.028*b.swim**2+.019*b.sense**2
+        b.energy-=self.small_cost(b)
+
+    def small_cost(self,b):
+        return .032+.028*b.swim**2+.019*b.sense**2
 
     def feed_small(self,b,target):
         if isinstance(target,Small):
@@ -210,6 +213,12 @@ class Web2(FoodWeb):
     def small_food_visible(self,b,item):
         return b.kind==1 or (not isinstance(item,Small) and item.kind==0)
 
+    def lose_small(self,b):
+        self.recycle(b,max(0.,b.energy))
+        b.energy=0.
+        self.small_events.append(['lost',b.id,b.kind])
+        self.small_counts['lost_'+KINDS[b.kind]]+=1
+
     def update_small(self):
         self.small_events=[]
         rng=self.small_rng
@@ -237,10 +246,7 @@ class Web2(FoodWeb):
                 target=min(options,key=lambda c:squared(b,c,self.dimensions),default=None)
             self.move_small(b,target)
             if not b.alive or b.age>=650+int(430*b.sense):
-                self.recycle(b,max(0.,b.energy))
-                b.energy=0.
-                self.small_events.append(['lost',b.id,b.kind])
-                self.small_counts['lost_'+KINDS[b.kind]]+=1
+                self.lose_small(b)
             elif b.kind>=2:
                 if b.energy<30:
                     self.break_down(b,target)

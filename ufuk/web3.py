@@ -5,13 +5,14 @@ import numpy as np
 from pelagic.volume import day, squared
 from scipy.ndimage import maximum_filter, minimum_filter
 
-from .web2 import Small, Web2, install as populate
+from .foodweb import tile
+from .web2 import KINDS, Small, Web2, install as populate
 
 # Each parent and daughter has half of the pre-division reserve.
 # All budgets exceed the 18 units of each founder.
 MATURITY = (9, 18, 14, 12)
 DIVISION = (22., 27., 22., 21.)
-STAGES = ('division', 'shelter', 'detection')
+STAGES = ('division', 'shelter', 'detection', 'energy')
 
 
 def habitat(bed, zone):
@@ -64,6 +65,10 @@ class Web3(Web2):
                 diff = cover(b.angle+.85) - cover(b.angle-.85)
                 b.angle += 1.45*b.sense*diff
         super().move_small(b,target)
+        if self.stage>=4 and b.alive and b.kind==0 and target is None and b.energy<16.:
+            # In lean periods grazers can filter the microbial standing stock.
+            # This trades off against mineralization, without a new inflow.
+            self.filter_microbes(b)
 
     def catch_small(self,a,b):
         if self.stage >= 2 and b.alive and self.food_distance_sq(a,b)<=(.45+.79*a.size)**2:
@@ -103,3 +108,31 @@ class Web3(Web2):
         if self.stage>=3 and distance>=self.detection(a,b):
             return -math.inf,'snap'
         return super().small_score(a,b,drive,distance)
+
+    def small_cost(self,b):
+        if self.stage<4:
+            return super().small_cost(b)
+        return (.013,.022,.016,.010)[b.kind]+.014*b.swim**2+.009*b.sense**2
+
+    def filter_microbes(self,b):
+        i=tile(b)
+        # Use only the locally accessible fraction, accounting in units of 48.
+        stock=self.microbes[i]
+        amount=min(stock*.055, .00145*(.7+.6*b.sense))
+        self.microbes[i]-=amount
+        b.energy+=float(48*.64*amount)
+        self.recycle(b,48*.36*amount)
+        self.small_counts['filtered_microbes']+=float(amount)
+
+    def lose_small(self,b):
+        cause='age_' if b.alive else 'starved_'
+        self.small_counts[cause+KINDS[b.kind]]+=1
+        super().lose_small(b)
+
+    def digest(self,a):
+        super().digest(a)
+        # Web2 discounted the six original kinds only. Apply its exact decay
+        # to the new four as well, without altering past replay or lifetime gain.
+        if self.stage>=4:
+            for i in range(6,len(a.receipts)):
+                a.receipts[i]*=.995
