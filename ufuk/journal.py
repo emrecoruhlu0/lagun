@@ -98,6 +98,10 @@ def observation(r,previous):
         events['web']=p.web_stats()
         events['links']=p.links
         events['inherit']=p.inherited
+        if 'survey' in p.fork:
+            # Stable from hatching. These labels never enter the mating rules.
+            events['cohorts']=[[a.id,int(a.eco>=.5),a.form,a.generation]
+                               for a in p.prey if previous is None or a.id not in previous]
     packet=bytearray(len(alive)*POSITION.size)
     exact=bytearray(len(alive)*DYNAMICS.size)
     for i,a in enumerate(p.prey):
@@ -154,6 +158,8 @@ class Journal:
         if hasattr(p,'web_rng'):
             from .foodweb import SEED
             self.set(food_web=1,web_seed=SEED,web_start=p.web_start)
+        if 'survey' in p.fork:
+            self.set(survey=p.fork['survey'],contrast=r.w.cfg.contrast)
         self.db.execute('INSERT INTO anchors VALUES (?,?,?)',(r.w.step,sha(raw),None if origin else raw))
         self.alive=None
         self.t=r.w.step-1

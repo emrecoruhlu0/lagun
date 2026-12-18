@@ -48,6 +48,8 @@ def main():
     ap.add_argument('--brain-mode',choices=MODES)
     ap.add_argument('--food-web',action='store_true',help='Enable trophic dynamics for V and descendants')
     ap.add_argument('--steps',type=int,default=1000)
+    ap.add_argument('--survey',choices=['ufuk','straits-v1'],help='Survey the original or fixed straits map from 100000')
+    ap.add_argument('--name',help='Unique local journal name')
     ap.add_argument('--journal',type=Path,help='Branch from a journal instead of an archived checkpoint')
     args=ap.parse_args()
     if args.steps<1:
@@ -62,7 +64,15 @@ def main():
             ap.error('No checkpoint at this step. Select a journal for intermediate steps.')
         parent=origin.name
         r=load(origin.read_bytes())
-    continue_run(r,args.steps,limit=args.limit,rounds=args.rounds,brain_mode=args.brain_mode,food_web=args.food_web,parent=parent)
+    if args.name is not None:
+        import re
+        if not re.fullmatch('[A-Za-z0-9_-]+',args.name):
+            ap.error('Invalid journal name')
+    if args.survey:
+        from .straits import start_survey
+        start_survey(r,args.survey)
+    continue_run(r,args.steps,limit=args.limit,rounds=args.rounds,brain_mode=args.brain_mode,
+                 food_web=args.food_web,parent=parent,name=args.name)
 
 
 if __name__=='__main__':

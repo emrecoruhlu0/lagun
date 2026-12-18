@@ -39,7 +39,11 @@ def setup(p):
     p.width,p.height=p.dimensions
     p.box=(W,H,4*D)
     p.plant_limit=3752
-    p.atlas=basin(p.lab.cfg.contrast)
+    if p.fork.get('survey',{}).get('geography')=='straits-v1':
+        from .straits import straits
+        p.atlas=straits(p.lab.cfg.contrast)
+    else:
+        p.atlas=basin(p.lab.cfg.contrast)
     p.generate_obstacles()
     p.grid_cols,p.grid_rows=int(W/p.grid_cell_size)+1,int(H/p.grid_cell_size)+1
 
@@ -107,6 +111,10 @@ def pack(r):
     if hasattr(r.w.pools[0],'web_rng'):
         obj['web']=r.w.pools[0].export_web()
         obj['ufuk']=6
+        if 'survey' in r.w.pools[0].fork:
+            from .straits import scalar_types
+            obj['web_types']=scalar_types(r.w.pools[0])
+            obj['ufuk']=7
     if rounds!=3:
         obj['rounds']=rounds
     return gzip.compress(json.dumps(obj,allow_nan=False,separators=(',',':')).encode(),3,mtime=0)
@@ -123,6 +131,13 @@ def load(blob):
     web=obj.pop('web',None)
     if web is not None:
         expected=6
+    survey=obj['fork'].get('survey')
+    if survey is not None:
+        from .straits import STRAITS, ORIGINAL
+        if web is None or survey.get('geography') not in (STRAITS,ORIGINAL):
+            raise ValueError('Unknown survey geography')
+        types=obj.pop('web_types')
+        expected=7
     if (version!=expected or obj['fork']['seed']!=SEED or
             obj['fork']['shape']!=[W,H,D] or obj['fork']['arm'] not in (*ARMS,'V')):
         raise ValueError('Wrong ocean checkpoint')
@@ -145,6 +160,12 @@ def load(blob):
     if web is not None:
         from .foodweb import install as web_install
         web_install(r.w.pools[0],web)
+        if survey is not None:
+            from .straits import restore_types
+            pool=r.w.pools[0]
+            if survey['geography']==STRAITS and pool.bed!=pool.atlas.bed:
+                raise ValueError('Mismatched seabed')
+            restore_types(pool,types)
     return r
 
 
@@ -160,7 +181,8 @@ def extra(p,m):
     dx,dy=SHIFT
     m['outside']=sum(not (dx<=a.x<dx+150 and dy<=a.y<dy+90) for a in p.prey)
     m['occupied']=len({(int(a.x//15),int(a.y//15)) for a in p.prey})
-    m['sites']=[sum(1 for a in p.prey if (a.x-x)**2+(a.y-y)**2<22**2) for _,x,y in LANDMARKS]
+    landmarks=getattr(p.atlas,'landmarks',LANDMARKS)
+    m['sites']=[sum(1 for a in p.prey if (a.x-x)**2+(a.y-y)**2<22**2) for _,x,y in landmarks]
     return m
 
 
