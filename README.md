@@ -4,6 +4,10 @@
 
 Masaüstündeki **Lagün** simgesini aç. **Hızlı başlat** yeni bir yerel kayıt açar. **Canlı izle** çalışan dünyaya bağlanır. Kayıtlı bir tercihin yoksa **Besin ağı** dünyası 77.600. adımdan başlar ve 500 adım ilerler. Düğmelerin altındaki ayar satırından dünyayı, adım sayısını ve hızı değiştirebilirsin.
 
+**[Türler ve haritalar](Turler.html)** · [Boğazlar Denizi ve kontrol deneyi](GECMIS.md#boğazlar-denizi-ve-tür-takibi) · [3B görüntü](history/Bogazlar-100545.png)
+
+Boğazlar Denizi ve Ufuk Denizi aynı 100.000. adım kaydından 102.400'e ilerledi. **Türler** veya **Gövde biçimleri** tablosunda bir satır seç. Harita, beslenme ve nüfus grafiği seçtiğin gruba geçer. **Adım günlüğü** her adımı gösterir. Lagün'deki **Başlangıç ayarları** menüsünde **Boğazlar Denizi · Son kayıt** ile 102.400'den yeni bir koşu açabilirsin.
+
 **[3B av anları](Av-Anlari.html)** · [26 saniyelik video](Av-Anlari.mp4) · [Kayıt ve doğrulama](GECMIS.md#gece-koşusundan-dört-av)
 
 Harici koşular **Canlı izle** ile 2B açılır. **3B** düğmesiyle deniz tabanını ve canlıların kayıtlı konumlarını görebilirsin. Girişteki **3B av anları** ile dört doğrulanmış olayı ayrı bir sekmede inceleyebilirsin. Bir sahne seçip **Temas anı** ile görüntüyü dondur. Sürükleyerek açıyı, tekerlekle uzaklığı değiştir.

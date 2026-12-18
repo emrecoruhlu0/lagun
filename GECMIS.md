@@ -533,3 +533,59 @@ Gece 01.00'de açılan süreçte ilk dosyanın sürümü `2ac92b2`. Daha sonra a
 2. JSON'da bazı listelerin sayı türü korunmuyor. Örneğin 81.000'de #15395'in besin düzeyi aynıyken `as_np` listesindeki `level` işareti farklıydı. Bazı örneklerde son basamakta yaklaşık 4,44 × 10⁻¹⁶ fark vardı. Bunun için doğruluk eşiğini gevşetmedik.
 3. Ayrı doğrulama süreçlerinde başlangıç değerlerini koruyarak eksik sayı türlerini sınadık. [Ölçüm dosyasındaki](history/food_web_100000.json) `float64_replay` listesi her eşleşmenin başlangıcını, sonunu ve yöntemini gösterir. `m` mikrop dizisi elemanlarını, `s` leş miktarlarını, `r` besin düzeyi NumPy tipinde olup leş payı pozitif olan bireylerin o payını bellekte `numpy.float64` olarak okur. Bu denetimlerin her birinde başlangıç tekrar paketlendiğinde özgün baytları vermesi gerekiyordu.
 4. 84.000 ve 90.000'e kadar olan son biner adım `mr`, 93.000'e kadar olan son bin adım `msr` ile de oynatıldı. Bu üç ek denetim, tek başına `m` ile farklı çıkan ara durumları birebir üretti. Her kontrol noktası için tam SHA-256 eşleşmesi ve her adımda satır eşitliği aradık. Kopyalarda SQLite bütünlük denetimi, kaynakla tüm tabloların eşitliği ve sınır kontrolleri uygulandı. Sekiz bölüm `88c7c63` ile arşivlendi. Yerel ve arşivlenmiş kayıtlardan ayrı ayrı hesaplanan sonuçlar birebir eşleşti. Ham kayıtlar, çalışma kodu ve simülasyon kuralları değiştirilmedi. Standart okuyucunun tek başına bu sayı türlerini her zaman geri getirememesi tekrar üretim açısından bir sınırlama olarak duruyor.
+
+## Boğazlar Denizi ve tür takibi
+
+[İki haritayı ve grupları karşılaştır](Turler.html) · [Boğazlar adım günlüğü](Gecmis.html#run=V-Straits-100000-102400) · [Ufuk kontrolü](Gecmis.html#run=V-Reference-100000-102400) · [3B görüntü](history/Bogazlar-100545.png) · [Ölçümler](history/straits.json)
+
+18 Aralık 2026'da iki kol da aynı 100.000. adımdan 102.400. adıma ilerledi. **Yeni türleşme saptanmadı.** Son ölçümde gözlenen üreme yalıtımı Boğazlar'da %36,51, Ufuk'ta %29,70 oldu. Bu iki tekil koşu arasındaki 6,80 yüzde puanlık fark, coğrafyanın etkisini tek başına kanıtlamaz. Ortanca nesil başlangıçta 153, deney sonunda sırasıyla 156 ve 157 idi.
+
+### Aynı başlangıç, iki sabit harita
+
+Önceki sürüm `donum/besin-agi-100000` etiketinde korundu. Deney kodu `ae05a46`. Kaynak `history/runs/V-Web-98000-100000.sqlite` içindeki 100.000. adım. Kaynağın SHA-256 özeti `f4125bd3784b788189e1e71244cce42ae7631a7c86b016820e0a25eb8e61a34c`. Her iki kolda V besin ağı, altı turlu bölgesel SNN, 300 × 180 × 30 dünya, 506 canlı ve yumurta sınırı, 3.752 bitki sınırı, 53127 harita tohumu ve 771205 besin ağı tohumu kullanıldı. Boğazlar'a özel arazi üretimi bağımsız `[53127, 100000, 1]` dizisini kullanıyor.
+
+- Ufuk kolunda eski harita korundu. Boğazlar kolunda Saklı Koy, Sedef Boğazı, Çatal Fiyort, Yitik Adalar, Mavi Çukur, Kelp Bahçesi, Ayna Terasları, Yarık Vadisi, İnci Lagünü, Kükürt Bacaları, Kum Dilleri ve Dış Resif oluşturuldu.
+- Deniz tabanı 2,8–30 derinlik birimi arasında. Sığ eşikler derinden geçen rotaları daraltıyor. Yüzeye yaklaşan canlılar eşiklerden geçebiliyor. Yatay kenarlar birbirine bağlı, bitkiler geçirgen. Harita, habitat sınırları ve akıntı yolları sabit. Önceki gün ışığı, mevsim ve besin döngüleri sürüyor.
+- 503 canlının ve 3 yumurtanın kimliği, nesli, kalıtsal özellikleri, sinir ağı ve enerjisi korundu. Yatay konumlar aynı. Yeni tabanda canlıların, yumurtaların ve leşlerin su sütunundaki göreli derinliği korundu. İlk ortalama derinlik böylece 9,42'den 6,74'e geçti. Bu ilk fark bir davranış sonucu sayılmaz.
+- İki kolda da başlangıçta 2.807 bitki vardı. Yeni haritada bitkiler aynı yatay koordinatlarda zemine ve ışığa göre konumlandırıldı. Fitoplankton, yosun ve dip bitkisi sayıları Ufuk'ta 1.184 / 1.018 / 605 iken Boğazlar'da 1.301 / 458 / 1.048 oldu. Kaynakların yenilenme olasılıkları da bölgeye göre değişti. Sonuçlar topografya ve besin dağılımındaki değişiklikleri birlikte yansıtıyor.
+
+### 102.400. adımda karşılaştırma
+
+| Ölçüm | Boğazlar Denizi | Ufuk Denizi |
+|---|---:|---:|
+| Canlı / yumurta | 506 / 0 | 504 / 2 |
+| Doğum / ölüm | 548 / 545 | 548 / 547 |
+| Bitki | 2.586 | 2.653 |
+| En yüksek nesil | 161 | 162 |
+| Ortalama derinlik | 5,95 | 9,11 |
+| Başarılı av | 384 | 378 |
+| Takip, başarı / deneme | 172 / 1.760 | 189 / 1.722 |
+| Pusu, başarı / deneme | 210 / 958 | 186 / 738 |
+| Ortak av, başarı / deneme | 2 / 7 | 3 / 8 |
+| Canlı avdan enerji payı | %1,91 | %1,93 |
+| Ekotipler arası eşleşme | 190 / 340 | 195 / 315 |
+| Ekotip içi eşleşme | 301 / 342 | 295 / 335 |
+| Gözlenen / beklenen yalıtım | %36,51 / %32,43 | %29,70 / %27,71 |
+
+Doğumlar, ölümler, avlar ve öğünler ilk ortak satırdan sonra sayıldı. Eşleşme sayıları son 2.000 adımı kapsıyor. 100 adımda bir alınan 24 yeni örneğin hepsi iki kolda da `diverged` durumundaydı. Gözlenen yalıtımın en yüksek değeri Boğazlar'da %36,63, Ufuk'ta %30,95 oldu. Gözlenen ve beklenen yalıtım için %85 eşiği, ekolojik kümelenme, temas ve yavru koşulları ile 1.200 adımlık süre değişmedi. 36.400'deki tarihsel olay bu deneye eklenmedi.
+
+### Türler, ekotipler ve vücut biçimleri
+
+Yalıtım testi yetişkinlerde uygulanır. Ayrılma doğrulanana kadar A ve B aynı popülasyonun ekotipleri olarak listelenir. A grubunda ekolojik değer 0,5'in altında, B grubunda en az 0,5'tir. Gruplar bütün yaşları kapsar. `split` ölçülünce ilgili ekotipler Tür A ve Tür B olarak adlandırılır. Bunlar modelin sınayabildiği iki gruptur. Gövde biçimi farklı bir kalıtsal özelliktir.
+
+| Grup | Başlangıç | Boğazlar sonu | Ufuk sonu | Boğazlar doğum / ölüm | Boğazlar av / av kaybı |
+|---|---:|---:|---:|---:|---:|
+| Ekotip A | 246 | 267 | 267 | 296 / 275 | 208 / 198 |
+| Ekotip B | 257 | 239 | 237 | 252 / 270 | 176 / 186 |
+| Ok yüzgeçli | 273 | 270 | 281 | 290 / 293 | 214 / 196 |
+| Vatoz | 41 | 47 | 38 | 54 / 48 | 25 / 35 |
+| Şerit | 97 | 96 | 111 | 108 / 109 | 76 / 80 |
+| Balon | 92 | 93 | 74 | 96 / 95 | 70 / 73 |
+
+Ekotiplerle gövde biçimleri aynı canlıların farklı sınıflandırmalarıdır. Bir hedefi iki grup avladıysa iki grup da kendi satırında o ava katılmış sayılır. Toplam av sayısı her hedefi bir kere sayar. Av kaybı avlanarak ölen bireyleri gösterir.
+
+### İzleme ve kayıt
+
+Lagün girişindeki **Türler ve haritalar** iki dünyanın 100 adımlık örneklerini karşılaştırır. **Deney geçmişi** içinde bu iki koşuda ve onların yeni kayıtlarında her adımda ekotip ya da biçim seçilebilir. Canlı masaüstü oturumlarında **Besin ağı → Türler** gruptan birey seçmeye yarar. **Başlangıç ayarları** menüsündeki Boğazlar ve kontrol seçenekleri 100.000 veya 102.400'den bağımsız kayıt açar.
+
+İki deney günlüğünde başlangıç dahil 2.401'er satır ve dört kontrol noktası bulunuyor. Her iki koşu `ufuk.freeze_run --until 102400` ile bağımsız olarak yeniden oynatıldı. Tüm adımlar ve kontrol noktaları eşleşti. Arşiv kopyalarının veritabanı bütünlüğü ve yerel kayıtlarla satır eşitliği sınandı. Yeni deneylerin 7. sürüm kaydı sayısal dizi elemanlarının NumPy türlerini saklar. Önceki kayıtların okuma yolu korundu. Sonuçlar `python -X utf8 -m ufuk.survey` ile yeniden üretilebilir.
