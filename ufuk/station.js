@@ -284,11 +284,11 @@ function loadOcean(){
     document.head.append(tag)
   })
 }
-const foodNames=['Fitoplankton','Yosun','Dip bitkisi','Leş','Yumurta','Canlı av']
+const foodNames=['Fitoplankton','Yosun','Dip bitkisi','Leş','Yumurta','Canlı av','Zooplankton','Küçük yüzücü']
 const plantColors=['#9af2dc','#82df56','#ecc55a']
-const dietNames=['Henüz belirsiz','Filtreleyici','Plankton yiyen','Otlayıcı','Karma diyet','Leşçil','Yumurta yiyen','Avcı']
-const palette=['#a2b5c7','#63eadd','#70b4ff','#a4e866','#ffa967','#c8a2ff','#ffe075','#ff6682']
-const verbs={filter:'süzme',pluck:'toplama',graze:'otlama',scavenge:'leş',raid:'baskın',pack:'ortak av',ambush:'pusu',pursuit:'takip'}
+const dietNames=['Henüz belirsiz','Filtreleyici','Plankton yiyen','Otlayıcı','Karma diyet','Leşçil','Yumurta yiyen','Avcı','Küçük av yiyen']
+const palette=['#a2b5c7','#63eadd','#70b4ff','#a4e866','#ffa967','#c8a2ff','#ffe075','#ff6682','#85d9fb']
+const verbs={snap:'yakalama',filter:'süzme',pluck:'toplama',graze:'otlama',scavenge:'leş',raid:'baskın',pack:'ortak av',ambush:'pusu',pursuit:'takip'}
 function showPanel(on){
   el('webPanel').hidden=!on
   el('webToggle').setAttribute('aria-expanded',String(on))
@@ -350,6 +350,7 @@ function paintWeb(v,w,seen){
       })
     }
   }
+  el('dietList8').parentNode.hidden=!w.small
   w.diets.forEach((n,i)=>{
     set('dietList'+i,fmt(n))
     el('dietList'+i).parentNode.disabled=!n||v.flat

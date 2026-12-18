@@ -160,6 +160,8 @@ class Journal:
             self.set(food_web=1,web_seed=SEED,web_start=p.web_start)
         if 'survey' in p.fork:
             self.set(survey=p.fork['survey'],contrast=r.w.cfg.contrast)
+            if 'web2' in p.fork:
+                self.set(food_web=2,web2=p.fork['web2'])
         self.db.execute('INSERT INTO anchors VALUES (?,?,?)',(r.w.step,sha(raw),None if origin else raw))
         self.alive=None
         self.t=r.w.step-1

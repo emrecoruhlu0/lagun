@@ -55,6 +55,8 @@ def diet(a):
     total = sum(s)
     if total < 2:
         return 'unknown'
+    if len(s)>6 and sum(s[6:])>=.6*total:
+        return 'microhunter'
     k = max(range(len(s)),key=s.__getitem__)
     if sum(s[1:3]) >= .6*total:
         return 'grazer'
@@ -112,7 +114,7 @@ def install(p, state=None):
         ver, seq, gauss = state['rng']
         p.web_rng.setstate((ver,tuple(seq),gauss))
         for a in agents:
-            if len(a.receipts)!=len(FOODS) or not all(0<=getattr(a,k)<=1 for k in TRAITS):
+            if len(a.receipts)!=len(FOODS)+p.fork.get('web2',{}).get('extra',0) or not all(0<=getattr(a,k)<=1 for k in TRAITS):
                 raise ValueError('Invalid trophic traits')
     for b in p.plants:
         b.kind = producer(p,b)
@@ -120,6 +122,9 @@ def install(p, state=None):
 
 
 class FoodWeb(Fauna):
+    foods = FOODS
+    diets = DIETS
+
     def export_web(self):
         return dict(version=1, seed=SEED, start=self.web_start, minerals=self.minerals,
                     detritus=self.detritus, microbes=self.microbes, flux=self.flux,
@@ -225,7 +230,7 @@ class FoodWeb(Fauna):
             a.strained += gain
         a.level += gain/sum(a.receipts)*(1.+level-a.level)
         a.last_food, a.last_action = k, action
-        self.flux[FOODS[k]] += 1
+        self.flux[self.foods[k]] += 1
         self.flux['gain'] += gain
         self.links.append([a.id,k,victim,round(gain,4),action,tile(source)])
         if k<3:
@@ -303,6 +308,11 @@ class FoodWeb(Fauna):
                 value = .66*a.raid+.25*meat(a)
                 action = 'raid'
             else:
+                if k>=6:
+                    value,action = self.small_score(a,b,drive,distance)
+                    if value-distance*.044>best:
+                        best,selected = value-distance*.044,(action,b)
+                    continue
                 if drive<.53 or a.age<ADULT or relatives(a,b) or distance>a.sight:
                     continue
                 conceal = self.floor(a.x,a.y)-a.z<3.5
@@ -324,6 +334,8 @@ class FoodWeb(Fauna):
             return
         items = ([(5,a) for a in self.prey]+[(4,e.child) for e in self.eggs]+
                  [(3,s) for s in self.scraps])
+        if hasattr(self,'micro'):
+            items.extend((6+b.kind,b) for b in self.micro)
         tree = cKDTree([xyz(b) for _,b in items],boxsize=self.box)
         ready = [a for a in self.prey if self.step>=a.rest_until and a.gut<23*a.size]
         seen = tree.query_ball_point([xyz(a) for a in ready],
@@ -448,6 +460,8 @@ class FoodWeb(Fauna):
                 continue
             if a.id in self.plans:
                 action,b = self.plans[a.id]
+                if action=='snap' and self.catch_small(a,b):
+                    continue
                 if action=='raid' and self.raid_egg(a,b,eggs):
                     continue
                 if action=='scavenge' and b.amount>0 and self.food_distance_sq(a,b)<=(a.size+.5)**2:
@@ -473,7 +487,7 @@ class FoodWeb(Fauna):
         diets = Counter(diet(a) for a in self.prey)
         n = len(self.prey)
         return dict(start=self.web_start, producers=[plants[k] for k in range(3)],
-                    diets=[diets[k] for k in DIETS], meals=[self.flux[k] for k in FOODS],
+                    diets=[diets[k] for k in self.diets], meals=[self.flux[k] for k in self.foods],
                     tactics=[self.flux[k] for k in TACTICS], attempts=[self.flux['attempt_'+k] for k in TACTICS],
                     levels=round(sum(a.level for a in self.prey)/n,4) if n else None,
                     traits=[round(sum(getattr(a,k) for a in self.prey)/n,5) for k in TRAITS] if n else [],

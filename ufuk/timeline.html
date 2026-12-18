@@ -270,8 +270,8 @@ function show(j){
  }
  if(ev.eggs)for(const [id,a,b,due,gen] of ev.eggs)events.push('Yumurta #'+id+' · #'+a+' × #'+b+' · '+gen+'. nesil · Beklenen çıkış '+fmt(due))
  if(ev.web){
-  const food=['Fitoplankton','Yosun','Dip bitkisi','Leş','Yumurta','Av']
-  const method={filter:'süzme',pluck:'toplama',graze:'otlama',scavenge:'leş',raid:'baskın',pack:'ortak av',ambush:'pusu',pursuit:'takip'}
+  const food=['Fitoplankton','Yosun','Dip bitkisi','Leş','Yumurta','Av','Zooplankton','Küçük yüzücü']
+  const method={snap:'yakalama',filter:'süzme',pluck:'toplama',graze:'otlama',scavenge:'leş',raid:'baskın',pack:'ortak av',ambush:'pusu',pursuit:'takip'}
   for(const [a,k,b,g,action] of ev.links)events.push('#'+a+' · '+food[k]+(b?' #'+b:'')+' · '+method[action]+' · '+fmt(g,2)+' enerji')
  }
  if(ev.mates)events.push(ev.mates.length+' deneme · '+ev.mates.filter(e=>e[1]).length+' kabul · '+ev.mates.filter(e=>e[0]===1).length+' gruplar arası deneme')

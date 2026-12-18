@@ -274,7 +274,7 @@ class Station:
         f['m'] = dict(t=p.step, pop=len(p.prey), eggs=len(p.eggs), plants=len(p.plants),
                       generation=p.peak[0], births=p.births[0], deaths=p.tally['natural'])
         if web:
-            from .foodweb import DIETS, TRAITS, diet
+            from .foodweb import TRAITS, diet
             f['m'].update(web=web, deaths=p.tally['natural']+p.hunts)
             f['minerals'] = [round(x,2) for x in p.minerals]
             sample = r.history[-1]
@@ -284,7 +284,7 @@ class Station:
                 side=int(a.eco>=.5)
                 web['census']['eco'][side]+=1
                 web['census']['forms'][a.form]+=1
-                f['meta'][a.id].extend([DIETS.index(diet(a)),a.last_food,round(a.level,2),
+                f['meta'][a.id].extend([p.diets.index(diet(a)),a.last_food,round(a.level,2),
                     [round(getattr(a,k)*100) for k in TRAITS],a.last_action,
                     [round(x,1) for x in a.receipts],side])
         for k in list(f):
