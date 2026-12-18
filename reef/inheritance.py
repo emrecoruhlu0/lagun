@@ -79,7 +79,7 @@ def quantitative(left, right, rate):
     return tuple(loci), sum(loci)/len(loci)
 
 
-def offspring(a, b, child_id, x, y, contact, settings):
+def offspring(a, b, child_id, x, y, contact, settings, *, size_rule=None):
     if a.id == b.id:
         raise ValueError('Two distinct parents required')
     # Independently assort scalar traits, ensuring both donors are represented.
@@ -111,7 +111,7 @@ def offspring(a, b, child_id, x, y, contact, settings):
     c.width = vary('width', .045, .5, .016)
     c.eco_loci, c.eco = quantitative(a.eco_loci, b.eco_loci, rate)
     c.signal_loci, c.signal = quantitative(a.signal_loci, b.signal_loci, rate)
-    genes = Genes(vary('size', .65, 1.55, .075),
+    genes = Genes(vary('size', *(size_rule or (.65, 1.55, .075))),
                   vary('meat', 0., 1., .07) if settings.diet_mutation else raw['meat'],
                   vary('storage', 8., 110., 6.), vary('social', 0., 1., .09))
     prepare(c, genes, a.family)

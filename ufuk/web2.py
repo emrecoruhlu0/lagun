@@ -99,6 +99,8 @@ def install(p,state=None):
 
 
 class Web2(FoodWeb):
+    # Adjust adult size limits and mutation width only for offspring in this fork.
+    size_rule=(.48,2.15,.145)
     foods=FOODS+KINDS
     diets=DIETS+('microhunter',)
 
@@ -115,7 +117,7 @@ class Web2(FoodWeb):
         c.nutrition=[.12*(x+y) for x,y in zip(a.nutrition,b.nutrition,strict=True)]
         for parent in (a,b):
             parent.nutrition=[.88*x for x in parent.nutrition]
-        self.small_events.append(['gland',c.id,round(c.gland,5)])
+        self.small_events.append(['anatomy',c.id,round(c.gland,5),round(c.genes.size,5)])
         return c
 
     def appetite(self,a,k):
@@ -251,6 +253,8 @@ class Web2(FoodWeb):
     def web_stats(self):
         result=super().web_stats()
         counts=Counter(b.kind for b in self.micro)
+        sizes=[a.genes.size for a in self.prey]
+        result['body']=[round(x,4) for x in (min(sizes),sum(sizes)/len(sizes),max(sizes))] if sizes else []
         result['nutrition']=[round(sum(a.nutrition[k] for a in self.prey)/len(self.prey),4)
                              for k in range(3)] if self.prey else []
         result['gland']=round(sum(a.gland for a in self.prey)/len(self.prey),5) if self.prey else None

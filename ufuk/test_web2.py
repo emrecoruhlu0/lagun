@@ -40,6 +40,21 @@ class LayerTests(unittest.TestCase):
                                16+36-(.032+.028*b.swim**2+.019*b.sense**2))
         self.assertEqual(len({a.id for a in p.micro}),2)
 
+    def test_new_size_range_is_opt_in(self):
+        from dataclasses import replace
+        from reef.model import Bays, Experiment
+        from reef.inheritance import offspring
+        w=Bays(Experiment(seed=123,contact=2000),archive=True)
+        p=w.pools[0]
+        a,b=p.prey[:2]
+        for size,legacy in ((.49,.65),(2.1,1.55)):
+            for parent in (a,b):
+                parent.genes=replace(parent.genes,size=size)
+            with patch('reef.inheritance.random.random',return_value=.99):
+                args=(a,b,w.new_id(),0,0,True,p.settings)
+                self.assertEqual(offspring(*args).genes.size,legacy)
+                self.assertEqual(offspring(*args,size_rule=Web2.size_rule).genes.size,size)
+
     def test_deficiency_changes_cost_and_preference(self):
         from .web2 import assimilate, maintenance
         a=Item(size=1.,energy=20.,nutrition=[0.,.9,.9])

@@ -125,7 +125,8 @@ class Pool(Tide):
         _, dx, dy = self.get_distance_vector(a.x, a.y, b.x, b.y)
         x = (a.x + dx*.5 + random.gauss(0, .25)) % self.width
         y = (a.y + dy*.5 + random.gauss(0, .25)) % self.height
-        c = offspring(a, b, self.lab.new_id(), x, y, self.lab.in_contact, self.settings)
+        c = offspring(a, b, self.lab.new_id(), x, y, self.lab.in_contact, self.settings,
+                      size_rule=getattr(self,'size_rule',None))
         if self.lab.cfg.niches:
             from .niches import inherit_traits
             inherit_traits(c,a,b,self)
