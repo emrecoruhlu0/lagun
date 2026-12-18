@@ -215,6 +215,7 @@ async function poll(v){
     status(v,r)
     if(v.external){
       if(r.positions){
+        if(r.chart)v.relief=atob(r.chart)
         v.prior=v.frame
         v.frame=r
         stats(r)
@@ -295,14 +296,18 @@ function showPanel(on){
 el('webToggle').onclick=()=>showPanel(el('webPanel').hidden)
 el('hideWeb').onclick=()=>showPanel(false)
 function panelTab(flow){
-  el('dietList').hidden=flow
-  el('webResources').hidden=!flow
+  const groups=flow==='groups'
+  el('dietList').hidden=!!flow
+  el('webResources').hidden=flow!==true
+  el('webCensus').hidden=!groups
+  el('webGroups').setAttribute('aria-pressed',String(groups))
   el('webDiet').setAttribute('aria-pressed',String(!flow))
-  el('webFlow').setAttribute('aria-pressed',String(flow))
+  el('webFlow').setAttribute('aria-pressed',String(flow===true))
 }
+el('webGroups').onclick=()=>panelTab('groups')
 el('webDiet').onclick=()=>panelTab(false)
 el('webFlow').onclick=()=>panelTab(true)
-function groupRows(names,colors,id,interactive){
+function groupRows(names,colors,id,interactive,field=2){
   names.forEach((name,i)=>{
     const row=document.createElement(interactive?'button':'div')
     row.className='webRow'
@@ -315,13 +320,15 @@ function groupRows(names,colors,id,interactive){
     if(interactive){
       row.title='Bu gruptan bir canlıyı takip et'
       row.onclick=()=>{
-        const target=view.frame.a.find(([key])=>view.frame.meta[key][2]===i)
+        const target=view.frame.a.find(([key])=>view.frame.meta[key][field]===i)
         if(target&&!view.flat)select(target[0],true)
       }
     }
     el(id).append(row)
   })
 }
+groupRows(['Ekotip A','Ekotip B'],['#74e3ee','#ffb374'],'ecoList',true,8)
+groupRows(['Ok yüzgeçli','Vatoz','Şerit','Balon'],shades,'formList',true,1)
 groupRows(dietNames,palette,'dietList',true)
 groupRows(foodNames.slice(0,3),plantColors,'producerList',false)
 function paintWeb(v,w,seen){
@@ -329,6 +336,19 @@ function paintWeb(v,w,seen){
   if(!seen){
     showPanel(innerWidth>900)
     panelTab(false)
+  }
+  const c=w.census
+  if(c){
+    set('splitNote',c.split?'İki tür · Üreme yalıtımı doğrulandı':'Tek popülasyon · İki ekolojik grup')
+    set('isolationNote',fmt(c.at)+'. adımda yalıtım '+(c.isolation==null?'ölçülemedi':'%'+fmt(Math.round(c.isolation*1000)/10))+' · Eşik %85')
+    for(const [id,counts] of [['ecoList',c.eco],['formList',c.forms]]){
+      counts.forEach((n,i)=>{
+        const row=el(id+i).parentNode
+        row.disabled=!n||v.flat
+        if(id==='ecoList')row.childNodes[1].textContent=(c.split?'Tür ':'Ekotip ')+(i?'B':'A')
+        set(id+i,fmt(n))
+      })
+    }
   }
   w.diets.forEach((n,i)=>{
     set('dietList'+i,fmt(n))
@@ -351,6 +371,13 @@ function cameraUI(v){
   el('flat').hidden=!v.flat
   el('camera').hidden=v.external&&failed3D
   el('food').hidden=v.external
+  const places=el('landmarks'),atlas=v.terrain?.atlas
+  places.hidden=v.flat||!atlas?.geography
+  if(!places.hidden&&places.source!==atlas){
+    places.source=atlas
+    places.replaceChildren(new Option('Bölgeler',''))
+    atlas.landmarks.forEach(([name],i)=>places.add(new Option(name,i)))
+  }
   for(const name of ['zoomIn','zoomOut','all','track'])el(name).hidden=v.flat
   el('mode').hidden=failed3D
   set('mode',v.opening?'İptal':v.flat?'3B':'2B')
@@ -380,6 +407,7 @@ function inspect(v){
   el('selected').classList.toggle('trophic',!!traits)
   if(traits){
     const [filter,fang,gut,raid,nose,chase,patience,team,alert]=traits
+    if(v.frame.meta[id].length>8)info+='\n'+(v.frame.m.web.census.split?'Tür ':'Ekotip ')+(v.frame.meta[id][8]?'B':'A')
     info+=`\n${dietNames[role]} · Besin düzeyi ${last<0?'—':fmt(level)}`
     if(last>=0)info+=`\nSon öğün · ${foodNames[last]} (${verbs[action]})`
     info+=`\n\nKalıtsal özellikler · 0–100\nFiltre ${filter} · Diş ${fang} · Sindirim ${gut}\nYumurta arama ${raid} · Koku ${nose}\nTakip ${chase} · Sabır ${patience} · İş birliği ${team}\nTehlike algısı ${alert}`
@@ -488,6 +516,7 @@ async function toggleExternal(v){
       fallback(v);return
     }
     v.flat=false
+    v.terrain=terrain
     cameraUI(v)
     ocean=new JournalOcean(canvas,select,terrain,depthColors)
     presentExternal(v)
@@ -497,6 +526,18 @@ async function toggleExternal(v){
     console.warn(e)
     fallback(v)
   }
+}
+el('landmarks').onchange=e=>{
+  if(!ocean||e.target.value==='')return
+  const [,x,y]=view.terrain.atlas.landmarks[+e.target.value]
+  select(null,false)
+  ocean.fit=false
+  ocean.focus.set(x-150,-view.terrain.bed[y][x]/100,y-90)
+  ocean.radius=102
+  ocean.az=.16
+  ocean.el=.91
+  ocean.paint()
+  e.target.value=''
 }
 el('zoomIn').onclick=()=>ocean.zoom(.76)
 el('zoomOut').onclick=()=>ocean.zoom(1.32)
@@ -530,6 +571,23 @@ el('mode').onclick=()=>{
   }
 }
 
+function surveyBackground(v){
+  if(v.chart)return v.chart
+  const atlas=v.terrain?.atlas
+  if(!v.relief&&!atlas?.geography)return null
+  const layer=document.createElement('canvas'),g=layer.getContext('2d')
+  layer.width=300
+  layer.height=180
+  const img=g.createImageData(300,180),src=v.relief||atob(atlas.relief)
+  const scale=v.relief?1:atlas.detail
+  for(let y=0;y<180;y++)for(let x=0;x<300;x++){
+    const j=(x*scale+(scale>>1))+(y*scale+(scale>>1))*300*scale
+    const a=src.charCodeAt(j)/255,b=a*a*a
+    img.data.set([7+108*b,29+91*a,59+61*a-36*b,255],4*(y*300+x))
+  }
+  g.putImageData(img,0,0)
+  return v.chart=layer
+}
 function renderMap(v){
   cameraUI(v)
   const canvas=el('flat'),ctx=canvas.getContext('2d'),f=v.frame
@@ -543,11 +601,13 @@ function renderMap(v){
   ctx.translate((w-width*scale)/2,(h-height*scale)/2)
   ctx.fillStyle='#062033'
   ctx.fillRect(0,0,width*scale,height*scale)
+  const chart=surveyBackground(v)
+  if(chart)ctx.drawImage(chart,0,0,width*scale,height*scale)
   ctx.strokeStyle='#b7f5ff16'
   const size=scale*height/6
   if(f.m?.web){
     f.minerals.forEach((n,i)=>{
-      ctx.fillStyle='rgba(60,199,164,'+Math.min(.65,n/24)+')'
+      ctx.fillStyle='rgba(60,199,164,'+Math.min(chart ? .24 : .65,n/24)+')'
       ctx.fillRect(i%20*size/2,Math.floor(i/20)*size/2,size/2,size/2)
     })
   }

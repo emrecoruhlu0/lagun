@@ -12,6 +12,8 @@ from .journal import LOCAL, ARCHIVES, Journal, metadata, positions, readonly, re
 from .world import frame, load, path
 
 PRESETS = {
+    'straits': ('Boğazlar Denizi', 'V', 100000, 'V-Web-98000-100000'),
+    'reference': ('Ufuk Denizi · Kontrol', 'V', 100000, 'V-Web-98000-100000'),
     'web-late': ('Besin ağı', 'V', 77600, 'V-Web-77000-77600'),
     'web': ('Besin ağı · İlk adım', 'V', 77000, 'V-R6-regions-75600-77000'),
     'regions': ('Beyin bölgeleri', 'V', 77000, 'V-R6-regions-75600-77000'),
@@ -40,6 +42,12 @@ def journal_row(file, detailed=False, since=None):
                     generation=row['generation'], state=info['status'],
                     preset=info.get('desktop'), mode=info.get('brain_mode'),
                     modified=int(file.stat().st_mtime * 1000))
+        if 'survey' in info:
+            item['geography'] = info['survey']['geography']
+            if detailed and since is None:
+                from reef.ocean import DETAIL, binary
+                atlas = survey_atlas(info)
+                item['chart'] = binary(atlas.relief[1::DETAIL,1::DETAIL])
         if detailed:
             item['shape'] = info['shape']
             if since != item['step']:
@@ -51,6 +59,15 @@ def journal_row(file, detailed=False, since=None):
         return item
 
 
+def survey_atlas(info):
+    from .straits import STRAITS, ORIGINAL, straits
+    from .geography import basin
+    factory = {STRAITS:straits, ORIGINAL:basin}.get(info['survey']['geography'])
+    if not factory:
+        raise ValueError('Unknown geography')
+    return factory(info['contrast'])
+
+
 def observer_terrain(file):
     # Only the fixed Ufuk geography is reconstructed. No simulation or RNG restore.
     from .geography import Basin, SEED, W, H
@@ -60,8 +77,8 @@ def observer_terrain(file):
     if (info.get('version')!=1 or info.get('run')!=file.stem or info.get('seed')!=SEED
             or info.get('shape')!=[W,H,D]):
         raise ValueError('Unsupported geography')
-    atlas = Basin(.8)
-    return dict(atlas=atlas.public(None), bed=seabed(atlas))
+    atlas = survey_atlas(info) if 'survey' in info else Basin(.8)
+    return dict(atlas=atlas.public(None), bed=atlas.bed if hasattr(atlas,'bed') else seabed(atlas))
 
 
 def safe_file(folder, key):
@@ -249,10 +266,16 @@ class Station:
             from .foodweb import DIETS, TRAITS, diet
             f['m'].update(web=web, deaths=p.tally['natural']+p.hunts)
             f['minerals'] = [round(x,2) for x in p.minerals]
+            sample = r.history[-1]
+            web['census'] = dict(split=sample['state']=='split',at=sample['step'],
+                                 isolation=sample['observed'],eco=[0,0],forms=[0]*4)
             for a in p.prey:
+                side=int(a.eco>=.5)
+                web['census']['eco'][side]+=1
+                web['census']['forms'][a.form]+=1
                 f['meta'][a.id].extend([DIETS.index(diet(a)),a.last_food,round(a.level,2),
                     [round(getattr(a,k)*100) for k in TRAITS],a.last_action,
-                    [round(x,1) for x in a.receipts]])
+                    [round(x,1) for x in a.receipts],side])
         for k in list(f):
             if k not in ('m','meta','a','b','e','s','minerals'):
                 del f[k]
@@ -283,7 +306,10 @@ class Station:
             if run['preset']=='web' and not restart:
                 from .foodweb import install
                 install(r.w.pools[0])
-            if (run['preset'] in ('web','web-late')) != hasattr(r.w.pools[0],'web_rng'):
+            if run['preset'] in ('straits','reference') and not restart:
+                from .straits import start_survey, STRAITS, ORIGINAL
+                start_survey(r,STRAITS if run['preset']=='straits' else ORIGINAL)
+            if (run['preset'] in ('web','web-late','reference','straits')) != hasattr(r.w.pools[0],'web_rng'):
                 raise ValueError('Wrong food web checkpoint')
             log = Journal(r, directory=self.folder, name=run['id'], kind='live',
                           parent=restart or origin or path(arm, at).name)
