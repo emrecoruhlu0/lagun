@@ -40,6 +40,18 @@ class LayerTests(unittest.TestCase):
                                16+36-(.032+.028*b.swim**2+.019*b.sense**2))
         self.assertEqual(len({a.id for a in p.micro}),2)
 
+    def test_deficiency_changes_cost_and_preference(self):
+        from .web2 import assimilate, maintenance
+        a=Item(size=1.,energy=20.,nutrition=[0.,.9,.9])
+        self.assertGreater(self.p.appetite(a,5),self.p.appetite(a,0))
+        maintenance(a)
+        self.assertLess(a.energy,20.)
+        old=a.energy
+        assimilate(a,5,900.)
+        self.assertEqual(a.nutrition,[1.]*3)
+        maintenance(a)
+        self.assertEqual(a.energy,old)
+
     def test_digestive_tradeoff(self):
         a=Item(genes=Item(meat=.5),sieve=.45,form=2,jaw=.5,eco=.5,
                protease=.5,fang=.5,raid=.5,gland=0.)

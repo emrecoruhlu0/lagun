@@ -14,6 +14,21 @@ KINDS = ('zooplankton','minnow')
 INITIAL = (160,48)
 CAP = (360,120)
 START = 150000
+# Relative protein, lipid and mineral supply per assimilated food unit.
+# These balances cap nutrient sufficiency and never add calories.
+COMPOSITION = ((.42,.86,.31),(.34,.30,.93),(.29,.48,.63),(.89,.51,.62),
+               (.85,.95,.44),(1.,.68,.76),(.83,.79,.42),(.96,.65,.74))
+NEEDS = (.0055,.005,.0045)
+
+
+def assimilate(a,k,gain):
+    a.nutrition=[min(1.,float(stock+.014*gain*supply))
+                 for stock,supply in zip(a.nutrition,COMPOSITION[k],strict=True)]
+
+
+def maintenance(a):
+    a.nutrition=[max(0.,float(v-need*(.75+.25*a.size))) for v,need in zip(a.nutrition,NEEDS,strict=True)]
+    a.energy-=.09*sum(max(0.,1.-4*v) for v in a.nutrition)
 
 
 @dataclass
@@ -60,10 +75,13 @@ def install(p,state=None):
             a.receipts.extend([0.]*len(KINDS))
             # No reroll of anatomy at the fork. Existing traits set initial allocation.
             a.gland=float(meat(a))
+            a.nutrition=[.65]*3
     else:
         if p.fork['web2']['seed']!=SEED or p.fork['web2']['extra']!=len(KINDS):
             raise ValueError('Unknown mobile food configuration')
         for a in p.prey+[e.child for e in p.eggs]:
+            if len(a.nutrition)!=3 or not all(0<=v<=1 for v in a.nutrition):
+                raise ValueError('Invalid nutrient store')
             if not 0<=a.gland<=1:
                 raise ValueError('Invalid digestive allocation')
         p.small_serial=state['serial']
@@ -94,8 +112,18 @@ class Web2(FoodWeb):
         c.gland=self.small_rng.choice((a.gland,b.gland))
         if self.small_rng.random()<c.mutation_rate:
             c.gland=clip(self.small_rng.gauss(c.gland,.13))
+        c.nutrition=[.12*(x+y) for x,y in zip(a.nutrition,b.nutrition,strict=True)]
+        for parent in (a,b):
+            parent.nutrition=[.88*x for x in parent.nutrition]
         self.small_events.append(['gland',c.id,round(c.gland,5)])
         return c
+
+    def appetite(self,a,k):
+        return .085*sum(max(0.,1.-2*v)*s for v,s in zip(a.nutrition,COMPOSITION[k],strict=True))
+
+    def receive(self,a,k,raw,source,action,victim=0,level=1.):
+        super().receive(a,k,raw,source,action,victim,level)
+        assimilate(a,k,self.links[-1][3])
 
     def yield_fraction(self,a,k):
         # Fixed gut budget: a larger animal-digestion gland leaves less
@@ -107,6 +135,7 @@ class Web2(FoodWeb):
 
     def digest(self,a):
         super().digest(a)
+        maintenance(a)
         a.energy-=.009*(a.gland**2+(1.-a.gland)**2)
 
     def split_small(self,b):
@@ -222,6 +251,8 @@ class Web2(FoodWeb):
     def web_stats(self):
         result=super().web_stats()
         counts=Counter(b.kind for b in self.micro)
+        result['nutrition']=[round(sum(a.nutrition[k] for a in self.prey)/len(self.prey),4)
+                             for k in range(3)] if self.prey else []
         result['gland']=round(sum(a.gland for a in self.prey)/len(self.prey),5) if self.prey else None
         result['small']=dict(pop=[counts[k] for k in range(len(KINDS))],
                              generation=max((b.generation for b in self.micro),default=0),

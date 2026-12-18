@@ -264,7 +264,7 @@ class FoodWeb(Fauna):
                 fit = self.yield_fraction(a,b.kind)
                 if a.energy>120 and a.gut>4 and fit<.23+.49*a.selectivity:
                     continue
-                options.append((fit*ENERGY[b.kind],-d,i))
+                options.append((fit*ENERGY[b.kind]*(1.+self.appetite(a,b.kind)),-d,i))
         if not options:
             return
         _,neg,i = max(options)
@@ -284,6 +284,9 @@ class FoodWeb(Fauna):
             a.vision[j] = clip(score,-1.,1.)
         a.angle = (a.angle + clip(turn,-.85,.85)*score*.69)%math.tau
         self.pitch[a.id] = clip(z*score,-1.,1.)
+
+    def appetite(self,a,k):
+        return 0.
 
     def hunt_value(self,a,b,drive):
         advantage = a.size/max(.1,b.size)
@@ -316,6 +319,7 @@ class FoodWeb(Fauna):
             else:
                 if k>=6:
                     value,action = self.small_score(a,b,drive,distance)
+                    value += self.appetite(a,k)
                     if value-distance*.044>best:
                         best,selected = value-distance*.044,(action,b)
                     continue
@@ -325,6 +329,7 @@ class FoodWeb(Fauna):
                 ambush = a.patience*(1.18 if conceal else .72)
                 action = 'ambush' if ambush>a.chase and distance<4.6 else 'pursuit'
                 value = self.hunt_value(a,b,drive)
+            value += self.appetite(a,k)
             value -= distance*.044
             if value>best:
                 best, selected = value,(action,b)
