@@ -285,6 +285,12 @@ class FoodWeb(Fauna):
         a.angle = (a.angle + clip(turn,-.85,.85)*score*.69)%math.tau
         self.pitch[a.id] = clip(z*score,-1.,1.)
 
+    def hunt_value(self,a,b,drive):
+        advantage = a.size/max(.1,b.size)
+        if drive<.53 or (advantage<.9 and a.team<.55):
+            return -math.inf
+        return .79*drive+.2*min(1.25,advantage)+.08*a.team-.15*b.alert
+
     def plan(self,a,items,near):
         hunger = clip(1-a.energy/300.)
         drive = hunter(a)
@@ -313,15 +319,12 @@ class FoodWeb(Fauna):
                     if value-distance*.044>best:
                         best,selected = value-distance*.044,(action,b)
                     continue
-                if drive<.53 or a.age<ADULT or relatives(a,b) or distance>a.sight:
+                if a.age<ADULT or relatives(a,b) or distance>a.sight:
                     continue
                 conceal = self.floor(a.x,a.y)-a.z<3.5
                 ambush = a.patience*(1.18 if conceal else .72)
                 action = 'ambush' if ambush>a.chase and distance<4.6 else 'pursuit'
-                advantage = a.size/max(.1,b.size)
-                if advantage<.9 and a.team<.55:
-                    continue
-                value = .79*drive+.2*min(1.25,advantage)+.08*a.team-.15*b.alert
+                value = self.hunt_value(a,b,drive)
             value -= distance*.044
             if value>best:
                 best, selected = value,(action,b)

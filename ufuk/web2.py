@@ -170,6 +170,15 @@ class Web2(FoodWeb):
         super().update_plants()
         self.update_small()
 
+    def hunt_value(self,a,b,drive):
+        # Logistic decision noise keeps small differences near .53 continuous.
+        # The target must still be visible, unrelated and reachable to be caught.
+        ratio=a.size/max(.1,b.size)
+        advantage=ratio/(.7+ratio)
+        u=self.small_rng.random()
+        noise=.095*math.log(max(1.e-12,u)/(1.-u))
+        return .72*drive+.34*advantage+.08*a.team-.13*b.alert+noise
+
     def small_score(self,a,b,drive,distance):
         value=.35+.29*drive+.12*a.fang+.09*min(1.,b.energy/20)-.06*b.swim
         return (value if distance<a.sight else -1.),'snap'

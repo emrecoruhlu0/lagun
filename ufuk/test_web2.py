@@ -40,6 +40,18 @@ class LayerTests(unittest.TestCase):
                                16+36-(.032+.028*b.swim**2+.019*b.sense**2))
         self.assertEqual(len({a.id for a in p.micro}),2)
 
+    def test_no_drive_cliff(self):
+        from .foodweb import FoodWeb
+        a=Item(size=1.,team=.3)
+        b=Item(size=1.3,alert=.65)
+        self.assertEqual(FoodWeb.hunt_value(self.p,a,b,.52),float('-inf'))
+        with patch.object(self.p.small_rng,'random',return_value=.5):
+            scores=[self.p.hunt_value(a,b,d) for d in (.05,.529,.531,.95)]
+            self.assertTrue(0<scores[0]<scores[1]<scores[2]<scores[3])
+            self.assertLess(scores[2]-scores[1],.002)
+        with patch.object(self.p.small_rng,'random',return_value=.9999):
+            self.assertGreater(self.p.hunt_value(a,b,.05),.7)
+
     def test_small_capture_only_once(self):
         p,b=self.p,self.b
         p.food_distance_sq=lambda a,b:0.
