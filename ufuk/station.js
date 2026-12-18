@@ -284,7 +284,7 @@ function loadOcean(){
     document.head.append(tag)
   })
 }
-const foodNames=['Fitoplankton','Yosun','Dip bitkisi','Leş','Yumurta','Canlı av','Zooplankton','Küçük yüzücü']
+const foodNames=['Fitoplankton','Yosun','Dip bitkisi','Leş','Yumurta','Canlı av','Zooplankton','Küçük yüzücü','Küçük leşçil','Ayrıştırıcı']
 const plantColors=['#9af2dc','#82df56','#ecc55a']
 const dietNames=['Henüz belirsiz','Filtreleyici','Plankton yiyen','Otlayıcı','Karma diyet','Leşçil','Yumurta yiyen','Avcı','Küçük av yiyen']
 const palette=['#a2b5c7','#63eadd','#70b4ff','#a4e866','#ffa967','#c8a2ff','#ffe075','#ff6682','#85d9fb']

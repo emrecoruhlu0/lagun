@@ -17,6 +17,8 @@ class LayerTests(unittest.TestCase):
         p.small_events=[]
         p.micro=[]
         p.plants=[]
+        p.scraps=[]
+        p.minerals=[0.]*240
         p.flux=Counter()
         p.width,p.height=300,180
         p.dimensions=(300,180)
@@ -39,6 +41,23 @@ class LayerTests(unittest.TestCase):
         self.assertAlmostEqual(sum(u.energy for u in p.micro)+sum(p.detritus)*48,
                                16+36-(.032+.028*b.swim**2+.019*b.sense**2))
         self.assertEqual(len({a.id for a in p.micro}),2)
+
+    def test_decomposition_debits_patch_and_scavenging_cannot_duplicate(self):
+        p,b=self.p,self.b
+        b.kind=3
+        b.z=19.3
+        p.detritus[0]=.002
+        p.break_down(b,None)
+        self.assertEqual(p.detritus[0],0.)
+        self.assertAlmostEqual(b.energy+48*p.minerals[0],16+.002*48)
+        b.kind=2
+        scrap=Item(amount=10.,x=b.x,y=b.y,z=b.z)
+        initial=b.energy
+        p.break_down(b,scrap)
+        self.assertAlmostEqual(b.energy-initial+48*p.detritus[0],10.)
+        self.assertEqual(scrap.amount,0.)
+        p.break_down(b,scrap)
+        self.assertEqual(p.small_counts['scavenged'],1)
 
     def test_new_size_range_is_opt_in(self):
         from dataclasses import replace

@@ -10,14 +10,14 @@ from reef.inheritance import clip
 from .foodweb import FoodWeb, FOODS, DIETS, ENERGY, meat
 
 SEED = 155027
-KINDS = ('zooplankton','minnow')
-INITIAL = (160,48)
-CAP = (360,120)
+KINDS = ('zooplankton','minnow','scavenger','decomposer')
+INITIAL = (160,48,32,56)
+CAP = (360,120,72,112)
 START = 150000
 # Relative protein, lipid and mineral supply per assimilated food unit.
 # These balances cap nutrient sufficiency and never add calories.
 COMPOSITION = ((.42,.86,.31),(.34,.30,.93),(.29,.48,.63),(.89,.51,.62),
-               (.85,.95,.44),(1.,.68,.76),(.83,.79,.42),(.96,.65,.74))
+               (.85,.95,.44),(1.,.68,.76),(.83,.79,.42),(.96,.65,.74),(.78,.67,.87),(.68,.53,.92))
 NEEDS = (.0055,.005,.0045)
 
 
@@ -69,6 +69,8 @@ def install(p,state=None):
                 x,y=rng.random()*p.width,rng.random()*p.height
                 p.small_serial+=1
                 z=min(p.floor(x,y)-.45,rng.uniform(.6,7 if k==0 else 15))
+                if k>=2:
+                    z=p.floor(x,y)-.7
                 p.micro.append(Small(-p.small_serial,k,x,y,z,rng.random()*math.tau,
                                      18.,rng.random(),rng.random()))
         for a in p.prey+[e.child for e in p.eggs]:
@@ -165,6 +167,8 @@ class Web2(FoodWeb):
             b.angle+=rng.uniform(-.6,.6)
         b.x=float((b.x+speed*math.cos(b.angle))%self.width)
         b.y=float((b.y+speed*math.sin(b.angle))%self.height)
+        if b.kind>=2 and target is None:
+            dz=clip(self.floor(b.x,b.y)-.75-b.z,-speed,speed)
         b.z=self.bound(b,b.z+dz)
         b.energy-=.032+.028*b.swim**2+.019*b.sense**2
 
@@ -182,12 +186,31 @@ class Web2(FoodWeb):
         b.energy+=gain
         self.recycle(b,raw-gain)
 
+    def break_down(self,b,target):
+        from .foodweb import tile
+        if target is not None and target.amount>0 and squared(b,target,self.dimensions)<1.2**2:
+            raw=float(min(target.amount,18.))
+            target.amount-=raw
+            b.energy+=.64*raw
+            self.recycle(b,.36*raw)
+            self.small_counts['scavenged']+=1
+            self.small_events.append(['scrap',b.id,round(raw,4)])
+        elif self.floor(b.x,b.y)-b.z<1.6:
+            i=tile(b)
+            throughput=.0042 if b.kind==3 else .003
+            amount=min(self.detritus[i],throughput*(.65+.7*b.sense))
+            self.detritus[i]-=amount
+            self.minerals[i]+=.32*amount
+            b.energy+=float(48*.68*amount)
+            self.small_counts['released']+=float(.32*amount)
+
     def update_small(self):
         self.small_events=[]
         rng=self.small_rng
         order=self.micro[:]
         rng.shuffle(order)
         food=self.plants+[b for b in order if b.kind==0]
+        remains=self.scraps
         choices=[()]*len(order)
         if food and order:
             tree=cKDTree([xyz(b) for b in food],boxsize=self.box)
@@ -198,16 +221,23 @@ class Web2(FoodWeb):
                 continue
             b.age+=1
             target=None
-            if b.energy<29:
+            if b.kind==2:
+                options=(s for s in remains if s.amount>0 and
+                         squared(b,s,self.dimensions)<(4+8*b.sense)**2)
+                target=min(options,key=lambda c:squared(b,c,self.dimensions),default=None)
+            elif b.kind<2 and b.energy<29:
                 options=(food[j] for j in indices if food[j].alive and
                          (b.kind==1 or (not isinstance(food[j],Small) and food[j].kind==0)))
                 target=min(options,key=lambda c:squared(b,c,self.dimensions),default=None)
             self.move_small(b,target)
-            if not b.alive or b.age>=850:
+            if not b.alive or b.age>=650+int(430*b.sense):
                 self.recycle(b,max(0.,b.energy))
                 b.energy=0.
                 self.small_events.append(['lost',b.id,b.kind])
                 self.small_counts['lost_'+KINDS[b.kind]]+=1
+            elif b.kind>=2:
+                if b.energy<30:
+                    self.break_down(b,target)
             elif target is not None and squared(b,target,self.dimensions)<.85**2:
                 self.feed_small(b,target)
         self.micro=[b for b in order if b.alive]
@@ -217,6 +247,7 @@ class Web2(FoodWeb):
                 self.micro.append(self.split_small(b))
                 counts[b.kind]+=1
         self.plants=[b for b in self.plants if b.alive]
+        self.scraps=[s for s in remains if s.amount>0]
 
     def update_plants(self):
         super().update_plants()
@@ -259,6 +290,7 @@ class Web2(FoodWeb):
                              for k in range(3)] if self.prey else []
         result['gland']=round(sum(a.gland for a in self.prey)/len(self.prey),5) if self.prey else None
         result['small']=dict(pop=[counts[k] for k in range(len(KINDS))],
-                             generation=max((b.generation for b in self.micro),default=0),
+                             generation=[max((b.generation for b in self.micro if b.kind==k),default=None)
+                                         for k in range(len(KINDS))],
                              counts=dict(self.small_counts),events=self.small_events)
         return result
