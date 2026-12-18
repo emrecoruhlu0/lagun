@@ -107,7 +107,18 @@ class DesktopTests(unittest.TestCase):
                         self.assertEqual(len(w['meals']),10)
                         self.assertEqual('sheltered' in w['small'],'-web3' in key)
                         self.assertEqual(journal_row(file,True)['web']['small']['pop'],w['small']['pop'])
-                        self.assertTrue(all(len(item[10])==3 for item in s.picture['meta'].values()))
+                        # Embryos only expose generation and form. The diet
+                        # and nutrient panel is bound to hatched individuals.
+                        live={a[0] for a in s.picture['a']}
+                        eggs={e[0] for e in s.picture['e']}
+                        meta=s.picture['meta']
+                        self.assertTrue(live.isdisjoint(eggs))
+                        self.assertEqual(live|eggs,set(meta))
+                        self.assertEqual(len(live),run['pop'])
+                        self.assertTrue(all(len(meta[i])==2 for i in eggs))
+                        for i in live:
+                            self.assertEqual(len(meta[i][10]),3)
+                            self.assertTrue(all(0<=n<=100 for n in meta[i][10]))
                     if key=='web-late':
                         self.assertGreaterEqual(sum(s.picture['m']['web']['tactics']),240)
                     self.assertEqual(len(s.picture['minerals']),240)
