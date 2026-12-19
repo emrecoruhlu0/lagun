@@ -245,7 +245,9 @@ def comparisons(world):
         for k in range(4):
             groups=[x['ancestry'][-1]['groups'][k] for x in members]
             sets=[set(g['lines']) for g in groups]
-            tops=[sorted(r for r,n in g['lines'].items() if n==g['dominant']) for g in groups]
+            # JSON object keys become strings. Preserve numeric IDs in the
+            # leaderboard both before and after reading back the saved report.
+            tops=[sorted(int(r) for r,n in g['lines'].items() if n==g['dominant']) for g in groups]
             lines.append(dict(survived=sum(bool(s) for s in sets),common=len(set.intersection(*sets)),
                               union=len(set.union(*sets)),leaders=tops,sharedLeaders=sorted(set.intersection(*map(set,tops)))))
         summary.append(dict(median=med,delta=differences,lines=lines))
