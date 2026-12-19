@@ -82,6 +82,23 @@ class BalanceTests(unittest.TestCase):
         p.coordinate()
         self.assertNotIn(3,p.plans)
 
+    def test_ridge_is_not_mate_rejection(self):
+        from pelagic.volume import encounters
+        p=install(world(),4)
+        p.width,p.height=300,180
+        p.dimensions=(300,180)
+        p.atlas=Item(targets=[.1,.8])
+        p.habitat=lambda a:0
+        p.floor=lambda x,y:2. if x<.2 else 13.
+        a=Item(x=299.,y=2.,z=5.,kin={1})
+        b=Item(x=1.,y=2.,z=5.,kin={2})
+        self.assertEqual(list(encounters([a,b],5,p.dimensions,p.breeding_access)),[])
+        self.assertEqual(p.small_counts['ridge'],1)
+        self.assertEqual(len(list(encounters([a,b],5,p.dimensions))),1)
+        p.floor=lambda x,y:13.
+        self.assertTrue(p.breeding_access(a,b))
+        self.assertEqual(p.small_counts['accessible'],1)
+
     def test_stage_validation(self):
         with self.assertRaises(ValueError):
             install(world(),0)

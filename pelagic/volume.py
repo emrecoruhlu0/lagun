@@ -48,7 +48,7 @@ def squared(a,b,dims=(W,H)):
     return x*x+y*y+z*z
 
 
-def encounters(ready,radius,dimensions):
+def encounters(ready,radius,dimensions,reachable=None):
     # The first compatible neighbour in shuffled order wins, including across seams.
     # Mark rather than remove entries so the tree never changes list indices.
     n=len(ready)
@@ -68,6 +68,8 @@ def encounters(ready,radius,dimensions):
                 continue
             b=ready[j]
             if a.kin.isdisjoint(b.kin) and squared(a,b,dimensions)<=radius*radius:
+                if reachable is not None and not reachable(a,b):
+                    continue
                 taken[j]=1
                 yield a,b
                 break
@@ -330,7 +332,8 @@ class Volume(Sea):
         ready = [a for a in self.prey if a.age >= ADULT and a.energy >= threshold
                  and self.step >= a.spawn_after]
         random.shuffle(ready)
-        for a,b in encounters(ready,self.lab.cfg.radius,self.dimensions):
+        reach=getattr(self,'breeding_access',None)
+        for a,b in encounters(ready,self.lab.cfg.radius,self.dimensions,reach):
             accepted = random.random() < chance(a, b, self.lab.cfg.mode)
             if self.lab.in_contact:
                 self.lab.record_attempt(a, b, accepted)

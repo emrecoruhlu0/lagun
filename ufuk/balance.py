@@ -10,7 +10,7 @@ from .ecology import install as expand
 from .defense import Contest
 from .web2 import Small
 
-STAGES=('nurseries','switching','coordination')
+STAGES=('nurseries','switching','coordination','nursery_return')
 # Space scales for density-dependent settlement, not population ceilings.
 SPACE=(255.,82.,52.,82.)
 
@@ -77,6 +77,8 @@ class Balanced(Contest):
         super().cache_frame_data()
         if self.balance>=3:
             self.coordinate()
+        if self.balance>=4:
+            self.seek_nursery()
 
     def update_small(self):
         if self.balance>=3:
@@ -186,7 +188,56 @@ class Balanced(Contest):
             self.small_counts['switch_'+str(k)]+=1
             self.small_events.append(['switch',a.id,self.fallback[a.id],k])
 
+    def seek_nursery(self):
+        # Before spawning, sample the local habitat gradient towards the
+        # habitat recorded at birth. No labels or mate genotypes are used.
+        cells,targets=self.atlas.cells,self.atlas.targets
+        for a in self.prey:
+            if (a.age<ADULT or a.energy<118 or self.step<a.spawn_after or
+                    self.plans.get(a.id,('',))[0]=='flee'):
+                continue
+            reach=min(a.sight,6.)
+            def mismatch(turn):
+                x=int((a.x+reach*math.cos(a.angle+turn))%self.width)
+                y=int((a.y+reach*math.sin(a.angle+turn))%self.height)
+                return abs(targets[cells[y*self.width+x][0]]-a.nursery)
+            cost,turn=min((mismatch(v),v) for v in (0.,-.92,.92))
+            advantage=mismatch(0.)-cost
+            if advantage>0.:
+                delta=turn*min(1.,3.*advantage)*(.22+.78*a.fidelity)
+                a.angle=(a.angle+delta)%math.tau
+                a.energy-=.03*abs(delta)
+                self.small_counts['home_turns']+=1
+
+    def breeding_access(self,a,b):
+        if self.balance<4:
+            return True
+        # A ridge between two swimmers can block approach even across the
+        # map seam. It cannot alter their compatibility in a common habitat.
+        dx,dy,dz=offset(a,b,self.dimensions)
+        for f in (.25,.5,.75):
+            if self.floor((a.x+dx*f)%self.width,(a.y+dy*f)%self.height)<a.z+f*dz+.45:
+                self.small_counts['ridge']+=1
+                return False
+        ha,hb=self.habitat(a),self.habitat(b)
+        targets=self.atlas.targets
+        if ha!=hb:
+            distance=abs(targets[ha]-targets[hb])
+            fidelity=(a.fidelity+b.fidelity)/2
+            if self.web_rng.random()<min(.88,distance*(.42+.88*fidelity)):
+                self.small_counts['habitat_gap']+=1
+                return False
+            self.small_counts['cross_zone']+=1
+        self.small_counts['accessible']+=1
+        return True
+
     def web_stats(self):
         w=super().web_stats()
-        w['balance']=dict(stage=self.balance)
+        if self.balance<4:
+            w['balance']=dict(stage=self.balance)
+            return w
+        zones=[[0,0] for _ in range(6)]
+        for a in self.prey:
+            zones[self.habitat(a)][int(a.eco>=.5)]+=1
+        w['balance']=dict(stage=self.balance,zones=zones)
         return w
