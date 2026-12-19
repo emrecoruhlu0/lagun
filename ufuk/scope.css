@@ -1,0 +1,67 @@
+#scope{--ice:#e4f4f5;--blue:#83cfff;--gold:#ffcd83;--coral:#ffa58e;--dim:#a4c5ce;position:fixed;z-index:12;top:84px;right:16px;bottom:16px;width:min(466px,calc(100vw - 32px));display:flex;flex-direction:column;gap:10px;padding:16px 18px 12px;background:#071f2f;border:1px solid #87cad05e;border-radius:18px;color:var(--ice);font:14px/1.46 "Segoe UI",sans-serif;box-shadow:0 14px 40px #031c315c;font-variant-numeric:tabular-nums;overflow:hidden}
+#scope.archive{width:min(860px,94vw);height:min(920px,94dvh);inset:0;margin:auto;box-shadow:0 0 0 100vmax #02121dde}
+#scope *{box-sizing:border-box}
+#scope button,#scope select,#scope input{min-height:32px;min-width:0;font:600 13px "Segoe UI",sans-serif;padding:4px 9px;border:1px solid var(--edge);background:#10344a;color:var(--ice);border-radius:8px;margin:0}
+#scope button:hover,#scope button:focus-visible{background:#194b60}
+#scope select{max-width:100%;text-overflow:ellipsis}
+.scopeTitle,.scopeFoot,#scopeClock,#scopeTools{display:flex;align-items:center;gap:8px}
+.scopeTitle svg{color:var(--mint)}
+.scopeTitle strong{font-size:19px;letter-spacing:-.4px}
+#scopeState{color:var(--mint);font-size:12px;margin-left:auto}
+#scope #scopeClose{font-size:22px;line-height:1;padding:0 8px;border:0;background:none}
+#scopeClock{gap:5px}
+#scopeClock input{max-width:120px;flex:1}
+#scopeClock select{margin-left:auto}
+#scope #scopeBack,#scope #scopeNext{font-size:22px;line-height:1}
+#scopeTabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+#scopeTabs button{background:none;border:0;color:var(--dim);padding-inline:2px}
+#scopeTabs button[aria-pressed=true]{background:var(--mint);color:#052936}
+#scopeBody{flex:1;min-height:0;overflow:auto;scrollbar-width:thin;scrollbar-color:#477681 transparent;overscroll-behavior:contain;padding-right:3px}
+#scopeRange{font-size:12px;color:var(--dim);margin-bottom:8px}
+#scopeTools{flex-wrap:wrap;gap:5px}
+#scopeTools input{flex:1;width:104px}
+#scope h3{font-size:16px;font-weight:650;margin:15px 0 6px;color:var(--ice);letter-spacing:-.25px}
+#scope p{color:var(--dim);font-size:13px;line-height:1.5;margin:9px 0}
+#scope .scopeRow{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid #bceaf21a}
+#scope .scopeRow span{color:#c4dce1}
+#scope b{font-weight:650;text-align:right}
+#scope .scopeScroll{overflow-x:auto;margin:5px 0}
+#scope table{width:100%;font-size:13px;border-collapse:collapse;white-space:nowrap;text-align:right}
+#scope td,#scope th{padding:6px;border-bottom:1px solid #bceaf21e}
+#scope th{font-size:12px;font-weight:600;color:var(--dim);background:#103346}
+#scope td:first-child,#scope th:first-child{text-align:left;padding-left:3px}
+#scope td:first-child{color:#c8e7eb}
+#scope tr:hover td{background:#123447}
+#scope .scopeBig{display:flex;gap:10px;align-items:baseline;font-size:13px;color:var(--dim);margin:6px 0}
+#scope .scopeBig b{font-size:31px;font-weight:500;color:var(--mint);letter-spacing:-1px}
+#scope .scopePlot{width:100%;height:auto;display:block;stroke:none;cursor:crosshair;touch-action:pan-y}
+#scope .scopePlot text{fill:var(--dim);font:12px "Segoe UI"}
+#scope .scopeEvent{display:flex;align-items:baseline;gap:8px;padding-block:7px;border-bottom:1px solid #bceaf21a;font-size:13px}
+#scope .scopeEvent button{color:var(--blue);font-size:12px;padding:1px 3px;min-height:23px;border:0;background:none}
+#scope .scopeGood{color:var(--mint)}
+#scope .scopeWarn{color:var(--gold)}
+#scope .scopeBad{color:var(--coral)}
+#scope .scopeMeter{height:5px;overflow:hidden;background:#193b4d;border-radius:4px;display:flex;margin:5px 0}
+#scope .scopeMeter i{display:block;height:100%;background:var(--mint)}
+#scope .scopeMeter i+i{background:var(--gold)}
+#scope pre{font:12px/1.55 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:#d2e9ed}
+#scope summary{cursor:pointer;color:var(--mint);padding:7px 0}
+.scopeFoot{border-top:1px solid var(--edge);padding-top:9px;justify-content:space-between;font-size:12px}
+.scopeFoot span{white-space:nowrap;text-overflow:ellipsis;overflow:hidden;color:var(--dim)}
+.scopeFoot a{flex-shrink:0;color:var(--mint)}
+#scopeOpen{color:var(--mint)}
+#scopeOpen[aria-expanded=true]{background:#144b51}
+#scopeOpen svg{width:16px}
+#watch:has(#scope:not([hidden])) #camera{right:494px}
+@media(max-width:920px){#scopeOpen svg,#bar:has(#scopeOpen) #full{display:none}#scope{top:70px;bottom:8px;right:8px;width:min(448px,calc(100vw - 16px));padding:12px}#watch:has(#scope:not([hidden])) #camera{visibility:hidden}}
+@media(max-width:560px){#scope{top:59px;gap:7px}#scope.archive{width:calc(100vw - 12px);height:calc(100dvh - 12px)}#scopeClock button,#scopeClock select,#scopeClock input{padding-inline:5px;font-size:12px}#scopeTabs button{font-size:12px}#bar #scopeOpen{display:flex;font-size:12px;padding-inline:8px}#bar #watchStatus{display:none}#bar #watchTitle{flex:1;min-width:0}#bar #webToggle{font-size:12px;padding-inline:6px}#scope #scopeTools select{max-width:100%}#scopeState{max-width:44%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+@media(max-height:550px){#scope{inset:4px 5px 4px auto;max-width:calc(100vw - 10px);padding:9px 12px;gap:5px}#scope.archive{inset:3px}#scopeTabs{display:flex;overflow-x:auto;flex-shrink:0}#scopeTabs button{padding-inline:8px}}
+#scope .networkPlot{width:100%;height:auto;stroke:none;display:block;background:#062638;border-radius:12px;margin-top:8px}
+#scope #specPick{width:100%}
+#scope.archive{background:#071f2f}
+#scopeTabs button{transition:none}
+@media(min-width:740px){#scope.archive #scopeTabs{grid-template-columns:repeat(8,1fr)}#scope.archive .networkPlot{max-height:425px}}
+@media(prefers-reduced-motion:reduce){#scope *{transition:none}}
+@media(min-width:921px) and (max-width:1445px){#watch:has(#scope:not([hidden])) #controls{left:calc(50% - 245px);width:min(430px,calc(100vw - 510px))}}
+#shortcut{display:flex;gap:10px;flex-wrap:wrap}
+@media(min-width:1121px) and (max-width:1550px){header nav{gap:14px;font-size:14px}header nav svg{display:none}}

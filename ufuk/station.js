@@ -137,6 +137,7 @@ function openView(run,owner,external=false){
 }
 el('homeLink').onclick=()=>{
   if(document.fullscreenElement)document.exitFullscreen()
+  closeScope()
   clearTimeout(view.timer)
   releaseView(view)
   view=null
@@ -230,7 +231,7 @@ async function poll(v){
       if(r.next){
         v.id=r.next
         delete v.ended
-        set('watchTitle',r.next)
+        set('watchTitle',r.title||r.next)
         delay=150
       }else if(r.state==='complete'){
         v.ended??=Date.now()
@@ -292,6 +293,7 @@ const dietNames=['Henüz belirsiz','Filtreleyici','Plankton yiyen','Otlayıcı',
 const palette=['#a2b5c7','#63eadd','#70b4ff','#a4e866','#ffa967','#c8a2ff','#ffe075','#ff6682','#85d9fb']
 const verbs={snap:'yakalama',filter:'süzme',pluck:'toplama',graze:'otlama',scavenge:'leş',raid:'baskın',pack:'ortak av',ambush:'pusu',pursuit:'takip'}
 function showPanel(on){
+  if(on)closeScope()
   el('webPanel').hidden=!on
   el('webToggle').setAttribute('aria-expanded',String(on))
 }
@@ -665,6 +667,7 @@ function renderMap(v){
   if(v.external)for(const [,x,y,z] of f.positions)dot(x,y,z)
   else for(const [id,x,y,z] of f.a)dot(x/100,y/100,z/100,f.meta[id][f.m.web?2:1])
 }
+/*SCOPE*/
 window.addEventListener('resize',()=>{if(view?.flat&&view.frame)renderMap(view)})
 home()
 })()

@@ -16,7 +16,7 @@ from .journal import BASE, ROOT
 from .station import Station
 from .viewer import Local, three
 
-SIGNATURE = 'Lagun-Web4-' + hashlib.sha256(str(BASE.resolve()).encode()).hexdigest()[:16]
+SIGNATURE = 'Lagun-Web5-' + hashlib.sha256(str(BASE.resolve()).encode()).hexdigest()[:16]
 REPORTS = ('Av-Savunma.html', 'Siginaklar.html', 'Avcilik-155000.html', 'Turler-150000.html', 'Turler.html', 'Av-Anlari.html', 'Besin-Agi.html', 'Devre-80000.html', 'Atim-75500.html', 'Evrim-75000.html', 'Gecmis.html', 'Beyin-Deneyi.html')
 
 
@@ -39,9 +39,10 @@ def page(token):
             .replace('<!--SURVEY-->', survey if (BASE/report).is_file() else '')
             .replace('<!--HUNTING-->', experiment if (BASE/'Avcilik-155000.html').is_file() else '')
             .replace('<!--REPLAY-->', replay if (BASE/'Av-Anlari.html').is_file() else '')
-            .replace('/*STYLE*/', (ROOT/'station.css').read_text('utf8'))
+            .replace('/*STYLE*/', (ROOT/'station.css').read_text('utf8')+(ROOT/'scope.css').read_text('utf8'))
             .replace('<!--ART-->', (ROOT/'lagoon.svg').read_text('utf8'))
-            .replace('/*APP*/', (ROOT/'station.js').read_text('utf8')))
+            .replace('<!--SCOPE-->', (ROOT/'scope.html').read_text('utf8'))
+            .replace('/*APP*/', (ROOT/'station.js').read_text('utf8').replace('/*SCOPE*/',(ROOT/'scope.js').read_text('utf8'))))
 
 
 ALIASES = dict(zip(('/circuit', '/pulse', '/evolution', '/study'),

@@ -1,0 +1,19 @@
+<aside id="scope" aria-label="Gözlem defteri" hidden>
+<div class="scopeTitle"><svg><use href="#plot"/></svg><strong>Gözlem defteri</strong><span id="scopeState" role="status"></span>
+<button id="scopeClose" aria-label="Gözlemi kapat">×</button></div>
+<select id="scopeRun" aria-label="Deney kaydı" hidden></select>
+<div id="scopeClock">
+<button id="scopeBack" aria-label="Önceki adım">‹</button>
+<input id="scopeAt" type="number" step="1" aria-label="Adıma git">
+<button id="scopeNext" aria-label="Sonraki adım">›</button>
+<button id="scopeLive" title="Yalnızca gözlem defterini sabitle veya son kayda dön">Sabitle</button>
+<select id="scopeSpan" aria-label="Ölçüm aralığı"><option value="100">100 adım</option><option value="500" selected>500 adım</option><option value="2000">2.000 adım</option></select>
+</div>
+<div id="scopeTabs" role="group" aria-label="Gözlem sayfaları"></div>
+<div id="scopeBody">
+<div id="scopeRange"></div>
+<div id="scopeTools"></div>
+<div id="scopeContent"></div>
+</div>
+<div class="scopeFoot"><span id="scopeSource"></span><a id="scopeLink" target="_blank" rel="noopener">Adım günlüğü ↗</a></div>
+</aside>

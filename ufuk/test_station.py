@@ -100,13 +100,15 @@ class DesktopTests(unittest.TestCase):
                     self.assertNotIn('chart',journal_row(file,True,step))
                 if key.startswith(('web','straits','reference')):
                     self.assertEqual(s.picture['m']['web']['start'],77000)
-                    if any(tag in key for tag in ('-web2','-web3','-race','-room')):
+                    if any(tag in key for tag in ('-web2','-web3','-race','-room','-balance')):
                         w=s.picture['m']['web']
                         self.assertEqual(sum(w['small']['pop']),len(s.picture['micro']))
                         self.assertEqual(len(w['nutrition']),3)
                         self.assertEqual(len(w['meals']),10)
                         self.assertEqual('sheltered' in w['small'],'-web2' not in key)
-                        self.assertEqual('guard' in w,'-race' in key)
+                        self.assertEqual('guard' in w,'-race' in key or '-balance' in key)
+                        if '-balance' in key:
+                            self.assertEqual(w['balance']['stage'],4)
                         if '-race' in key or '-room' in key:
                             self.assertEqual(w['room'],[1024,3072])
                         self.assertEqual(journal_row(file,True)['web']['small']['pop'],w['small']['pop'])

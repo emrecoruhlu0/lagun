@@ -43,6 +43,12 @@ for key,label,sea in (('straits','Straits','Boğazlar'),('reference','Reference'
             final=f'V-Eco-{mode}-{label}-0-160000-162000'
             if (ARCHIVES/(final+'.sqlite')).is_file():
                 PRESETS[option+'-end']=(sea+' · '+subtitle,'V',162000,final)
+    if (ARCHIVES/(parent+'.sqlite')).is_file():
+        PRESETS[key+'-balance']=(sea+' · Denge','V',160000,parent)
+        for file in sorted(ARCHIVES.glob(f'V-Bal4-{label}-*-*.sqlite')):
+            end=int(file.stem.rsplit('-',1)[1])
+            if end%10000==0 or end==162000:
+                PRESETS[f'{key}-balance-{end}']=(sea+' · Denge','V',end,file.stem)
 # Preserve the previous preset IDs, including those saved by the desktop client.
 for key,title,step,run_id in (
     ('straits-web2-end','Boğazlar · Yeni besin ağı',155000,'V-Web2-Straits-150000-155000'),
@@ -58,7 +64,7 @@ for key,title,step,run_id in (
         PRESETS[key]=(title,'V',step,run_id)
 WEB_PRESETS = ('web','web-late','reference','straits','straits-latest','reference-latest',
                'straits-150000','reference-150000','straits-web2','reference-web2',
-               'straits-web2-end','reference-web2-end') + tuple(k for k in PRESETS if any(x in k for x in ('-web3','-room','-race')))
+               'straits-web2-end','reference-web2-end') + tuple(k for k in PRESETS if any(x in k for x in ('-web3','-room','-race','-balance')))
 LENGTHS = (100, 500, 1000, 5000)
 SPEEDS = (1, 4, 0)  # zero means uncapped
 ACTIVE = ('loading', 'running', 'paused', 'saving')
@@ -78,7 +84,7 @@ def journal_row(file, detailed=False, since=None):
                     generation=row['generation'], state=info['status'],
                     preset=info.get('desktop'), mode=info.get('brain_mode'),
                     modified=int(file.stat().st_mtime * 1000))
-        if info.get('food_web') in (3,4):
+        if info.get('food_web') in (3,4,5):
             sea='Boğazlar' if info['survey']['geography']=='straits-v1' else 'Ufuk'
             stage=len(info['web3']['rules'])
             item['title']=sea+' · '+('Üreme','Üreme ve sığınak','Sınırlı algı','Sığınaklar')[stage-1]
@@ -86,6 +92,9 @@ def journal_row(file, detailed=False, since=None):
                 item['title']=sea+' · '+ECO_TITLES[info['ecology']['experiment']]
             elif file.stem.startswith('V-Eco-control-'):
                 item['title']=sea+' · Eski sınırlar'
+            if 'balance' in info:
+                name=('Yavru alanları','Besin geçişi','Sürü','Denge')[len(info['balance']['rules'])-1]
+                item['title']=sea+' · '+name
             if 'future' in info:
                 item['title']+=' · Tohum '+str(info['future'])
         if 'survey' in info:
@@ -98,9 +107,15 @@ def journal_row(file, detailed=False, since=None):
             item['shape'] = info['shape']
             if since != item['step']:
                 item['positions'] = positions(row['positions'])
-                if info.get('food_web') in (2,3,4):
+                if info.get('food_web') in (2,3,4,5):
                     web=json.loads(row['events'])['web']
                     web['small'].pop('events',None)
+                    if web.get('balance',{}).get('zones'):
+                        sample=db.execute('select t,state,observed from steps where t<=? and state is not null order by t desc limit 1',(row['t'],)).fetchone()
+                        if sample:
+                            web['census']=dict(split=sample['state']=='split',at=sample['t'],
+                                isolation=sample['observed'],eco=[sum(c) for c in zip(*web['balance']['zones'])],
+                                forms=json.loads(row['events'])['forms'])
                     item['web']=web
             if info['status']=='complete':
                 anchor = db.execute('select sha from anchors where t=?',(row['t'],)).fetchone()
@@ -142,6 +157,8 @@ def safe_file(folder, key):
 
 class Station:
     def __init__(self, folder=LOCAL, presets=PRESETS, lengths=LENGTHS):
+        from .scope import Scope
+        self.scope=Scope()
         self.folder = Path(folder)
         self.presets, self.lengths = presets, lengths
         self.lock = threading.Condition()
@@ -220,6 +237,27 @@ class Station:
     def command(self, q):
         if not isinstance(q, dict):
             raise ValueError('Invalid request')
+        if q.get('op')=='scope_runs':
+            self.last_visit=time.monotonic()
+            return sorted((p.stem for p in ARCHIVES.glob('V-*.sqlite') if not p.is_symlink()),
+                          key=lambda s:(s.startswith('V-Bal4-'),s.split('-')[-1],s),reverse=True)
+        if q.get('op') in ('scope','specimen'):
+            self.last_visit=time.monotonic()
+            key=q.get('id')
+            if q.get('archive'):
+                file=safe_file(ARCHIVES,key)
+            else:
+                with self.lock:
+                    if key!=self.status.get('id') and key not in self.outside:
+                        raise ValueError('Unknown observer')
+                    file=safe_file(self.folder,key)
+            try:
+                if q['op']=='specimen':
+                    from .scope import read_specimen
+                    return read_specimen(file,q.get('at'),q.get('ident'))
+                return self.scope.read(file,q.get('span',500),q.get('at'))
+            except sqlite3.Error as exc:
+                raise ValueError('Unavailable journal') from exc
         if q.get('op')=='terrain':
             with self.lock:
                 key = q.get('id')
@@ -373,6 +411,9 @@ class Station:
             if run['preset'] in ECO_START and not restart:
                 from .ecology import install
                 install(r.w.pools[0],ECO_START[run['preset']])
+            if run['preset'].endswith('-balance') and not restart:
+                from .balance import install
+                install(r.w.pools[0],4)
             if (run['preset'] in WEB_PRESETS) != hasattr(r.w.pools[0],'web_rng'):
                 raise ValueError('Wrong food web checkpoint')
             log = Journal(r, directory=self.folder, name=run['id'], kind='live',
