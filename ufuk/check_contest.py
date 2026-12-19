@@ -73,6 +73,7 @@ def check(folder=BASE,expected=FUTURES):
         page.screenshot(path=folder/'history/Av-Savunma.png')
         for i,world in enumerate(data['worlds']):
             page.click(('#straits','#reference')[i])
+            assert page.locator('#packRows a').count()==sum(len(a['packs']) for a in world['arms'])
             for j,future in enumerate(expected):
                 page.select_option('#stream',str(future))
                 assert page.locator('#plot polyline').count()==3

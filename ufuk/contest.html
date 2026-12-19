@@ -103,6 +103,7 @@ td,th{padding:8px 9px}td:first-child,th:first-child{position:sticky;left:0;backg
 <section><h2>Tekrarlar ne gösterdi?</h2><p>Seçili denizin tüm akışları. Her satır aynı kayıt ve akıştaki kontrolle karşılaştırılabilir. Oranlar 100 bin canlı-adım başınadır.</p>
 <p id="paired"></p><div class="scroll" id="all"></div>
 <p id="links"></p>
+<details id="moments"><summary>Ortak av anlarını günlükte aç</summary><div class="scroll" id="packRows"></div></details>
 <details><summary>Deney düzeni ve sınırlar</summary><p id="method"></p>
 <p>Eski sınırlar yumurtalarla birlikte 506 ana canlı ve gruplar için 360, 120, 72, 112 idi. Geniş koşullarda 1.024 ana ve küçükler için ortak 3.072 sınırı var. Ana sınır, yoğunluğa bağlı üreme enerjisi eşiğini de değiştirir. İki kapasite birlikte değiştiği için etkileri ayrı ayrı hesaplanamaz.</p>
 <p>Savunmalı koşulda kamuflaj, kaçış ve sürü desteği enerji harcar. Koku, takip, sabır ve takım özellikleri karşılaşma sonucunu etkiler. Farklı kararlar aynı akışın rastgele sayılarını farklı sıralarda tüketebilir. Her koşul aynı dünyanın devamıdır. Tekrarlar yeni kurucu nüfuslar içermez.</p></details></section>
@@ -226,6 +227,9 @@ function render(){
    return [flow(a.future),dot(D.modes.indexOf(a.mode)),fmt(p.groups[0].pop),fmt(a.census.at(-1)[7]),fmt(p.rate,1),fmt(p.smallRate,1),p.kills[2],a.mode==='control'?'—':fmt(p.defense.ceiling_ticks),'<a href="Gecmis.html#run='+a.name+'&at='+D.end+'">Aç ↗</a>']
  }))
  $('links').textContent='¹ Küçük canlıların ortak sınıra ulaştığı adım sayısı bölünmeden sonra, ana avcılar beslenmeden önce ölçüldü.'
+ const moments=world.arms.flatMap(a=>a.packs.map(e=>[flow(a.future),dot(D.modes.indexOf(a.mode)),e.hunters.map(n=>'#'+n).join(' + '),'#'+e.target,'<a href="Gecmis.html#run='+a.name+'&at='+e.t+'">'+fmt(e.t)+'. adım ↗</a>']))
+ $('moments').hidden=!moments.length
+ table('packRows',['Akış','Koşul','Avcılar','Hedef','Günlük'],moments)
  const q=arms[0].census[0]
  $('method').textContent='Başlangıç kaydı '+arms[0].parent+' · '+q[0]+' ana canlı, '+q[1]+' yumurta, '+q[2]+' üretici ve '+q[7]+' küçük canlı. Boyutlar 300 × 180 × 30. Altı iletim turu, aynı sabit coğrafya ve üretici sınırı. Kayıt akışına ek olarak yalnızca besin ağı ve küçük canlıların gelecekteki rastgelelik akışları değiştirildi.'
  plot();hunts();families();micro()
