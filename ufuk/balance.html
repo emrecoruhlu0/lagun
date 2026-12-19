@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="tr">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lagün · İki denizde denge ve türleşme</title>
+<style>
+:root{color-scheme:dark;--ink:#eff9f9;--dim:#a3bcc5;--edge:#25414e;--water:#0c2430;--a:#79ebc4;--b:#ffad84}
+*{box-sizing:border-box}
+body{margin:0;background:#061822;color:var(--ink);font:15px/1.55 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+main,header{width:min(1230px,92%);margin:auto}
+header,.line,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header{height:74px;border-bottom:1px solid var(--edge)}
+header b{letter-spacing:-.7px;font-size:23px}
+header span{margin-left:14px;border-left:1px solid #43616a;padding-left:14px}
+a{color:var(--a);text-decoration:none}a:hover{text-decoration:underline}
+h1,h2,h3,p{margin:0}h1{letter-spacing:-1.5px;line-height:1.12;font-weight:600;font-size:clamp(30px,4.3vw,50px);margin:8px 0 15px}
+h2{font-size:23px;letter-spacing:-.6px;font-weight:600}h3{font-size:19px;font-weight:600;letter-spacing:-.35px}
+.hero{padding:34px 0 25px;position:relative}
+#finding{max-width:80ch;font-size:17px;color:#c3d8dc}
+.kicker{text-transform:uppercase;letter-spacing:2px;font-weight:650;font-size:12px;color:var(--a)}
+#cards,.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+article{background:var(--water);border:1px solid var(--edge);border-radius:14px;padding:20px;min-width:0}
+.sea{color:var(--c);display:flex;align-items:center;gap:8px}
+.sea::before{content:"";width:10px;height:10px;border-radius:100%;background:currentColor}
+dl{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0 0}
+dt,small,.muted,footer,header span{color:var(--dim);font-size:13px}
+dd{margin:0;font-size:clamp(20px,2.3vw,30px);font-weight:600;letter-spacing:-.5px}
+select,button{color:inherit;background:#112e3d;border:1px solid #355766;border-radius:8px;font:inherit;font-size:14px;cursor:pointer;max-width:100%;padding:9px 14px}
+button:hover,select:hover{border-color:var(--a)}button[aria-pressed=true]{background:var(--a);color:#092933;border-color:var(--a);font-weight:650}
+:focus-visible{outline:2px solid var(--b);outline-offset:3px}
+#track{margin:18px 0 32px}
+canvas{display:block;width:100%;height:220px;margin:16px 0 3px;touch-action:pan-y;cursor:crosshair}
+input[type=range]{width:100%;accent-color:var(--a);margin:12px 0;cursor:pointer}
+#readout{display:flex;flex-wrap:wrap;gap:5px 24px;align-items:center}
+#readout b{font-size:17px}#readout a{font-size:14px}
+nav{border-top:1px solid var(--edge);padding:24px 0 16px}
+#tabs{display:flex;flex-wrap:wrap;gap:5px}
+#tabs button{padding:9px 12px}
+#detail{min-height:320px}
+#detail h3+div,#detail h3+p{margin-top:12px}
+#detail .two+.two,#detail .two+article,#detail article+article.full{margin-top:16px}
+.scroller{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;white-space:nowrap}
+td,th{border-bottom:1px solid #203d4b;text-align:right;padding:10px 9px}
+td:first-child,th:first-child{text-align:left;padding-left:0}
+td:last-child,th:last-child{padding-right:0}
+th{font-size:12px;color:var(--dim);font-weight:600}
+tr:last-child td{border-bottom:0}
+strong{color:var(--ink);font-weight:600}
+.note{color:#afc7d0;max-width:96ch;font-size:14px;margin-top:14px}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:9px 0;border-bottom:1px solid var(--edge)}
+.row b{white-space:nowrap}
+.rule{height:6px;background:#27424e;border-radius:4px;overflow:hidden;margin:5px 0}
+.rule i{display:block;height:100%;background:var(--c)}
+#method{border-top:1px solid var(--edge);margin:30px 0 14px;padding-top:14px}
+summary{font-size:17px;cursor:pointer}
+footer{padding:10px 0 32px}footer button{font-size:13px}
+@media(max-width:790px){#cards,.two{grid-template-columns:1fr}dl{grid-template-columns:repeat(4,1fr);gap:7px}article{padding:15px}header span{display:none}canvas{height:180px}nav{gap:8px}}
+@media(max-width:480px){dl{grid-template-columns:1fr 1fr}#cards{gap:10px}.hero{padding:25px 0 20px}#finding{font-size:15px}h2{font-size:20px}td,th{padding:9px 6px}select{width:100%}#readout{gap:4px 15px}}
+</style>
+<header><div><b>Lagün</b><span>Deney defteri</span></div><a href="Gecmis.html" target="_blank" rel="noopener">Adım günlüğü ↗</a></header>
+<main>
+<div class="hero"><div class="kicker" id="range"></div><h1>İki denizde türleşme</h1><p id="finding"></p></div>
+<div id="cards"></div>
+<article id="track">
+<div class="line"><h2>Denizlerin seyri</h2><select id="metric" aria-label="Grafik ölçümü"></select></div>
+<canvas id="plot" aria-label="İki denizin zaman içindeki değişimi"></canvas>
+<input id="seek" type="range" min="0" step="1" aria-label="Ölçüm seç">
+<div id="readout"></div><p id="plotNote" class="note"></p>
+</article>
+<nav><div id="tabs" role="group" aria-label="Deney başlıkları"></div><select id="period" aria-label="İnceleme aralığı"></select></nav>
+<div id="detail"></div>
+<details id="method"><summary>Başlangıç koşulları ve ölçüm yöntemi</summary>
+<p class="note">Her deniz kendi 160.000. adımından devam etti. Yumurta, bireyler, sinir durumları, küçük canlılar, kaynaklar ve rastgele sayı üreteçleri kendi eski kaydıyla eşleştirildi. Statik haritalar 300 × 180 × 30 birim. Ana nüfus yumurtalarla birlikte 1.024, küçük canlılar birlikte 3.072, üreticiler 3.752 ile sınırlı. Tohumlar dünya için 53.127, besin ağı için 771.205, küçük canlılar için 155.027. Bölgesel sinir ağı adım başına 6 tur çalıştı.</p>
+<p class="note">Her aşama önceki kuralları içerir. Dört aşamalı koşu 2.000 adımlık ön denemede en az 25 ana canlıyı koruduysa, sonunda en az 60 ana canlı ve dört küçük grup kaldıysa, ikinci yarıda her küçük grupta doğum görüldüyse uzatıldı. Bu eşik uzun süreli denge garantisi vermez. Her haritada bir rastgele akış izlendi. Farkların tek başına coğrafyaya bağlanması için ek tekrarlar gerekir.</p>
+<p class="note">Aralık toplamları sol sınırı dışarıda tutar. Stoklar belirtilen adımı gösterir. Kayıt geçişlerinde ortak adım bir kez sayılır. Grafik ve yalıtım testi her 100 adımı, en düşük ve en yüksek nüfus tüm adımları kullanır. Kuşak her adımda bir artmaz. En ileri nesil, şimdiye kadar erişilen en yüksek nesildir.</p>
+<div id="sources"></div>
+</details>
+<footer><span id="ledger"></span><button id="download">Ölçümleri JSON olarak indir ↓</button></footer>
+</main>
+<script>
+'use strict'
+const D=/*DATA*/null
+const $=id=>document.getElementById(id),fmt=(n,d=0)=>n==null?'—':n.toLocaleString('tr-TR',{maximumFractionDigits:d}),pct=n=>n==null?'—':'%'+fmt(100*n,1)
+const sum=a=>a.reduce((s,n)=>s+n,0),rate=(n,k)=>k?pct(n/k):'—',colors=['#79ebc4','#ffad84']
+const arms=D.worlds.map(w=>w.arms[4]),world=i=>D.worlds[i].name,tot=a=>a.periods[0]
+const state={single:'Tek topluluk',diverged:'Ayrışma',candidate:'Aday',testing:'İzlemede',split:'Yalıtım doğrulandı',extinct:'Tükendi'}
+const sea=i=>'<h3 class="sea" style="--c:'+colors[i]+'">'+world(i)+'</h3>'
+const note=s=>'<p class="note">'+s+'</p>',row=(k,v)=>'<div class="row"><span>'+k+'</span><b>'+v+'</b></div>'
+const table=(heads,rows)=>'<div class="scroller"><table><thead><tr>'+heads.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'
+const pair=fn=>'<div class="two">'+arms.map((a,i)=>'<article style="--c:'+colors[i]+'">'+sea(i)+fn(a,i)+'</article>').join('')+'</div>'
+function at(a,t,label){
+ const p=a.parts.find(q=>q.end>=t&&t>=q.start)
+ return '<a href="Gecmis.html#run='+p.run+'&at='+t+'" target="_blank" rel="noopener">'+label+' ↗</a>'
+}
+$('range').textContent='Denge deneyi  /  '+fmt(D.start)+' – '+fmt(D.end)
+const split=arms.filter(a=>tot(a).episodes>0)
+$('finding').textContent=(split.length?'Yeni üreme yalıtımı kaydedilen denizler '+split.map(a=>world(arms.indexOf(a))).join(' ve ')+'.':'İki denizde de yeni bir türleşme olayı doğrulanmadı.')+' '+(arms.every(a=>tot(a).fullSteps===D.end-D.start)?'Dört küçük canlı grubu iki denizde de tüm koşu boyunca hayatta kaldı.':'Küçük grupların kayıplarını besin ağı tablosunda inceleyebilirsin.')
+$('cards').innerHTML=arms.map((a,i)=>{
+ const p=tot(a),s=a.samples.at(-1)
+ return '<article><div class="line">'+sea(i)+'<small>'+state[s.state]+' · '+fmt(s.t)+'</small></div><dl>'+[['Ana canlı',fmt(p.groups[0].pop)],['Küçük canlı',fmt(sum(s.small))],['En ileri nesil',fmt(s.generation)],['Ortak av',fmt(p.kills[2])]].map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>').join('')+'</dl>'+note('Ana nüfus '+fmt(p.low)+' – '+fmt(p.high)+' arasında değişti. '+fmt(p.groups[0].born)+' yavru yumurtadan çıktı.')+'</article>'
+}).join('')
+const metrics=[['Ana nüfus',s=>s.groups[0].pop],['Gözlenen yalıtım',s=>s.isolation.flags.contact?s.observed:null,true],['Beklenen yalıtım',s=>s.isolation.expected,true],
+ ['Ekotip A',s=>s.groups[1].pop],['Ekotip B',s=>s.groups[2].pop],['Yumurta',s=>s.eggs],['Üreticiler',s=>s.plants],...D.small.map((k,j)=>[k,s=>s.small[j]]),
+ ['En ileri nesil',s=>s.generation],['Ana av · toplam',s=>sum(s.tactics)],['Ortak av · toplam',s=>s.tactics[2]],['Küçük av · toplam',s=>s.groups[0].small]]
+metrics.forEach(([name],i)=>$('metric').add(new Option(name,i)))
+const N=arms[0].samples.length-1
+$('seek').max=N;$('seek').value=N
+function draw(){
+ const [label,val,percent]=metrics[+$('metric').value],format=percent?pct:fmt
+ const series=arms.map(a=>a.samples.map(val)),index=+$('seek').value,t=arms[0].samples[index].t
+ const canvas=$('plot'),c=canvas.getContext('2d'),w=canvas.clientWidth,h=canvas.clientHeight,r=devicePixelRatio||1
+ canvas.width=w*r;canvas.height=h*r;c.scale(r,r)
+ const all=series.flat().filter(x=>x!=null),max=percent?1:Math.max(1,...all),min=percent?Math.min(0,...all):0
+ const start=53,end=w-18,x=i=>start+(end-start)*i/N,y=n=>h-24-(n-min)/(max-min)*(h-37)
+ const line=(x1,y1,x2,y2,col)=>{c.strokeStyle=col;c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke()}
+ c.font='12px Segoe UI, sans-serif';c.fillStyle='#a3bcc5';c.textAlign='right'
+ for(let i=0;i<=4;i++){const v=min+(max-min)*i/4;line(start,y(v),end,y(v),'#254450');c.fillText(format(v),start-8,y(v)+4)}
+ const ticks=w<560?2:5
+ for(let i=0;i<=ticks;i++){c.textAlign=i===0?'left':i===ticks?'right':'center';c.fillText(fmt(D.start+(D.end-D.start)*i/ticks),x(N*i/ticks),h-4)}
+ if(percent){c.setLineDash([6,4]);line(start,y(.85),end,y(.85),'#e8c574');c.setLineDash([])}
+ line(x(index),10,x(index),h-24,'#a7bdc3')
+ series.forEach((values,k)=>{
+  c.lineWidth=1.8;c.strokeStyle=colors[k];c.beginPath()
+  values.forEach((v,i)=>{if(v!=null)c[i&&values[i-1]!=null?'lineTo':'moveTo'](x(i),y(v))})
+  c.stroke()
+  if(values[index]!=null){c.fillStyle=colors[k];c.beginPath();c.arc(x(index),y(values[index]),4,0,Math.PI*2);c.fill()}
+ })
+ $('readout').innerHTML='<b>'+fmt(t)+'. adım</b>'+arms.map((a,i)=>at(a,t,'<span style="color:'+colors[i]+'">'+world(i)+' · '+format(series[i][index])+'</span>')).join('')
+ $('plotNote').textContent='Her nokta 100 adım arayla ölçüldü. Deniz adına tıklayarak seçtiğin adımı açabilirsin.'+(percent?' Sarı çizgi %85 eşiğini gösterir. Eksik ölçümler boş bırakıldı.':'')
+}
+$('plot').onpointerdown=$('plot').onpointermove=e=>{
+ if(e.type==='pointermove'&&e.buttons!==1)return
+ const b=$('plot').getBoundingClientRect()
+ $('seek').value=Math.round((e.clientX-b.left-53)/(b.width-71)*N);draw()
+}
+$('seek').oninput=$('metric').onchange=window.onresize=draw
+draw()
+
+const options=['Üreme yalıtımı','Avcılık','Gruplar','Besin ağı','Aşama deneyi']
+let tab=0
+const period=a=>a.periods[+$('period').value]
+const duration=p=>p.hi-p.lo
+arms[0].periods.map((p,j)=>({p,j})).filter(({p,j})=>j===0||duration(p)>=2000)
+ .sort(({p:a},{p:b})=>duration(b)-duration(a)||a.lo-b.lo)
+ .forEach(({p,j})=>$('period').add(new Option((j===0?'Tümü · ':'')+fmt(p.lo)+' – '+fmt(p.hi),j)))
+options.forEach((label,i)=>{
+ const btn=document.createElement('button');btn.textContent=label;btn.onclick=()=>{tab=i;render()}
+ $('tabs').append(btn)
+})
+function breeding(){
+ return pair((a,i)=>{
+  const p=period(a),iso=p.iso,[tries,yes]=p.mates,c=p.counters
+  const conditions=[['İki ayrı küme','clusters'],['Beklenen yalıtım ≥ %85','assay'],['Yeterli temas','contact'],['Gözlenen yalıtım ≥ %85','isolation'],['İki grupta da soy devamı','offspring']]
+  return row('Yeni yalıtım olayı',fmt(p.episodes))+row('Beş ölçütün birlikte sağlandığı test',fmt(iso.together)+' / '+fmt(iso.n))+
+   row('En uzun kesintisiz süre',fmt(iso.duration)+' / 1.200')+
+   row('Gözlenen en yüksek yalıtım',iso.at==null?'—':at(a,iso.at,pct(iso.peak)+' · '+fmt(iso.at)))+
+   row('Beklenen en yüksek yalıtım',pct(iso.expected))+
+   note('Her ölçütün sağlandığı test sayısı')+
+   conditions.map(([name,k])=>'<div class="line"><span>'+name+'</span><strong>'+fmt(iso.passed[k])+' / '+fmt(iso.n)+'</strong></div><div class="rule"><i style="width:'+100*iso.passed[k]/iso.n+'%"></i></div>').join('')+
+   table(['Eşleşme','Deneme','Kabul','Oran'],['A × A','A × B','B × B'].map((n,k)=>[n,fmt(tries[k]),fmt(yes[k]),rate(yes[k],tries[k])]))+
+   row('Sırt / habitat farkıyla engellenen yaklaşma',fmt(c.ridge)+' / '+fmt(c.habitat_gap))+
+   row('Doğum habitatına yönelme',fmt(c.home_turns))+
+   note('Geçici ayrışma '+fmt(iso.states.diverged||0)+' testte görüldü. Başlangıçtan devralınan olay sayısı '+fmt(a.samples[0].isolation.episodes)+'.')
+ })+note('A ve B, kalıtsal ekolojik özelliğe göre ayrılan gruplardır. İki küme için en az altışar yetişkin, en az 0,35 ortalama farkı ve 0,08 çekirdek farkı gerekir. Beş koşulun 1.200 adım birlikte sürmesi yeni bir yalıtım olayı olarak sayılır.')+
+ note('Gözlenen yalıtım, gruplar arası kabul oranının grup içi kabul oranına göre ne kadar düştüğünü ölçer. Her test son 2.000 adıma bakar. İlk 1.900 adımdaki testlerde eski temaslar da bulunur. Tepe değer yalnızca yeterli temas olan testlerden seçilir. Eşleşme tablosu yalnızca seçili aralıktaki olayları sayar. Beklenen değer, aynı ortamda yetişkinlerin eş uyumundan hesaplanır.')
+}
+function hunting(){
+ return pair(a=>{
+  const p=period(a),c=p.counters
+  const hits=[...p.kills,p.groups[0].small],tries=[...p.attempts,p.smallAttempts]
+  return table(['Yöntem','Deneme','Yakalama','Başarı'],['Takip','Pusu','Ortak av','Küçük av'].map((n,k)=>[n,fmt(tries[k]),fmt(hits[k]),rate(hits[k],tries[k])]))+
+   row('Ana av / 100 bin canlı-adım',fmt(p.rate,2))+row('Küçük av / 100 bin canlı-adım',fmt(p.smallRate,2))+
+   row('Çağrı / katılım',fmt(c.calls)+' / '+fmt(c.recruited))+row('Ana avcı / birden çok ava katılan',fmt(p.participants)+' / '+fmt(p.repeat))+
+   row('Sürüye göre yön değişimi',fmt(c.school_turns))+
+   row('Alternatif arama / farklı besinle öğün',fmt(c.switch_plans)+' / '+fmt(c.switch_meals))+
+   note('Ortak av anları')+
+   (p.kills[2]?'<div class="line">'+a.packs.filter(r=>r.t>p.lo&&r.t<=p.hi).slice(0,5).map(x=>at(a,x.t,fmt(x.t))).join(' ')+'</div>':'<small>Bu aralıkta ortak yakalama olmadı.</small>')
+ })+note('Canlı-adım, her adım başındaki ana nüfusun toplamıdır. Bir avcı çağrıya karşılık verebilir ve hedef kaçabilir. Ortak avda aynı hedefi paylaşan en az iki avcı gerekir. Her hedef bir kez sayılır. Bağlantılar seçili aralıktaki ilk beş ortak avı açar.')+
+ '<article class="full" style="margin-top:18px"><h3>Tüm koşuda beslenme uzmanlaşması</h3>'+
+ table(['Deniz','Av türü','Tam yaşam','En az %60 enerji','En az %60 ve tekrar','En uzun avcı soyu'],
+ arms.flatMap((a,i)=>[a.family,a.smallFamily].map((f,k)=>[world(i),k?'Küçük':'Ana',fmt(f.completed),fmt(f.majority),fmt(f.majorityRepeat),fmt(f.generations)])))+
+ note('Tam yaşam, deneyde yumurtası, çıkışı ve ölümü kaydedilen, ilgili avdan enerji alan bireyleri kapsar. Tekrar için o av grubundan birden çok kez beslenmek gerekir. Soy uzunluğu, ebeveynin yumurtlamadan önce avlandığı ardışık kuşakları sayar.')+'</article>'
+}
+function groups(){
+ return pair(a=>{
+  const p=period(a)
+  return table(['Grup','İlk','Son','Doğum','Ölüm'],p.groups.map((g,j)=>[D.groups[j],fmt(g.start),fmt(g.pop),fmt(g.born),fmt(g.died)]))+
+   table(['Grup','Av','Kayıp','Küçük av','Av enerjisi'],p.groups.map((g,j)=>[D.groups[j],fmt(g.hunts),fmt(g.prey),fmt(g.small),g.energy?pct(g.energy[5]):'—']))+
+   row('En ileri nesil',fmt(a.samples[(p.lo-D.start)/100].generation)+' → '+fmt(p.generation))+
+   row('Ortalama ana nüfus',fmt(p.meanPop,1))+row('En yüksek canlı + yumurta',fmt(p.peakCombined)+' / '+fmt(D.main))+
+   row('Sınıra ulaşılan adım',fmt(p.cap))
+ })+note('Ekotipler ve gövde biçimleri aynı ana nüfusun iki ayrı sınıflamasıdır. Bir ortak av, katılan her grubun satırına bir kez girer. Kayıp, avlanan grup üyelerini gösterir. Av enerjisi, yalnızca diğer ana canlılardan elde edilen enerji payıdır.')
+}
+function food(){
+ return pair(a=>{
+  const p=period(a),c=p.counters,r=a.roots.find(s=>s.t===p.hi)
+  return table(['Grup','İlk','Son','Alt','Ort.','Üst'],p.mobile.map((g,j)=>[D.small[j],fmt(g.start),fmt(g.end),fmt(g.low),fmt(g.mean,1),fmt(g.high)]))+
+   table(['Grup','Doğum','Ana avı','Yüzücü avı','Diğer ölüm'],p.mobile.map((g,j)=>[D.small[j],fmt(g.born),fmt(g.eaten),fmt(g.other),fmt(g.lost)]))+
+   table(['Grup','Kalan soy','En ileri nesil','Sığınakta'],p.mobile.map((g,j)=>[D.small[j],fmt(r.groups[j].founders),fmt(r.groups[j].maxGen),pct(g.shelter)]))+
+   row('Ortalama üretici sayısı',fmt(p.meanPlants,1))+row('Zooplanktonun gizlenme / kaçış sayısı',fmt(c.refuge_minnow)+' / '+fmt(c.dodge_minnow))+
+   row('Dört grubun da yaşadığı adım',fmt(p.fullSteps)+' / '+fmt(duration(p)))+
+   row('Ortak sınıra ulaşılan adım',fmt(c.ceiling_ticks))
+ })+note('Küçük canlılar bölünür. Kalan soy, 160.000. adımdaki kaç farklı bireyin seçili aralığın sonunda kendisi veya torunlarıyla temsil edildiğini gösterir. Bu soylar tür sayılmaz. Sığınak oranı, sığınakta geçirilen canlı-adımların payıdır.')
+}
+function stages(){
+ const get=(a,length)=>a.periods.find(p=>p.lo===D.start&&duration(p)===length)
+ return pair((a,i)=>{
+  const all=D.worlds[i].arms,gate=a.pilot
+  return note('İlk 1.000 adım · Aynı başlangıç')+
+   table(['Kurallar','Ana','Zoo.','Ana av','Küçük av'],all.map((x,k)=>{
+    const p=get(x,1000),g=p.groups[0]
+    return [D.rules[k],fmt(g.pop),fmt(p.mobile[0].end),fmt(g.hunts),fmt(g.small)]
+   }))+note('İlk 2.000 adım · Eski kurallarla karşılaştırma')+
+   table(['Kurallar','En az ana','Son ana','Son zoo.','Av hızı'],[0,4].map(k=>{
+    const p=get(all[k],2000)
+    return [k?'Denge':'Av ve savunma',fmt(p.low),fmt(p.groups[0].pop),fmt(p.mobile[0].end),fmt(p.rate,2)]
+   }))+row('Ön deneme',gate.passed?'Geçti':'Geçemedi')+row('İkinci yarıdaki küçük doğumlar',gate.births.map(n=>fmt(n)).join(' · '))
+ })+note('İlk satır önceki geniş sınırlı koşudur. Diğer satırlar yeni kuralları sırasıyla ekler. Aynı süredeki sonuçlar kıyaslanır. Zoo. zooplanktonu, av hızı 100 bin canlı-adım başına ana avı gösterir. Küçük doğumlar besin ağı tablosundaki sırayı izler.')
+}
+function render(){
+ Array.from($('tabs').children).forEach((b,i)=>b.setAttribute('aria-pressed',tab===i))
+ $('period').hidden=tab===4
+ $('detail').innerHTML=[breeding,hunting,groups,food,stages][tab]()
+}
+$('period').onchange=render
+$('sources').innerHTML=D.worlds.map(w=>note('<strong>'+w.name+'</strong> · '+w.parent+' · SHA-256 <span style="overflow-wrap:anywhere">'+w.digest+'</span>')).join('')
+$('ledger').textContent=fmt(arms.length*(D.end-D.start))+' yeni ana koşu adımı · 6.000 ek aşama adımı · '+fmt(arms.reduce((s,a)=>s+a.parts.length,0))+' ana kayıt'
+$('download').onclick=()=>{
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(D)],{type:'application/json'}))
+ a.download='denge_'+D.end+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}
+render()
+</script>
+</html>

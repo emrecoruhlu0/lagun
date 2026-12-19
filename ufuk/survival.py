@@ -93,7 +93,7 @@ def chain(folder,arm,baseline,signature,until,atlas):
         arm['descent']=descent.export()
 
 
-def analyze(rows,atlas,stage,until=END,*,start=START,shared_limit=None):
+def analyze(rows,atlas,stage,until=END,*,start=START,shared_limit=None,extra_periods=()):
     # Keep every step for extrema, means, time at the hard cap and survival.
     # The 100-step chart samples alone would miss brief bottlenecks.
     census=[]
@@ -143,6 +143,7 @@ def analyze(rows,atlas,stage,until=END,*,start=START,shared_limit=None):
                 metrics[t]=(Counter(s['counts']),hidden)
             yield row
     windows=[(t,t+WIDTH) for t in range(start,until,WIDTH)] if stage==4 and start==START and until>END else []
+    windows.extend(extra_periods)
     data=summarize(observe(),atlas,3 if stage else 2,extra_periods=windows,start=start)
     if first_window:
         data['smallMatched']=first_window

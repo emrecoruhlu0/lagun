@@ -49,6 +49,8 @@ def check(live=False):
                 p.select_option('#specPick',index=1)
                 p.wait_for_selector('.networkPlot')
                 assert p.locator('.networkPlot circle').count()>20
+                p.locator('.networkPlot').scroll_into_view_if_needed()
+                p.wait_for_timeout(230)
                 p.screenshot(path=out/'brain5.png')
                 p.select_option('#specPick',index=p.locator('#specPick option').count()-1)
                 expect(p.locator('#scopeContent')).to_contain_text('Yüzme / algı')
