@@ -48,7 +48,7 @@
 <button class="primary" value="ok">Ayarları uygula</button></form></dialog>
 <dialog id="choices"><div class="dialogHead"><h2>Canlı oturumlar</h2><button class="x" id="closeChoices" aria-label="Kapat">×</button></div><div id="sessions"></div></dialog>
 <div id="watch" hidden>
-<div id="stage"><canvas id="water" aria-label="Canlı üç boyutlu dünya"></canvas><canvas hidden id="flat" aria-label="Canlı konum haritası"></canvas><div id="pin" hidden></div></div>
+<div id="stage"><canvas id="water" aria-label="Canlı üç boyutlu dünya"></canvas><canvas hidden id="flat" aria-label="Canlı konum haritası"></canvas><div id="markers"></div><div id="pin" hidden></div></div>
 <div id="bar"><button id="homeLink" title="Girişe dön"><svg><use href="#back"/></svg>Lagün</button>
 <div id="watchTitle"></div><span id="watchStatus" class="pill" role="status"></span><button id="scopeOpen" aria-controls="scope" aria-expanded="false"><svg><use href="#plot"/></svg>Gözlem</button><button id="webToggle" hidden aria-controls="webPanel" aria-expanded="false">Besin ağı</button><button id="full">Tam ekran</button></div>
 <div id="stats"><div><span>Adım</span><b id="step">—</b></div><div><span>Canlı</span><b id="pop">—</b></div><div><span>Bitki</span><b id="plants">—</b></div><div><span>Yumurta</span><b id="eggs">—</b></div><div><span>En yüksek nesil</span><b id="gen">—</b></div></div>
@@ -108,6 +108,7 @@
 <select id="speed" aria-label="Çalışma hızı"><option value="1">Sakin</option><option value="4">Normal</option><option value="0">Tam hız</option></select>
 <button id="stop">Kaydet ve bitir</button></div>
 <div id="playback" hidden>
+<div id="huntStrip" hidden><span id="huntSummary"></span><select id="huntTarget" aria-label="Av seç"></select><button id="huntClip">Avı izle</button></div>
 <div class="playRow">
 <button id="playPrev" aria-label="Önceki kayıt adımı">−1</button>
 <button id="playToggle" class="primary">Oynat</button>

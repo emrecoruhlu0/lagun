@@ -125,6 +125,8 @@ function openView(run,owner,external=false,replay=null){
   clearTimeout(homeTimer)
   const v=view={id:run.id,owner,external,flat:external||failed3D,plants:true,replay}
   el('playback').hidden=!replay
+  el('huntStrip').hidden=true
+  el('markers').replaceChildren()
   el('webPanel').hidden=el('webToggle').hidden=true
   el('home').hidden=true
   el('watch').hidden=false
@@ -245,6 +247,7 @@ async function poll(v){
         stats(r)
         v.dirty=true
       }
+      if(q)huntBar(v)
       if(!document.hidden&&v.dirty){
         if(v.flat)renderMap(v)
         else presentExternal(v)
@@ -293,6 +296,7 @@ async function poll(v){
   }catch(e){
     if(view!==v)return
     if(v.replay){
+      console.warn(e)
       v.replay.playing=false
       set('playToggle','Oynat')
       set('watchStatus','Kayıt okunamadı')
@@ -594,6 +598,11 @@ async function toggleExternal(v){
     v.terrain=terrain
     cameraUI(v)
     ocean=new JournalOcean(canvas,select,terrain,depthColors)
+    if(v.replay){
+      ocean.markHunt=()=>mark3D(v)
+      ocean.halo.material.opacity=v.replay.highlight?0:.85
+      if(v.replay.clip)v.replay.clip.focused=false
+    }
     presentExternal(v)
     status(v,v.run)
   }catch(e){
@@ -708,6 +717,77 @@ function renderMap(v){
   }
   if(v.external)for(const [,x,y,z] of f.positions)dot(x,y,z)
   else for(const [id,x,y,z] of f.a)dot(x/100,y/100,z/100,f.meta[id][f.m.web?2:1])
+  if(v.replay)markHunt(v,id=>{
+    const pt=f.positions.find(a=>a[0]===id)
+    if(pt)return [(w-width*scale)/2+pt[1]*scale,(h-height*scale)/2+pt[2]*scale]
+  })
+}
+function huntSummary(hit){
+  return verbs[hit.method]+' · #'+hit.hunters.join(' + #')+' → #'+hit.target
+}
+function huntBar(v){
+  const q=v.replay,f=v.frame,list=f.hunts||[],clip=q.clip
+  if(clip&&f.step===clip.end)q.playing=false
+  const options=el('huntTarget')
+  const highlight=clip||(!q.playing&&list[0])
+  el('huntStrip').hidden=!highlight
+  q.highlight=highlight
+  if(ocean&&!v.flat)ocean.halo.material.opacity=highlight?0:.85
+  if(!highlight){el('markers').replaceChildren();return}
+  options.hidden=!!clip||list.length<2
+  if(!options.hidden)options.replaceChildren(...list.map((h,j)=>new Option('#'+h.target,j)))
+  el('huntClip').hidden=!!clip&&f.step<clip.end
+  set('huntSummary',huntSummary(highlight)+(f.step<clip?.end?' · '+(clip.end-f.step)+' adım kaldı':''))
+  if(clip&&ocean&&!v.flat&&!clip.focused){
+    const id=clip.hunters.find(id=>f.positions.some(a=>a[0]===id))
+    if(id){ocean.select(id,true);clip.focused=true}
+  }
+}
+function markHunt(v,locate){
+  if(view!==v)return
+  const box=el('markers'),hit=v.replay.highlight
+  if(!hit){if(box.childElementCount)box.replaceChildren();return}
+  const ids=[...hit.hunters,hit.target]
+  if(box.childElementCount!==ids.length||box.dataset.ids!==ids.join()){
+    box.dataset.ids=ids.join()
+    box.replaceChildren(...ids.map(id=>{
+      const target=id===hit.target,node=document.createElement('i')
+      node.className=target?'target':'hunter'
+      node.dataset.name=(target?'Av #':'Avcı #')+id
+      node.style.setProperty('--mark',target?'#ff997c':'#fff399')
+      return node
+    }))
+  }
+  ids.forEach((id,j)=>{
+    const p=locate(id),node=box.children[j]
+    node.hidden=!p
+    if(p){node.style.left=p[0]+'px';node.style.top=p[1]+'px'}
+  })
+}
+function mark3D(v){
+  if(v.flat||!ocean||view!==v)return
+  markHunt(v,id=>{
+    const a=ocean.visible.find(a=>a.id===id)
+    if(!a)return
+    const p=a.pos.clone().project(ocean.camera)
+    if(p.z>=0&&p.z<=1)return [(1+p.x)*ocean.canvas.clientWidth/2,(1-p.y)*ocean.canvas.clientHeight/2]
+  })
+}
+el('huntTarget').onchange=e=>{
+  const v=view,hit=v.frame.hunts[+e.target.value]
+  v.replay.highlight=hit
+  set('huntSummary',huntSummary(hit))
+  if(v.flat)renderMap(v);else mark3D(v)
+}
+el('huntClip').onclick=()=>{
+  const v=view,q=v.replay
+  closeScope()
+  showPanel(false)
+  clearTimeout(v.timer)
+  q.clip={...q.highlight,end:v.frame.step,focused:false}
+  q.at=Math.max(q.parts[0].start,q.clip.end-24)
+  q.playing=true
+  poll(v)
 }
 function scheduleReplay(v){
   clearTimeout(v.timer)
@@ -732,6 +812,7 @@ function seekReplay(t){
   if(!q||!Number.isFinite(t))return
   clearTimeout(v.timer)
   q.playing=false
+  if(q.clip&&(t>q.clip.end||t<q.clip.end-24))q.clip=null
   q.at=Math.min(q.parts.at(-1).end,Math.max(q.parts[0].start,Math.round(t)))
   set('playToggle','Oynat')
   poll(v)
@@ -744,6 +825,7 @@ el('playNext').onclick=()=>seekReplay(view.replay.at+1)
 el('playToggle').onclick=()=>{
   const v=view,q=v.replay
   if(q.playing)return seekReplay(v.frame.step)
+  if(q.clip&&q.at>=q.clip.end)q.clip=null
   q.playing=true
   set('playToggle','Duraklat')
   if(q.at>=q.parts.at(-1).end){

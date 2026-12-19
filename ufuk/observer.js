@@ -11,7 +11,24 @@ class JournalOcean extends Ocean {
       quality='lite'
       this.build(terrain)
     }finally{quality=before}
+    // A close following camera makes square vent particles obscure animals.
+    const sprite=document.createElement('canvas')
+    sprite.width=sprite.height=32
+    const pen=sprite.getContext('2d'),fog=pen.createRadialGradient(16,16,0,16,16,16)
+    fog.addColorStop(0,'rgba(255,255,255,.85)')
+    fog.addColorStop(1,'rgba(255,255,255,0)')
+    pen.fillStyle=fog;pen.fillRect(0,0,32,32)
+    this.ground.traverse(point=>{
+      if(point.isPoints&&!point.material.map){
+        point.material.map=new T.CanvasTexture(sprite)
+        point.material.needsUpdate=true
+      }
+    })
     this.zoom(.65)
+  }
+  paint(){
+    super.paint()
+    if(this.radius&&this.markHunt)this.markHunt()
   }
   present(record,prior){
     if(record.step===this.current?.m.t)return

@@ -78,3 +78,13 @@
 @media(max-width:510px){.playRow{flex-wrap:wrap;gap:4px}.playRow :is(button,select,input){padding:0 6px;font-size:13px}#playAt{width:72px}}
 #watch:has(#playback:not([hidden])) #webPanel{max-height:calc(100svh - 355px)}
 @media(max-height:550px){#watch:has(#playback:not([hidden])) #webPanel{max-height:calc(100svh - 86px)}#watch:has(#playback:not([hidden])) :is(.progress,#readOnly){display:none}}
+#huntStrip{display:flex;align-items:center;gap:6px;font-size:13px;margin-bottom:6px}
+#huntStrip span{flex:1;color:var(--mint)}
+#huntStrip :is(button,select){font-size:13px;min-height:31px;padding:3px 7px;border-radius:7px}
+#markers{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+#markers i{position:absolute;width:24px;height:24px;border:2px solid var(--mark);border-radius:50%;box-shadow:0 0 5px #051421;transform:translate(-50%,-50%)}
+#markers i:before{content:attr(data-name);position:absolute;top:-25px;left:10px;white-space:nowrap;color:var(--mark);font:600 12px "Segoe UI",sans-serif;background:#071c2eef;padding:2px 6px;border-radius:6px}
+#markers i.target:before{top:24px;left:auto;right:10px}
+#markers i:nth-child(2):before{left:auto;right:12px}
+#watch:has(#markers i) :is(#selected,#pin){display:none}
+@media(max-width:620px){#huntStrip{flex-wrap:wrap}#huntStrip span{min-width:120px}}

@@ -109,14 +109,22 @@ def journal_row(file, detailed=False, since=None, *, at=None):
             if since != item['step']:
                 item['positions'] = positions(row['positions'])
                 if info.get('food_web') in (2,3,4,5):
-                    web=json.loads(row['events'])['web']
+                    events=json.loads(row['events'])
+                    web=events['web']
+                    if at is not None and at>info['start']:
+                        hunts={}
+                        for actor,k,victim,amount,action,_ in events['links']:
+                            if k==5:
+                                hit=hunts.setdefault(victim,dict(target=victim,method=action,hunters=[]))
+                                hit['hunters'].append(actor)
+                        item['hunts']=sorted(hunts.values(),key=lambda h:-len(h['hunters']))
                     web['small'].pop('events',None)
                     if web.get('balance',{}).get('zones'):
                         sample=db.execute('select t,state,observed from steps where t<=? and state is not null order by t desc limit 1',(row['t'],)).fetchone()
                         if sample:
                             web['census']=dict(split=sample['state']=='split',at=sample['t'],
                                 isolation=sample['observed'],eco=[sum(c) for c in zip(*web['balance']['zones'])],
-                                forms=json.loads(row['events'])['forms'])
+                                forms=events['forms'])
                     item['web']=web
             if at is None and info['status']=='complete':
                 anchor = db.execute('select sha from anchors where t=?',(row['t'],)).fetchone()

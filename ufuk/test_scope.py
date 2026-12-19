@@ -77,6 +77,9 @@ class ScopeTests(unittest.TestCase):
             self.assertEqual(len(frame['positions']),frame['pop'])
             self.assertEqual(frame['web']['census']['at'],161300)
             self.assertNotIn('chart',frame)
+            clip=s.command(dict(op='archive_frame',id=key,at=161626))
+            self.assertEqual(clip['hunts'],[dict(method='pack',hunters=[44872,44198],target=44208),
+                                            dict(method='ambush',hunters=[44629],target=43700)])
             for key,t in [(key,None),(key,True),(key,162001),('../unsafe',160000)]:
                 with self.assertRaises(ValueError):
                     s.command(dict(op='archive_frame',id=key,at=t))
