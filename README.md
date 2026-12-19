@@ -4,7 +4,9 @@
 
 Masaüstündeki **Lagün** simgesini aç. **Hızlı başlat** yeni bir yerel kayıt açar. **Canlı izle** çalışan dünyaya bağlanır. Kayıtlı bir tercihin yoksa **Besin ağı** dünyası 77.600. adımdan başlar ve 500 adım ilerler. Düğmelerin altındaki ayar satırından dünyayı, adım sayısını ve hızı değiştirebilirsin.
 
-**[Denge deneyi](GECMIS.md#denge-deneyi)** · **[Lagün'ü aç](Lagun-Masaustu.cmd)**
+**[İki denizde türleşme · 200.000](Denge-200000.html)** · [Yöntem ve bulgular](GECMIS.md#denge-deneyi) · [Yalıtım](history/denge_200000_yalitim.csv) · [Ekotipler](history/denge_200000_gruplar.csv) · [Küçük canlılar](history/denge_200000_kucuk.csv)
+
+Her iki denizde de dört küçük grup tüm 40.000 adım boyunca hayatta kaldı. Yeni üreme yalıtımı doğrulanmadı. Lagün girişindeki **Denge · 200.000** bağlantısı karşılaştırmayı açar. **Başlangıç ayarları** ile iki denizden birinin 160.000, 162.000, 170.000, 180.000, 190.000 veya 200.000 kaydından ayrı bir koşu başlatabilirsin.
 
 **Gözlem arşivi** içinde deniz ve adım seçip **Haritada izle** düğmesine bas. Oynatıcı 2B açılır. **3B** seçildiğinde deniz tabanı yüklenir. Örneğin Boğazlar'ın 161.626. adımında **Avı izle**, iki avcıyla hedefin son 24 adımını gösterir. Arşivi izlerken yeni bir deney başlamaz.
 

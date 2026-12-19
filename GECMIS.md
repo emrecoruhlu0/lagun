@@ -2,7 +2,7 @@
 
 [Çevrimdışı geçmiş](Gecmis.html) · [Canlı geçmiş](Lagun-Gecmis.cmd) · [3B laboratuvar](Lagun-Ufuk.cmd) · [Önceki Ufuk sonuçları](UFUK.md)
 
-[Denge deneyi · 160.000’den başlayan kollar](#denge-deneyi) · [Gözlem defteri](#gözlem-defteri)
+[Denge · 200.000](Denge-200000.html) · [Düzen ve bulgular](#denge-deneyi) · [Gözlem defteri](#gözlem-defteri)
 
 [Av ve savunma · 162.000](Av-Savunma.html) · [Deney düzeni ve bulgular](#av-ve-savunma)
 
@@ -901,3 +901,61 @@ Harita 300 × 180 × 30 birimdir. Ana canlı ve yumurta toplamı en çok 1.024, 
 4. **Üreme alanı** (`c0d5feb`). Üremeye hazır birey doğduğu habitata benzer alanlara yönelebilir. Sırtlar ve habitat farkları karşılaşmayı sınırlayabilir. Bu engeller eş reddi sayılmaz. Ayrışma ölçütleri ve eş uyumu değişmedi. Gruplar eş seçiminde etiket olarak kullanılmaz.
 
 İlk üç aşama birikimli kurallarla yeniden 160.000'den 161.000'e kadar denenir. Dördüncü aşama 162.000'e kadar izlenir. Uzatma koşulları (`c48ac77`) ana nüfusun hiçbir adımda 25'in altına düşmemesi, sonda en az 60 olması, dört küçük grubun kalması ve her birinde ikinci 1.000 adımda doğum görülmesidir. Boğazlar'da en düşük ve son ana nüfus 76 ve 90, Ufuk'ta 102 ve 103 oldu. İkinci yarıdaki küçük canlı doğumları sırasıyla 701 / 278 / 104 / 166 ve 699 / 235 / 91 / 160. İki deniz de uzatma koşullarını sağladı. Bu kısa deneme uzun dönemli dengede kalacaklarını garanti etmez.
+
+### 160.000–200.000 sonuçları
+
+[Karşılaştırmayı aç](Denge-200000.html) · [Özet](history/denge_200000_ozet.csv) · [Ekotipler ve biçimler](history/denge_200000_gruplar.csv) · [Küçük gruplar](history/denge_200000_kucuk.csv) · [Yalıtım](history/denge_200000_yalitim.csv) · [Ayrıntılı veri](history/denge_200000.json)
+
+**İki denizde de yeni türleşme doğrulanmadı.** Her birinde 400 ölçümün 400'ünde yeterli temas ve iki grupta da devam eden soy vardı. Yetişkinler hiçbir ölçümde ayrı küme koşullarını sağlayamadı. Beklenen ve gözlenen yalıtım da %85'e ulaşmadı. İki başlangıç kaydında da önceki tarihlerden bir yalıtım olayı vardı. Yeni olay sayısına bu kayıt eklenmedi.
+
+| 40.000 adım boyunca | Boğazlar | Ufuk |
+|---|---:|---:|
+| En ileri nesil, başlangıç → son | 245 → 333 | 236 → 334 |
+| Ana canlı, en az / ortalama / en çok | 67 / 207,14 / 474 | 62 / 193,90 / 413 |
+| Son canlı / yumurta / üretici | 172 / 1 / 115 | 124 / 2 / 167 |
+| En yüksek canlı ve yumurta toplamı | 486 | 426 |
+| Çıkan yavru / ölen ana canlı | 11.572 / 11.718 | 12.158 / 12.333 |
+| Geçici ayrışma görülen ölçüm | 80 / 400 | 39 / 400 |
+| A × B kabul / deneme | 10.060 / 16.707 | 7.946 / 11.066 |
+| Gözlenen yalıtım, son ölçüm | %40,35 | %29,93 |
+| Gözlenen en yüksek yalıtım | %45,35 · 199.300 | %36,05 · 160.200 |
+| Takip / pusu / ortak av | 267 / 1.957 / 15 | 181 / 1.723 / 3 |
+| Toplam ana av / küçük av | 2.239 / 11.561 | 1.907 / 11.293 |
+| 100 bin canlı-adım başına ana / küçük av | 27,02 / 139,53 | 24,59 / 145,60 |
+| Çağrı / takibe katılım | 7.161 / 3.622 | 1.499 / 510 |
+| Alternatif besin planı / farklı bir öğün | 52.524 / 4.078 | 55.892 / 5.643 |
+
+**Yalıtım.** Her 100 adımda bir ölçüm yapıldı. Test, en az altışar yetişkinli iki küme, en az 0,35 ortalama farkı ve 0,08 çekirdek farkı, en az %85 beklenen ve gözlenen yalıtım, yeterli temas ve iki grupta da en az iki kuşak soy devamı arıyor. Bunlar 1.200 adım birlikte sürmeli. Temas için son 2.000 adımda en az 20 gruplar arası deneme, 12 farklı çapraz çift ve her grubun içinde en az sekiz kabul gerekiyor. Gözlenen yalıtım, çapraz kabul oranının grup içi kabul oranına göre ne kadar düştüğüdür. İlk 19 ölçümde önceki deneyden temaslar da bulunur. Yalnızca yeni temasların yer aldığı 162.000 ve sonraki pencerelerde Ufuk'un zirvesi 164.500'de %34,09 oldu. Boğazlar'ın zirvesi aynı kaldı.
+
+**Ana gruplar.** A ve B, ekolojik özellik temelinde izlenen iki ekotiptir. Gövde biçimi aynı nüfusun başka bir sınıflamasıdır. Ortak avda birden fazla ekotip yer alıyorsa av her katılan grupta sayılır. Toplam avda aynı hedef bir kez sayılır.
+
+| Deniz ve ekotip | İlk → son | Doğum | Ölüm | Ana av | Av kaybı | Küçük av |
+|---|---:|---:|---:|---:|---:|---:|
+| Boğazlar A | 187 → 102 | 6.574 | 6.659 | 1.196 | 1.245 | 6.631 |
+| Boğazlar B | 131 → 70 | 4.998 | 5.059 | 1.050 | 994 | 4.930 |
+| Ufuk A | 95 → 56 | 5.493 | 5.532 | 855 | 836 | 5.847 |
+| Ufuk B | 204 → 68 | 6.665 | 6.801 | 1.053 | 1.071 | 5.446 |
+
+Boğazlar'da ok yüzgeçli / vatoz / şerit / balon dağılımı 3 / 104 / 37 / 174'ten 0 / 165 / 7 / 0'a, Ufuk'ta 6 / 220 / 13 / 60'tan 2 / 101 / 7 / 14'e değişti. Son sayımda vatoz biçimi iki denizde de baskındı. Biçimlerin yaygınlaşması tek başına türleşme kanıtı sağlamıyor.
+
+**Avcılık.** Pusu ana avların Boğazlar'da %87,4'ünü, Ufuk'ta %90,4'ünü oluşturdu. Ardışık 10.000 adımlık dönemlerde ortak avlar Boğazlar'da 6, 6, 3, 0 ve Ufuk'ta 1, 0, 1, 1 oldu. Ortak yakalamalar yaygınlaşmadı. Ana avlardan gelen enerjinin toplam alınan enerjiye oranı %0,59 ve %0,63 idi. Deney sırasında yumurta, çıkış ve ölüm kayıtlarının tamamı görülen ana avcılardan hiçbiri hem birden fazla defa ana avdan beslenip hem enerjisinin en az %60'ını oradan sağlamadı. Küçük av için aynı ölçütü 54 ve 80 birey sağladı. Bu, birey düzeyinde bir beslenme örüntüsü. Kalıcı bir avcı türü sonucuna varmak için yeterli değil.
+
+**Küçük canlılar.** Eski geniş sınır ve savunma koşusunda zooplankton Boğazlar'da 160.876'da, Ufuk'ta 161.001'de tükendi. 162.000'de eski ana nüfuslar 12 ve 29 iken yeni kolda 90 ve 103'tü. Denge koşusunda her adımda dört küçük grup da vardı. Ana ve küçük nüfusların ortak üst sınırlarına ulaşılmadı. Nüfuslar belirgin biçimde dalgalandı. Her haritada yalnızca bir rastgele akış kullanıldığı ve denizlerin başlangıç bireyleri farklı olduğu için denizler arasındaki farkı yalnızca harita veya tek bir kurala bağlayamayız.
+
+| Küçük grup | Boğazlar alt / son | Ufuk alt / son | 160.000'den kalan soylar, Boğazlar / Ufuk |
+|---|---:|---:|---:|
+| Zooplankton | 226 / 418 | 304 / 431 | 3 / 2 |
+| Küçük yüzücü | 113 / 142 | 114 / 145 | 1 / 3 |
+| Küçük leşçil | 72 / 97 | 72 / 98 | 2 / 3 |
+| Ayrıştırıcı | 115 / 166 | 114 / 162 | 4 / 5 |
+
+Küçük canlılar bölünerek ürer. Kalan soy sayısı 160.000. adımdaki bireylerden kaçının kendisinin veya torunlarının 200.000'de bulunduğunu gösterir. Örneğin Boğazlar'daki 142 küçük yüzücünün tümü tek başlangıç bireyine kadar izlenebiliyor.
+
+### Kayıtları yeniden inceleme
+
+Her denizde 20 ana kayıt parçası, iki deniz için toplam 80.000 yeni ana adım ve ilk üç aşamanın altı denemesinde 6.000 ek adım var. Dördüncü aşamanın ön denemesi ana serinin ilk parçasıdır. Her parça bağımsız şekilde baştan hesaplandı, adımlar ve tam kayıtlar doğrulandı. Birleşimlerde bir önceki son durumun özeti yeni parçanın ilk tam kaydıyla eşleşir. Ortak adım yalnızca bir kez sayılır.
+
+- Aşamalar `V-Bal{1,2,3}-{deniz}-160000-161000`, ana koşular `V-Bal4-{deniz}-{başlangıç}-{bitiş}` adıyla `history/runs` altında. Başlangıç dosyaları ile 200.000 son durumunun SHA-256 özetleri ve her parçanın kod sürümü JSON içindedir.
+- Yeni bir kısa tekrarı ayrı adla oluşturmak için örnek komut `python -X utf8 -m ufuk.experiment --journal history/runs/V-Web3-Straits-155000-160000.sqlite --at 160000 --balance 4 --steps 2000 --name Tekrar-Bogazlar`. Denge kuralı devam parçalarında dosyadan alınır. Ana diziyi doğrulamak için `python -X utf8 -m ufuk.marathon Straits` ve `python -X utf8 -m ufuk.marathon Reference` kullanıldı.
+- `python -X utf8 -m ufuk.balance_report` başlangıçları, temas kayıtlarını, demografiyi, besin akışını ve soyları denetler. 199.003. adımı ara kayıttan ve 200.000. adımı tam kayıttan geri yükler. Ardından HTML, JSON ve dört CSV üretir. `python -X utf8 -m ufuk.check_balance_report` ekran ve dönem toplamlarını sınar.
+- `python -X utf8 -m ufuk.check_scope`, `python -X utf8 -m ufuk.check_scope --live` ve `python -X utf8 -m ufuk.check_playback` arşivde, geçici canlı oturumda ve harita oynatıcısında çalışır. Masaüstündeki **Denge · 200.000** raporunda deniz veya av bağlantısı haritayı açar. Çevrimdışı dosyada aynı bağlantı adım günlüğüne gider.
