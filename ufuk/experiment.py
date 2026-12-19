@@ -53,6 +53,8 @@ def main():
     mobile=ap.add_mutually_exclusive_group()
     mobile.add_argument('--web3',type=int,nargs='?',const=len(STAGES),choices=range(1,len(STAGES)+1),
                         help='Restart at 150000 with cumulative mobile food changes')
+    from .balance import STAGES as BALANCE
+    mobile.add_argument('--balance',type=int,choices=range(1,len(BALANCE)+1),help='Cumulative balanced food web at 160000')
     from .ecology import MODES as ECOLOGY
     mobile.add_argument('--ecology',choices=ECOLOGY,help='Branch from a 160000 shelter checkpoint')
     ap.add_argument('--future',type=int,default=0,help='Future food and mobile RNG streams only')
@@ -64,7 +66,7 @@ def main():
         ap.error('Choose a positive number of steps')
     if args.future and not args.ecology:
         ap.error('--future requires --ecology')
-    if args.ecology and any((args.limit is not None,args.rounds,args.brain_mode,args.food_web,args.survey)):
+    if (args.ecology or args.balance) and any((args.limit is not None,args.rounds,args.brain_mode,args.food_web,args.survey)):
         ap.error('Ecology conditions use their own parameters')
     if args.journal:
         with closing(readonly(args.journal)) as db:
@@ -83,6 +85,9 @@ def main():
     if args.survey:
         from .straits import start_survey
         start_survey(r,args.survey)
+    if args.balance:
+        from .balance import install
+        install(r.w.pools[0],args.balance)
     if args.ecology:
         from .ecology import install
         install(r.w.pools[0],args.ecology,future=args.future)

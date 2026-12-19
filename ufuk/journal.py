@@ -168,6 +168,8 @@ class Journal:
                         self.set(future=p.fork['future'])
                     if 'ecology' in p.fork:
                         self.set(food_web=4,ecology=p.fork['ecology'])
+                        if 'balance' in p.fork:
+                            self.set(food_web=5,balance=p.fork['balance'])
         self.db.execute('INSERT INTO anchors VALUES (?,?,?)',(r.w.step,sha(raw),None if origin else raw))
         self.alive=None
         self.t=r.w.step-1
