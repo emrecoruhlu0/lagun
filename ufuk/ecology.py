@@ -5,7 +5,7 @@ from .world import configure_capacity
 START=160000
 MAIN=1024
 MOBILE=3072
-MODES=('control','room')
+MODES=('control','room','race')
 
 
 def configuration(mode):
@@ -36,6 +36,9 @@ def install(p,mode=None,*,state=None,future=0):
         if p.stage!=len(STAGES) or len(p.micro)>MOBILE:
             raise ValueError('Unexpected mobile layer')
     p.__class__=OpenWeb
+    if mode=='race':
+        from .defense import arm
+        arm(p,state)
     return p
 
 

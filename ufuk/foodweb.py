@@ -383,6 +383,9 @@ class FoodWeb(Fauna):
             elif action=='flee':
                 a.max_speed *= 1.+.31*a.alert
 
+    def strike_odds(self,b,hunters,action,odds):
+        return odds
+
     def strike(self,b,group):
         """Resolve one target once. Only close, committed hunters can share a kill."""
         if not b.alive:
@@ -406,6 +409,7 @@ class FoodWeb(Fauna):
         power = sum(a.size*(.48+.65*meat(a)) for a in hunters)
         defense = b.size*(.79+.38*b.alert)
         odds = clip(.19+.33*(power/defense-1.)+.12*(action=='ambush'),.025,.79)
+        odds = self.strike_odds(b,hunters,action,odds)
         used = {a.id for a in hunters}
         for a in hunters:
             a.energy -= min(.9,max(0.,a.energy-.01))

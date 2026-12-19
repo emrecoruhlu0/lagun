@@ -51,3 +51,66 @@ class Capacity(unittest.TestCase):
         self.assertEqual(b.limit,506)
         with self.assertRaises(ValueError):
             install(world(),'room',future=-1)
+
+
+class Defense(unittest.TestCase):
+    def setUp(self):
+        self.p=p=install(world(),'race')
+        p.small_serial=800
+        p.small_events=[]
+        p.width,p.height=300,180
+        p.dimensions=(300,180)
+        p.box=(300,180,120)
+        p.floor=lambda x,y: 20.
+        p.refuges=[[.9]*300 for _ in range(180)]
+        p.confusion={}
+        self.b=p.micro[0]
+        self.a=Item(id=1,x=299.9,y=10.,z=1.,nose=0.,chase=.5,sight=9.,patience=.1,team=.25,twilight=.5)
+
+    def test_guard_tradeoff_and_senses(self):
+        a,b,p=self.a,self.b,self.p
+        a.nose=0.
+        b.guard=(0.,0.,0.)
+        reach=p.detection(a,b)
+        base=p.small_cost(b)
+        b.guard=(.9,.5,.8)
+        self.assertGreater(p.small_cost(b),base)
+        hidden=p.detection(a,b)
+        a.nose=1.
+        self.assertLess(hidden,p.detection(a,b))
+        self.assertLess(p.detection(a,b),reach)
+
+    def test_hatch_and_burst(self):
+        from unittest.mock import patch
+        from .defense import neighbors
+        a,b,p=self.a,self.b,self.p
+        with patch.object(p.small_rng,'random',return_value=.95):
+            child=p.split_small(b)
+        self.assertEqual(child.guard,b.guard)
+        child.x=299.99
+        self.assertEqual(neighbors([b,child],[b],p.box,1.)[b.id],[child])
+        e=b.energy
+        with patch.object(p.small_rng,'random',return_value=0.):
+            p.evade(a,b,[child])
+        self.assertGreater(b.x,.2)
+        self.assertLess(b.energy,e)
+        self.assertEqual(p.small_counts['bursts'],1)
+        self.assertGreater(p.confusion[b.id],0.)
+        self.assertTrue(.45<=b.z<=19.55)
+
+    def test_school_vs_pack(self):
+        a,b,p=self.a,self.b,self.p
+        b.alert=.95
+        a.alive=True
+        p.guards={b.id:[a]}
+        self.assertEqual(p.strike_odds(b,[a],'pursuit',.5),.5)
+        p.guards[b.id].append(Item(id=3,team=1.,alive=True))
+        solo=p.strike_odds(b,[a],'pursuit',.5)
+        pair=p.strike_odds(b,[a,Item(id=2,team=1.)],'pack',.5)
+        self.assertTrue(0<solo<pair<.5)
+
+    def test_controls_unchanged(self):
+        self.assertFalse(hasattr(world().micro[0],'guard'))
+        self.assertFalse(hasattr(install(world(),'room').micro[0],'guard'))
+        b=install(world(),'race',future=41).micro[0]
+        self.assertEqual(b.guard,self.b.guard)
