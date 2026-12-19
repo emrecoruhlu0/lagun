@@ -1,11 +1,16 @@
 """Cumulative balance treatments from the archived shelter checkpoint."""
+import math
+from scipy.spatial import cKDTree
 from reef.inheritance import clip
-from pelagic.volume import squared
+from reef.model import ADULT
+from .foodweb import relatives
+from .defense import neighbors
+from pelagic.volume import squared, offset, xyz
 from .ecology import install as expand
 from .defense import Contest
 from .web2 import Small
 
-STAGES=('nurseries','switching')
+STAGES=('nurseries','switching','coordination')
 # Space scales for density-dependent settlement, not population ceilings.
 SPACE=(255.,82.,52.,82.)
 
@@ -70,6 +75,76 @@ class Balanced(Contest):
     def cache_frame_data(self):
         self.fallback={}
         super().cache_frame_data()
+        if self.balance>=3:
+            self.coordinate()
+
+    def update_small(self):
+        if self.balance>=3:
+            self.school_small()
+        super().update_small()
+
+    def school_small(self):
+        # Compute all headings before turning. Keep spacing at close range,
+        # align nearby and swim together at the edge of the sensory radius.
+        self.turn_cost={}
+        members=[b for b in self.micro if b.kind in (0,1)]
+        if len(members)<2:
+            return
+        tree=cKDTree([xyz(b) for b in members],boxsize=self.box)
+        turns={}
+        for i,j in sorted(tree.query_pairs(3.3)):
+            a,b=members[i],members[j]
+            if a.kind!=b.kind:
+                continue
+            dx,dy,dz=offset(a,b,self.dimensions)
+            d=math.hypot(dx,dy,dz)
+            separation=-2. if d<.68 else .34
+            for own,other,direction in ((a,b,1),(b,a,-1)):
+                x,y=turns.get(own.id,(0.,0.))
+                scale=direction*separation/max(.15,d)
+                turns[own.id]=(x+scale*dx+.6*math.cos(other.angle),
+                               y+scale*dy+.6*math.sin(other.angle))
+        for a in members:
+            if a.id not in turns:
+                continue
+            x,y=turns[a.id]
+            motion=clip((math.atan2(y,x)-a.angle+math.pi)%math.tau-math.pi,-.55,.55)*a.guard[2]
+            a.angle+=motion
+            self.turn_cost[a.id]=.003*abs(motion)
+            self.small_counts['school_turns']+=1
+
+    def small_cost(self,b):
+        cost=super().small_cost(b)
+        return cost+self.turn_cost.get(b.id,0.) if self.balance>=3 else cost
+
+    def coordinate(self):
+        # A neighbouring adult can answer a visible pursuit. The original
+        # reach, kinship, energy expenditure and sharing checks still apply.
+        callers=[a for a in self.prey if a.team>.44 and
+                 self.plans.get(a.id,('',))[0] in ('ambush','pursuit')]
+        close=neighbors(self.prey,callers,self.box,4.5)
+        for leader in callers:
+            _,target=self.plans[leader.id]
+            candidates=[]
+            for a in close[leader.id]:
+                if (a is target or a.id in self.plans or a.team<=.44 or a.age<ADULT
+                        or self.step<a.rest_until or a.gut>=23*a.size or a.energy<=2.
+                        or relatives(a,target)):
+                    continue
+                d=squared(a,target,self.dimensions)
+                if d<min(a.sight,5.)**2:
+                    candidates.append((d,a.id,a))
+            if not candidates:
+                continue
+            ally=min(candidates)[2]
+            self.small_counts['calls']+=1
+            leader.energy-=.025
+            if self.web_rng.random()>=ally.team*leader.team:
+                continue
+            self.plans[ally.id]=('pursuit',target)
+            self.signal(ally,target,.65+.25*ally.chase)
+            self.small_counts['recruited']+=1
+            self.small_events.append(['join',leader.id,ally.id,target.id])
 
     def plan(self,a,items,near):
         chosen=super().plan(a,items,near)

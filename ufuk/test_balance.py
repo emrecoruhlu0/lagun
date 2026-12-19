@@ -53,6 +53,35 @@ class BalanceTests(unittest.TestCase):
         with patch.object(Contest,'plan',return_value=('pursuit',a)):
             self.assertEqual(p.plan(a,[],[])[0],'pursuit')
 
+    def test_school_wrap_and_recruit(self):
+        p=install(world(),3)
+        p.box=(300,180,120)
+        p.dimensions=(300,180)
+        p.small_events=[]
+        a=p.micro[0]
+        from copy import copy
+        b=copy(a)
+        b.id=-2
+        b.x=299.8
+        b.angle=1.2
+        p.micro.append(b)
+        p.school_small()
+        self.assertEqual(p.small_counts['school_turns'],2)
+        def adult(i,x):
+            return Item(id=i,x=x,y=2.,z=1.,energy=100.,age=1000,kin={i},gut=3.,
+                        size=1.,sight=7.,team=1.,rest_until=0,chase=.4)
+        l,t,h=adult(1,.2),adult(2,299.8),adult(3,299.5)
+        p.prey=[l,t,h]
+        p.plans={1:('pursuit',t)}
+        p.signal=lambda *args:None
+        p.coordinate()
+        self.assertEqual(p.plans[3],('pursuit',t))
+        self.assertEqual(p.small_events,[['join',1,3,2]])
+        del p.plans[3]
+        h.kin.add(2)
+        p.coordinate()
+        self.assertNotIn(3,p.plans)
+
     def test_stage_validation(self):
         with self.assertRaises(ValueError):
             install(world(),0)
