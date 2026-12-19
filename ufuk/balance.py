@@ -1,10 +1,11 @@
 """Cumulative balance treatments from the archived shelter checkpoint."""
-from collections import Counter
+from reef.inheritance import clip
+from pelagic.volume import squared
 from .ecology import install as expand
 from .defense import Contest
 from .web2 import Small
 
-STAGES=('nurseries',)
+STAGES=('nurseries','switching')
 # Space scales for density-dependent settlement, not population ceilings.
 SPACE=(255.,82.,52.,82.)
 
@@ -65,6 +66,50 @@ class Balanced(Contest):
                 self.small_counts['dodge_minnow']+=1
                 return
         super().feed_small(b,target)
+
+    def cache_frame_data(self):
+        self.fallback={}
+        super().cache_frame_data()
+
+    def plan(self,a,items,near):
+        chosen=super().plan(a,items,near)
+        if self.balance<2 or a.energy>=135. or a.gut>8.*a.size:
+            return chosen
+        # Use the animal's fading receipts to identify its habitual prey.
+        k=max(range(5,10),key=a.receipts.__getitem__)
+        if a.receipts[k]<max(2.,.12*sum(a.receipts)):
+            return chosen
+        if chosen:
+            action,target=chosen
+            current={'pursuit':5,'ambush':5,'scavenge':3,'raid':4}.get(action)
+            if action=='snap':
+                current=6+target.kind
+            if current==k:
+                return chosen
+        # A missed opportunity can prompt an active search for an edible
+        # producer. This changes steering, never bite range or assimilation.
+        reach=min(a.sight,3.+4.*a.sieve)
+        options=self.plant_index.query_ball_point((a.x,a.y,a.z),reach,return_sorted=True)
+        best=None
+        score=.18 if chosen else .0
+        for i in options:
+            b=self.plants[i]
+            fit=self.yield_fraction(a,b.kind)/(1.+.10*squared(a,b,self.dimensions))
+            if fit>score:
+                score,best=fit,b
+        if best is not None:
+            chosen=('forage',best)
+        if chosen:
+            self.fallback[a.id]=k
+            self.small_counts['switch_plans']+=1
+        return chosen
+
+    def receive(self,a,k,raw,source,action,victim=0,level=1.):
+        super().receive(a,k,raw,source,action,victim,level)
+        if self.balance>=2 and a.id in self.fallback and self.fallback[a.id]!=k:
+            self.small_counts['switch_meals']+=1
+            self.small_counts['switch_'+str(k)]+=1
+            self.small_events.append(['switch',a.id,self.fallback[a.id],k])
 
     def web_stats(self):
         w=super().web_stats()
