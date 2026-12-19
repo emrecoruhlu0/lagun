@@ -52,6 +52,7 @@ def list_runs(local=LOCAL):
                     key=info['arm'] if old else file.stem
                     groups.setdefault(key,dict(key=key,arm=info['arm'],kind=info['kind'],
                         geography=info.get('survey',{}).get('geography'),
+                        experiment=info.get('ecology',{}).get('experiment'),future=info.get('future'),
                         webVersion=info.get('food_web'),mobileStage=len(info.get('web3',{}).get('rules',[])),
                         limit=info['limit'],rounds=info.get('rounds',3),mode=info.get('brain_mode','plain'),web=bool(info.get('food_web')),created=info['created'],parts=[]))['parts'].append(
                         dict(run=file.stem,first=first,last=last,status=info['status'],
@@ -73,6 +74,23 @@ def history():
         return []
 
 
+def display_events(events):
+    """Only the standalone HTML needs a smaller payload. Keep full journals and API."""
+    events.pop('neural',None)
+    events.pop('inherit',None)
+    if 'web' in events:
+        web=events['web']
+        for key in ('traits','diets','gland','attempts','filtered','grown','predator_eaten','start'):
+            web.pop(key,None)
+        if 'guard' in web:
+            web['guard']=True
+        if 'small' in web:
+            counts=web['small']['counts']
+            web['small']['counts']={k:counts[k] for k in ('shelter_escape','bursts','confused','ceiling_ticks') if k in counts}
+            web['small'].pop('generation',None)
+    return events
+
+
 def table(group,local=LOCAL,heat=False):
     rows=[]
     counts=[]
@@ -87,7 +105,7 @@ def table(group,local=LOCAL,heat=False):
                         raise ValueError('Inconsistent segment boundary')
                     continue
                 events=json.loads(raw[15])
-                rows.append([*raw[:15],events,idx])
+                rows.append([*raw[:15],display_events(events) if heat else events,idx])
                 if heat:
                     agents=np.frombuffer(zlib.decompress(raw[16]),dtype=[('id','<u4'),('x','<u2'),('y','<u2'),('z','<u2')])
                     cell=np.minimum(agents['y']//1500,11)*20+np.minimum(agents['x']//1500,19)

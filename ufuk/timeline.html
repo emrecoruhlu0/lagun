@@ -93,6 +93,7 @@ function note(s){put('note',s);$('note').hidden=!s}
 const modes={motor:'1 · Motor birikimi',polarity:'2 · Hücre tipleri',stdp:'3 · STDP',delay:'4 · Akson gecikmesi',prune:'5 · Budama',modulate:'6 · Nöromodülasyon',consolidate:'7 · Uzun süreli bellek',regions:'8 · Beyin bölgeleri',plain:'Hafıza kapalı',trace:'Güçlü iz',soft:'Hafif iz',cost:'Hafif iz + maliyet',inherit:'Kalıtsal tur + maliyet',lif:'SNN · Ateşleme',hebb:'SNN · Hebb',reward:'SNN · Ödüllü öğrenme'}
 function mapName(g){
  const name=g.geography==='straits-v1'?'Boğazlar Denizi':'Ufuk Denizi'
+ if(g.experiment||g.key.startsWith('V-Eco-control-'))return name+' · '+({race:'Av ve savunma',room:'Geniş sınırlar'}[g.experiment]||'Eski sınırlar')+' · '+(g.future?'Tohum '+g.future:'Kayıt akışı')
  return g.mobileStage?name+' · '+['','Üreme','Üreme ve sığınak','Sınırlı algı','Sığınaklar'][g.mobileStage]:
         name+(g.geography==='straits-v1'?'':' · Kontrol')
 }
@@ -279,6 +280,9 @@ function show(j){
     ['Yakalanan küçük av · 150.000’den beri',fmt(w.meals.slice(6).reduce((a,b)=>a+b,0))],
     ['Protein / yağ / mineral deposu',w.nutrition.map(v=>'%'+fmt(100*v,1)).join(' / ')],
     ['Kalıtsal boyut · en küçük / ortalama / en büyük',w.body.map(v=>fmt(v,2)).join(' / ')])
+  if(w.room)pairs.push(['Küçük canlı / ortak sınır',fmt(r[17])+' / '+fmt(w.room[1])],
+    ['Ortak sınıra ulaşan adım',fmt(w.small.counts.ceiling_ticks||0)])
+  if(w.guard)pairs.push(['Ani kaçış / sürüyle engellenen yakalama',fmt(w.small.counts.bursts||0)+' / '+fmt(w.small.counts.confused||0)])
   if(w.small?.sheltered)pairs.push(['Sığınakta / toplam küçük canlı',fmt(r[24])+' / '+fmt(r[17])],
     ['Sığınakla kurtulma · 150.000’den beri',fmt(w.small.counts.shelter_escape||0)])
   pairs.push(['Fitoplankton / yosun / dip bitkisi',w.producers.map(n=>fmt(n)).join(' / ')],
@@ -301,6 +305,8 @@ function show(j){
   if(!idx&&(ev.links.length||ev.web.small?.events.length))events.push('Başlangıç kaydındaki son olaylar · Sayaçlara tekrar eklenmez')
   for(const [a,k,b,g,action] of ev.links)events.push('#'+a+' · '+food[k]+(b?' #'+b:'')+' · '+method[action]+' · '+fmt(g,2)+' enerji')
   for(const [kind,a,b,k,generation] of ev.web.small?.events||[]){
+   if(kind==='burst')events.push('Küçük canlı #'+a+' · #'+b+' yaklaşınca kaçış hamlesi · Yakında '+k+' grup üyesi')
+   if(kind==='guard')events.push('#'+a+' · Kamuflaj / kaçış / sürü desteği · '+[b,k,generation].map(x=>fmt(x,3)).join(' / '))
    if(kind==='bud')events.push(food[k+6]+' · #'+a+' bölündü · #'+b+' · '+generation+'. kuşak')
    if(kind==='eat')events.push('Küçük yüzücü #'+a+' zooplankton #'+b+' yakaladı')
    if(kind==='lost')events.push(food[b+6]+' #'+a+' · Açlık veya yaş sınırı')
