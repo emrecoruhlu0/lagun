@@ -2,6 +2,8 @@
 
 [Çevrimdışı geçmiş](Gecmis.html) · [Canlı geçmiş](Lagun-Gecmis.cmd) · [3B laboratuvar](Lagun-Ufuk.cmd) · [Önceki Ufuk sonuçları](UFUK.md)
 
+[Denge deneyi · 160.000’den başlayan kollar](#denge-deneyi) · [Gözlem defteri](#gözlem-defteri)
+
 [Av ve savunma · 162.000](Av-Savunma.html) · [Deney düzeni ve bulgular](#av-ve-savunma)
 
 [3, 6 ve 12 turu karşılaştır](Beyin-Deneyi.html) · [İletim turu deneyi](#iletim-turu-deneyi)
@@ -16,7 +18,7 @@
 
 ## İlk bakış
 
-1. `Gecmis.html` dosyasını güncel bir tarayıcıda aç. Kurulum gerektirmeyen bu kopyada 40 seri ve toplam 87.900 adım var. 39.000 adım arşivden yeniden hesaplandı. 48.900 adım yeni deneylerde kaydedildi. Başlangıç gözlemleri adım sayısına dahil değil.
+1. `Gecmis.html` dosyasını güncel bir tarayıcıda aç. Kayıt menüsü doğrulanmış deneylerle arşivden yeniden hesaplanmış serileri ayrı gösterir. Başlangıç gözlemleri adım sayısına dahil değildir.
 2. Üst menüden **A · Referans · 1.024 · Deney** seç. Ölçümü **Bitki** yap. 66.266. adımda bitki sayısı 1.878’e iniyor. Bir adım ileri veya geri giderek olayları ve konum dağılımını karşılaştır.
 3. **Nüfus sınırı ve besin** tablosunun son sütununda 66.611’e tıkla. 4.096 sınırındaki koşuda o anda 14 bitki kalıyor. Canlı sayısındaki düşüşü görmek için ölçümü **Canlı nüfusu** yap.
 4. Yeni oturumları ve en güncel Git geçmişini görmek için `Lagun-Gecmis.cmd` dosyasını çalıştır. **Bu adımdan devam et** seçili adımdan bağımsız bir dünya açar. Ara adımların geri yüklenmesi işlemci hızına ve en yakın kontrol noktasına bağlı olarak birkaç dakika sürebilir. Tekrarı başlatınca yeni bir günlük oluşur.
@@ -873,3 +875,27 @@ Boğazlar’da küçük yüzücülerin 120’si de 150.000’deki #−167 kurucu
 2. Arşiv adları `V-Eco-{kol}-{deniz}-{akış}-160000-162000`. Her kayıt `python -X utf8 -m ufuk.freeze_run {ad} --until 162000` ile bağımsız olarak yeniden oynatıldı. Tüm adım satırları ve 160.000, 161.000, 162.000 kontrol noktaları karşılaştırıldı. 18 koşuda 36.000 yeni adım var. Ortak başlangıç satırları başlangıç nüfusuna dahildir, av ve doğum sayaçlarına ikinci kez girmez.
 3. `python -X utf8 -m ufuk.contest_report` arşivlerden JSON, CSV ve HTML üretir. `python -X utf8 -m ufuk.check_contest` nüfus dengesini, alt dönemleri, soy katkılarını ve etkileşimli raporu denetler. CSV dosyalarındaki toplam ve iki alt dönem üst üste eklenmemelidir. Ekotip ve gövde sınıfları aynı ana nüfusun iki ayrı dağılımıdır. Karışık ortak avda her katılımcı grubun sayısı artar, toplamda tek hedef sayılır.
 4. [Geçmiş](Gecmis.html) her adımdaki sayı ve olayları gösterir. Çevrimdışı HTML yalnızca görünümde kullanılan verileri taşır. Tam olaylar, genler ve ham konumlar [SQLite arşivlerinde](history/runs/) saklıdır. Arşiv kodu ve başlangıç özeti her koşunun günlüğünde ve JSON’da yer alır. Yeni kontrol noktası şeması 10, önceki kayıtların okuyucuları korunur.
+
+## Gözlem defteri
+
+- **Lagün → Gözlem arşivi → Haritada izle** seçilen adımın ana canlılarını 2B veya isteğe bağlı 3B gösterir. Denge arşivinde birbirine bağlı 2.000 adımlık parçalar arasında kaydırabilir, geri gidebilir, tek tek adım atabilir ve oynatabilirsin. Oynatma kaydı okur, simülasyon motorunu çalıştırmaz. Harici ve arşiv görünümünde konumlar kayıttan gelir. Gövde temsilidir. Ardışık karelerde bakış yönü hareketten tahmin edilir.
+- **Gözlem → Olaylar → Ortak av** ile bir zaman bağlantısı seç. Arşiv haritasında **Avı izle** yakalamadan önceki 24 adıma döner. Sarı avcıları, turuncu hedefi işaretler. Avlanan birey yakalama adımının sonundaki canlılar arasında bulunmaz. Örneğin Boğazlar'da 161.626. adımda #44872 ve #44198 birlikte #44208'i avladı. Aynı adımda #44629 pusu kurarak #43700'ü yakaladı. İki av arasında hedef menüsünden geçebilirsin.
+- **Canlı izle → Gözlem** paneli açıkken yalnızca istenen kaydın verileri okunur. 100, 500 veya 2.000 adım seçebilirsin. Panel geçerli kayıt parçasının başlangıcında kesilir. Gerçek aralık üstte yazar. **Sabitle** veri panelini tutar, **Sona dön** yeniden izlemeye bağlanır. Canlı simülasyon etkilenmez.
+- **Canlılar** adım konumlarını, kuşakları ve kayıt penceresindeki öğünleri listeler. Bireyin tam özellikleri, yumurtalar, küçük canlılar ve nöronlar seçilen adıma eşit veya daha eski en yakın tam kayıtla sınırlıdır. Denge koşularında tam kayıt aralığı 1.000 adımdır. Yalnızca o kayıtta bulunan bireylerin ağları açılır. **Kayıt** sekmesinde koşu, kaynak, ölçüm penceresi ve indirilebilir JSON bulunur.
+
+## Denge deneyi
+
+Önceki sürüm `6609ff9` üzerinde `donum/av-savunma-162000` etiketiyle korundu. Yeni kol `codex/denge-200000`. 2B ve 3B başlangıçlar, eski besin ağları ve önceki sınırlar seçilebilir. Denge kuralları yalnızca yeni kolda etkinleşir. Tam kayıt biçimi 11, önceki biçimler aynı okuyucu ile açılır.
+
+### Başlangıç ve aşamalar
+
+Her harita kendi `history/runs/V-Web3-{deniz}-155000-160000.sqlite` dosyasındaki 160.000. adımı kullanır. Boğazlar (`Straits`) 318 ana canlı, 22 yumurta ve 501 üreticiyle, Ufuk (`Reference`) 299 ana canlı, 12 yumurta ve 368 üreticiyle başlar. İkisinde de 359 zooplankton, 120 küçük yüzücü, 72 küçük leşçil ve 112 ayrıştırıcı vardır. Bireyler, duyu ve bellek durumları, kaynaklar, tohum akışları ve statik coğrafya kendi denizindeki başlangıçla eşleştirilir. Eski av ve savunma kolundaki başlangıç savunma özellikleri aynı kimliklerden yeniden elde edilir.
+
+Harita 300 × 180 × 30 birimdir. Ana canlı ve yumurta toplamı en çok 1.024, küçük canlılar birlikte en çok 3.072, üreticiler en çok 3.752 olabilir. Dünya, besin ağı ve küçük canlı tohumları sırasıyla 53.127, 771.205 ve 155.027. Bölgesel SNN altı iletim turu kullanır. Aynı örneklem büyüklüğünü karşılaştırmak için eski `V-Eco-race-{deniz}-0-160000-162000` kaydı kullanılır. Yeniden tohumlama veya sonradan canlı ekleme yapılmaz.
+
+1. **Yavru alanları** (`8d2575e`). Zooplankton 6 yaş adımı ve 19 enerjiyle bölünebilir. Birikmiş enerji iki yavruya pay edilir. Sığınak, kamuflaj ve kaçış küçük yüzücülere karşı da işler. Dört küçük grupta yerleşme olasılığı yoğunlukla azalır. 255, 82, 52 ve 82 değerleri yerleşme eğrisinin ölçekleridir. Ortak sınıra kadar bu değerler aşılabilir.
+2. **Besin değiştirme** (`2cb0885`). Aç bir avcı son besin alımında önemli yer tutan avı plana alamazsa erişebildiği başka bir besine yönelebilir. Arama ve gerçekten yenilen farklı öğün ayrı kaydedilir.
+3. **Sürü ve av** (`942b7c1`). Zooplankton ve küçük yüzücüler komşularına göre yönlerini ve aralıklarını ayarlar, dönüş enerji harcatır. Yakındaki bir yetişkin gördüğü hedefin takibine katılabilir. Davet, takibe katılma ve aynı avı paylaşma ayrı olaylardır.
+4. **Üreme alanı** (`c0d5feb`). Üremeye hazır birey doğduğu habitata benzer alanlara yönelebilir. Sırtlar ve habitat farkları karşılaşmayı sınırlayabilir. Bu engeller eş reddi sayılmaz. Ayrışma ölçütleri ve eş uyumu değişmedi. Gruplar eş seçiminde etiket olarak kullanılmaz.
+
+İlk üç aşama birikimli kurallarla yeniden 160.000'den 161.000'e kadar denenir. Dördüncü aşama 162.000'e kadar izlenir. Uzatma koşulları (`c48ac77`) ana nüfusun hiçbir adımda 25'in altına düşmemesi, sonda en az 60 olması, dört küçük grubun kalması ve her birinde ikinci 1.000 adımda doğum görülmesidir. Boğazlar'da en düşük ve son ana nüfus 76 ve 90, Ufuk'ta 102 ve 103 oldu. İkinci yarıdaki küçük canlı doğumları sırasıyla 701 / 278 / 104 / 166 ve 699 / 235 / 91 / 160. İki deniz de uzatma koşullarını sağladı. Bu kısa deneme uzun dönemli dengede kalacaklarını garanti etmez.

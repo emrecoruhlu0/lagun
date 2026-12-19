@@ -4,6 +4,12 @@
 
 Masaüstündeki **Lagün** simgesini aç. **Hızlı başlat** yeni bir yerel kayıt açar. **Canlı izle** çalışan dünyaya bağlanır. Kayıtlı bir tercihin yoksa **Besin ağı** dünyası 77.600. adımdan başlar ve 500 adım ilerler. Düğmelerin altındaki ayar satırından dünyayı, adım sayısını ve hızı değiştirebilirsin.
 
+**[Denge deneyi](GECMIS.md#denge-deneyi)** · **[Lagün'ü aç](Lagun-Masaustu.cmd)**
+
+**Gözlem arşivi** içinde deniz ve adım seçip **Haritada izle** düğmesine bas. Oynatıcı 2B açılır. **3B** seçildiğinde deniz tabanı yüklenir. Örneğin Boğazlar'ın 161.626. adımında **Avı izle**, iki avcıyla hedefin son 24 adımını gösterir. Arşivi izlerken yeni bir deney başlamaz.
+
+**Gözlem** panelinde **Seyir**, **Avlar**, **Kaynaklar**, **Üreme**, **Gruplar**, **Canlılar**, **Olaylar** ve **Kayıt** sekmeleri var. **Sabitle** paneldeki zamanı tutar. **Canlılar → Tam kayıt ve nöronlar** en son tam kayıttan bir bireyin sinir ağını, özelliklerini ve genlerini açar. **Kayıt** sekmesinden seçili pencereyi indirebilirsin.
+
 **[Av ve savunma · 162.000](Av-Savunma.html)** · [Yöntem ve sonuçlar](GECMIS.md#av-ve-savunma) · [Koşu tablosu](history/av_savunma.csv) · [Ekotipler ve biçimler](history/av_gruplari.csv) · [Soylar](history/av_soylari.csv) · [Özellik değişimi](history/av_secim.csv)
 
 **Lagün → Başlangıç ayarları** altında iki deniz için **Sığınaklar · 160.000** eski sınırları korur. **Geniş sınırlar** ve **Av ve savunma** dünyalarını 160.000’den yeniden başlatabilir veya kayıt akışının 162.000’deki canlılarıyla ilerletebilirsin. **Besin ağı → Kaynaklar** ortak kullanım ve kaçış sayaçlarını gösterir. Raporda deniz, akış ve dönemi seç. Grafiği tıklayarak tek adımı, **Günlük** bağlantısından da o koşunun bütün adımlarını inceleyebilirsin.
