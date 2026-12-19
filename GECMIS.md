@@ -18,7 +18,7 @@
 
 ## İlk bakış
 
-1. `Gecmis.html` dosyasını güncel bir tarayıcıda aç. Kayıt menüsü doğrulanmış deneylerle arşivden yeniden hesaplanmış serileri ayrı gösterir. Başlangıç gözlemleri adım sayısına dahil değildir.
+1. `Gecmis.html` dosyasını güncel bir tarayıcıda aç. Kopyada 130 seri ve toplam 378.300 adım bulunur. 39.000 adım arşivden yeniden hesaplandı, 339.300 adım deneylerde kaydedildi. Başlangıç gözlemleri adım sayısına dahil değildir.
 2. Üst menüden **A · Referans · 1.024 · Deney** seç. Ölçümü **Bitki** yap. 66.266. adımda bitki sayısı 1.878’e iniyor. Bir adım ileri veya geri giderek olayları ve konum dağılımını karşılaştır.
 3. **Nüfus sınırı ve besin** tablosunun son sütununda 66.611’e tıkla. 4.096 sınırındaki koşuda o anda 14 bitki kalıyor. Canlı sayısındaki düşüşü görmek için ölçümü **Canlı nüfusu** yap.
 4. Yeni oturumları ve en güncel Git geçmişini görmek için `Lagun-Gecmis.cmd` dosyasını çalıştır. **Bu adımdan devam et** seçili adımdan bağımsız bir dünya açar. Ara adımların geri yüklenmesi işlemci hızına ve en yakın kontrol noktasına bağlı olarak birkaç dakika sürebilir. Tekrarı başlatınca yeni bir günlük oluşur.
@@ -877,6 +877,8 @@ Boğazlar’da küçük yüzücülerin 120’si de 150.000’deki #−167 kurucu
 4. [Geçmiş](Gecmis.html) her adımdaki sayı ve olayları gösterir. Çevrimdışı HTML yalnızca görünümde kullanılan verileri taşır. Tam olaylar, genler ve ham konumlar [SQLite arşivlerinde](history/runs/) saklıdır. Arşiv kodu ve başlangıç özeti her koşunun günlüğünde ve JSON’da yer alır. Yeni kontrol noktası şeması 10, önceki kayıtların okuyucuları korunur.
 
 ## Gözlem defteri
+
+[3B ortak av](history/Ortak-av-161626.png) · [Oynatıcı ve av istatistikleri](history/Gozlem-161626.png) · [Bireyin sinir ağı](history/Noron-162000.png)
 
 - **Lagün → Gözlem arşivi → Haritada izle** seçilen adımın ana canlılarını 2B veya isteğe bağlı 3B gösterir. Denge arşivinde birbirine bağlı 2.000 adımlık parçalar arasında kaydırabilir, geri gidebilir, tek tek adım atabilir ve oynatabilirsin. Oynatma kaydı okur, simülasyon motorunu çalıştırmaz. Harici ve arşiv görünümünde konumlar kayıttan gelir. Gövde temsilidir. Ardışık karelerde bakış yönü hareketten tahmin edilir.
 - **Gözlem → Olaylar → Ortak av** ile bir zaman bağlantısı seç. Arşiv haritasında **Avı izle** yakalamadan önceki 24 adıma döner. Sarı avcıları, turuncu hedefi işaretler. Avlanan birey yakalama adımının sonundaki canlılar arasında bulunmaz. Örneğin Boğazlar'da 161.626. adımda #44872 ve #44198 birlikte #44208'i avladı. Aynı adımda #44629 pusu kurarak #43700'ü yakaladı. İki av arasında hedef menüsünden geçebilirsin.
