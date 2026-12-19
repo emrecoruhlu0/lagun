@@ -90,7 +90,8 @@ const table=(heads,rows)=>'<div class="scroller"><table><thead><tr>'+heads.map(x
 const pair=fn=>'<div class="two">'+arms.map((a,i)=>'<article style="--c:'+colors[i]+'">'+sea(i)+fn(a,i)+'</article>').join('')+'</div>'
 function at(a,t,label){
  const p=a.parts.find(q=>q.end>=t&&t>=q.start)
- return '<a href="Gecmis.html#run='+p.run+'&at='+t+'" target="_blank" rel="noopener">'+label+' ↗</a>'
+ const link=location.protocol==='file:'?'Gecmis.html#run='+p.run+'&at='+t:'/#izle='+p.run+'&adim='+t
+ return '<a href="'+link+'" target="_blank" rel="noopener">'+label+' ↗</a>'
 }
 $('range').textContent='Denge deneyi  /  '+fmt(D.start)+' – '+fmt(D.end)
 const split=arms.filter(a=>tot(a).episodes>0)

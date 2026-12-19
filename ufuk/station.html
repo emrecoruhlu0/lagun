@@ -107,6 +107,16 @@
 <div id="operate" hidden><button class="primary" id="pause">Duraklat</button>
 <select id="speed" aria-label="Çalışma hızı"><option value="1">Sakin</option><option value="4">Normal</option><option value="0">Tam hız</option></select>
 <button id="stop">Kaydet ve bitir</button></div>
+<div id="playback" hidden>
+<div class="playRow">
+<button id="playPrev" aria-label="Önceki kayıt adımı">−1</button>
+<button id="playToggle" class="primary">Oynat</button>
+<button id="playNext" aria-label="Sonraki kayıt adımı">+1</button>
+<select id="playRate" aria-label="Oynatma hızı"><option value="1">1×</option><option value="5" selected>5×</option><option value="10">10×</option></select>
+<input id="playAt" type="number" aria-label="Kayıtta git" step="1">
+</div>
+<input type="range" id="playSeek" aria-label="Kayıt zaman çizgisi" step="1">
+</div>
 <div id="readOnly">İzleyici modundasın. Bu pencereyi kapatmak deneyi durdurmaz.</div>
 </div>
 <div id="waiting" role="status">Dünya yükleniyor…</div>

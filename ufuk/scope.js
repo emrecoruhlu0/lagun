@@ -38,7 +38,8 @@ async function openScope(archive){
  logPane.classList.toggle('archive',archive)
  el('scopeOpen').setAttribute('aria-expanded',String(!archive))
  logPane.hidden=false
- el('scopeRun').hidden=!archive
+ el('scopeRun').parentElement.hidden=!archive
+ el('showMap').disabled=true
  el('scopeAt').value=''
  el('scopeClose').focus()
  set('scopeState','Kayıt okunuyor')
@@ -82,9 +83,10 @@ async function readScope(){
     s.timer=setTimeout(readScope,2200)
     return
    }
-   const d=await api('scope',{id,archive:s.archive,at,span})
+   const d=await api('scope',{id,archive:s.archive||!!view?.replay,at,span})
    if(s!==logSession||token!==s.seq)return
    s.data=d
+   if(s.archive)el('showMap').disabled=d.info.status!=='complete'||d.info.kind!=='experiment'
    s.span=span
    s.showingLast=s.at==null
    const pinned=s.at!=null,live=!s.archive&&d.info.status==='open'&&!pinned
@@ -111,6 +113,12 @@ async function readScope(){
  }
  if(s===logSession&&token===s.seq&&s.at==null&&!s.archive)s.timer=setTimeout(readScope,2200)
 }
+el('showMap').onclick=async()=>{
+ const d=logSession?.data
+ if(!d)return
+ try{await archiveMap(d.run,d.hi)}
+ catch{notice('Bu kaydın haritası açılamadı.')}
+}
 el('scopeOpen').onclick=()=>openScope(false)
 el('scopeClose').onclick=closeScope
 el('scopeArchive').onclick=()=>openScope(true)
@@ -120,7 +128,7 @@ el('scopeAt').onchange=e=>{if(e.target.value)jumpScope(+e.target.value)}
 el('scopeAt').onkeydown=e=>{if(e.key==='Enter')e.target.blur()}
 el('scopeLive').onclick=()=>jumpScope(logSession.at!=null?null:logSession.data?.hi)
 el('scopeSpan').onchange=()=>{logSession.page=0;readScope()}
-el('scopeRun').onchange=()=>{logSession.data=null;logSession.at=null;logSession.page=0;logSession.search='';logContent.replaceChildren();selectLogTab(logSession.tab);readScope()}
+el('scopeRun').onchange=()=>{el('showMap').disabled=true;logSession.data=null;logSession.at=null;logSession.page=0;logSession.search='';logContent.replaceChildren();selectLogTab(logSession.tab);readScope()}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&logSession)closeScope()})
 logLabels.forEach((name,i)=>{
  const button=document.createElement('button')
@@ -362,7 +370,7 @@ logContent.addEventListener('click',event=>{
  if(!b)return
  const values=b.dataset
  if(values.page){s.page+=+values.page;logBody.scrollTop=0;paintScope()}
- if(values.jump)jumpScope(+values.jump)
+ if(values.jump){jumpScope(+values.jump);if(view?.replay)seekReplay(+values.jump)}
  if(values.person)readSpecimen(+values.person)
  if(values.list)return selectLogTab(5)
  if(values.ind){s.search=values.ind;selectLogTab(5)}
@@ -387,7 +395,7 @@ async function readSpecimen(ident){
  set('scopeState','Tam kayıt okunuyor')
  set('scopeLive','Sona dön')
  try{
-  const v=await api('specimen',{id:s.data.run,at:s.at,archive:s.archive,ident})
+  const v=await api('specimen',{id:s.data.run,at:s.at,archive:s.archive||!!view?.replay,ident})
   if(s!==logSession||s.specSeq!==token)return
   s.profile=v
   logBody.scrollTop=0

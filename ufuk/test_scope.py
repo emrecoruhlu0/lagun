@@ -59,3 +59,26 @@ class ScopeTests(unittest.TestCase):
         self.assertEqual(r['lo'],155000)
         self.assertEqual(len(r['causes']),4)
         self.assertNotIn('balance',r['web'])
+
+    def test_archive_playback_reads_only_saved_rows(self):
+        from tempfile import TemporaryDirectory
+        from pathlib import Path
+        with TemporaryDirectory() as temp:
+            s=Station(Path(temp))
+            key=self.file.stem
+            parts=s.command(dict(op='archive_chain',id=key))
+            self.assertEqual(parts[0]['start'],160000)
+            for left,right in zip(parts,parts[1:]):
+                self.assertEqual(left['end'],right['start'])
+                self.assertEqual(left['digest'],right['source'])
+                self.assertEqual(left['id'],right['parent'])
+            frame=s.command(dict(op='archive_frame',id=key,at=161333))
+            self.assertEqual(frame['step'],161333)
+            self.assertEqual(len(frame['positions']),frame['pop'])
+            self.assertEqual(frame['web']['census']['at'],161300)
+            self.assertNotIn('chart',frame)
+            for key,t in [(key,None),(key,True),(key,162001),('../unsafe',160000)]:
+                with self.assertRaises(ValueError):
+                    s.command(dict(op='archive_frame',id=key,at=t))
+            self.assertFalse(list(Path(temp).iterdir()))
+            self.assertIsNone(s.worker)

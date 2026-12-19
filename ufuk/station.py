@@ -71,12 +71,13 @@ ACTIVE = ('loading', 'running', 'paused', 'saving')
 PREFIX = 'Lag-'
 
 
-def journal_row(file, detailed=False, since=None):
+def journal_row(file, detailed=False, since=None, *, at=None):
     with closing(readonly(file)) as db:
         info = metadata(db)
         if info.get('run') != file.stem or info.get('version') != 1:
             raise ValueError('Unknown journal')
-        row = db.execute('select * from steps order by t desc limit 1').fetchone()
+        row = (db.execute('select * from steps order by t desc limit 1') if at is None
+               else db.execute('select * from steps where t=?',(at,))).fetchone()
         if row is None:
             raise ValueError('Empty journal')
         item = dict(id=file.stem, arm=info['arm'], step=row['t'], start=info['start'],
@@ -117,7 +118,7 @@ def journal_row(file, detailed=False, since=None):
                                 isolation=sample['observed'],eco=[sum(c) for c in zip(*web['balance']['zones'])],
                                 forms=json.loads(row['events'])['forms'])
                     item['web']=web
-            if info['status']=='complete':
+            if at is None and info['status']=='complete':
                 anchor = db.execute('select sha from anchors where t=?',(row['t'],)).fetchone()
                 if anchor:
                     item['end_sha'] = anchor[0]
@@ -153,6 +154,35 @@ def safe_file(folder, key):
     if f.is_symlink() or not f.is_file():
         raise ValueError('Missing journal')
     return f
+
+
+def archive_chain(file):
+    """Only join directly related, complete segments of a single experiment."""
+    def read_part(path):
+        with closing(readonly(path)) as db:
+            m=metadata(db)
+            if (m['run']!=path.stem or m['arm']!='V' or m['status']!='complete'
+                    or m['kind']!='experiment' or m['version']!=1):
+                raise ValueError('Expected archived experiment')
+            digest=db.execute('select sha from anchors where t=?',(m['end'],)).fetchone()
+            return dict(id=m['run'],start=m['start'],end=m['end'],parent=m.get('parent'),
+                        source=m['source_sha'],digest=digest[0] if digest else None)
+    selected=read_part(file)
+    if not file.stem.startswith('V-Bal4-'):
+        return [selected]
+    chain=[]
+    for path in sorted(file.parent.glob(file.stem.rsplit('-',2)[0]+'-*-*.sqlite')):
+        if path.is_symlink():
+            continue
+        item=read_part(path)
+        if chain:
+            last=chain[-1]
+            if (item['parent'],item['source'],item['start'])!=(last['id'],last['digest'],last['end']):
+                if selected in chain:
+                    break
+                chain=[]
+        chain.append(item)
+    return chain if selected in chain else [selected]
 
 
 class Station:
@@ -237,6 +267,21 @@ class Station:
     def command(self, q):
         if not isinstance(q, dict):
             raise ValueError('Invalid request')
+        if q.get('op') in ('archive_chain','archive_frame','archive_terrain'):
+            self.last_visit=time.monotonic()
+            file=safe_file(ARCHIVES,q.get('id'))
+            if not file.stem.startswith('V-'):
+                raise ValueError('Unknown archived world')
+            try:
+                if q['op']=='archive_chain':
+                    return archive_chain(file)
+                if q['op']=='archive_terrain':
+                    return observer_terrain(file)
+                if type(q.get('at')) is not int:
+                    raise ValueError('Invalid archive step')
+                return journal_row(file,True,None if q.get('first') else -1,at=q['at'])
+            except sqlite3.Error as exc:
+                raise ValueError('Unavailable archive') from exc
         if q.get('op')=='scope_runs':
             self.last_visit=time.monotonic()
             return sorted((p.stem for p in ARCHIVES.glob('V-*.sqlite') if not p.is_symlink()),

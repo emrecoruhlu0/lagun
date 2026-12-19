@@ -68,3 +68,13 @@
 #shortcut a{font-size:14px;color:var(--mint);min-height:40px}
 #shortcut a:hover,.scopeFoot a:hover{text-decoration:underline}
 @media(max-width:480px){.scopeFoot{flex-wrap:wrap}.scopeFoot span{width:100%}}
+#scope .archiveTools,.playRow{display:flex;align-items:center;gap:6px}
+#scope .archiveTools select{min-width:0;flex:1}
+#showMap{white-space:nowrap;color:var(--mint)}
+#playback{margin:7px 0 0}
+#playSeek{width:100%;accent-color:var(--mint);cursor:pointer;margin:10px 0 0}
+.playRow :is(button,select,input){min-height:35px;height:35px;padding:0 8px;font-size:14px;border-radius:8px;flex:auto}
+#playAt{width:85px;min-width:65px;border:1px solid var(--edge);background:#102c3e;color:var(--mint);font:600 15px "Segoe UI",sans-serif}
+@media(max-width:510px){.playRow{flex-wrap:wrap;gap:4px}.playRow :is(button,select,input){padding:0 6px;font-size:13px}#playAt{width:72px}}
+#watch:has(#playback:not([hidden])) #webPanel{max-height:calc(100svh - 355px)}
+@media(max-height:550px){#watch:has(#playback:not([hidden])) #webPanel{max-height:calc(100svh - 86px)}#watch:has(#playback:not([hidden])) :is(.progress,#readOnly){display:none}}

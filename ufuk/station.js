@@ -121,9 +121,10 @@ el('join').onclick=()=>{
   el('choices').showModal()
 }
 
-function openView(run,owner,external=false){
+function openView(run,owner,external=false,replay=null){
   clearTimeout(homeTimer)
-  const v=view={id:run.id,owner,external,flat:external||failed3D,plants:true}
+  const v=view={id:run.id,owner,external,flat:external||failed3D,plants:true,replay}
+  el('playback').hidden=!replay
   el('webPanel').hidden=el('webToggle').hidden=true
   el('home').hidden=true
   el('watch').hidden=false
@@ -133,7 +134,14 @@ function openView(run,owner,external=false){
   set('waiting','Dünya yükleniyor…')
   set('watchTitle',run.title||run.id)
   set('watchStatus',labels[run.state]||'İzleyici')
-  poll(v)
+  if(replay){
+    for(const id of ['playAt','playSeek']){
+      el(id).min=replay.parts[0].start
+      el(id).max=replay.parts.at(-1).end
+    }
+    set('playToggle','Oynat')
+    seekReplay(run.step)
+  }else poll(v)
 }
 el('homeLink').onclick=()=>{
   if(document.fullscreenElement)document.exitFullscreen()
@@ -175,6 +183,12 @@ function status(v,r){
              extinct:'Hayatta kalan canlı veya yumurta yok.',error:'Deney kesildi. Girişten son kaydı kontrol et.'}
   set('readOnly',ext?'Dış oturum · '+(r.state!=='open'?'Kayıt sona erdi.':v.flat?'Yeni kayıtlar otomatik gösterilir.':'Gövde temsili, yön hareketten tahmin edilir.'):
       msg[r.state]||'İzleyici modundasın. Pencereyi kapatmak deneyi durdurmaz.')
+  if(v.replay){
+    set('watchStatus',v.opening?'3B açılıyor…':v.flat?'Arşiv · 2B':'Arşiv · 3B')
+    set('count',fmt(v.replay.parts[0].start)+' – '+fmt(v.replay.parts.at(-1).end))
+    set('speedInfo','Kayıt · '+fmt(r.step))
+    set('readOnly',v.flat?'Ana canlıların konumları · Renk derinliği gösterir.':'Kayıtlı konumlar · Gövde temsili, yön hareketten tahmin edilir.')
+  }
   if(!v.frame&&!ext)set('waiting',msg[r.state]||'Dünya yükleniyor…')
 }
 async function action(op,params){
@@ -202,7 +216,15 @@ async function poll(v){
   v.reading=true
   let delay=v.external?700:190
   try{
-    const d=await api(v.external?'other':'watch',{id:v.id,first:!v.frame,since:v.external?v.frame?.step:v.frame?.m?.t})
+    const q=v.replay,requested=q?.at
+    const part=q?.parts.find(p=>p.start<=requested&&requested<=p.end)
+    const d=q?await api('archive_frame',{id:part.id,first:!v.frame,at:requested}):
+      await api(v.external?'other':'watch',{id:v.id,first:!v.frame,since:v.external?v.frame?.step:v.frame?.m?.t})
+    if(q&&q.at!==requested){
+      if(view===v)v.timer=setTimeout(()=>poll(v),0)
+      return
+    }
+    if(q)v.id=d.id
     if(view!==v)return
     if(d.stale){
       el('operate').hidden=true
@@ -227,6 +249,19 @@ async function poll(v){
         if(v.flat)renderMap(v)
         else presentExternal(v)
         v.dirty=false
+      }
+      if(q){
+        set('watchTitle',r.title||r.id)
+        if(document.activeElement!==el('playAt'))el('playAt').value=r.step
+        el('playSeek').value=r.step
+        el('playPrev').disabled=r.step<=q.parts[0].start
+        el('playNext').disabled=r.step>=q.parts.at(-1).end
+        if(el('playNext').disabled)q.playing=false
+        set('playToggle',q.playing?'Duraklat':'Oynat')
+        el('waiting').hidden=true
+        if(!q.playing&&logSession&&!logSession.archive&&logSession.at==null)readScope()
+        scheduleReplay(v)
+        return
       }
       if(r.next){
         v.id=r.next
@@ -257,6 +292,13 @@ async function poll(v){
     if(r.state==='paused'||document.hidden)delay=850
   }catch(e){
     if(view!==v)return
+    if(v.replay){
+      v.replay.playing=false
+      set('playToggle','Oynat')
+      set('watchStatus','Kayıt okunamadı')
+      if(!v.frame)set('waiting','Arşiv adımı okunamadı.')
+      return
+    }
     set('watchStatus','Bağlantı bekleniyor')
     set('waiting','Bağlantı kurulamadı. Lagün’ü tekrar aç.')
     delay=1500
@@ -351,7 +393,7 @@ function paintWeb(v,w,seen){
     for(const [id,counts] of [['ecoList',c.eco],['formList',c.forms]]){
       counts.forEach((n,i)=>{
         const row=el(id+i).parentNode
-        row.disabled=!n||v.flat
+        row.disabled=!n||v.flat||v.external
         if(id==='ecoList')row.childNodes[1].textContent=(c.split?'Tür ':'Ekotip ')+(i?'B':'A')
         set(id+i,fmt(n))
       })
@@ -540,7 +582,7 @@ async function toggleExternal(v){
   cameraUI(v)
   set('watchStatus','3B açılıyor…')
   try{
-    const [,terrain]=await Promise.all([loadOcean(),api('terrain',{id:v.id})])
+    const [,terrain]=await Promise.all([loadOcean(),api(v.replay?'archive_terrain':'terrain',{id:v.id})])
     if(view!==v||v.opening!==token)return
     if(document.hidden){v.opening=null;cameraUI(v);return}
     v.opening=null
@@ -667,7 +709,58 @@ function renderMap(v){
   if(v.external)for(const [,x,y,z] of f.positions)dot(x,y,z)
   else for(const [id,x,y,z] of f.a)dot(x/100,y/100,z/100,f.meta[id][f.m.web?2:1])
 }
+function scheduleReplay(v){
+  clearTimeout(v.timer)
+  const q=v.replay
+  if(q.playing){
+    v.timer=setTimeout(()=>{
+      if(view!==v||!q.playing)return
+      q.at++
+      poll(v)
+    },1000/+el('playRate').value)
+  }else{
+    const idle=()=>{
+      if(view!==v)return
+      fetch('/identity').catch(()=>{})
+      v.timer=setTimeout(idle,60000)
+    }
+    v.timer=setTimeout(idle,60000)
+  }
+}
+function seekReplay(t){
+  const v=view,q=v?.replay
+  if(!q||!Number.isFinite(t))return
+  clearTimeout(v.timer)
+  q.playing=false
+  q.at=Math.min(q.parts.at(-1).end,Math.max(q.parts[0].start,Math.round(t)))
+  set('playToggle','Oynat')
+  poll(v)
+}
+el('playSeek').oninput=e=>seekReplay(+e.target.value)
+el('playAt').onchange=e=>{if(e.target.value)seekReplay(+e.target.value);e.target.blur()}
+el('playAt').onkeydown=e=>{if(e.key==='Enter')e.target.blur()}
+el('playPrev').onclick=()=>seekReplay(view.replay.at-1)
+el('playNext').onclick=()=>seekReplay(view.replay.at+1)
+el('playToggle').onclick=()=>{
+  const v=view,q=v.replay
+  if(q.playing)return seekReplay(v.frame.step)
+  q.playing=true
+  set('playToggle','Duraklat')
+  if(q.at>=q.parts.at(-1).end){
+    q.at=q.parts[0].start
+    poll(v)
+  }else if(!v.reading)scheduleReplay(v)
+}
+async function archiveMap(id,step){
+  const parts=await api('archive_chain',{id})
+  if(view||!parts.some(p=>p.id===id&&p.start<=step&&step<=p.end))return
+  closeScope()
+  openView({id,step},false,true,{parts,at:step,playing:false})
+}
 /*SCOPE*/
 window.addEventListener('resize',()=>{if(view?.flat&&view.frame)renderMap(view)})
-home()
+const opening=new URLSearchParams(location.hash.slice(1))
+if(opening.has('izle')&&opening.has('adim')){
+  archiveMap(opening.get('izle'),+opening.get('adim')).catch(()=>notice('Arşiv görünümü açılamadı.')).finally(()=>{if(!view)home()})
+}else home()
 })()
