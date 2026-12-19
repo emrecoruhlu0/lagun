@@ -58,6 +58,7 @@ footer{margin:14px 0 36px;justify-content:space-between;flex-wrap:wrap;overflow-
  <div id="numbers"></div><canvas id="chart" aria-label="Seçili ölçümün adımlara göre değişimi"></canvas>
  <input type="range" id="slider" aria-label="Adım seç" step="1" min="0">
  <nav id="tape"><button id="play" aria-label="Oynat">▶</button><button id="back">−100</button><button id="previous">−1</button><button id="next">+1</button><button id="forward">+100</button><div id="jump"><label for="step" class="dim">Adım</label><input type="number" id="step"><button id="go">Git</button></div></nav>
+ <div class="row" id="chain" hidden><button id="prevPart">‹ Önceki kayıt</button><button id="nextPart">Sonraki kayıt ›</button></div>
  <p id="about" class="dim"></p><div id="events"></div>
 </section>
 <section class="panel"><div class="row"><h2 id="mapTitle">Dağılım</h2><a id="open" hidden>Bu adımdan devam et ↗</a></div>
@@ -93,6 +94,7 @@ function note(s){put('note',s);$('note').hidden=!s}
 const modes={motor:'1 · Motor birikimi',polarity:'2 · Hücre tipleri',stdp:'3 · STDP',delay:'4 · Akson gecikmesi',prune:'5 · Budama',modulate:'6 · Nöromodülasyon',consolidate:'7 · Uzun süreli bellek',regions:'8 · Beyin bölgeleri',plain:'Hafıza kapalı',trace:'Güçlü iz',soft:'Hafif iz',cost:'Hafif iz + maliyet',inherit:'Kalıtsal tur + maliyet',lif:'SNN · Ateşleme',hebb:'SNN · Hebb',reward:'SNN · Ödüllü öğrenme'}
 function mapName(g){
  const name=g.geography==='straits-v1'?'Boğazlar Denizi':'Ufuk Denizi'
+ if(g.balanceStage)return name+' · '+['','Yavru alanları','Besin geçişi','Sürü ve av','Denge'][g.balanceStage]
  if(g.experiment||g.key.startsWith('V-Eco-control-'))return name+' · '+({race:'Av ve savunma',room:'Geniş sınırlar'}[g.experiment]||'Eski sınırlar')+' · '+(g.future?'Tohum '+g.future:'Kayıt akışı')
  return g.mobileStage?name+' · '+['','Üreme','Üreme ve sığınak','Sınırlı algı','Sığınaklar'][g.mobileStage]:
         name+(g.geography==='straits-v1'?'':' · Kontrol')
@@ -125,7 +127,12 @@ async function choose(){
  note('');$('dashboard').hidden=true
  const blob=catalog.token?await api('timeline',{key:g.key}):await new Response(new Blob([bytes(catalog.data[g.key])]).stream().pipeThrough(new DecompressionStream('gzip'))).json()
  if(id!==seq)return
- group=g;rows=blob.rows;heat=blob.heat?new Uint16Array(bytes(blob.heat).buffer):null
+ group=g;rows=blob.rows;heat=null
+ if(blob.heat){
+  const raw=bytes(blob.heat)
+  heat=blob.cellBytes===1?raw:new Uint16Array(raw.buffer)
+  if(blob.cellBytes)for(let i=240;i<heat.length;i++)heat[i]+=heat[i-240]
+ }
  const metric=$('metric'),oldMetric=metric.value
  for(const opt of [...metric.options])if(+opt.value>=17)opt.remove()
  if(rows[0][15].web?.small){
@@ -149,6 +156,13 @@ async function choose(){
  census=g.geography?censusRows(rows):[]
  $('populationPanel').hidden=!census.length
  const first=rows[0][0],last=rows.at(-1)[0]
+ $('chain').hidden=!g.key.startsWith('V-Bal4-')
+ if(!$('chain').hidden)for(const k of ['prevPart','nextPart']){
+  const prev=k==='prevPart'
+  const i=catalog.groups.findIndex(x=>x.key.startsWith('V-Bal4-')&&(prev?x.key===g.parts[0].parent:x.parts[0].parent===g.key))
+  $(k).disabled=i<0
+  $(k).onclick=async()=>{$('select').selectedIndex=i;await choose();if(!prev&&group===catalog.groups[i])show(1)}
+ }
  put('dates',fmt(first)+' – '+fmt(last)+' · '+fmt(rows.length)+' kayıt · '+fmt(g.limit)+' üst sınır · '+(g.mode==='inherit'?'Başlangıç ':'')+g.rounds+' tur · '+modes[g.mode])
  $('step').min=first;$('step').max=last;$('slider').max=rows.length-1
  put('mapTitle',heat?'Nüfus yoğunluğu':'Canlı konumları')
@@ -282,6 +296,12 @@ function show(j){
     ['Kalıtsal boyut · en küçük / ortalama / en büyük',w.body.map(v=>fmt(v,2)).join(' / ')])
   if(w.room)pairs.push(['Küçük canlı / ortak sınır',fmt(r[17])+' / '+fmt(w.room[1])],
     ['Ortak sınıra ulaşan adım',fmt(w.small.counts.ceiling_ticks||0)])
+  if(group.balanceStage>=2){
+   const c=w.small.counts
+   pairs.push(['Değişen besinle öğün · 160.000’den beri',fmt(c.switch_meals||0)])
+   if(group.balanceStage>=3)pairs.push(['Ava katılma · 160.000’den beri',fmt(c.recruited||0)])
+   if(group.balanceStage>=4)pairs.push(['Sırt / habitat farkıyla engellenen yaklaşma',fmt(c.ridge||0)+' / '+fmt(c.habitat_gap||0)])
+  }
   if(w.guard)pairs.push(['Ani kaçış / sürüyle engellenen yakalama',fmt(w.small.counts.bursts||0)+' / '+fmt(w.small.counts.confused||0)])
   if(w.small?.sheltered)pairs.push(['Sığınakta / toplam küçük canlı',fmt(r[24])+' / '+fmt(r[17])],
     ['Sığınakla kurtulma · 150.000’den beri',fmt(w.small.counts.shelter_escape||0)])
@@ -305,6 +325,8 @@ function show(j){
   if(!idx&&(ev.links.length||ev.web.small?.events.length))events.push('Başlangıç kaydındaki son olaylar · Sayaçlara tekrar eklenmez')
   for(const [a,k,b,g,action] of ev.links)events.push('#'+a+' · '+food[k]+(b?' #'+b:'')+' · '+method[action]+' · '+fmt(g,2)+' enerji')
   for(const [kind,a,b,k,generation] of ev.web.small?.events||[]){
+   if(kind==='switch')events.push('#'+a+' · Besin değişimi · '+food[b]+' → '+food[k])
+   if(kind==='join')events.push('#'+b+' · #'+a+' ile #'+k+' peşinde')
    if(kind==='burst')events.push('Küçük canlı #'+a+' · #'+b+' yaklaşınca kaçış hamlesi · Yakında '+k+' grup üyesi')
    if(kind==='guard')events.push('#'+a+' · Kamuflaj / kaçış / sürü desteği · '+[b,k,generation].map(x=>fmt(x,3)).join(' / '))
    if(kind==='bud')events.push(food[k+6]+' · #'+a+' bölündü · #'+b+' · '+generation+'. kuşak')

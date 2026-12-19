@@ -46,6 +46,14 @@ def browse(p,url,live):
             p.select_option('#select',str(i))
             p.locator('#dashboard').wait_for()
             assert p.evaluate('rows.length>0 && rows.every((x,j)=>!j||x[0]===rows[j-1][0]+1)')
+            assert p.evaluate("""rows.every((r,i)=>{
+                let n=0;for(let j=240*i;j<240*i+240;j++)n+=heat[j]
+                return n===r[1]
+            })""")
+            if p.evaluate("group.balanceStage===4"):
+                expect(p.locator('#title')).to_contain_text('Denge')
+                expect(p.locator('#details')).to_contain_text('engellenen yaklaşma')
+                expect(p.locator('#chain')).to_be_visible()
             if p.evaluate('!!group.geography'):
                 assert p.evaluate("rows.every((line,j)=>census[j].groups[0][0]===line[1] && census[j].groups.slice(3).every((q,k)=>q[0]===line[15].forms[k]))")
                 expect(p.locator('#populationPanel')).to_be_visible()

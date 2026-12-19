@@ -53,6 +53,7 @@ def list_runs(local=LOCAL):
                     groups.setdefault(key,dict(key=key,arm=info['arm'],kind=info['kind'],
                         geography=info.get('survey',{}).get('geography'),
                         experiment=info.get('ecology',{}).get('experiment'),future=info.get('future'),
+                        balanceStage=len(info.get('balance',{}).get('rules',[])),
                         webVersion=info.get('food_web'),mobileStage=len(info.get('web3',{}).get('rules',[])),
                         limit=info['limit'],rounds=info.get('rounds',3),mode=info.get('brain_mode','plain'),web=bool(info.get('food_web')),created=info['created'],parts=[]))['parts'].append(
                         dict(run=file.stem,first=first,last=last,status=info['status'],
@@ -80,13 +81,14 @@ def display_events(events):
     events.pop('inherit',None)
     if 'web' in events:
         web=events['web']
-        for key in ('traits','diets','gland','attempts','filtered','grown','predator_eaten','start'):
+        for key in ('traits','diets','gland','attempts','filtered','grown','predator_eaten','start','balance'):
             web.pop(key,None)
         if 'guard' in web:
             web['guard']=True
         if 'small' in web:
             counts=web['small']['counts']
-            web['small']['counts']={k:counts[k] for k in ('shelter_escape','bursts','confused','ceiling_ticks') if k in counts}
+            web['small']['counts']={k:counts[k] for k in ('shelter_escape','bursts','confused','ceiling_ticks',
+                'switch_meals','recruited','ridge','habitat_gap') if k in counts}
             web['small'].pop('generation',None)
     return events
 
@@ -109,8 +111,14 @@ def table(group,local=LOCAL,heat=False):
                 if heat:
                     agents=np.frombuffer(zlib.decompress(raw[16]),dtype=[('id','<u4'),('x','<u2'),('y','<u2'),('z','<u2')])
                     cell=np.minimum(agents['y']//1500,11)*20+np.minimum(agents['x']//1500,19)
-                    counts.append(np.bincount(cell,minlength=240).astype('<u2').tobytes())
-    return dict(rows=rows,heat=base64.b64encode(b''.join(counts)).decode() if heat else None)
+                    counts.append(np.bincount(cell,minlength=240))
+    if not heat:
+        return dict(rows=rows,heat=None)
+    # Lossless modular differences. Use wide cells if any original count exceeds 255.
+    grid=np.asarray(counts)
+    grid=grid.astype('u1' if grid.max()<=255 else '<u2')
+    encoded=np.diff(grid,axis=0,prepend=np.zeros_like(grid[:1]))
+    return dict(rows=rows,heat=base64.b64encode(encoded.tobytes()).decode(),cellBytes=grid.itemsize)
 
 
 def query(q,local=LOCAL):
