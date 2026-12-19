@@ -78,13 +78,13 @@ td,th{padding:8px 9px}td:first-child,th:first-child{position:sticky;left:0;backg
 <div class="readout" id="values" aria-live="polite"></div>
 <p id="note"></p></section>
 <section><div class="row"><h2>Avcılık nasıl değişti?</h2><select id="period" aria-label="Av dönemi"><option>Tüm 2.000 adım</option><option>İlk 1.000 adım</option><option>Son 1.000 adım</option></select></div>
-<p>Seçilen akışta ana canlıların birbirini ve küçük canlıları avlaması. Sıklıklar her adımın başındaki ana nüfus toplamına göre 100 bin canlı-adım başına hesaplandı.</p>
-<div class="scroll" id="hunts"></div><div class="scroll" id="efficiency"></div>
+<p>Ana av, bir ana canlının diğerini avlamasıdır. Sıklıklar 100 bin canlı-adım başınadır. Bir canlı-adım, bir ana canlının bir adımın başında hayatta olmasıdır.</p>
+<p id="tendency"></p><div class="scroll" id="hunts"></div><div class="scroll" id="efficiency"></div>
 <p>Birden fazla avcı aynı hedefi paylaştığında tek av sayıldı. Ortak av kaydı bilinçli iş birliğini tek başına göstermez.</p>
 <details><summary>Ekotipler ve gövde biçimleri</summary>
 <p>İki ayrı sınıflandırma aynı nüfusu tanımlar. Birden fazla gruptan avcı varsa av her katılımcı grupta bir kez görünür.</p>
 <div id="groupRows" class="scroll"></div></details></section>
-<section><h2>Türleşme ve kuşaklar</h2><p>Seçilen akışın tüm dönemi. Yalıtım ölçümleri 100 adımda bir, gözlenen en yüksek değer yalnızca yeterli temas olan örneklerde alındı.</p>
+<section><h2>Türleşme ve kuşaklar</h2><p>Seçilen akışın tamamı boyunca her 100 adımda bir yalıtım ölçüldü. Gözlenen en yüksek değer yalnızca yeterli temas olan örneklerden alındı.</p>
 <div class="scroll" id="iso"></div><p>Model iki ayrışmış grup, yeterli eşleşme, en az iki kuşak soy devamı ve hem beklenen hem gözlenen en az %85 üreme yalıtımı arıyor. Bütün koşulların 1.200 adım boyunca birlikte sürmesi gerekiyor. Küçük canlılar bölünerek çoğaldığı için bu test ana nüfusa uygulanıyor.</p>
 <details><summary>Avcı soyları ve besin uzmanlaşması</summary><div id="family" class="scroll"></div>
 <p>Uzman sayımı, bu dönemde yumurtası bırakılıp yumurtadan çıkmış, ömrü tamamlanmış ve aynı av sınıfından en az iki kez beslenip enerjisinin en az %60’ını o sınıftan almış bireyleri kapsar. Zincir, yavrunun yumurtası bırakılmadan önce avlanmış ebeveynleri izler. Kalıtımın tek başına kanıtı değildir.</p></details></section>
@@ -101,7 +101,7 @@ td,th{padding:8px 9px}td:first-child,th:first-child{position:sticky;left:0;backg
 <details><summary>Ana canlıların avlanma özellikleri</summary><div class="scroll" id="hunters"></div>
 <p>Her sütun yaşayan nüfusun ilk ve son ortalamasını karşılaştırır. Soy kaybı ve seçilim bu ortalamaları değiştirebilir.</p></details></section>
 <section><h2>Tekrarlar ne gösterdi?</h2><p>Seçili denizin tüm akışları. Her satır aynı kayıt ve akıştaki kontrolle karşılaştırılabilir. Oranlar 100 bin canlı-adım başınadır.</p>
-<div class="scroll" id="all"></div>
+<p id="paired"></p><div class="scroll" id="all"></div>
 <p id="links"></p>
 <details><summary>Deney düzeni ve sınırlar</summary><p id="method"></p>
 <p>Eski sınırlar yumurtalarla birlikte 506 ana canlı ve gruplar için 360, 120, 72, 112 idi. Geniş koşullarda 1.024 ana ve küçükler için ortak 3.072 sınırı var. Ana sınır, yoğunluğa bağlı üreme enerjisi eşiğini de değiştirir. İki kapasite birlikte değiştiği için etkileri ayrı ayrı hesaplanamaz.</p>
@@ -163,6 +163,8 @@ $('plot').addEventListener('pointerdown',e=>{
 })
 function hunts(){
  const periods=arms.map(a=>a.periods[$('period').selectedIndex])
+ const rates=periods.map(p=>fmt(p.smallRate,1))
+ $('tendency').textContent='Küçük av sıklığı eski sınırlarda '+rates[0]+', geniş sınırlarda '+rates[1]+', savunma da eklenince '+rates[2]+'.'
  table('hunts',['Koşul','Ana av','Takip','Pusu','Ortak','Ana sıklık','Küçük av','Küçük sıklık'],periods.map((p,i)=>
   [dot(i),fmt(total(p.kills)),...p.kills.map(x=>fmt(x)),fmt(p.rate,1),fmt(p.groups[0].small),fmt(p.smallRate,1)]))
  table('efficiency',['Koşul','Ana girişim','Başarı','Küçük girişim','Başarı','Ana av enerjisi','Küçük av enerjisi'],periods.map((p,i)=>{
@@ -214,6 +216,11 @@ function render(){
  $('overview').innerHTML=card('Küçük av sıklığı',pair(Math.round(med[0].smallRate),Math.round(med[1].smallRate)),'Eski → geniş · 100 bin canlı-adımda ortanca')+
   card('Ana nüfus · 162.000',pair(med[0].pop,med[1].pop),'Eski → geniş · '+D.futures.length+' akışın ortancası')+
   card('Yeni türleşme',fmt(episodes),'Bu denizde '+world.arms.length+' koşunun toplamı')
+ const up=world.comparison[1].delta.smallRate.filter(x=>x>0).length
+ const down=world.comparison[2].delta.smallRate.filter(x=>x<0).length
+ const open=world.arms.filter(a=>a.mode!=='control')
+ const extinct=open.filter(a=>a.extinction.zooplankton!=null).length
+ $('paired').textContent='Sınırlar genişlediğinde küçük av sıklığı '+up+' akışta arttı. Geniş sınırlara savunma eklenince '+down+' akışta azaldı. Geniş sınırlı '+open.length+' koşudaki zooplankton tükenme sayısı '+extinct+'. Avın bollaşması da yakalama sıklığını etkileyebilir.'
  table('all',['Akış','Koşul','Son ana','Son küçük','Ana sıklık','Küçük sıklık','Ortak av','Ortak sınır¹','Günlük'],world.arms.map(a=>{
    const p=a.periods[0]
    return [flow(a.future),dot(D.modes.indexOf(a.mode)),fmt(p.groups[0].pop),fmt(a.census.at(-1)[7]),fmt(p.rate,1),fmt(p.smallRate,1),p.kills[2],a.mode==='control'?'—':fmt(p.defense.ceiling_ticks),'<a href="Gecmis.html#run='+a.name+'&at='+D.end+'">Aç ↗</a>']
