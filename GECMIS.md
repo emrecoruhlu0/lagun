@@ -2,6 +2,8 @@
 
 [Çevrimdışı geçmiş](Gecmis.html) · [Canlı geçmiş](Lagun-Gecmis.cmd) · [3B laboratuvar](Lagun-Ufuk.cmd) · [Önceki Ufuk sonuçları](UFUK.md)
 
+[Av ve savunma · 162.000](Av-Savunma.html) · [Deney düzeni ve bulgular](#av-ve-savunma)
+
 [3, 6 ve 12 turu karşılaştır](Beyin-Deneyi.html) · [İletim turu deneyi](#iletim-turu-deneyi)
 
 [75.000. adım ve hafıza deneyleri](Evrim-75000.html) · [Yeni bulgular](#sinirsel-hafıza-ve-kalıtım)
@@ -827,3 +829,47 @@ Küçük leşçiller ve ayrıştırıcılar iki denizde adımların %92,4–98,4
 - On yeni dosya, altı kısa deney ve dört uzun bölüm toplam 26.000 yeni adım içeriyor. Tümü `python -X utf8 -m ufuk.freeze_run {kayıt} --until {son}` ile bağımsız olarak yeniden oynatıldı. Her adım ve her tam kontrol noktası karşılaştırıldı. 160.000 kayıtları tekrar açılıp aynı SHA-256 özetiyle paketlendi.
 - `python -X utf8 -m ufuk.survival --end 160000` raporu ve CSV dosyalarını üretir. `python -X utf8 -m ufuk.check_survival` sayım eşitliklerini, dönemleri, soyları ve etkileşimleri doğrular, grafikleri kaydeder. CSV dosyalarındaki dönemler örtüşebilir. Toplam ve alt dönemler birlikte toplanmamalıdır. Haritalar 1.000 adım aralıklı tam kayıtlardan, grafikler 100 adımlık örneklerden, en düşük ve en yüksek nüfuslar ise bütün adımlardan gelir.
 - [Boğazlar son kayıt](Gecmis.html#run=V-Web3-Straits-155000-160000&at=160000) · [Ufuk son kayıt](Gecmis.html#run=V-Web3-Reference-155000-160000&at=160000) · [Grafik](history/Siginaklar.png) · [Soy haritaları](history/Soylar.png)
+
+## Av ve savunma
+
+19 Aralık 2026 · [Etkileşimli karşılaştırma](Av-Savunma.html) · [Grafik](history/Av-Savunma.png) · [Ham ölçüm özeti](history/av_savunma.json) · [Av kayıtları](history/av_savunma.csv) · [Ekotipler ve gövde biçimleri](history/av_gruplari.csv) · [Küçük canlılar](history/av_soylari.csv) · [Soy ve özellik değişimi](history/av_secim.csv)
+
+### Başlangıç ve deney düzeni
+
+- Önceki sürüm `b2bace4`, etiket `donum/siginaklar-160000`. Yeni dal `codex/av-ve-savunma`. Önceki 2B ve 3B kayıtlar korundu.
+- Her denizin kendi [Boğazlar](history/runs/V-Web3-Straits-155000-160000.sqlite) veya [Ufuk](history/runs/V-Web3-Reference-155000-160000.sqlite) kaydından 160.000. adım alındı. Boğazlar’da 318 ana canlı, 22 yumurta, 501 üretici, Ufuk’ta 299 ana canlı, 12 yumurta, 368 üretici vardı. İki denizde de 359 zooplankton, 120 küçük yüzücü, 72 küçük leşçil ve 112 ayrıştırıcı vardı. Başlangıçların içeriği, yeni kural alanları ve seçilen rastgelelik akışları dışında bütün değerleriyle doğrulandı. Tükenen gruplar yenilenmedi.
+- Kol V, aynı sabit 300 × 180 × 30 coğrafyalar, 0,8 kontrast, bölgesel sinir ağı, 6 iletim turu, 3.752 üretici sınırı. Dünya tohumu 53127, besin ağı 771205, küçük canlılar 155027. Kayıt akışında üreteçlerin o andaki durumları aynen sürdürüldü. İki ek tekrarda yalnızca besin ağı ve küçük canlı akışları `160019` ve `160073` ile, sırasıyla `/web` ve `/micro` son ekleriyle yeniden başlatıldı. Karar sayıları değiştikçe rastgele sayıların tüketim sırası da değişebilir. Tekrarlar aynı kuruculara koşulludur.
+- `control` eski 506 ana canlı ve yumurta sınırını ve küçük grupların 360 / 120 / 72 / 112 kotalarını korudu. `room` kolunda ana sınır 1.024 ve küçükler için ortak sınır 3.072 oldu. Her bölünme yaş ve enerji koşullarına bağlı kaldı. Ana sınır doğrudan dolmasa bile üreme için gereken enerji `118 + 145 × (dolu yer / sınır)²` ile değişiyor. İki sınır birlikte değiştiğinden etkilerini ayıramıyoruz. Ortak sınıra ulaşma sayacı küçüklerin bölünmesinden sonra ve ana avcılar beslenmeden önce ölçülür.
+- `race` kolu aynı geniş sınırlar üzerine savunma ekledi. Mevcut küçük canlılara kimliklerinden türetilen aynı ilk değişkenlik verildi. Kamuflaj, ani kaçış ve sürü desteği başlangıçta 0,15–0,85 arasında dağıtıldı. Her bölünmede her özellik %14 olasılıkla mutasyona uğrayabilir. Değişim standart sapması 0,11 olan normal dağılımdan gelir ve değer 0–1 aralığında tutulur. Özellikler enerji maliyeti taşır. Görülme mesafesinde sığınak ve koku, kaçışta sabır ve takip, sürü korumasında takım yeteneği etkilidir. Aynı adımda birden çok saldırı planı tek kaçış tepkisi doğurur. Ana hedeflerde aynı gövde biçimindeki komşular saldırı olasılığını düşürebilir. Bu kurallar bir paket olarak sınandı.
+
+### 160.000–162.000 için bulgular
+
+Her satır üç akışın sütun bazında ortancasını gösterir. Ana av ana canlıların birbirini avlamasıdır. Küçük av ana canlıların dört küçük gruptan yaptığı yakalamadır. Sıklık, başarılı av sayısının her adım başındaki ana canlı sayılarının toplamına bölünüp 100.000 ile çarpılmasıdır. Bu ölçü farklı nüfus büyüklüklerini hesaba katar. Avın çevrede ne kadar bol olduğunu sabitlemez.
+
+| Deniz | Koşul | Son ana nüfus | Son küçük nüfus | Ana av sıklığı | Küçük av sıklığı | Küçük avın enerji payı | Küçük av uzmanı |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Boğazlar | Eski sınırlar | 101 | 652 | 31,90 | 287 | %2,58 | 14 |
+| Boğazlar | Geniş sınırlar | 36 | 2.750 | 25,98 | 1.181 | %10,69 | 52 |
+| Boğazlar | Geniş + savunma | 12 | 2.685 | 25,66 | 874 | %8,52 | 28 |
+| Ufuk | Eski sınırlar | 97 | 664 | 20,93 | 296 | %4,27 | 19 |
+| Ufuk | Geniş sınırlar | 36 | 2.298 | 20,03 | 899 | %9,73 | 51 |
+| Ufuk | Geniş + savunma | 29 | 2.270 | 19,44 | 567 | %5,75 | 23 |
+
+**Avcılık.** Aynı akıştaki altı karşılaştırmanın altısında küçük av sıklığı geniş sınırlarla yükseldi. Savunma eklenince altısında da düştü ve eski düzeyin üzerinde kaldı. Geniş sınır kullanan 12 koşunun tamamında son 1.000 adımın küçük av sıklığı ilk 1.000 adımı geçti. Yalnız sınırlar genişlediğinde iki dönemin ortancaları Boğazlar’da 714 → 2.310, Ufuk’ta 600 → 1.479 oldu. Bu artış tek başına kalıtsal bir avcılık stratejisi kanıtlamaz. Küçük avlar çoğaldı ve ana nüfus azaldı.
+
+Uzman sayımı, yumurtası bu dönemde bırakılmış, yumurtadan çıkmış, ömrü tamamlanmış ve aynı sınıftan en az iki avla enerjisinin en az %60’ını edinmiş bireylerle sınırlı. Ana canlı avında bu ölçütü karşılayan birey çıkmadı. Pusu her koşuda takipten daha fazla ana av sağladı. Kontrollerde üç, geniş sınırlarda iki, savunmalı koşulda sıfır ortak av gözlendi. İki avcının hedefi paylaşması tek başına planlı iş birliği kanıtı sağlamaz. Örnekler [Boğazlar 160.190, #43530 ve #43572](Gecmis.html#run=V-Eco-room-Straits-160073-160000-162000&at=160190) ve [Ufuk 160.181, #40048 ve #39436](Gecmis.html#run=V-Eco-room-Reference-160073-160000-162000&at=160181).
+
+**Besin ağı.** Altı kontrolde de dört küçük grup sürdü. Geniş sınır kullanan 12 koşunun tamamında zooplankton 160.876–161.348 arasında tükendi. Diğer üç grup son adıma ulaştı. Bu 12 ayrı koşudaki toplam 14.347 zooplankton kaybının 12.437’si küçük yüzücülerden (%86,7), 1.483’ü ana avcılardan, 348’i yaş ve 79’u açlıktan geldi. Ortak sınıra 12 koşunun yedisinde ulaşıldı. Bu nedenle bütün kayıpları ortak sınıra bağlayamayız. Ana canlı ve yumurta toplamı en fazla kontrollerde 406, geniş sınırlarda 390 oldu. Ana nüfus hiçbir koşuda tavana dayanmadı.
+
+**Savunma ve soylar.** Altı savunmalı koşuda 62.442 tehdit, 31.604 kaçış hamlesi ve sürü etkisiyle boşa çıkan 1.076 yakalama kaydedildi. Bir hamle sağ kalmayı garanti etmez. Küçük yüzücülerin kamuflaj ortalaması Boğazlar’da 0,500’den 0,524–0,553 aralığına, Ufuk’ta 0,503’ten 0,522–0,559 aralığına yükseldi. Ufuk’ta ani kaçış ortalaması farklı akışlarda hem azaldı hem arttı. Sonuçlar altı kısa devamla sınırlı.
+
+Boğazlar’da küçük yüzücülerin 120’si de 150.000’deki #−167 kurucusuna, Ufuk’ta 35’i #−185 ve 85’i #−168 kurucularına bağlıydı. Bu eski kurucu sayıları değişmedi. 160.000’deki bireyleri ayrı izleyince savunmalı tekrarlarda her üç akışta da temsil edilen sekiz Boğazlar ve beş Ufuk soyu bulundu. Her denizde baskın soy akıştan akışa değişti. Özellik tablosunda 160.000 ortalaması, aynı bireylerin son soy büyüklükleriyle ağırlıklandırılmış ortalaması ve son canlı ortalaması karşılaştırılır. İlk fark soyların pay değişimini, ikinci fark soy içi değişimi ölçer. Bu ayrım seçilimi rastlantıdan kesin olarak ayırmaz.
+
+**Türleşme.** 18 koşuda 360 yeni ölçümün tamamında temas yeterliydi. En yüksek gözlenen yalıtım Boğazlar’da %29,30 ve Ufuk’ta %37,66 oldu. En yüksek beklenen yalıtım tüm koşul ve denizlerde %40,90 oldu. Her iki ölçü için %85, ayrışmış iki yeterli grup, temas ve soy devamı koşulları aynı anda hiçbir örnekte sağlanmadı. 1.200 adımlık doğrulama süreci başlamadı. Önceki kayıtta yer alan olaylar çıkarıldıktan sonra yeni türleşme sayısı sıfırdı. Ekotipler tür olarak etiketlenmedi. Bölünerek çoğalan küçük canlılarda eşleşme yalıtımı tanımlı değil. En ileri ana nesil Boğazlar’da 245’ten 245–249, Ufuk’ta 236’dan 239–241 aralığına geldi. 2.000 adım, uzun vadede türleşme olmayacağı sonucunu vermiyor.
+
+### Yeniden üretme ve okuma
+
+1. `python -X utf8 -m ufuk.experiment --journal history/runs/V-Web3-{deniz}-155000-160000.sqlite --at 160000 --steps 2000 --ecology {kol} --future {akış} --name {yeni_ad}` komutunda deniz `Straits` veya `Reference`, kol `control`, `room` veya `race`, akış `0`, `160019` veya `160073`. Sıfır kayıt akışını sürdürür. Eski kodla alınan ilk kontrol çiftinde `--ecology` ve `--future` kullanılmadı. Yeni kayıt için benzersiz ad gerekir.
+2. Arşiv adları `V-Eco-{kol}-{deniz}-{akış}-160000-162000`. Her kayıt `python -X utf8 -m ufuk.freeze_run {ad} --until 162000` ile bağımsız olarak yeniden oynatıldı. Tüm adım satırları ve 160.000, 161.000, 162.000 kontrol noktaları karşılaştırıldı. 18 koşuda 36.000 yeni adım var. Ortak başlangıç satırları başlangıç nüfusuna dahildir, av ve doğum sayaçlarına ikinci kez girmez.
+3. `python -X utf8 -m ufuk.contest_report` arşivlerden JSON, CSV ve HTML üretir. `python -X utf8 -m ufuk.check_contest` nüfus dengesini, alt dönemleri, soy katkılarını ve etkileşimli raporu denetler. CSV dosyalarındaki toplam ve iki alt dönem üst üste eklenmemelidir. Ekotip ve gövde sınıfları aynı ana nüfusun iki ayrı dağılımıdır. Karışık ortak avda her katılımcı grubun sayısı artar, toplamda tek hedef sayılır.
+4. [Geçmiş](Gecmis.html) her adımdaki sayı ve olayları gösterir. Çevrimdışı HTML yalnızca görünümde kullanılan verileri taşır. Tam olaylar, genler ve ham konumlar [SQLite arşivlerinde](history/runs/) saklıdır. Arşiv kodu ve başlangıç özeti her koşunun günlüğünde ve JSON’da yer alır. Yeni kontrol noktası şeması 10, önceki kayıtların okuyucuları korunur.

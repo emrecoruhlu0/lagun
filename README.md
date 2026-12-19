@@ -4,6 +4,10 @@
 
 Masaüstündeki **Lagün** simgesini aç. **Hızlı başlat** yeni bir yerel kayıt açar. **Canlı izle** çalışan dünyaya bağlanır. Kayıtlı bir tercihin yoksa **Besin ağı** dünyası 77.600. adımdan başlar ve 500 adım ilerler. Düğmelerin altındaki ayar satırından dünyayı, adım sayısını ve hızı değiştirebilirsin.
 
+**[Av ve savunma · 162.000](Av-Savunma.html)** · [Yöntem ve sonuçlar](GECMIS.md#av-ve-savunma) · [Koşu tablosu](history/av_savunma.csv) · [Ekotipler ve biçimler](history/av_gruplari.csv) · [Soylar](history/av_soylari.csv) · [Özellik değişimi](history/av_secim.csv)
+
+**Lagün → Başlangıç ayarları** altında iki deniz için **Sığınaklar · 160.000** eski sınırları korur. **Geniş sınırlar** ve **Av ve savunma** dünyalarını 160.000’den yeniden başlatabilir veya kayıt akışının 162.000’deki canlılarıyla ilerletebilirsin. **Besin ağı → Kaynaklar** ortak kullanım ve kaçış sayaçlarını gösterir. Raporda deniz, akış ve dönemi seç. Grafiği tıklayarak tek adımı, **Günlük** bağlantısından da o koşunun bütün adımlarını inceleyebilirsin.
+
 **[Sığınaklar · 160.000](Siginaklar.html)** · [Küçük canlılar](history/siginaklar_kucuk.csv) · [Kurucu soylar](history/siginaklar_soy.csv) · [Avlar ve ekotipler](history/siginaklar_av.csv) · [Yöntem ve kayıtlar](GECMIS.md#sığınaklar-ve-küçük-canlıların-devamlılığı)
 
 **Lagün → Başlangıç ayarları → Boğazlar · Sığınaklar** veya **Ufuk · Sığınaklar** içinden 150.000, 155.000 ve 160.000 seçilebilir. İlk kayıt dört grubun eklendiği anı açar. Diğer kayıtlar hayatta kalanları, soylarını ve değişen özelliklerini korur. **Besin ağı → Kaynaklar** bölümünde doğum, açlık, yaş sınırı ve sığınak sayaçlarını görebilirsin. Harici canlı izleme küçük canlı sayılarını kayıttan okur, konum haritası ana canlıları gösterir. **Deney geçmişi** menüsündeki ölçüm listesinden küçük grupları tek tek seçebilirsin.
