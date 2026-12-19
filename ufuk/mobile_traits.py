@@ -13,7 +13,8 @@ def raster(grid):
 
 
 class Descent:
-    def __init__(self,atlas):
+    def __init__(self,atlas,*,continued=False):
+        self.continued=continued
         self.atlas=atlas
         self.roots={}
         self.pool=None
@@ -43,8 +44,8 @@ class Descent:
             self.pool.bed=bed
             self.pool.stage=4
             self.pool.refuges=habitat(bed,self.atlas.zone)
-            self.roots={b.id:(b.id,b.kind,0) for b in animals}
-            if [sum(b.kind==k for b in animals) for k in range(4)]!=list(INITIAL):
+            self.roots={b.id:(b.id,b.kind,b.generation if self.continued else 0) for b in animals}
+            if not self.continued and [sum(b.kind==k for b in animals) for k in range(4)]!=list(INITIAL):
                 raise ValueError('Founder census')
         if bed!=self.pool.bed or set(self.roots)!={b.id for b in animals}:
             raise ValueError('Habitat or identity mismatch')

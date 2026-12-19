@@ -93,7 +93,7 @@ def chain(folder,arm,baseline,signature,until,atlas):
         arm['descent']=descent.export()
 
 
-def analyze(rows,atlas,stage,until=END):
+def analyze(rows,atlas,stage,until=END,*,start=START,shared_limit=None):
     # Keep every step for extrema, means, time at the hard cap and survival.
     # The 100-step chart samples alone would miss brief bottlenecks.
     census=[]
@@ -117,7 +117,7 @@ def analyze(rows,atlas,stage,until=END):
             t=row['t']
             event=json.loads(row['events'])
             s=event['web']['small']
-            if t>START:
+            if t>start:
                 hatched.update(i for i in event.get('hatched',()) if i in laid)
                 dead.update(event.get('dead',()))
                 for i,k,victim,amount,mode,cell in event['links']:
@@ -131,7 +131,9 @@ def analyze(rows,atlas,stage,until=END):
             if t==END:
                 first_window.update(specialists())
             pop=s['pop']
-            if len(pop)!=4 or any(not 0<=n<=cap for n,cap in zip(pop,CAP,strict=True)):
+            if (len(pop)!=4 or min(pop)<0 or
+                    (sum(pop)>shared_limit if shared_limit is not None else
+                     any(n>cap for n,cap in zip(pop,CAP,strict=True)))):
                 raise ValueError('Mobile limit')
             hidden=s.get('sheltered',[0]*4)
             if any(not 0<=v<=n for v,n in zip(hidden,pop,strict=True)):
@@ -140,8 +142,8 @@ def analyze(rows,atlas,stage,until=END):
             if t%100==0:
                 metrics[t]=(Counter(s['counts']),hidden)
             yield row
-    windows=[(t,t+WIDTH) for t in range(START,until,WIDTH)] if stage==4 and until>END else []
-    data=summarize(observe(),atlas,3 if stage else 2,extra_periods=windows)
+    windows=[(t,t+WIDTH) for t in range(start,until,WIDTH)] if stage==4 and start==START and until>END else []
+    data=summarize(observe(),atlas,3 if stage else 2,extra_periods=windows,start=start)
     if first_window:
         data['smallMatched']=first_window
     if sum(small_hunts.values())!=data['periods'][0]['groups'][0]['small']:
@@ -159,7 +161,7 @@ def analyze(rows,atlas,stage,until=END):
         lo,hi=period['lo'],period['hi']
         change=metrics[hi][0].copy()
         change.subtract(metrics[lo][0])
-        window=census[lo-START+1:hi-START+1]
+        window=census[lo-start+1:hi-start+1]
         period['escapes']=change['shelter_escape'] if stage>=2 else None
         period['meanPop']=round(fmean(n for _,_,n in window),2)
         period['fullSteps']=sum(all(p) for p,_,_ in window)
@@ -168,8 +170,8 @@ def analyze(rows,atlas,stage,until=END):
         for i,(g,token) in enumerate(zip(period['mobile'],KINDS,strict=True)):
             values=[pop[i] for pop,_,_ in window]
             exposure=sum(values)
-            g.update(start=census[lo-START][0][i],end=values[-1],low=min(values),
-                     high=max(values),mean=round(fmean(values),2),capSteps=values.count(CAP[i]),
+            g.update(start=census[lo-start][0][i],end=values[-1],low=min(values),
+                     high=max(values),mean=round(fmean(values),2),capSteps=values.count(CAP[i]) if shared_limit is None else None,
                      shelter=sum(hidden[i] for _,hidden,_ in window)/exposure if stage>=2 and exposure else None)
             if stage:
                 g.update(starved=change['starved_'+token],age=change['age_'+token])

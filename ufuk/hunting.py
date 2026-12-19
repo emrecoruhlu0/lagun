@@ -32,7 +32,7 @@ def check_micro(w):
             raise ValueError('Mobile food imbalance '+token)
 
 
-def summarize(rows,atlas,version,*,extra_periods=()):
+def summarize(rows,atlas,version,*,extra_periods=(),start=START):
     # Every event belongs to exactly one interval (lo, hi]. A kill can be
     # shared. The event recipients are counted separately from the target.
     log={}
@@ -102,11 +102,11 @@ def summarize(rows,atlas,version,*,extra_periods=()):
             previous=row
             yield row
 
-    series=aggregate(stream(),atlas,start=START,foods=10 if version>=2 else 6)
+    series=aggregate(stream(),atlas,start=start,foods=10 if version>=2 else 6)
     for s in series:
         w=log[s['t']]
         del s['animals']
-        s['meals']=delta(w['meals'],log[START]['meals'])
+        s['meals']=delta(w['meals'],log[start]['meals'])
         for key in ('traits','diets','levels','nutrition','body','gland'):
             if key in w:s[key]=w[key]
         if version>=2:
@@ -118,7 +118,7 @@ def summarize(rows,atlas,version,*,extra_periods=()):
         raise ValueError('Shared hunt mismatch')
 
     def period(lo,hi):
-        a,b=series[(lo-START)//100],series[(hi-START)//100]
+        a,b=series[(lo-start)//100],series[(hi-start)//100]
         groups=[]
         for left,right in zip(a['groups'],b['groups'],strict=True):
             g={k:right[k]-left[k] for k in ('born','died','hunts','prey')}
@@ -128,7 +128,7 @@ def summarize(rows,atlas,version,*,extra_periods=()):
             groups.append(g)
         counts=Counter()
         exposure=specialist=peak=0
-        for n,hunter,participants in events[lo-START:hi-START]:
+        for n,hunter,participants in events[lo-start:hi-start]:
             counts.update(participants)
             exposure+=n
             specialist+=hunter
@@ -158,11 +158,11 @@ def summarize(rows,atlas,version,*,extra_periods=()):
                     meals=delta(b['meals'],a['meals']),generation=b['generation'],
                     state=b['state'],episodes=b['isolation']['episodes']-a['isolation']['episodes'])
     last=series[-1]['t']
-    if last<=START or last%1000:
+    if last<=start or last%1000:
         raise ValueError('Expected whole observation windows')
-    periods=[period(START,last)]+[period(a,b) for a,b in pairwise(range(START,last+1,1000))]
+    periods=[period(start,last)]+[period(a,b) for a,b in pairwise(range(start,last+1,1000))]
     for lo,hi in extra_periods:
-        if not (START<=lo<hi<=last and lo%1000==hi%1000==0):
+        if not (start<=lo<hi<=last and lo%1000==hi%1000==0):
             raise ValueError('Invalid comparison window')
         periods.append(period(lo,hi))
     hunters=set(hunts)
