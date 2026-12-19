@@ -99,6 +99,17 @@ class BalanceTests(unittest.TestCase):
         self.assertTrue(p.breeding_access(a,b))
         self.assertEqual(p.small_counts['accessible'],1)
 
+    def test_pilot_and_segments(self):
+        from .marathon import balance_gate,run_name
+        self.assertTrue(balance_gate(25,60,[1]*4,[1]*4))
+        for low,last,counts,born in [(24,60,[2]*4,[1]*4),(27,59,[2]*4,[1]*4),
+                                     (28,62,[1,0,1,2],[1]*4),(30,90,[3]*4,[0,1,1,1])]:
+            self.assertFalse(balance_gate(low,last,counts,born))
+        self.assertEqual(run_name('Reference',198000),'V-Bal4-Reference-198000-200000')
+        for lo in (159999,160012,200000):
+            with self.assertRaises(ValueError):
+                run_name('Straits',lo)
+
     def test_stage_validation(self):
         with self.assertRaises(ValueError):
             install(world(),0)
