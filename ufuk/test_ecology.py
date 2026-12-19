@@ -114,3 +114,22 @@ class Defense(unittest.TestCase):
         self.assertFalse(hasattr(install(world(),'room').micro[0],'guard'))
         b=install(world(),'race',future=41).micro[0]
         self.assertEqual(b.guard,self.b.guard)
+
+class ArchivedBranches(unittest.TestCase):
+    def test_restoration(self):
+        from contextlib import closing
+        from .journal import ARCHIVES,readonly,restore,sha
+        from .world import pack
+        from .defense import Contest
+        from .ecology import MODES
+        from .survival import anchor
+        for sea in ('Straits','Reference'):
+            old=ARCHIVES/f'V-Web3-{sea}-155000-160000.sqlite'
+            self.assertIs(type(restore(old,155003).w.pools[0]),Web3)
+            for mode,model in zip(MODES,(Web3,OpenWeb,Contest),strict=True):
+                with self.subTest(sea=sea,mode=mode):
+                    f=ARCHIVES/f'V-Eco-{mode}-{sea}-0-160000-162000.sqlite'
+                    self.assertIs(type(restore(f,160003).w.pools[0]),model)
+                    with closing(readonly(f)) as db:
+                        digest=anchor(db,162000)[0]
+                    self.assertEqual(sha(pack(restore(f,162000))),digest)
