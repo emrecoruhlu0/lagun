@@ -219,6 +219,9 @@ class Web2(FoodWeb):
         self.small_events.append(['lost',b.id,b.kind])
         self.small_counts['lost_'+KINDS[b.kind]]+=1
 
+    def has_space(self,b,counts):
+        return counts[b.kind]<CAP[b.kind]
+
     def update_small(self):
         self.small_events=[]
         rng=self.small_rng
@@ -255,7 +258,7 @@ class Web2(FoodWeb):
         self.micro=[b for b in order if b.alive]
         counts=Counter(b.kind for b in self.micro)
         for b in self.micro[:]:
-            if self.can_split(b) and counts[b.kind]<CAP[b.kind]:
+            if self.can_split(b) and self.has_space(b,counts):
                 self.micro.append(self.split_small(b))
                 counts[b.kind]+=1
         self.plants=[b for b in self.plants if b.alive]

@@ -53,12 +53,19 @@ def main():
     mobile=ap.add_mutually_exclusive_group()
     mobile.add_argument('--web3',type=int,nargs='?',const=len(STAGES),choices=range(1,len(STAGES)+1),
                         help='Restart at 150000 with cumulative mobile food changes')
+    from .ecology import MODES as ECOLOGY
+    mobile.add_argument('--ecology',choices=ECOLOGY,help='Branch from a 160000 shelter checkpoint')
+    ap.add_argument('--future',type=int,default=0,help='Future food and mobile RNG streams only')
     mobile.add_argument('--web2',action='store_true',help='Extend a 150000 survey with a second food web')
     ap.add_argument('--name',help='Unique local journal name')
     ap.add_argument('--journal',type=Path,help='Branch from a journal instead of an archived checkpoint')
     args=ap.parse_args()
     if args.steps<1:
         ap.error('Choose a positive number of steps')
+    if args.future and not args.ecology:
+        ap.error('--future requires --ecology')
+    if args.ecology and any((args.limit is not None,args.rounds,args.brain_mode,args.food_web,args.survey)):
+        ap.error('Ecology conditions use their own parameters')
     if args.journal:
         with closing(readonly(args.journal)) as db:
             parent=metadata(db)['run']
@@ -76,6 +83,9 @@ def main():
     if args.survey:
         from .straits import start_survey
         start_survey(r,args.survey)
+    if args.ecology:
+        from .ecology import install
+        install(r.w.pools[0],args.ecology,future=args.future)
     if args.web3:
         from .web3 import install
         install(r.w.pools[0],stage=args.web3)
