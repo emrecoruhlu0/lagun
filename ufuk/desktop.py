@@ -16,8 +16,8 @@ from .journal import BASE, ROOT
 from .station import Station
 from .viewer import Local, three
 
-SIGNATURE = 'Lagun-Web3-' + hashlib.sha256(str(BASE.resolve()).encode()).hexdigest()[:16]
-REPORTS = ('Siginaklar.html', 'Avcilik-155000.html', 'Turler-150000.html', 'Turler.html', 'Av-Anlari.html', 'Besin-Agi.html', 'Devre-80000.html', 'Atim-75500.html', 'Evrim-75000.html', 'Gecmis.html', 'Beyin-Deneyi.html')
+SIGNATURE = 'Lagun-Web4-' + hashlib.sha256(str(BASE.resolve()).encode()).hexdigest()[:16]
+REPORTS = ('Av-Savunma.html', 'Siginaklar.html', 'Avcilik-155000.html', 'Turler-150000.html', 'Turler.html', 'Av-Anlari.html', 'Besin-Agi.html', 'Devre-80000.html', 'Atim-75500.html', 'Evrim-75000.html', 'Gecmis.html', 'Beyin-Deneyi.html')
 
 
 def page(token):
@@ -29,6 +29,9 @@ def page(token):
     if (BASE/'Siginaklar.html').is_file():
         experiment = ('<a href="/Siginaklar.html" target="_blank" rel="noopener">'
                       '<svg><use href="#plot"/></svg>Sığınaklar</a>') + experiment
+    if (BASE/'Av-Savunma.html').is_file():
+        experiment = ('<a href="/Av-Savunma.html" target="_blank" rel="noopener">'
+                      '<svg><use href="#plot"/></svg>Av ve savunma</a>') + experiment
     report = 'Turler-150000.html' if (BASE/'Turler-150000.html').is_file() else 'Turler.html'
     survey = (f'<a href="/{report}" target="_blank" rel="noopener">'
               '<svg><use href="#eye"/></svg>Türler ve haritalar</a>')

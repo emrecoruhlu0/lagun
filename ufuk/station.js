@@ -361,6 +361,10 @@ function paintWeb(v,w,seen){
     w.small.pop.forEach((n,i)=>set('smallList'+i,fmt(n)))
     set('smallEaten',fmt(w.meals.slice(6).reduce((x,y)=>x+y,0)))
     const s=w.small
+    el('capacityStats').hidden=!w.room
+    el('guardStats').hidden=!w.guard
+    if(w.room)set('capacityStats','Ana canlı ve yumurta sınırı '+fmt(w.room[0])+' · Küçük canlılar '+fmt(s.pop.reduce((a,b)=>a+b,0))+' / '+fmt(w.room[1]))
+    if(w.guard)set('guardStats','Ani kaçış '+fmt(s.counts.bursts||0)+' · Sürüyle engellenen yakalama '+fmt(s.counts.confused||0))
     el('shelterStats').hidden=!s.sheltered
     if(s.sheltered){
       const total=key=>fmt(Object.entries(s.counts).reduce((n,[k,v])=>n+(k.startsWith(key+'_')?v:0),0))

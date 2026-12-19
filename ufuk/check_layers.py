@@ -34,7 +34,10 @@ def check(preset='straits-web2'):
             assert p.is_visible('#water')
             assert len(http.session.picture['micro'])==sum(http.session.picture['m']['web']['small']['pop'])
             assert int(p.inner_text('#smallList0'))>0
-            if 'web3' in preset:
+            if 'race' in preset:
+                expect(p.locator('#guardStats')).to_contain_text('Ani kaçış')
+                expect(p.locator('#capacityStats')).to_contain_text('3.072')
+            if 'web2' not in preset:
                 expect(p.locator('#shelterStats')).to_be_visible()
                 expect(p.locator('#sheltered')).to_contain_text('/')
                 expect(p.locator('#smallGeneration')).to_contain_text('kuşak')
@@ -64,3 +67,4 @@ def check(preset='straits-web2'):
 if __name__=='__main__':
     check()
     check('reference-web3')
+    check('straits-race')
