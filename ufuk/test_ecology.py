@@ -40,6 +40,14 @@ class Capacity(unittest.TestCase):
         with self.assertRaises(ValueError):
             install(p,'room')
 
+    def test_continuation_preserves_recorded_capacity(self):
+        from .world import configure_capacity
+        p=install(world(),'race')
+        configure_capacity(p,MAIN)
+        with self.assertRaises(ValueError):
+            configure_capacity(p,506)
+        self.assertEqual(p.limit,MAIN)
+
     def test_paired_streams(self):
         p=install(world(),'control')
         self.assertEqual(p.fork,{})

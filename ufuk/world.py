@@ -27,6 +27,9 @@ def configure_rounds(p,rounds):
 
 
 def configure_capacity(p,limit):
+    # The v10 loader verifies the matched treatment against the saved limit.
+    if 'ecology' in p.fork and p.fork['ecology'].get('main')!=limit:
+        raise ValueError('Changing the capacity would invalidate this ecology checkpoint')
     if type(limit) is not int or not DEFAULT_LIMIT<=limit<=MAX_LIMIT:
         raise ValueError('Invalid experiment capacity')
     if len(p.prey)+len(p.eggs)>limit:
