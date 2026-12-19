@@ -78,6 +78,20 @@ class Replay(unittest.TestCase):
             self.assertEqual(pack(restore(file)),(output/file.stem/path(arm,first+2).name).read_bytes())
             self.assertTrue((output/file.stem/(arm+'.view.gz')).is_file())
 
+    def test_replay_waits_for_first_commit(self):
+        from unittest.mock import patch
+        from .freeze_run import wait_for_initial_commit
+        file=self.folder/'opening.sqlite'
+        with closing(sqlite3.connect(file)) as writer:
+            with self.assertRaises(TimeoutError):
+                wait_for_initial_commit(file,timeout=0)
+            writer.execute('CREATE TABLE meta(key TEXT PRIMARY KEY,value TEXT)')
+            writer.execute("INSERT INTO meta VALUES('start','160000')")
+            # Table creation is visible, but the transaction is not.
+            with patch('ufuk.freeze_run.sleep',side_effect=lambda _:writer.commit()) as pause:
+                self.assertEqual(wait_for_initial_commit(file),{'start':160000})
+                pause.assert_called_once()
+
     def test_parallel_freeze_rejects_changes(self):
         from .freeze_run import publish,replay_ahead,verify_copy
         f=continue_run(load(self.raw),3,directory=self.folder,name='short')

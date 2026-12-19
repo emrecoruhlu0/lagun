@@ -9,12 +9,29 @@ from .journal import ARCHIVES,LOCAL,metadata,readonly
 from .audit import inspect
 
 
+def wait_for_initial_commit(file,timeout=60):
+    # The file and empty tables can be visible while Journal is still
+    # packing the first checkpoint. Metadata and the first row commit together.
+    deadline=monotonic()+timeout
+    while True:
+        with closing(readonly(file)) as db:
+            if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='meta'").fetchone():
+                info=metadata(db)
+                if info:
+                    if 'start' not in info:
+                        raise ValueError('Invalid journal metadata')
+                    return info
+        if monotonic()>=deadline:
+            raise TimeoutError('Journal has no committed initial checkpoint')
+        sleep(.25)
+
+
 def replay_ahead(file,stop):
     """Generate the expected observations in a separate process while a long run finishes."""
     from .world import load,pack
     from .journal import observation,sha
+    info=wait_for_initial_commit(file)
     with closing(readonly(file)) as db:
-        info=metadata(db)
         t=info['start']
         if info['kind']!='experiment' or type(stop) is not int or stop<=t:
             raise ValueError('Expected a positive experiment interval')
