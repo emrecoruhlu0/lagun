@@ -14,13 +14,15 @@ def nearby(x,y,center):
     return (x-center[0])**2+(y-center[1])**2<35**2
 
 
-def shot(chain,origin,t,key,actor,partner,title,first,after,*,before=16,tail=7,radius=12,az=.3,el=.58):
+def shot(chain,origin,t,key,actor,partner,title,first,after,*,before=16,tail=7,radius=12,az=.3,el=.58,ally=None):
     lo=max(0,t-before)
     hi=min(chain[-1][1],t+tail)
     raw=[unpack(row) for row in scan(chain,lo,hi)]
     event=raw[t-lo]['events']
     if key in ('ambush','pursuit','pack'):
         assert any(x[:3]==[actor,5,partner] and x[4]==key for x in event['links'])
+        if ally is not None:
+            assert any(x[:3]==[ally,5,partner] and x[4]=='pack' for x in event['links'])
     elif key=='wound':
         assert any(x[0]=='wound' and x[1]==actor and partner in x[2] for x in event['incidents'])
     elif key=='hatch':
@@ -29,7 +31,7 @@ def shot(chain,origin,t,key,actor,partner,title,first,after,*,before=16,tail=7,r
         assert actor in event['dead'] and not raw[-1]['a'] and not raw[-1]['e']
     elif key=='meal':
         assert any(x[0]==actor and x[1]<3 for x in event['links'])
-    elif key!='start':
+    elif key not in ('start','census'):
         raise ValueError(key)
     focus=[]
     for f in raw:
@@ -53,7 +55,7 @@ def shot(chain,origin,t,key,actor,partner,title,first,after,*,before=16,tail=7,r
         for name,scale in [('a',100),('b',10),('e',100),('s',10),('micro',100)]:
             i=int(name in ('a','e'))
             f[name]=[q for q in f[name] if nearby(q[i]/scale,q[i+1]/scale,c)]
-    return dict(origin=ORIGIN[origin],t=t,key=key,actor=actor,partner=partner,title=title,
+    return dict(origin=ORIGIN[origin],t=t,key=key,actor=actor,partner=partner,ally=ally,title=title,
                 first=first,after=after,frames=raw,focus=focus,radius=radius,az=az,el=el)
 
 
@@ -105,6 +107,39 @@ def later(chain):
             f'{t}. adımda av gerçekleşti. {a} numara {gain:.1f} birim besin kazandı.'.replace(f'{gain:.1f}',f'{gain:.1f}'.replace('.',',')),
             before=13,tail=6,radius=13.,az=-.9,el=.85))
         break
+    if chain[-1][1]>=1311:
+        mark=1305
+        ev=json.loads(next(scan(chain,mark,mark))['events'])
+        hits=[x for x in ev['links'] if x[4]=='pack']
+        if len(hits)==2 and hits[0][2]==hits[1][2]:
+            a,_,b,gain,_,_=hits[0]
+            ally=hits[1][0]
+            assert hits[1][3]==gain
+            share=f'{gain:.2f}'.replace('.',',')
+            shots.append(take(mark,'pack',a,b,'Aynı avın peşinde',
+                f'{a} ve {ally} numaralı iki vatoz, aynı avın yakınında yüzüyor.',
+                f'{b} numaralı avı birlikte yakaladılar. İkisi de {share} birim besin kazandı.',
+                before=13,tail=6,radius=19.,az=1.24,el=1.18,ally=ally))
+    for mark in sorted({2955,chain[-1][1]}):
+        if mark<2955 or mark>chain[-1][1] or (mark!=2955 and mark<5000):
+            continue
+        row=next(scan(chain,mark,mark))
+        f=unpack(row)
+        if not f['a']:
+            continue
+        sample=[unpack(r) for r in scan(chain,mark-18,mark)]
+        throughout=set.intersection(*({v[0] for v in x['a']} for x in sample))
+        # Avoid a cut across the map boundary during a tracking shot.
+        throughout={i for i in throughout if all(1200<v[1]<28800 and 1200<v[2]<16800
+                    for frame in sample for v in frame['a'] if v[0]==i)}
+        if not throughout:
+            continue
+        a=max((v for v in f['a'] if v[0] in throughout),key=lambda v:(v[13],v[7]))
+        caption=('Diğer dünyada son yüzücünün kaybolduğu adımdayız.' if mark==2955 else
+                 f'Kamera {a[13]}. nesilden {a[0]} numaralı canlıyı izliyor.')
+        shots.append(take(mark,'census',a[0],0,'İki ayrı yol' if mark==2955 else 'Kuşaklar sonra',caption,
+            f"{mark:,}. adımda {row['pop']} canlı ve {row['eggs']} yumurta var.".replace(',','.'),
+            before=18,tail=0,radius=17.,el=1.08,az=1.9))
     return shots
 
 

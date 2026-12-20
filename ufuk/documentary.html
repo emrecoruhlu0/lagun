@@ -63,15 +63,15 @@ function followPoint(s,j){
  }
  return result.divideScalar(weight)
 }
-function badge(id,color,direction){
+function badge(id,color,direction,below=false){
  const a=cam.visible.find(o=>o.id===id)
  if(!a)return
  const pt=a.pos.clone().project(cam.camera)
  const x=(1+pt.x)*960,y=(1-pt.y)*540
  if(x<110||x>1770||y<160||y>885||pt.z>1)return
  ctx.lineWidth=1.5;ctx.strokeStyle=color;ctx.beginPath()
- const lift=clamp(y-150,96,200)
- ctx.moveTo(x,y-44);ctx.lineTo(x+direction*110,y-lift);ctx.lineTo(x+direction*133,y-lift);ctx.stroke()
+ const lift=below?-clamp(825-y,96,184):clamp(y-150,96,200)
+ ctx.moveTo(x,y-(below?-44:44));ctx.lineTo(x+direction*110,y-lift);ctx.lineTo(x+direction*133,y-lift);ctx.stroke()
  const width=46+String(id).length*14
  panel(x+direction*133-(direction<0?width:0),y-lift-23,width,44,'#031624df',6)
  txt(x+direction*146,y-lift+8,'#'+id,24,color,700,direction<0)
@@ -89,7 +89,7 @@ function picture(index,u,output=false){
  cam.el=s.el+.095*Math.cos(u*Math.PI)
  cam.radius=s.radius*(1.25-.28*Math.sin(u*Math.PI*.8))
  cam.scene.fog.density=.35/cam.radius
- cam.dietColors=Object.fromEntries(f.a.map(a=>[a[0],a[0]===s.actor?mint:a[0]===s.partner?amber:'#87a5b2']))
+ cam.dietColors=Object.fromEntries(f.a.map(a=>[a[0],a[0]===s.actor?mint:a[0]===s.partner?amber:a[0]===s.ally?'#c5a4ff':'#87a5b2']))
  cam.draw(f,n.contact.length?{...n,a:n.a.concat(n.contact)}:n,mix)
  ctx.drawImage(sea,0,0,1920,1080)
  const vignette=ctx.createRadialGradient(960,485,230,960,485,1180)
@@ -103,6 +103,7 @@ function picture(index,u,output=false){
  txt(1848,78,fmt(f.m.t)+'. adım',36,'#f6fbfc',650,true)
  txt(1848,124,'KAYITTAN   /   3B',19,pale,600,true)
  badge(s.partner,amber,-1);badge(s.actor,mint,1)
+ if(s.ally)badge(s.ally,'#d4b7ff',1,true)
  if(a||egg){
   panel(70,193,344,a?363:132,'#041a25da',12)
   txt(95,242,(a?forms[a[12]]:'Yumurta')+'  #'+s.actor,31,mint,650)
