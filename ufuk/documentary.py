@@ -101,7 +101,7 @@ def later(chain):
         if not all(any(c[0]==a for c in unpack(row)['a']) for row in window):
             continue
         shots.append(take(t,mode,a,b,'Av mesafesinde',
-            f'Kamera {a} numarayı izliyor. Yakınındaki {b} numaralı canlı da aynı soydan.',
+            f'Kamera {a} numarayı izliyor. Turuncu renkteki {b} numara av mesafesine giriyor.',
             f'{t}. adımda av gerçekleşti. {a} numara {gain:.1f} birim besin kazandı.'.replace(f'{gain:.1f}',f'{gain:.1f}'.replace('.',',')),
             before=13,tail=6,radius=13.,az=-.9,el=.85))
         break

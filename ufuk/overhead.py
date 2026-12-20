@@ -171,8 +171,9 @@ def encoder(dest,jpeg=False):
 
 
 def frames(path):
-    return int(subprocess.check_output(['ffprobe','-v','error','-select_streams','v:0',
-        '-show_entries','stream=nb_frames','-of','csv=p=0',str(path)]))
+    report=json.loads(subprocess.check_output(['ffprobe','-v','error','-select_streams','v:0',
+        '-show_entries','stream=nb_frames','-of','json',str(path)]))
+    return int(report['streams'][0]['nb_frames'])
 
 
 def chapter(chain,origin):
