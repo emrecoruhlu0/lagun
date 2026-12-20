@@ -22,6 +22,18 @@
 
 Genel çekimler sessizdir. Yeni genler filmi 2.956 kare, devralınan soy filmi 50.001 kare içerir. Uzun filmin [25 ayrı bölümü](Filmler/Bolumler) Git’te saklanır. Birleşik kopya tek dosyada izlemek için yerelde bulunur. Yeni bir çalışma kopyasında `python -m ufuk.overhead evolved` ile simülasyon çalıştırmadan, görüntüyü yeniden kodlamadan aynı dosya oluşturulabilir. Bu bilgisayarda bölüm birleştirmesi öncesinde ve sonrasında SHA-256 aynı çıktı.
 
+## Süre ve dosya boyutları
+
+İki günlük 20 Aralık 2026 tarihinde Türkiye saatiyle 11.18’de açıldı. Yeni genli kol 2 dakika 21 saniyede sonlandı. 50.000. adıma ulaşan günlük 16.43’te kapandı. 5 saat 25 dakikalık duvar saati süresine bölüm geçişlerindeki doğrulama beklemeleri dahildir.
+
+| Görüntü | Süre | Kare | Boyut |
+|---|---:|---:|---:|
+| Yeni genler | 1 dk 38,5 sn | 2.956 | 35,2 MB |
+| 200.000 soyundan | 27 dk 46,7 sn | 50.001 | 1.053,6 MB |
+| 3B belgesel | 1 dk 28 sn | 2.640 | 51,6 MB |
+
+Boyutlar ondalık birimlerle ölçüldü. Üç MP4 toplam 1,14 GB, doğrulanmış ham günlükler 1,68 GB. İki günlük dizini, yerel birleştirilmiş video, tek tek bölümler, Git nesneleri ve üretilen görünümler birlikte yaklaşık 8,3 GB tutuyor. Bu değer, tüm diskteki boş alan değişiminden bağımsız bir dosya hesabıdır.
+
 ## Deney düzeni
 
 Başlangıç denizi [Denge 4 Boğazlar](history/runs/V-Bal4-Straits-198000-200000.sqlite) kaydının 200.000. adımı. Önceki sürüm `donum/denge-200000` etiketinde. Yeni fizik yalnızca 12. kayıt biçiminde etkin. Eski 2B ve 3B deneyler kendi kurallarıyla açılır.
