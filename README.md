@@ -70,7 +70,19 @@ A, F2, G ve V kollarında doğrulanarak yeniden hesaplanan 39.000 adımı ve dö
 
 Yeni sürümde sürü davranışı, yumurtalar, yağ rezervleri ve leşle beslenme bulunur. Aşağıdaki eski deneyler kendi kurallarını korur.
 
-Windows üzerinde Python 3.13, NumPy ve Matplotlib ile denendi. Komutları Simu klasöründe çalıştır.
+Windows üzerinde Python 3.13 ile denendi. Komutları Simu klasöründe çalıştır. Paketler ve sürümleri [requirements.txt](requirements.txt) içinde. CUDA, ses ve bellek ölçümü için ek paketler [requirements-extra.txt](requirements-extra.txt) içinde.
+
+```powershell
+python -m pip install -r requirements.txt
+python -m playwright install chromium
+```
+
+`python run_tests.py` hızlı testleri yaklaşık yarım dakikada çalıştırır. `--all` bütün testleri, `--slow` yalnızca uzun dünyaları geri yükleyen testleri seçer. `-j 4` dört dosyayı aynı anda çalıştırır. Bütün takım dört süreçle yaklaşık 17 dakika sürer. Bunun 15 dakikasını `ufuk.test_station` alır. Davranışı etkileyen bir değişiklikten sonra `--all` kullan.
+
+```powershell
+python run_tests.py -j 4
+python run_tests.py --all -j 4
+```
 
 ```powershell
 python lab.py base.json --steps 10000 --seeds 42 --watch
