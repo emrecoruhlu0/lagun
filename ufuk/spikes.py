@@ -157,8 +157,10 @@ def settle(pool, previous):
         reproduced = a.id in parents
         change = float(a.energy - previous[a.id]) + INVEST * reproduced
         ate = bool(a.intake and a.intake[-1][0] == pool.step)
-        # No nonlethal wound events in this world. Severe energy loss is a proxy.
+        # Physical branches also sense new wounds independently of food gain.
         harm = min(.5, max(0., -change - 2.) / 8.)
+        if getattr(a,'hurt_at',None)==pool.step:
+            harm=max(harm,a.wound)
         c.reward = reward_signal(a.energy, change, ate, reproduced, harm)
         if c.mode in STAGES:
             c.feedback(c.reward)

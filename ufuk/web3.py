@@ -98,7 +98,7 @@ class Web3(Web2):
     def detection(self,a,b):
         # Small prey subtend a smaller angle. Contrast fades in deep or dark
         # water. Dim-light sensitivity and motion partly offset this.
-        light = day(self.step)*math.exp(-.055*b.z)
+        light = (self.daylight() if hasattr(self,'daylight') else day(self.step))*math.exp(-.055*b.z)
         visibility = .55+.45*(light+(1.-light)*a.twilight)
         outline = (1.,1.60,1.25,1.05)[b.kind]
         extent = outline*(1.28+.9*b.swim+.4*a.chase)*visibility

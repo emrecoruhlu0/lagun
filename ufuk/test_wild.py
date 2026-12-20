@@ -5,7 +5,7 @@ from .wild import Wild,body
 
 
 def swimmer(i=1,x=1.,y=2.,z=3.):
-    a=Obj(id=i,x=x,y=y,z=z,alive=True,size=1.,speed=2.,angle=0.,fov=140.,sight=8.,twilight=.4)
+    a=Obj(id=i,x=x,y=y,z=z,vz=0.,max_speed=2.,energy=150.,alive=True,size=1.,speed=2.,angle=0.,fov=140.,sight=8.,twilight=.4)
     body(a)
     return a
 
@@ -17,6 +17,7 @@ class PhysicsTests(unittest.TestCase):
         p.width,p.height=p.dimensions=(300,180)
         p.box=(300,180,120)
         p.sun=1.
+        p.pitch={}
         p.physical=Counter()
         p.detritus=[0.]*240
         p.floor=lambda x,y:12.
@@ -62,3 +63,93 @@ class PhysicsTests(unittest.TestCase):
         b.z=6.
         self.assertFalse(p.in_reach(a,b,.3))
         self.assertEqual(p.physical['swept'],1)
+
+    def test_effort_and_recovery(self):
+        p=self.p
+        a=swimmer()
+        p.scent=[]
+        for _ in range(100):
+            a.speed=2.
+            p.swim(a,[0.,1.,0.,0.,0.],.8)
+        self.assertGreater(p.physical['rest'],0)
+        self.assertLess(a.oxygen,1.)
+        a.wound=.4
+        for _ in range(100):
+            a.speed=0.
+            p.swim(a,[0.]*5,.8)
+        self.assertAlmostEqual(a.wound,0.)
+        self.assertAlmostEqual(a.oxygen,1.)
+        self.assertTrue(p.scent)
+
+    def test_synchronized_signals(self):
+        p=self.p
+        p.step=1
+        p.lab=Obj(cfg=Obj(currents=1.))
+        p.atlas=Obj(cells=[(0,90,0)]*(300*180))
+        p.scent,p.next_sound=[],[]
+        p.update_pheromones()
+        p.listener=swimmer()
+        p.add_sound(1.,2.,.8)
+        p.add_pheromone(1.,2.,.5)
+        p.listener=swimmer(2)
+        self.assertEqual(p.get_sound_level(1.,2.),0.)
+        self.assertEqual(p.get_pheromone_level(1.,2.),0.)
+        p.update_pheromones()
+        self.assertGreater(p.scent[0][0],1.)
+        self.assertGreater(p.get_sound_level(1.,2.),0.)
+        self.assertGreater(p.get_pheromone_level(1.,2.),0.)
+        p.listener=swimmer()
+        self.assertEqual(p.get_sound_level(1.,2.),0.)
+        p.update_pheromones()
+        p.listener=swimmer(2)
+        self.assertEqual(p.get_sound_level(1.,2.),0.)
+
+    def test_nonlethal_contact(self):
+        from unittest.mock import patch
+        from .balance import Balanced
+        from random import Random
+        p=self.p
+        p.step,p.web_rng,p.incidents=1,Random(1),[]
+        a,b=swimmer(),swimmer(2)
+        a.fang=.95
+        with patch.object(Balanced,'strike',return_value=set()):
+            p.strike(b,[(a,'pursuit')])
+            self.assertEqual(b.wound,0.)
+        with patch.object(Balanced,'strike',return_value={1}):
+            p.strike(b,[(a,'pursuit')])
+            self.assertGreater(b.wound,0.)
+            self.assertEqual(p.incidents[0][:3],['wound',2,[1]])
+
+
+def compare(sea,steps=32):
+    """Technical regression only. Independent global generators via reload."""
+    from tempfile import TemporaryDirectory
+    from .journal import restore,ARCHIVES,Journal
+    from .world import pack,load
+    from .wild import install
+    r=restore(ARCHIVES/f'V-Bal4-{sea}-198000-200000.sqlite',200000)
+    p=r.w.pools[0]
+    # Keep the active actors, memory, ecology and all PRNG streams intact.
+    r.w.archive={a.id:r.w.archive[a.id] for a in p.prey+[e.child for e in p.eggs]}
+    p.ancestors={a.id:p.ancestors[a.id] for a in p.prey}
+    r.history=r.history[-1:]
+    source=pack(r)
+    for new in (False,True):
+        r=load(source)
+        p=r.w.pools[0]
+        born,hunted=p.births[0],p.hunts
+        if new:
+            install(p)
+        with TemporaryDirectory() as work:
+            log=Journal(r,directory=work,kind='test')
+            log.advance(r,steps)
+            log.close()
+            expected=pack(r)
+            assert pack(restore(log.file))==expected
+            print(sea,'new' if new else 'old',p.step,len(p.prey),p.births[0]-born,p.hunts-hunted,
+                  round(sum(a.energy for a in p.prey)/len(p.prey),2),getattr(p,'physical',{}),flush=True)
+
+
+if __name__=='__main__':
+    for name in ('Reference','Straits'):
+        compare(name)

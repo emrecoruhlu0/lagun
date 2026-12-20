@@ -185,7 +185,7 @@ class FoodWeb(Fauna):
         self.decay_scraps()
         self.mineralize()
         rng = self.web_rng
-        light = day(self.step)
+        light = self.daylight() if hasattr(self,'daylight') else day(self.step)
         # Allocate attempts independently of successes so a depleted patch cannot
         # borrow minerals from a different patch.
         attempts = int(self.abundance*self.settings.richness*(15+.03*len(self.plants)))

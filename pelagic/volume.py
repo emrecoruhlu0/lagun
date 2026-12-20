@@ -163,7 +163,7 @@ class Volume(Sea):
             self.school[a.id] = .15*a.genes.social*clip(float(turns[k,2]),-1.,1.)
 
     def cache_frame_data(self):
-        self.sun = day(self.step)
+        self.sun = self.daylight() if hasattr(self,'daylight') else day(self.step)
         self.start = {a.id:xyz(a) for a in self.prey}
         self.pitch,self.school = {},{}
         self.plant_index = cKDTree(np.array([xyz(p) for p in self.plants]).reshape(-1,3),
