@@ -146,7 +146,7 @@ def start(sea,origin,n=20,spread=False,seed=SEED):
     r.history=[r.monitor.sample(measure(w))]
     return r
 
-def series(sea,origin,n,spread,seed,end):
+def series(sea,origin,n,spread,seed,end,fast=False):
     """Publish contiguous chapters alongside an independent replay process."""
     import subprocess
     import sys
@@ -156,6 +156,9 @@ def series(sea,origin,n,spread,seed,end):
     priority()
     if end<=0:
         raise ValueError('Expected a positive horizon')
+    if fast:
+        from .rays import compile_rays,enable
+        test=compile_rays()
     prefix=f'V-Wild-{sea}-{origin}-{n}-{"wide" if spread else "near"}-{seed}'
     parent=source(sea).stem
     r=None
@@ -176,10 +179,12 @@ def series(sea,origin,n,spread,seed,end):
             raise FileExistsError('Recover or verify the existing chapter first: '+name)
         if r is None:
             r=restore(ARCHIVES/(parent+'.sqlite'),low) if low else start(sea,origin,n,spread,seed)
+            if fast:
+                enable(r.w.pools[0],test)
         assert r.w.step==low
         log=Journal(r,name=name,kind='experiment',parent=parent)
         verify=subprocess.Popen([sys.executable,'-X','utf8','-u','-m','ufuk.freeze_run',name,
-                                 '--until',str(high)],creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
+                                 '--until',str(high),*(['--fast-rays'] if fast else [])],creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
         p=r.w.pools[0]
         try:
             while r.w.step<high and (p.prey or p.eggs):
@@ -207,6 +212,7 @@ if __name__=='__main__':
     parser.add_argument('--n',type=int,choices=(10,20,40),default=20)
     parser.add_argument('--seed',type=int,default=SEED)
     parser.add_argument('--spread',action='store_true')
+    parser.add_argument('--fast-rays',action='store_true')
     parser.add_argument('--end',type=int,required=True)
     args=parser.parse_args()
-    series(args.sea,args.origin,args.n,args.spread,args.seed,args.end)
+    series(args.sea,args.origin,args.n,args.spread,args.seed,args.end,args.fast_rays)

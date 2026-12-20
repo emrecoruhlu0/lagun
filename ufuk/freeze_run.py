@@ -26,7 +26,7 @@ def wait_for_initial_commit(file,timeout=60):
         sleep(.25)
 
 
-def replay_ahead(file,stop):
+def replay_ahead(file,stop,fast=False):
     """Generate the expected observations in a separate process while a long run finishes."""
     from .world import load,pack
     from .journal import observation,sha
@@ -39,6 +39,9 @@ def replay_ahead(file,stop):
     if sha(raw)!=info['source_sha']:
         raise ValueError('Corrupt source')
     r=load(raw)
+    if fast:
+        from .rays import compile_rays,enable
+        enable(r.w.pools[0],compile_rays())
     if r.w.step!=t or r.w.pools[0].rounds!=info.get('rounds',3):
         raise ValueError('Invalid start')
     alive=None
@@ -69,7 +72,7 @@ def verify_copy(file,proof):
                 raise ValueError(('Observation mismatch',row['t']))
 
 
-def publish(name,local=LOCAL,archive=ARCHIVES,*,until=None):
+def publish(name,local=LOCAL,archive=ARCHIVES,*,until=None,fast=False):
     source=next((f for f in local.glob('*.sqlite') if f.stem==name and not f.is_symlink()),None)
     if source is None:
         raise ValueError('Unknown local run')
@@ -79,7 +82,7 @@ def publish(name,local=LOCAL,archive=ARCHIVES,*,until=None):
     if dest.exists():
         raise FileExistsError(dest)
     if until is not None:
-        proof=replay_ahead(source,until)
+        proof=replay_ahead(source,until,fast=True) if fast else replay_ahead(source,until)
         deadline=monotonic()+900
         while True:
             with closing(readonly(source)) as db:
@@ -112,8 +115,11 @@ if __name__=='__main__':
     parser=argparse.ArgumentParser()
     parser.add_argument('name',help='Local run identifier without .sqlite')
     parser.add_argument('--until',type=int,help='Replay ahead to the expected final step of an ongoing experiment')
+    parser.add_argument('--fast-rays',action='store_true')
     args=parser.parse_args()
+    if args.fast_rays and args.until is None:
+        parser.error('--fast-rays needs --until')
     if args.until is not None:
         from reef.trials import priority
         priority()
-    print(publish(args.name,until=args.until))
+    print(publish(args.name,until=args.until,fast=args.fast_rays))
