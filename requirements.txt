@@ -1,0 +1,17 @@
+# Lagün için gerekli paketler. Deneyler Python 3.13 ile bu sürümlerde yürütüldü.
+# Kurulum: python -m pip install -r requirements.txt
+# Tarayıcı denetimleri için bir kez: python -m playwright install chromium
+
+# Simülasyon, kayıtlar ve testler
+numpy==2.2.6
+scipy==1.16.3
+
+# Grafikler, görüntüler ve videolar
+matplotlib==3.10.9
+pillow==13.0.0
+opencv-python-headless==4.12.0.88
+
+# Arayüz denetimleri, raporlar ve ufuk.check_history
+playwright==1.60.0
+
+# İsteğe bağlı paketler requirements-extra.txt dosyasında.
