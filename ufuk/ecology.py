@@ -30,7 +30,10 @@ def install(p,mode=None,*,state=None,future=0):
     else:
         config=p.fork['ecology']
         mode=config['experiment']
-        if mode not in MODES[1:] or config!=configuration(mode) or p.limit!=MAIN or p.step<START:
+        restart=('wild' in p.fork and p.fork.get('founders',{}).get('source_step')==200000
+                 and mode=='race' and p.step>=0)
+        if (mode not in MODES[1:] or config!=configuration(mode) or p.limit!=MAIN
+                or (p.step<START and not restart)):
             raise ValueError('Unrecognized ecology checkpoint')
         restore_mobile(p,state)
         if p.stage!=len(STAGES) or len(p.micro)>MOBILE:
