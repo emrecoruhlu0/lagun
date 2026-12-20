@@ -16,14 +16,18 @@ from .journal import BASE, ROOT
 from .station import Station
 from .viewer import Local, three
 
-SIGNATURE = 'Lagun-Web5-' + hashlib.sha256(str(BASE.resolve()).encode()).hexdigest()[:16]
-REPORTS = ('Denge-200000.html', 'Av-Savunma.html', 'Siginaklar.html', 'Avcilik-155000.html', 'Turler-150000.html', 'Turler.html', 'Av-Anlari.html', 'Besin-Agi.html', 'Devre-80000.html', 'Atim-75500.html', 'Evrim-75000.html', 'Gecmis.html', 'Beyin-Deneyi.html')
+MOVIES=('/Filmler/Yeni-genler.mp4','/Filmler/Devralinan-soy.mp4','/Filmler/Bogazlar.mp4')
+SIGNATURE = 'Lagun-Web6-' + hashlib.sha256(str(BASE.resolve()).encode()).hexdigest()[:16]
+REPORTS = ('Belgesel.html', 'Denge-200000.html', 'Av-Savunma.html', 'Siginaklar.html', 'Avcilik-155000.html', 'Turler-150000.html', 'Turler.html', 'Av-Anlari.html', 'Besin-Agi.html', 'Devre-80000.html', 'Atim-75500.html', 'Evrim-75000.html', 'Gecmis.html', 'Beyin-Deneyi.html')
 
 
 def page(token):
     html = (ROOT/'station.html').read_text(encoding='utf8')
     replay = ('<a href="/Av-Anlari.html" target="_blank" rel="noopener">'
               '<svg><use href="#go"/></svg>3B av anları</a>')
+    if (BASE/'Belgesel.html').is_file():
+        replay=('<a href="/Belgesel.html" target="_blank" rel="noopener">'
+                '<svg><use href="#eye"/></svg>Belgesel · İki başlangıç</a>')+replay
     experiment = ('<a href="/Avcilik-155000.html" target="_blank" rel="noopener">'
                   '<svg><use href="#plot"/></svg>Avcılık deneyi</a>')
     if (BASE/'Siginaklar.html').is_file():
@@ -58,6 +62,44 @@ class StationHandler(Local):
             value = value.replace("script-src 'unsafe-inline'", "script-src 'self' 'unsafe-inline'")
         super().send_header(keyword, value)
 
+    def movie(self,path):
+        # Explicit allowlist in do_GET. Stream only the requested local range.
+        import re
+        with path.open('rb') as data:
+            length=data.seek(0,2)
+            header=self.headers.get('Range')
+            low,high=0,length-1
+            if header:
+                match=re.fullmatch(r'bytes=(\d*)-(\d*)',header)
+                if not match or not any(match.groups()) or len(header)>64:
+                    return self.send_error(416)
+                a,b=match.groups()
+                if a:
+                    low=int(a)
+                    if b:
+                        high=min(int(b),high)
+                else:
+                    low=max(0,length-int(b))
+                if low>high:
+                    return self.send_error(416)
+            self.send_response(206 if header else 200)
+            self.send_header('Content-Type','video/mp4')
+            self.send_header('Accept-Ranges','bytes')
+            self.send_header('Content-Length',str(high-low+1))
+            if header:
+                self.send_header('Content-Range',f'bytes {low}-{high}/{length}')
+            self.end_headers()
+            data.seek(low)
+            try:
+                while low<=high:
+                    block=data.read(min(256*1024,high-low+1))
+                    if not block:
+                        break
+                    self.wfile.write(block)
+                    low+=len(block)
+            except (ConnectionAbortedError,ConnectionResetError,BrokenPipeError):
+                self.close_connection=True
+
     def do_GET(self):
         if not self.local():
             self.send_error(403)
@@ -75,6 +117,8 @@ class StationHandler(Local):
         elif path in ('/history','/Gecmis.html'):
             from .timeline import page as timeline
             self.reply(timeline(self.server.token, self.server.session.folder, desktop=True), 'text/html')
+        elif path in MOVIES and (BASE/path[1:]).is_file():
+            self.movie(BASE/path[1:])
         elif path[1:] in REPORTS or path in ALIASES:
             self.reply((BASE/ALIASES.get(path, path[1:])).read_text(encoding='utf8'), 'text/html')
         elif path == '/favicon.ico':
