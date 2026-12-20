@@ -120,7 +120,13 @@ def later(chain):
                 f'{a} ve {ally} numaralı iki vatoz, aynı avın yakınında yüzüyor.',
                 f'{b} numaralı avı birlikte yakaladılar. İkisi de {share} birim besin kazandı.',
                 before=13,tail=6,radius=19.,az=1.24,el=1.18,ally=ally))
-    for mark in sorted({2955,chain[-1][1]}):
+    for mark in sorted({2955,28335,49005,chain[-1][1]}):
+        if mark==49005 and chain[-1][1]>=49011:
+            shots.append(take(mark,'pack',100436,101452,'Farklı biçimler, ortak av',
+                'Turkuaz vatoz ile mor şerit, aynı vatoza yaklaşıyor.',
+                'Aynı avdan vatoz 28,52 birim, şerit 26,81 birim besin aldı.',
+                before=12,tail=6,radius=18.5,az=-.55,el=1.23,ally=101415))
+            continue
         if mark<2955 or mark>chain[-1][1] or (mark!=2955 and mark<5000):
             continue
         row=next(scan(chain,mark,mark))
@@ -137,7 +143,12 @@ def later(chain):
         a=max((v for v in f['a'] if v[0] in throughout),key=lambda v:(v[13],v[7]))
         caption=('Diğer dünyada son yüzücünün kaybolduğu adımdayız.' if mark==2955 else
                  f'Kamera {a[13]}. nesilden {a[0]} numaralı canlıyı izliyor.')
-        shots.append(take(mark,'census',a[0],0,'İki ayrı yol' if mark==2955 else 'Kuşaklar sonra',caption,
+        title={2955:'İki ayrı yol',28335:'Sayının en aza indiği an'}.get(mark,'Kuşaklar sonra')
+        if mark==28335:
+            caption='Yeni genler kolu tükendikten sonraki en küçük topluluğu izliyoruz.'
+        if mark==50000:
+            caption=f'En ileri nesil 187. Takip ettiğimiz {a[0]} numara {a[13]}. nesilden.'
+        shots.append(take(mark,'census',a[0],0,title,caption,
             f"{mark:,}. adımda {row['pop']} canlı ve {row['eggs']} yumurta var.".replace(',','.'),
             before=18,tail=0,radius=17.,el=1.08,az=1.9))
     return shots
