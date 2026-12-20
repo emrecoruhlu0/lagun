@@ -5,7 +5,6 @@ from statistics import mean
 from unittest import TestCase
 from unittest.mock import patch
 
-from agents import Plant
 from reef import niches, genome
 from reef.model import Bays, Experiment, chance, category
 from reef.ocean import experiment

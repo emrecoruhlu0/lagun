@@ -3,7 +3,7 @@ from dataclasses import dataclass
 from statistics import fmean
 import numpy as np
 
-from .model import ADULT, TRIAL_WINDOW
+from .model import ADULT
 
 PERIOD = 100
 PERSIST = 1200

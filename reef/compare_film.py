@@ -1,6 +1,5 @@
 """Draw the paired channel animation from verified, time-aligned observations."""
 import argparse
-from pathlib import Path
 import subprocess
 from playwright.sync_api import sync_playwright
 

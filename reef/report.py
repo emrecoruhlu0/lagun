@@ -1,5 +1,4 @@
 """Audit paired trials, generate the CSV and a portable comparison dashboard."""
-from pathlib import Path
 from statistics import median
 import argparse
 import csv

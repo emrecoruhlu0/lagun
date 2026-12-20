@@ -10,7 +10,7 @@ import webbrowser
 from pelagic.viewer import three, BASE
 from reef.viewer import Handler
 from reef.long_sea import store
-from .engine import (ROOT,OUT,ARMS,START,END,branch,load,pack,frame,screen,
+from .engine import (ROOT,OUT,ARMS,START,branch,load,pack,frame,screen,
                      save_path,video_path)
 
 SAVES = ROOT/'saves'

@@ -183,11 +183,11 @@ def archive_chain(file):
         return [selected]
     chain=[]
     matching=file.parent.glob(file.stem.rsplit('-',2)[0]+'-*-*.sqlite')
-    for path in sorted((p for p in matching if p.stem.split('-')[-2].isdigit()),
+    for part in sorted((p for p in matching if p.stem.split('-')[-2].isdigit()),
                        key=lambda p:int(p.stem.split('-')[-2])):
-        if path.is_symlink():
+        if part.is_symlink():
             continue
-        item=read_part(path)
+        item=read_part(part)
         if chain:
             last=chain[-1]
             if (item['parent'],item['source'],item['start'])!=(last['id'],last['digest'],last['end']):

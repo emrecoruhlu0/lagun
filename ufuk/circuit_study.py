@@ -60,6 +60,7 @@ def read(mode, extension=False):
             raise ValueError('Experiment mismatch')
         anchors = dict(db.execute('select t,sha from anchors'))
         samples, states, points = [], Counter(), []
+        family = None
         minimum = info['limit']
         cols = 't,pop,eggs,plants,energy,births,deaths,grazed,generation,state,events'
         for index, row in enumerate(db.execute(f'select {cols} from steps order by t')):
@@ -72,6 +73,8 @@ def read(mode, extension=False):
             if index == 0:
                 start, spikes = row, neural['spikes']
             else:
+                if family is None:
+                    raise ValueError('First step has no anchor')
                 family.apply(event)
                 if row['state']:
                     states[row['state']] += 1

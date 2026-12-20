@@ -1,12 +1,10 @@
 """Playwright smoke + interaction tests. Run python -m reef.check_ui [--live-only]."""
 import argparse
-from pathlib import Path
 from tempfile import TemporaryDirectory
 from threading import Thread
 from playwright.sync_api import sync_playwright
 from .viewer import server_for
 from .playback import Session, ROOT, REFERENCE, MATURE
-from .model import Experiment
 
 
 def check(browser, url, live, folder):

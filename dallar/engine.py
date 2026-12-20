@@ -9,7 +9,6 @@ import random
 
 from pelagic.branch import resume, freeze, metrics
 from pelagic.experiment import archive, snapshot, movie
-from pelagic.volume import Volume
 from reef.long_sea import store
 
 ROOT = Path(__file__).resolve().parent

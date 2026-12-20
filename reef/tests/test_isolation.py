@@ -1,9 +1,8 @@
-from dataclasses import replace
 from itertools import combinations
 from statistics import mean
 import unittest
 
-from reef.model import Bays, Experiment, chance, category, TRIAL_WINDOW
+from reef.model import Bays, Experiment, chance, category
 from reef.isolation import measure, assay, Monitor, PERIOD, PERSIST, checks
 
 

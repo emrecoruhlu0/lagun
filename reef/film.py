@@ -1,5 +1,4 @@
 """A narrated visual tour of actual samples for reference seed 122."""
-from pathlib import Path
 import subprocess
 from playwright.sync_api import sync_playwright
 from .playback import ROOT

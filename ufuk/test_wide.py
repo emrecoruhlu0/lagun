@@ -1,4 +1,3 @@
-import gzip
 import json
 import hashlib
 from types import SimpleNamespace
@@ -6,7 +5,7 @@ from zipfile import ZipFile
 import unittest
 import numpy as np
 from pelagic.volume import squared,offset
-from .world import ROOT,ARMS,fork,load,path,pack,frame,START,END,source,engine
+from .world import ROOT,ARMS,fork,load,pack,frame,source,engine
 from .geography import Basin,basin,LANDMARKS
 from .fauna import begin,Fauna
 from .neural import graph,listen

@@ -4,7 +4,6 @@ from statistics import median
 import json
 import numpy as np
 import torch
-from brain import EvolvableBrain
 from world import World
 from .world import fork, ROOT
 

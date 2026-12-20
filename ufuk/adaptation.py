@@ -106,6 +106,7 @@ def one(file):
         curves=[]
         states=Counter()
         total_pop=0
+        initial=None
         for row in db.execute('select * from steps order by t'):
             t=row['t']
             events=json.loads(row['events'])
@@ -121,6 +122,8 @@ def one(file):
                     row['plants'],len(lineage.first & lineage.live.keys()),*events['forms']])
             if t==START or (t-START)%1000==0 or t==meta['end']:
                 if t>START:
+                    if initial is None:
+                        raise ValueError(('Missing start row',START))
                     low,when=db.execute('select pop,t from steps where t>? and t<=? order by pop,t limit 1',
                         (initial['t'],t)).fetchone()
                     deaths=row['deaths']-initial['deaths']

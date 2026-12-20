@@ -4,7 +4,6 @@ from collections import Counter, defaultdict
 import math
 import random
 
-import numpy as np
 from scipy.spatial import cKDTree
 
 from agents import Plant
