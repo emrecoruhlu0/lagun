@@ -91,7 +91,7 @@ def number(n):
     return f'{n:,}'.replace(',','.')
 
 
-def background(chain,origin):
+def background(chain,origin,*,heading=None):
     img=Image.new('RGB',(1920,1080),'#061622')
     img.paste(Image.fromarray(bed_image(bathymetry(chain))),(42,110))
     d=ImageDraw.Draw(img)
@@ -99,7 +99,7 @@ def background(chain,origin):
     d.line((212,31,212,78),'#39525a',2)
     label(d,(243,51),'Boğazlar Denizi',34,bold=True)
     label(d,(1542,53),'KUŞBAKIŞI    /    SABİT KAMERA',18,'#b2cecc',True,'rm')
-    label(d,(1593,53),'ALAN KAYDI    /    '+('01' if origin=='fresh' else '02'),19,'#6edbc9',True)
+    label(d,(1593,53),'ALAN KAYDI    /    '+{'fresh':'01','evolved':'02','parent':'00'}[origin],19,'#6edbc9',True)
     d.rectangle((42,110,1542,1010),outline='#37585e')
     for i in range(0,1501,150):
         d.line((42+i,110,42+i,119),'#85b8bd',2)
@@ -112,8 +112,8 @@ def background(chain,origin):
         d.line((x,1036,x,1048),'#c5e5dd',2)
     label(d,(161,1041),'20 birim',18,'#b2cecc')
     label(d,(1542,1041),'1 kare = 1 adım     /     30 adım/sn',18,'#b2cecc',False,'rm')
-    label(d,(1593,137),ORIGIN[origin],27,bold=True)
-    label(d,(1593,181),'20 kurucu   ·   Toplu başlangıç',19,'#a1c1c5')
+    label(d,(1593,137),heading or ORIGIN[origin],27,bold=True)
+    label(d,(1593,181),'Kaynak dünya   ·   Boğazlar' if heading else '20 kurucu   ·   Toplu başlangıç',19,'#a1c1c5')
     for y in (226,382,710,946):
         d.line((1593,y,1876,y),'#294550')
     label(d,(1593,276),'ADIM',17,'#83aea9',True)
@@ -131,7 +131,10 @@ def background(chain,origin):
 
 
 def render(base,row):
-    f=unpack(row)
+    return render_pose(base,row,unpack(row))
+
+
+def render_pose(base,row,f):
     pic=base.copy()
     d=ImageDraw.Draw(pic)
     # Tiny motile animals and producers are sampled from this very step.

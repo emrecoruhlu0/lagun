@@ -18,7 +18,12 @@ def shot(chain,origin,t,key,actor,partner,title,first,after,*,before=16,tail=7,r
     lo=max(0,t-before)
     hi=min(chain[-1][1],t+tail)
     raw=[unpack(row) for row in scan(chain,lo,hi)]
-    event=raw[t-lo]['events']
+    return frame_shot(raw,ORIGIN[origin],t,key,actor,partner,title,first,after,radius,az,el,ally)
+
+
+def frame_shot(raw,origin,t,key,actor,partner,title,first,after,radius,az,el,ally):
+    """Validate a cut and retain the local neighbourhood for its 3D camera."""
+    event=raw[t-raw[0]['m']['t']]['events']
     if key in ('ambush','pursuit','pack'):
         assert any(x[:3]==[actor,5,partner] and x[4]==key for x in event['links'])
         if ally is not None:
@@ -29,6 +34,8 @@ def shot(chain,origin,t,key,actor,partner,title,first,after,*,before=16,tail=7,r
         assert actor in event['hatched']
     elif key=='last':
         assert actor in event['dead'] and not raw[-1]['a'] and not raw[-1]['e']
+    elif key in ('snap','raid'):
+        assert any(x[0]==actor and x[2]==partner and x[4]==key for x in event['links'])
     elif key=='meal':
         assert any(x[0]==actor and x[1]<3 for x in event['links'])
     elif key not in ('start','census'):
@@ -43,7 +50,7 @@ def shot(chain,origin,t,key,actor,partner,title,first,after,*,before=16,tail=7,r
         # The animal is removed at the end of a fatal contact. Use its
         # recorded final pose for interpolation into the contact instant.
         f['contact']=[]
-        for inc in f['events']['incidents']:
+        for inc in f['events'].get('incidents',()):
             if inc[0]=='kill':
                 _,victim,_,x,y,z,angle,size,form=inc
                 f['contact'].append([victim,round(100*x),round(100*y),round(100*z),
@@ -55,7 +62,7 @@ def shot(chain,origin,t,key,actor,partner,title,first,after,*,before=16,tail=7,r
         for name,scale in [('a',100),('b',10),('e',100),('s',10),('micro',100)]:
             i=int(name in ('a','e'))
             f[name]=[q for q in f[name] if nearby(q[i]/scale,q[i+1]/scale,c)]
-    return dict(origin=ORIGIN[origin],t=t,key=key,actor=actor,partner=partner,ally=ally,title=title,
+    return dict(origin=origin,t=t,key=key,actor=actor,partner=partner,ally=ally,title=title,
                 first=first,after=after,frames=raw,focus=focus,radius=radius,az=az,el=el)
 
 
