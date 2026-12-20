@@ -157,10 +157,11 @@ async function choose(){
  census=g.geography?censusRows(rows):[]
  $('populationPanel').hidden=!census.length
  const first=rows[0][0],last=rows.at(-1)[0]
- $('chain').hidden=!g.key.startsWith('V-Bal4-')
+ const family=g.founders?g.key.split('-').slice(0,-2).join('-')+'-':'V-Bal4-'
+ $('chain').hidden=!g.key.startsWith(family)
  if(!$('chain').hidden)for(const k of ['prevPart','nextPart']){
   const prev=k==='prevPart'
-  const i=catalog.groups.findIndex(x=>x.key.startsWith('V-Bal4-')&&(prev?x.key===g.parts[0].parent:x.parts[0].parent===g.key))
+  const i=catalog.groups.findIndex(x=>x.key.startsWith(family)&&(prev?x.key===g.parts[0].parent:x.parts[0].parent===g.key))
   $(k).disabled=i<0
   $(k).onclick=async()=>{$('select').selectedIndex=i;await choose();if(!prev&&group===catalog.groups[i])show(1)}
  }
