@@ -969,3 +969,27 @@ Her denizde 20 ana kayıt parçası, iki deniz için toplam 80.000 yeni ana adı
 **Yeni genler.** 20 yetişkin, 5 doğum, 25 ölüm ve 2 başarılı büyük av. En yüksek yeni nesil 1. Ana soy 2.955. adımda tükendi. Son canlı 5 numaraydı. 2.954. adımda 2.999 yaşında ve 273,99 enerjiliydi. [0–2.000](history/runs/V-Wild-Straits-fresh-20-near-260211-0-2000.sqlite) ve [2.000–2.955](history/runs/V-Wild-Straits-fresh-20-near-260211-2000-4000.sqlite) bağımsız olarak tekrar edildi. İkinci dosyanın adındaki 4.000 planlanan bölüm sonudur. [Kuşbakışı film](Filmler/Yeni-genler.mp4) başlangıç dahil 2.956 kare içerir.
 
 [3B çekim](Belgesel.html) ve [MP4](Filmler/Bogazlar.mp4) gerçek günlüklerden seçildi. İlk pusuda 4 numara 18. adımda 2 numarayı avladı. 49. adımda 7 numara 19 numarayı yaraladı. 200.000 soyunda 66908 numaralı yavru 69. adımda çıktı. 290. adımda 66359 numara 66911 numarayı avladı. Bu son iki sahne için açık kaydın kopyası 0–310 arasında bağımsız olarak doğrulandı.
+
+**Devralınan soy.** 0–50.000 arasında 25 bölümün her biri bağımsız simülasyonla adım adım karşılaştırıldı. Başlangıçta 20 vatoz vardı. İlk kolda her biçimden 5 kurucu bulunduğu için farkı yalnızca öğrenmeye bağlayamayız. [İlk kayıt](history/runs/V-Wild-Straits-evolved-20-near-260211-0-2000.sqlite) · [Son kayıt](history/runs/V-Wild-Straits-evolved-20-near-260211-48000-50000.sqlite) · [Tüm film](Filmler/Devralinan-soy.mp4).
+
+| Adım | Yeni genler, canlı | Devralınan, canlı | Devralınan, yumurta | Devralınan, bitki | En ileri yeni nesil | Toplam büyük av |
+|---:|---:|---:|---:|---:|---:|---:|
+| 0 | 20 | 20 | 0 | 115 | 0 | 0 |
+| 100 | 8 | 23 | 2 | 1.349 | 1 | 0 |
+| 600 | 3 | 89 | 3 | 3.752 | 4 | 3 |
+| 1.000 | 3 | 289 | 21 | 3.736 | 8 | 35 |
+| 2.000 | 2 | 250 | 2 | 9 | 11 | 522 |
+| 2.955 | 0 | 113 | 0 | 47 | 12 | 595 |
+| 10.000 | — | 163 | 9 | 583 | 32 | 1.583 |
+| 20.000 | — | 92 | 3 | 1.632 | 67 | 3.908 |
+| 30.000 | — | 69 | 0 | 93 | 111 | 7.002 |
+| 40.000 | — | 127 | 6 | 83 | 148 | 10.375 |
+| 50.000 | — | 82 | 2 | 330 | 187 | 13.302 |
+
+İlk kol 2.955. adımda sonlandı. Çizgi veri olmayan dönemi gösterir. Son beş sütun devralınan kola aittir. Nesil değeri o ana kadar yumurtadan çıkan en ileri kuşağı gösterir. 50.000. adımda yaşayan en ileri kuşak 186’dır.
+
+* **Nüfus ve kaynaklar.** İlk zirve 1.443. adımda 758 canlı. Canlı ve yumurta toplamı en fazla 792 oldu. 1.024 sınırına ulaşılmadı. Bitki sayısı 10 adımda sıfırdı. 2.955. adımdan sonraki en küçük topluluk 28.335. adımda 47 canlıydı. Toplam 21.344 doğum ve 21.282 ölüm kaydedildi. Son sayımda 9 ok, 50 vatoz, 20 şerit ve 3 balon vardı.
+* **Avlanma.** 12.988 pusu, 281 takip ve 33 ortak av başarıya ulaştı. Ortak avlar iki katılımcılıydı. Bunları birer kez sayınca toplam 13.302 büyük av çıkar. İlk ortak av 1.305. adımda görüldü. 49.005. adımda 100436 numaralı vatoz ve 101415 numaralı şerit aynı avdan sırasıyla 28,52 ve 26,81 birim kazandı. Aynı hedefe yapılan saldırı ile besin paylaşımı doğrulanabiliyor. Planlı koordinasyon ölçülmedi.
+* **Ayrışma.** Her yüz adımda yapılan 500 ölçümün 65’inde durum `diverged`, 435’inde `single` idi. Üreme yalıtımı, ayrışma ve temas ölçütlerinin birlikte 1.200 adım sürdüğü bir dönem görülmedi. Son gözlenen yalıtım göstergesi 0,198. Tek tohumlu bu deneyde türleşme doğrulanmadı.
+
+[Çekim rehberi](FIZIK-VE-CEKIM.md) anlatımın hangi sahnede hangi olaya dayandığını gösterir. Günlükler tam veri kaynağıdır. Filmlerdeki ara kareler ölçüm sayılmaz.

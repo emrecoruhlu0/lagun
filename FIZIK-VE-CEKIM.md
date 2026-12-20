@@ -1,6 +1,26 @@
 # Lagün · Boğazlar’da iki başlangıç
 
-[3B belgeseli aç](Belgesel.html) · [Yakın çekimleri izle](Filmler/Bogazlar.mp4) · [Yeni genler, tüm adımlar](Filmler/Yeni-genler.mp4) · [Deney geçmişi](Gecmis.html)
+[3B belgeseli aç](Belgesel.html) · [Yakın çekimleri izle](Filmler/Bogazlar.mp4) · [Yeni genler, tüm adımlar](Filmler/Yeni-genler.mp4) · [Devralınan soy, tüm adımlar](Filmler/Devralinan-soy.mp4) · [Deney geçmişi](Gecmis.html)
+
+## Çekim rehberi
+
+[Belgeselde](Belgesel.html) adım numarası ve canlı kartı görüntünün üstündedir. Her sahne sekiz saniye sürer. Videodaki süreler dakika ve saniye olarak verilmiştir.
+
+| Başlangıç | Adım | Görüntü |
+|---|---:|---|
+| 00:00 | 0 | Yeni genli kurucuların bırakılması |
+| 00:08 | 18 | 4 numaranın pususu |
+| 00:16 | 49 | 19 numaranın yaralanması |
+| 00:24 | 2.955 | Son yüzücünün kaybolması |
+| 00:32 | 69 | Devralınan soyda 66908 numaralı yavrunun çıkışı |
+| 00:40 | 290 | 66359 numaralı vatozun avı |
+| 00:48 | 1.305 | İki vatozun ortak avı |
+| 00:56 | 2.955 | Diğer kolda 113 canlının kaldığı an |
+| 01:04 | 28.335 | İlk kol tükendikten sonraki en düşük nüfus |
+| 01:12 | 49.005 | Bir vatoz ve bir şerit aynı avı paylaşıyor |
+| 01:20 | 50.000 | Son güncel toplulukta 186. nesilden bir vatoz |
+
+Genel çekimler sessizdir. Yeni genler filmi 2.956 kare, devralınan soy filmi 50.001 kare içerir. Uzun filmin [25 ayrı bölümü](Filmler/Bolumler) Git’te saklanır. Birleşik kopya tek dosyada izlemek için yerelde bulunur. Yeni bir çalışma kopyasında `python -m ufuk.overhead evolved` ile simülasyon çalıştırmadan, görüntüyü yeniden kodlamadan aynı dosya oluşturulabilir. Bu bilgisayarda bölüm birleştirmesi öncesinde ve sonrasında SHA-256 aynı çıktı.
 
 ## Deney düzeni
 
@@ -13,7 +33,7 @@ Başlangıç denizi [Denge 4 Boğazlar](history/runs/V-Bal4-Straits-198000-20000
 
 Her iki başlangıçta 115 bitki, 823 küçük canlı, aynı mineral dağılımı, leşler ve besin ağı bulunur. Harita tohumu 53127, eşleştirme tohumu 260211, gelecek için genel rastgele sayı tohumu 260212. Besin ve küçük canlı akışları kaynak kaydın aynı durumundan kopyalandı. Ana canlı ve yumurta sınırı 1.024, hareketli küçük canlı sınırı 3.072, bitki sınırı 3.752. SNN modu `regions`, karar başına 6 iletim turu.
 
-Bu karşılaştırma geçmişten gelen genetik ve öğrenilmiş özelliklerin toplam etkisini inceler. Bunların ayrı ayrı etkisini ya da bütün yeni popülasyonların kaderini tek tohumdan çıkarmak mümkün değil. Aynı gövde biçimi, tür kanıtı sayılmaz.
+Yeni genli kurucular arasında her gövde biçiminden beşer tane vardı. Seçilen 20 yetişkinin tamamı vatoz biçimindeydi. Bu karşılaştırma kökenle birlikte değişen genetik, beden ve öğrenilmiş özelliklerin toplam etkisini inceler. Bunların ayrı ayrı etkisini ya da bütün yeni popülasyonların kaderini tek tohumdan çıkarmak mümkün değil. Aynı gövde biçimi, tür kanıtı sayılmaz.
 
 ## Fizik ve duyular
 
