@@ -2,6 +2,8 @@
 
 [Çevrimdışı geçmiş](Gecmis.html) · [Canlı geçmiş](Lagun-Gecmis.cmd) · [3B laboratuvar](Lagun-Ufuk.cmd) · [Önceki Ufuk sonuçları](UFUK.md)
 
+[İki başlangıç · 3B belgesel](Belgesel.html) · [Fizik, algı ve deney düzeni](FIZIK-VE-CEKIM.md) · [Kurucu deneyleri](#kurucu-deneyleri)
+
 [Denge · 200.000](Denge-200000.html) · [Düzen ve bulgular](#denge-deneyi) · [Gözlem defteri](#gözlem-defteri)
 
 [Av ve savunma · 162.000](Av-Savunma.html) · [Deney düzeni ve bulgular](#av-ve-savunma)
@@ -959,3 +961,11 @@ Her denizde 20 ana kayıt parçası, iki deniz için toplam 80.000 yeni ana adı
 - Yeni bir kısa tekrarı ayrı adla oluşturmak için örnek komut `python -X utf8 -m ufuk.experiment --journal history/runs/V-Web3-Straits-155000-160000.sqlite --at 160000 --balance 4 --steps 2000 --name Tekrar-Bogazlar`. Denge kuralı devam parçalarında dosyadan alınır. Ana diziyi doğrulamak için `python -X utf8 -m ufuk.marathon Straits` ve `python -X utf8 -m ufuk.marathon Reference` kullanıldı.
 - `python -X utf8 -m ufuk.balance_report` başlangıçları, temas kayıtlarını, demografiyi, besin akışını ve soyları denetler. 199.003. adımı ara kayıttan ve 200.000. adımı tam kayıttan geri yükler. Ardından HTML, JSON ve dört CSV üretir. `python -X utf8 -m ufuk.check_balance_report` ekran ve dönem toplamlarını sınar.
 - `python -X utf8 -m ufuk.check_scope`, `python -X utf8 -m ufuk.check_scope --live` ve `python -X utf8 -m ufuk.check_playback` arşivde, geçici canlı oturumda ve harita oynatıcısında çalışır. Masaüstündeki **Denge · 200.000** raporunda deniz veya av bağlantısı haritayı açar. Çevrimdışı dosyada aynı bağlantı adım günlüğüne gider.
+
+## Kurucu deneyleri
+
+20 Aralık 2026. Eski sürüm `donum/denge-200000`, deney başlangıç kodu `28ca89a`. [Denge 4 Boğazlar](history/runs/V-Bal4-Straits-198000-200000.sqlite) kaydının 200.000. adımından iki ayrı başlangıç oluşturuldu. Her iki kolda yeni saat ve nesil sıfırdan başlar. Yerleşim tohumu 260211. [Yöntem, koşullar ve fizik kontrolleri](FIZIK-VE-CEKIM.md).
+
+**Yeni genler.** 20 yetişkin, 5 doğum, 25 ölüm ve 2 başarılı büyük av. En yüksek yeni nesil 1. Ana soy 2.955. adımda tükendi. Son canlı 5 numaraydı. 2.954. adımda 2.999 yaşında ve 273,99 enerjiliydi. [0–2.000](history/runs/V-Wild-Straits-fresh-20-near-260211-0-2000.sqlite) ve [2.000–2.955](history/runs/V-Wild-Straits-fresh-20-near-260211-2000-4000.sqlite) bağımsız olarak tekrar edildi. İkinci dosyanın adındaki 4.000 planlanan bölüm sonudur. [Kuşbakışı film](Filmler/Yeni-genler.mp4) başlangıç dahil 2.956 kare içerir.
+
+[3B çekim](Belgesel.html) ve [MP4](Filmler/Bogazlar.mp4) gerçek günlüklerden seçildi. İlk pusuda 4 numara 18. adımda 2 numarayı avladı. 49. adımda 7 numara 19 numarayı yaraladı. 200.000 soyunda 66908 numaralı yavru 69. adımda çıktı. 290. adımda 66359 numara 66911 numarayı avladı. Bu son iki sahne için açık kaydın kopyası 0–310 arasında bağımsız olarak doğrulandı.
