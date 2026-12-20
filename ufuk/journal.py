@@ -96,6 +96,11 @@ def observation(r,previous):
     if hasattr(p,'web_rng'):
         deaths+=p.hunts
         events['web']=p.web_stats()
+        if 'wild' in p.fork:
+            from .poses import record
+            events['physics']=dict(p.physical)
+            events['incidents']=p.incidents
+            events['film']=record(p)
         events['links']=p.links
         events['inherit']=p.inherited
         if 'survey' in p.fork:
@@ -170,6 +175,8 @@ class Journal:
                         self.set(food_web=4,ecology=p.fork['ecology'])
                         if 'balance' in p.fork:
                             self.set(food_web=5,balance=p.fork['balance'])
+                            if 'wild' in p.fork:
+                                self.set(wild=p.fork['wild'],founders=p.fork.get('founders'),camera=1)
         self.db.execute('INSERT INTO anchors VALUES (?,?,?)',(r.w.step,sha(raw),None if origin else raw))
         self.alive=None
         self.t=r.w.step-1

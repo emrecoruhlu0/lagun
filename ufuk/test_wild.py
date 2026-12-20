@@ -146,6 +146,16 @@ def compare(sea,steps=32):
             log.close()
             expected=pack(r)
             assert pack(restore(log.file))==expected
+            if new:
+                from contextlib import closing
+                from .journal import readonly
+                from .poses import unpack
+                with closing(readonly(log.file)) as db:
+                    for row in db.execute('select * from steps order by t'):
+                        f=unpack(row)
+                        assert len(f['a'])==row['pop'] and len(f['b'])==row['plants']
+                        assert len(f['e'])==row['eggs'] and f['m']['t']==row['t']
+                assert len(f['micro'])==len(p.micro)
             print(sea,'new' if new else 'old',p.step,len(p.prey),p.births[0]-born,p.hunts-hunted,
                   round(sum(a.energy for a in p.prey)/len(p.prey),2),getattr(p,'physical',{}),flush=True)
 

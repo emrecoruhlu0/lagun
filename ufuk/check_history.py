@@ -66,8 +66,11 @@ def browse(p,url,live):
                         assert p.evaluate('rows.every(r=>r[24]<=r[17])')
                     if p.evaluate("group.experiment==='race'"):
                         assert p.evaluate("rows.every(r=>r[17]<=r[15].web.room[1])")
-                        p.evaluate("show(rows.findIndex(r=>r[15].web.small.events.some(e=>e[0]==='burst')))")
-                        expect(p.locator('#events')).to_contain_text('kaçış hamlesi')
+                        idx=p.evaluate("rows.findIndex(r=>r[15].web.small.events.some(e=>e[0]==='burst'))")
+                        if idx>=0 or not p.evaluate('!!group.founders'):
+                            assert idx>=0
+                            p.evaluate("i=>show(i)",idx)
+                            expect(p.locator('#events')).to_contain_text('kaçış hamlesi')
                         expect(p.locator('#details')).to_contain_text('ortak sınır')
                     if p.evaluate("group.key==='V-Web3-Straits-150000-155000'"):
                         p.evaluate("show(rows.findIndex(r=>r[15].web.small.events.some(e=>e[0]==='bud')))")

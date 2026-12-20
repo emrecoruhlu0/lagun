@@ -94,6 +94,7 @@ function note(s){put('note',s);$('note').hidden=!s}
 const modes={motor:'1 · Motor birikimi',polarity:'2 · Hücre tipleri',stdp:'3 · STDP',delay:'4 · Akson gecikmesi',prune:'5 · Budama',modulate:'6 · Nöromodülasyon',consolidate:'7 · Uzun süreli bellek',regions:'8 · Beyin bölgeleri',plain:'Hafıza kapalı',trace:'Güçlü iz',soft:'Hafif iz',cost:'Hafif iz + maliyet',inherit:'Kalıtsal tur + maliyet',lif:'SNN · Ateşleme',hebb:'SNN · Hebb',reward:'SNN · Ödüllü öğrenme'}
 function mapName(g){
  const name=g.geography==='straits-v1'?'Boğazlar Denizi':'Ufuk Denizi'
+ if(g.founders)return name+' · Denge + fizik · '+(g.founders.origin==='fresh'?'Yeni genler':'200.000 soyu')+' · '+g.founders.n+' kurucu'
  if(g.balanceStage)return name+' · '+['','Yavru alanları','Besin geçişi','Sürü ve av','Denge'][g.balanceStage]
  if(g.experiment||g.key.startsWith('V-Eco-control-'))return name+' · '+({race:'Av ve savunma',room:'Geniş sınırlar'}[g.experiment]||'Eski sınırlar')+' · '+(g.future?'Tohum '+g.future:'Kayıt akışı')
  return g.mobileStage?name+' · '+['','Üreme','Üreme ve sığınak','Sınırlı algı','Sığınaklar'][g.mobileStage]:
@@ -287,19 +288,25 @@ function show(j){
  let pairs=[['Canlı ve yumurta',fmt(r[1]+r[2])+' / '+fmt(group.limit)],['Doğum / ölüm',fmt(r[5]-f[5])+' / '+fmt(r[6]-f[6])],['Sınıra ulaşılan adım',fmt(r[10]-f[10])],[ev.web?'Bitkisel öğün':'Beslenme',fmt(r[11]-f[11])],['Ortalama enerji',fmt(r[7],2)],['Ortalama derinlik',fmt(r[8],2)]]
  if(r[9]!=null)pairs.push(['Tohum bankası',fmt(r[9])])
  if(r[12]!=null)pairs.push(['Gönderilen sinyal',fmt(r[12]-(f[12]||0))])
+ if(ev.physics){
+  const h=ev.physics
+  pairs.push(['Görüş dışı / sırtın arkasında kalan sorgu',fmt(h.blind||0)+' / '+fmt(h.hidden||0)],
+    ['Temas / hareket sırasında yakalanan ek fırsat',fmt(h.contacts||0)+' / '+fmt(h.swept||0)],
+    ['Yaralanma / dinlenme (canlı-adım)',fmt(h.wounds||0)+' / '+fmt(h.rest||0)])
+ }
  if(ev.forms)pairs.push(['Ok / vatoz / şerit / balon',ev.forms.join(' / ')])
  if(ev.web){
   const w=ev.web
   if(w.small)pairs.push(['Zooplankton / küçük yüzücü / leşçil / ayrıştırıcı',w.small.pop.map(v=>fmt(v)).join(' / ')],
-    ['Yakalanan küçük av · 150.000’den beri',fmt(w.meals.slice(6).reduce((a,b)=>a+b,0))],
+    [group.founders?'Yakalanan küçük av · başlangıçtan beri':'Yakalanan küçük av · 150.000’den beri',fmt(w.meals.slice(6).reduce((a,b)=>a+b,0))],
     ['Protein / yağ / mineral deposu',w.nutrition.map(v=>'%'+fmt(100*v,1)).join(' / ')],
     ['Kalıtsal boyut · en küçük / ortalama / en büyük',w.body.map(v=>fmt(v,2)).join(' / ')])
   if(w.room)pairs.push(['Küçük canlı / ortak sınır',fmt(r[17])+' / '+fmt(w.room[1])],
     ['Ortak sınıra ulaşan adım',fmt(w.small.counts.ceiling_ticks||0)])
   if(group.balanceStage>=2){
-   const c=w.small.counts
-   pairs.push(['Değişen besinle öğün · 160.000’den beri',fmt(c.switch_meals||0)])
-   if(group.balanceStage>=3)pairs.push(['Ava katılma · 160.000’den beri',fmt(c.recruited||0)])
+   const c=w.small.counts,period=group.founders?' · başlangıçtan beri':' · 160.000’den beri'
+   pairs.push(['Değişen besinle öğün'+period,fmt(c.switch_meals||0)])
+   if(group.balanceStage>=3)pairs.push(['Ava katılma'+period,fmt(c.recruited||0)])
    if(group.balanceStage>=4)pairs.push(['Sırt / habitat farkıyla engellenen yaklaşma',fmt(c.ridge||0)+' / '+fmt(c.habitat_gap||0)])
   }
   if(w.guard)pairs.push(['Ani kaçış / sürüyle engellenen yakalama',fmt(w.small.counts.bursts||0)+' / '+fmt(w.small.counts.confused||0)])

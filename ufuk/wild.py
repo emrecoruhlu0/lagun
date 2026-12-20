@@ -26,11 +26,12 @@ def install(p,*,state=None):
         p.fork['wild']=schema
         for a in p.prey+[e.child for e in p.eggs]:
             body(a)
-        state=dict(counts={},events=[],sound=[],scent=[])
+        state=dict(counts={},events=[],sound=[],scent=[],intent=[])
     elif p.fork.get('wild')!=schema:
         raise ValueError('Unknown wild rules')
     p.__class__=Wild
     p.physical=Counter(state['counts'])
+    p.intent=dict(state['intent'])
     p.incidents=state['events']
     p.next_sound=state['sound']
     p.scent=state['scent']
@@ -47,7 +48,8 @@ def crossings(x,dx):
 
 class Wild(Balanced):
     def export_wild(self):
-        return dict(counts=self.physical,events=self.incidents,sound=self.next_sound,scent=self.scent)
+        return dict(counts=self.physical,events=self.incidents,sound=self.next_sound,
+                    scent=self.scent,intent=list(self.intent.items()))
 
     def lay(self,a,b):
         c=super().lay(a,b)
@@ -87,6 +89,7 @@ class Wild(Balanced):
     def cache_frame_data(self):
         self.incidents=[]
         super().cache_frame_data()
+        self.intent={i:[mode,getattr(b,'id',0)] for i,(mode,b) in self.plans.items()}
 
     def swim(self,a,outs,dt):
         # Relax toward the commanded water-relative velocity. Large bodies
@@ -187,6 +190,8 @@ class Wild(Balanced):
 
     def strike(self,b,group):
         used=super().strike(b,group)
+        if used and not b.alive:
+            self.incidents.append(['kill',b.id,sorted(used),*xyz(b),float(b.angle),float(b.size),b.form])
         if used and b.alive:
             # Only a committed strike within reach can cause a glancing injury.
             power=max(a.fang for a,_ in group if a.id in used)

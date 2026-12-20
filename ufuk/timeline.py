@@ -54,6 +54,7 @@ def list_runs(local=LOCAL):
                         geography=info.get('survey',{}).get('geography'),
                         experiment=info.get('ecology',{}).get('experiment'),future=info.get('future'),
                         balanceStage=len(info.get('balance',{}).get('rules',[])),
+                        founders=info.get('founders'),
                         webVersion=info.get('food_web'),mobileStage=len(info.get('web3',{}).get('rules',[])),
                         limit=info['limit'],rounds=info.get('rounds',3),mode=info.get('brain_mode','plain'),web=bool(info.get('food_web')),created=info['created'],parts=[]))['parts'].append(
                         dict(run=file.stem,first=first,last=last,status=info['status'],
@@ -107,6 +108,7 @@ def table(group,local=LOCAL,heat=False):
                         raise ValueError('Inconsistent segment boundary')
                     continue
                 events=json.loads(raw[15])
+                events.pop('film',None)
                 rows.append([*raw[:15],display_events(events) if heat else events,idx])
                 if heat:
                     agents=np.frombuffer(zlib.decompress(raw[16]),dtype=[('id','<u4'),('x','<u2'),('y','<u2'),('z','<u2')])
