@@ -2,7 +2,60 @@
 
 [3B belgeseli aç](Belgesel.html) · [Yakın çekimleri izle](Filmler/Bogazlar.mp4) · [Yeni genler, tüm adımlar](Filmler/Yeni-genler.mp4) · [Devralınan soy, tüm adımlar](Filmler/Devralinan-soy.mp4) · [Deney geçmişi](Gecmis.html)
 
-## Çekim rehberi
+## Derine
+
+[Bölüm seçici](Derine.html) · [Uzun çekim](Filmler/Derine-uzun.mp4) · [Önemli anlar](Filmler/Derine.mp4)
+
+Uzun çekimde harita 30 adım/saniye hızında ilerler. İşaretli konuma yaklaşırken kamera eğilir ve olayın öncesi, temas anı ve sonrası yavaşlatılır. Çıkışta kamera aynı haritanın olay sonundaki görüntüsüne yükselir. Ardından ilk yeni adım gelir. 19 yakın çekimin her biri 21–28 saniye sürer. İki filmi de 1080p ve 30 kare/saniye olarak hazırladık. Bölüm seçicide bir yakın çekimi izlerken kurguyu değiştirirsen o sahnedeki süren korunur. Genel plandan önemli anlara geçersen sıradaki sahne açılır.
+
+İlk bölümde 199.940–200.000 arasındaki 61 adımı izliyoruz. Bu bölüm için 199.000 kontrol kaydından 1.000 adımı yeniden hesaplayıp her birini eski günlüğün özetiyle karşılaştırdık. Oksijen, yorgunluk ve yara bilgisi o dönemde ölçülmedi. Ardından iki ayrı kol başlıyor. Yeni genler 0–2.955, devralınan soy 0–50.000 arasında izlenebiliyor. Yeni sayaçlar eski dünyanın devamına eklenmez.
+
+| Uzun çekim | Önemli anlar | Adım | Sahne |
+|---|---|---:|---|
+| 00:00 | 00:00 | 200.000 | 66359 numaralı vatozun eski dünyası |
+| 00:26 | 00:26 | 18 | Yeni genler kolunda ilk pusu |
+| 00:50 | 00:50 | 49 | Takip edenin yaralanması |
+| 02:46 | 01:11 | 2.955 | Yeni genler kolunun son yüzücüsü |
+| 03:12 | 01:35 | 69 | İkinci kolda ilk yavru |
+| 03:40 | 01:59 | 290 | 66359 yeni deneyde |
+| 04:36 | 02:23 | 1.305 | İlk ortak av |
+| 05:57 | 02:51 | 2.955 | Aynı adımda 113 canlı |
+| 08:17 | 03:15 | 6.510 | Balon balığının takibi |
+| 11:07 | 03:39 | 10.958 | Beş adım önce bırakılmış bir yumurta yeniyor |
+| 13:55 | 04:07 | 15.230 | Yaralı şeridin kaçışı |
+| 16:26 | 04:31 | 19.101 | Küçük av |
+| 19:14 | 04:55 | 23.500 | Deniz çayırından beslenme |
+| 22:17 | 05:19 | 28.335 | 47 canlıya kadar düşen nüfus |
+| 25:14 | 05:43 | 33.004 | Yüzeye yakın bir yumurta |
+| 28:42 | 06:07 | 38.557 | 138. nesilden bir yavru |
+| 31:31 | 06:31 | 43.004 | Bir şerit avlandıktan üç adım sonra av oluyor |
+| 35:17 | 06:59 | 49.005 | İki farklı gövde biçimi ortak avda |
+| 36:15 | 07:27 | 50.000 | Son sayım |
+
+Süreler sahnenin başına doğru tam saniyeye yuvarlandı. 43.004. adımdaki sahnede öndeki sürü yarı saydam çizildi. Kamera açısı, renk, saydamlık ve hareketi yumuşatan ara kareler görsel tercihlerdir. Canlıların kararları ve konumları değişmedi. Avı paylaşmak planlı iş birliğini tek başına göstermez.
+
+### Seslendirme fikri
+
+İki film de sessizdir. İleride Türkçe anlatıcı haritadayken bağlamı kurabilir. Dalışta yalnızca izleyicinin dikkatini yönlendiren bir cümle yeterli olur. Teması sessiz bırakıp gerçekleşen olayı sonrasında söylemek sürprizi korur. Tahminleri, kayıtla bilinen sonuçlardan ayırırız. Aynı anlatım iki kurguda da sahnenin başlangıcına göre zamanlanabilir.
+
+43.004. adım için örnek metin
+
+> Turuncu şeridi izleyin. Kalabalığın içinde az önce bir av yakaladı.
+>
+> Aradan yalnızca üç adım geçti. Bu kez av olan kendisi.
+
+### Filmleri yeniden oluşturma
+
+Mevcut 19 bölüm `Filmler/Dalislar` altında saklanır. Önce iki sabit kamera filmi hazır olmalıdır. Aşağıdaki ilk komut, orijinal çekimlerle arşivdeki 19 dalışı birleştirir. Geçici dosyalar `history/.work/dive` altındadır.
+
+```powershell
+python -X utf8 -m ufuk.montage
+python -X utf8 -m ufuk.check_derine
+```
+
+Kamera görüntülerini tekrar üretmek için `python -X utf8 -m ufuk.dive` çalıştırılabilir. `--preview` yalnızca kontrol karelerini çıkarır. `python -X utf8 -m ufuk.montage --archive` yeni çekimleri arşivler ve farklı bir sahne aynı adla mevcutsa durur. İlk yeniden hesaplamada `ufuk.prologue` eski kaydı doğrular.
+
+## İlk belgeselin çekim rehberi
 
 [Belgeselde](Belgesel.html) adım numarası ve canlı kartı görüntünün üstündedir. Her sahne sekiz saniye sürer. Videodaki süreler dakika ve saniye olarak verilmiştir.
 

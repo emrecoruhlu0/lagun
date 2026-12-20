@@ -993,3 +993,11 @@ Her denizde 20 ana kayıt parçası, iki deniz için toplam 80.000 yeni ana adı
 * **Ayrışma.** Her yüz adımda yapılan 500 ölçümün 65’inde durum `diverged`, 435’inde `single` idi. Üreme yalıtımı, ayrışma ve temas ölçütlerinin birlikte 1.200 adım sürdüğü bir dönem görülmedi. Son gözlenen yalıtım göstergesi 0,198. Tek tohumlu bu deneyde türleşme doğrulanmadı.
 
 [Çekim rehberi](FIZIK-VE-CEKIM.md) anlatımın hangi sahnede hangi olaya dayandığını gösterir. Günlükler tam veri kaynağıdır. Filmlerdeki ara kareler ölçüm sayılmaz.
+
+## Derine • Boğazlar belgeseli
+
+[19 sahneyi aç](Derine.html) · [Önemli anlar, 7 dk 53 sn](Filmler/Derine.mp4) · [Uzun çekim, 36 dk 42 sn](Filmler/Derine-uzun.mp4) · [Sahne çizelgesi](FIZIK-VE-CEKIM.md)
+
+Açılış, [ata kaydının](history/runs/V-Bal4-Straits-198000-200000.sqlite) son 61 adımını gösterir. 199.000. adımdan yeniden hesaplanan 1.000 adımın tamamı arşivdeki doğrulama özetleriyle eşleşti. 66359 numaralı vatozu 329. nesilde, ardından devralınan deneyin 290. adımında tekrar izliyoruz. Yeni genler kolu 2.955. adımda tükeniyor. Devralınan soy 50.000. adıma ulaşıyor.
+
+Haritadan olay konumuna inen 3B kamera arşivdeki hareketleri izler. 10.953. adımda bırakılan 74494 numaralı yumurtayı 10.958. adımda 73484 yedi. 43.001. adımda 97946 numarayı avlayan 95835, 43.004. adımda 97730 numaranın avı oldu. Bu sahnede çevredeki sürü yarı saydamdır. Bulgular önceki kayıtların incelemesinden gelir. Yeni bir deney yapılmadı. [İlk belgesel](Belgesel.html) ve sabit kamera filmleri korunuyor.
