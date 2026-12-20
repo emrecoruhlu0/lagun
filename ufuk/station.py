@@ -96,6 +96,9 @@ def journal_row(file, detailed=False, since=None, *, at=None):
             if 'balance' in info:
                 name=('Yavru alanları','Besin geçişi','Sürü','Denge')[len(info['balance']['rules'])-1]
                 item['title']=sea+' · '+name
+            if info.get('founders'):
+                f=info['founders']
+                item['title']=sea+' · '+('Yeni genler' if f['origin']=='fresh' else '200.000 soyu')+f" · {f['n']} kurucu"
             if 'future' in info:
                 item['title']+=' · Tohum '+str(info['future'])
         if 'survey' in info:
@@ -176,10 +179,12 @@ def archive_chain(file):
             return dict(id=m['run'],start=m['start'],end=m['end'],parent=m.get('parent'),
                         source=m['source_sha'],digest=digest[0] if digest else None)
     selected=read_part(file)
-    if not file.stem.startswith('V-Bal4-'):
+    if not file.stem.startswith(('V-Bal4-','V-Wild-')):
         return [selected]
     chain=[]
-    for path in sorted(file.parent.glob(file.stem.rsplit('-',2)[0]+'-*-*.sqlite')):
+    matching=file.parent.glob(file.stem.rsplit('-',2)[0]+'-*-*.sqlite')
+    for path in sorted((p for p in matching if p.stem.split('-')[-2].isdigit()),
+                       key=lambda p:int(p.stem.split('-')[-2])):
         if path.is_symlink():
             continue
         item=read_part(path)
