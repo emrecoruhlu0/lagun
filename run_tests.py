@@ -7,7 +7,8 @@
     python run_tests.py ufuk.test_spikes reef.tests.test_model
 
 Her test dosyası ayrı bir Python sürecinde koşar. Böylece bir dosyanın global
-rastgele sayı durumu veya yüklediği dünya ötekini etkilemez.
+rastgele sayı durumu veya yüklediği dünya ötekini etkilemez. -j verildiğinde
+yavaş dosyalar test sınıflarına bölünür ve sınıflar ayrı süreçlerde koşar.
 """
 import argparse
 from concurrent.futures import ThreadPoolExecutor
@@ -33,6 +34,30 @@ def discover():
         found += [f'{package}.{p.stem}' for p in (ROOT / package).glob('test_*.py')]
     found += [f'reef.tests.{p.stem}' for p in (ROOT / 'reef' / 'tests').glob('test_*.py')]
     return sorted(found)
+
+
+LIST_CLASSES = '''
+import sys, unittest
+def walk(suite):
+    for test in suite:
+        yield from walk(test) if isinstance(test, unittest.TestSuite) else [test]
+seen = []
+for test in walk(unittest.defaultTestLoader.loadTestsFromName(sys.argv[1])):
+    name = type(test).__module__ + '.' + type(test).__qualname__
+    if name not in seen:
+        seen.append(name)
+        print(name)
+'''
+
+
+def split(module):
+    """Test classes of one module, so a slow module can use several processes."""
+    found = subprocess.run([sys.executable, '-c', LIST_CLASSES, module], cwd=ROOT,
+                           capture_output=True, text=True)
+    names = found.stdout.split()
+    if found.returncode or not names or not all(n.startswith(module + '.') for n in names):
+        return [module]
+    return names
 
 
 def run(module):
@@ -69,6 +94,10 @@ def main(argv=None):
     start = time.perf_counter()
     failed = []
     with ThreadPoolExecutor(max(1, args.jobs)) as pool:
+        if args.jobs > 1:
+            # Slow files first, divided into their test classes.
+            parts = pool.map(lambda m: split(m) if m in SLOW else [m], chosen)
+            chosen = sorted(sum(parts, []), key=lambda m: m not in SLOW and m.rsplit('.', 1)[0] not in SLOW)
         for module, code, seconds, output in pool.map(run, chosen):
             print(f'{"TAMAM" if code == 0 else "HATA ":5} {seconds:7.1f} sn  {module}', flush=True)
             if code or args.verbose:

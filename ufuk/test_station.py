@@ -9,7 +9,12 @@ from .journal import Journal, readonly, restore
 from .world import pack
 
 
-class DesktopTests(unittest.TestCase):
+# Every preset restores a long archive. The presets are split into PARTS classes so
+# run_tests.py can check them in parallel processes. Together they cover all presets.
+PARTS = 4
+
+
+class Desktop(unittest.TestCase):
     def setUp(self):
         self.temp = TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
@@ -25,6 +30,14 @@ class DesktopTests(unittest.TestCase):
         with self.s.lock:
             self.assertTrue(self.s.lock.wait_for(lambda: predicate(self.s.status), timeout=75), self.s.status)
             return self.s.status.copy()
+
+
+class DesktopTests(Desktop):
+    def test_presets_are_split_completely(self):
+        keys = list(self.s.presets)
+        parts = [keys[i::PARTS] for i in range(PARTS)]
+        self.assertEqual(sorted(sum(parts, [])), sorted(keys))
+        self.assertEqual(len(set(sum(parts, []))), len(keys))
 
     def test_single_owner_observe_pause_stop_resume(self):
         s = self.s
@@ -80,9 +93,18 @@ class DesktopTests(unittest.TestCase):
         self.assertFalse(s.sources()['other'])
         self.assertEqual(s.command(dict(op='other', id=key))['state'], 'closed')
 
-    def test_all_desktop_presets(self):
+    def test_input_and_old_files(self):
+        for q in [dict(steps=0), dict(speed=True), dict(preset='missing'), dict(resume='Lag-../../x')]:
+            with self.assertRaises(ValueError):
+                self.s.command(dict(op='start', **dict({'steps':4}, **q)))
+        self.assertEqual(self.s.command({'op':'home'})['recent'], [])
+        self.assertEqual(self.s.status['state'], 'idle')
+
+
+class Presets(Desktop):
+    def check_presets(self, part):
         s = self.s
-        for key, (_, arm, step, _) in s.presets.items():
+        for key, (_, arm, step, _) in list(s.presets.items())[part::PARTS]:
             with self.subTest(preset=key):
                 s.command(dict(op='start', preset=key, steps=2, speed=0))
                 run = self.until(lambda x:x['state'] in ('done','error','extinct'))
@@ -132,9 +154,22 @@ class DesktopTests(unittest.TestCase):
                 else:
                     self.assertNotIn('web',s.picture['m'])
 
-    def test_input_and_old_files(self):
-        for q in [dict(steps=0), dict(speed=True), dict(preset='missing'), dict(resume='Lag-../../x')]:
-            with self.assertRaises(ValueError):
-                self.s.command(dict(op='start', **dict({'steps':4}, **q)))
-        self.assertEqual(self.s.command({'op':'home'})['recent'], [])
-        self.assertEqual(self.s.status['state'], 'idle')
+
+class Presets0(Presets):
+    def test_desktop_presets(self):
+        self.check_presets(0)
+
+
+class Presets1(Presets):
+    def test_desktop_presets(self):
+        self.check_presets(1)
+
+
+class Presets2(Presets):
+    def test_desktop_presets(self):
+        self.check_presets(2)
+
+
+class Presets3(Presets):
+    def test_desktop_presets(self):
+        self.check_presets(3)

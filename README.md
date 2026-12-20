@@ -77,7 +77,7 @@ python -m pip install -r requirements.txt
 python -m playwright install chromium
 ```
 
-`python run_tests.py` hızlı testleri yaklaşık yarım dakikada çalıştırır. `--all` bütün testleri, `--slow` yalnızca uzun dünyaları geri yükleyen testleri seçer. `-j 4` dört dosyayı aynı anda çalıştırır. Bütün takım dört süreçle yaklaşık 17 dakika sürer. Bunun 15 dakikasını `ufuk.test_station` alır. Davranışı etkileyen bir değişiklikten sonra `--all` kullan.
+`python run_tests.py` hızlı testleri yaklaşık yarım dakikada çalıştırır. `--all` bütün testleri, `--slow` yalnızca uzun dünyaları geri yükleyen testleri seçer. `-j 4` dört dosyayı aynı anda çalıştırır. `-j` verildiğinde yavaş dosyalar test sınıflarına bölünür. Bütün takım dört süreçle yaklaşık 9 dakika sürer. Davranışı etkileyen bir değişiklikten sonra `--all` kullan.
 
 ```powershell
 python run_tests.py -j 4
