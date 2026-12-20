@@ -5,10 +5,11 @@ import subprocess
 import tempfile
 import time
 import threading
+import cv2
 from playwright.sync_api import sync_playwright
 from .desktop import serve
 from .station import Station
-from .montage import BASE, OUTPUT, WORK, FILMS, FPS, index
+from .montage import BASE, OUTPUT, WORK, FILMS, FPS, ORIGINAL, index, sequence
 
 
 def verify_film(long):
@@ -26,6 +27,49 @@ def verify_film(long):
     subprocess.run(['ffmpeg','-nostdin','-v','error','-xerror','-threads','5',
                     '-i',str(path),'-map','0:v','-f','null','-'],check=True)
     print(path.name,count,'kare, 19 bölüm, tam çözümleme başarılı.',flush=True)
+
+
+def check_boundaries():
+    """Compare both edges of every resumed overhead segment to its source."""
+    def read(cap, i):
+        assert cap.set(cv2.CAP_PROP_POS_FRAMES,i)
+        ok,pic = cap.read()
+        assert ok
+        return pic
+    def video(name):
+        return cv2.VideoCapture(str(OUTPUT/name),cv2.CAP_FFMPEG,[cv2.CAP_PROP_N_THREADS,3])
+    movie = video(FILMS[1])
+    sources = {key:video(name) for key,name in ORIGINAL.items()}
+    errors = []
+    offset = 0
+    try:
+        for kind,key,first,n,_ in sequence():
+            if kind=='map':
+                for j in (0,n-1):
+                    actual = read(movie,offset+j)
+                    # Compression noise rises with the number of swimmers.
+                    # Check step identity against both neighbours, and test
+                    # for a systematic colour shift independently of detail.
+                    t = first+j
+                    source = sources[key]
+                    distances = {}
+                    for k in range(max(0,t-1),t+2):
+                        if k==max(0,t-1):
+                            pic = read(source,k)
+                        else:
+                            ok,pic = source.read()
+                            assert ok
+                        distances[k] = cv2.absdiff(pic,actual).mean()
+                        if k==t:
+                            errors.append(max(abs(a-b) for a,b in zip(cv2.mean(pic),cv2.mean(actual))))
+                    assert all(distances[t]<d for k,d in distances.items() if k!=t),distances
+            offset += n
+    finally:
+        movie.release()
+        for cap in sources.values():
+            cap.release()
+    assert len(errors)==34 and max(errors)<1,errors
+    print(f'34 harita sınırı, en yüksek ortalama kanal farkı {max(errors):.3f}/255.',flush=True)
 
 
 def check_player():
@@ -90,5 +134,6 @@ def check_player():
 
 if __name__=='__main__':
     check_player()
+    check_boundaries()
     verify_film(False)
     verify_film(True)

@@ -78,6 +78,20 @@ def archive():
             shutil.copyfile(file,dest)
 
 
+def limited_shot(file, count):
+    # The JPEG camera records full-range YUV. Some players apply the first
+    # segment's range to every frame, washing out the limited-range map.
+    # Match the map here, leaving the full-range highlights untouched.
+    tmp = WORK / ('tv-'+file.name)
+    subprocess.run(['ffmpeg','-nostdin','-v','error','-y','-threads','3','-i',str(file),
+                    '-vf','scale=in_range=full:out_range=limited,format=yuv420p',
+                    '-color_range','tv','-c:v','libx264','-threads','6','-crf','15',
+                    '-preset','veryfast',str(tmp)],check=True)
+    if frames(tmp)!=count:
+        raise ValueError('Incomplete range conversion')
+    return tmp
+
+
 def assemble(long):
     name = FILMS[int(long)]
     dest = OUTPUT/name
@@ -86,6 +100,8 @@ def assemble(long):
     for kind, _, _, n, file in sequence(long):
         if kind=='shot':
             file = ARCHIVE / file.name
+            if long:
+                file = limited_shot(file,n)
         if frames(file)!=n:
             raise ValueError(f'Incomplete segment {file}')
         # These paths come from fixed local film names. Explicit durations
