@@ -1001,3 +1001,26 @@ Her denizde 20 ana kayıt parçası, iki deniz için toplam 80.000 yeni ana adı
 Açılış, [ata kaydının](history/runs/V-Bal4-Straits-198000-200000.sqlite) son 61 adımını gösterir. 199.000. adımdan yeniden hesaplanan 1.000 adımın tamamı arşivdeki doğrulama özetleriyle eşleşti. 66359 numaralı vatozu 329. nesilde, ardından devralınan deneyin 290. adımında tekrar izliyoruz. Yeni genler kolu 2.955. adımda tükeniyor. Devralınan soy 50.000. adıma ulaşıyor.
 
 Haritadan olay konumuna inen 3B kamera arşivdeki hareketleri izler. 10.953. adımda bırakılan 74494 numaralı yumurtayı 10.958. adımda 73484 yedi. 43.001. adımda 97946 numarayı avlayan 95835, 43.004. adımda 97730 numaranın avı oldu. Bu sahnede çevredeki sürü yarı saydamdır. Bulgular önceki kayıtların incelemesinden gelir. Yeni bir deney yapılmadı. [İlk belgesel](Belgesel.html) ve sabit kamera filmleri korunuyor.
+
+## İki yüz bin adım • Bir dakika
+
+[Sesli filmi izle](Filmler/Iki-yuz-bin-adim.mp4) · [Türkçe altyazı](Filmler/Iki-yuz-bin-adim.srt) · [Anlatıcı kaydı](Filmler/Iki-yuz-bin-adim-anlatici.flac) · [Uzun çekimler](Derine.html)
+
+Bu film Sırtlar Denizi’nden başlayıp Boğazlar Denizi’nin 200.000. adımına ulaşan deney kolunu izliyor. Sonraki 20 kuruculu deneyler bu döneme dahil edilmedi. Arşivdeki seçili anlar hızlandırıldı. Özellikle ilk 54.000 adımın tamamı tek tek kaydedilmedi. Zaman atlamalarında arşiv örnekleri gösterilir. Birbirini izleyen adımların 3B görüntüleri arasında yumuşak geçiş vardır. Dünya boyutu, gövde modeli, sinir ağı, besin kuralları ve arazi deney boyunca farklı sürümlerde değişti. Sonuçlar yalnızca doğal seçilime bağlanamaz.
+
+| Film | Adımlar | Kaynak ve olay |
+|---|---|---|
+| 00:00 | 0–18.000 | Takımada ve Nişler. 116 kurucu ve üçüncü boyuta geçen 465 canlı. |
+| 00:05 | 18.000–36.400 | Okyanus, Sırtlar Denizi niş kolu. Yüzeyde ve dipte farklı beslenme. |
+| 00:15 | 36.400–45.000 | Gözlenen üreme yalıtımı %88,8'den 38.100'de %84,6'ya indi. %85 ölçütü tek başına yeterli değil. 45.000'de yaklaşık %50,2. |
+| 00:21 | 45.000–69.000 | Dallar A, Ufuk A ve V. 12475 numaralı vatoz. |
+| 00:25 | 77.618 | 14145 ve 14316 aynı balon balığını avladı. İki besin aktarımı doğrulandı. |
+| 00:31 | 78.000–151.000 | Besin ağı, 100.000'de Boğazlar haritası, ardından V-Web3. |
+| 00:36 | 151.007–151.390 | 38794 numaralı vatozun üç yeni yakın çekimi. |
+| 00:46 | 160.000–200.000 | V-Bal4 Boğazlar. Nüfus grafiği ve son sayım. |
+
+[151.000 kontrol noktası](history/runs/V-Web3-Straits-150000-155000.sqlite) üzerinden 390 adım yeniden hesaplandı. Her adımın doğrulama özeti eşleşti. 219. nesilden 38794, 151.007'de çıktı. 151.132'de 37559 numaralı balon balığını takip ederek yakaladı. 151.365'teki yumurtanın ebeveynleri 38794 ve 38817 idi. 151.381'de 220. nesilden 38942 çıktı.
+
+Nüfus grafiğinde her on adımın örneği ve tam dönüm noktaları var. 178.232'de 474, 181.157'de 67 ve 181.672'de 356 ana canlı kaydedildi. 200.000'de 172 canlı ve bir yumurta vardı. O ana kadar ulaşılmış en ileri nesil 333'tü.
+
+Seslendirme yerel Sherpa ONNX ve [Piper Türkçe Fahrettin](https://huggingface.co/csukuangfj/vits-piper-tr_TR-fahrettin-medium) modeliyle üretildi. Eşlik ve su sesleri sayısal olarak sentezlendi. Anlatım FLAC olarak saklanıyor. Filmi yeniden hazırlamak için sırasıyla `python -m ufuk.minute --collect`, `python -m ufuk.minute` ve `python -m ufuk.minute_audio` çalıştırılabilir. Son komut kayıtlı anlatımı kullanır. Metni değiştirmek için model klasörünü `history/.work/minute/vits-piper-tr_TR-fahrettin-medium` altına yerleştirip son komuta `--synthesize` eklemek gerekir.
