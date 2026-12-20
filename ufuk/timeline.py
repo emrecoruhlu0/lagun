@@ -168,9 +168,14 @@ def page(token=None,local=LOCAL,*,desktop=False):
         catalog['desktop']=True
     if token is None:
         catalog['data']={}
+        catalog['codec']='b85'
         for g in groups:
             raw=json.dumps(table(g,local,heat=True),separators=(',',':'),ensure_ascii=False).encode()
-            catalog['data'][g['key']]=base64.b64encode(gzip.compress(raw,6,mtime=0)).decode()
+            # Five safe ASCII characters per four bytes. Avoid '<' in inline
+            # scripts. Prefix the padding count for strict gzip readers.
+            compressed=gzip.compress(raw,6,mtime=0)
+            data=base64.b85encode(compressed,pad=True).decode().replace('<','.')
+            catalog['data'][g['key']]=str((-len(compressed))%4)+data
     payload=json.dumps(catalog,ensure_ascii=False).replace('<','\\u003c')
     return (ROOT/'timeline.html').read_text(encoding='utf8').replace('/*CATALOG*/null',payload)
 
