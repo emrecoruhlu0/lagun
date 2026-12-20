@@ -180,7 +180,9 @@ def chapter(chain,origin):
     low,high,src,_=chain[-1]
     first=low+int(low>0)
     TEMP.mkdir(exist_ok=True)
-    dest=TEMP/(src.stem+'.mp4')
+    folder=OUTPUT/'Bolumler' if origin=='evolved' else TEMP
+    folder.mkdir(parents=True,exist_ok=True)
+    dest=folder/(src.stem+'.mp4')
     if dest.exists() and frames(dest)==high-first+1:
         return dest
     base=background(chain,origin)
@@ -205,12 +207,13 @@ def assemble(origin,chain):
         raise ValueError('No sealed chapters')
     OUTPUT.mkdir(exist_ok=True)
     chapters=[chapter(chain[:i+1],origin) for i in range(len(chain))]
-    listing=TEMP/(origin+'.txt')
+    listing=chapters[0].parent/(origin+'.partial')
     listing.write_text(''.join(f"file '{p.name}'\n" for p in chapters),encoding='utf8')
     dest=OUTPUT/('Yeni-genler.mp4' if origin=='fresh' else 'Devralinan-soy.mp4')
     tmp=TEMP/(origin+'-all.mp4')
     subprocess.run(['ffmpeg','-nostdin','-loglevel','error','-y','-f','concat','-safe','1',
         '-i',str(listing),'-c','copy','-movflags','+faststart',str(tmp)],check=True)
+    listing.unlink()
     if frames(tmp)!=chain[-1][1]+1:
         raise ValueError('Not one frame per tick')
     tmp.replace(dest)
