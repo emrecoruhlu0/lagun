@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="tr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Derine • Lagün</title>
+<style>
+:root{color-scheme:dark;--water:#08232e;--glass:#103742;--edge:#26515c;--foam:#ecfbf7;--ink:#a3c7cc;--mint:#8be6cd}
+*{box-sizing:border-box}
+body{margin:0;background:var(--water);color:var(--foam);font:16px/1.45 'Segoe UI',sans-serif}
+main{width:min(94%,1680px);margin:0 auto;padding:clamp(12px,3vh,40px) 0}
+header,footer,.switch,.brand,.strip,aside h2{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header{margin-bottom:20px}
+.brand{justify-content:start;gap:12px;color:var(--mint);font-weight:600;letter-spacing:.06em}
+h1{font:normal clamp(30px,3vw,48px)/1.1 Georgia,serif;letter-spacing:-.025em;color:var(--foam);margin:0 0 0 6px;padding-left:22px;border-left:1px solid var(--edge)}
+button{appearance:none;color:inherit;cursor:pointer;background:none;font:inherit;border:none}
+button:focus-visible,a:focus-visible,video:focus-visible{outline:3px solid #ffce88;outline-offset:-3px}
+button:hover{background:var(--glass)}
+.switch{background:#051b25;padding:4px;gap:0;border-radius:10px}
+.switch button{padding:10px 17px;color:var(--ink);border-radius:7px;font-size:15px;font-weight:600}
+.switch button[aria-pressed=true]{color:#07302d;background:var(--mint)}
+.switch small{font-size:.88em;font-weight:400;opacity:.9;margin-left:9px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) clamp(295px,23vw,380px);gap:26px}
+.stage{min-width:0}
+video{display:block;background:#031923;width:100%;aspect-ratio:16/9;object-fit:contain;border-radius:5px}
+.strip{padding-top:17px}
+#scene{font-size:clamp(19px,1.6vw,25px);font-weight:600;margin:0}
+#details,footer,aside h2 span{font-size:14px;color:var(--ink);font-weight:400}
+#next{color:var(--mint);border:1px solid var(--edge);border-radius:8px;padding:9px 15px;white-space:nowrap}
+#next span{padding-left:7px}
+aside{position:relative;min-width:0}
+aside h2{font-size:20px;font-weight:600;margin:0;height:36px;padding:0 12px 10px}
+nav{position:absolute;inset:42px 0 0 0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#316372 transparent}
+nav button{display:grid;grid-template-columns:84px minmax(0,1fr);width:100%;gap:13px;text-align:left;padding:10px 11px;align-items:center;border-radius:5px;border-left:3px solid transparent}
+nav img{display:block;width:100%;aspect-ratio:16/9;border-radius:3px;object-fit:cover;background:#143744}
+nav strong{display:block;font-size:15px;font-weight:550;line-height:1.25}
+nav small{display:block;color:var(--ink);margin-top:4px;font-size:13px;font-variant-numeric:tabular-nums}
+nav [aria-current=true]{background:var(--glass);color:var(--mint);border-color:var(--mint)}
+footer{margin-top:26px;padding:16px 0;border-top:1px solid var(--edge);flex-wrap:wrap}
+a{color:var(--mint);text-decoration:none}
+a:hover{text-decoration:underline}
+#error{color:#ffce88}
+@media(max-width:960px){
+ .layout{grid-template-columns:1fr}
+ nav{position:relative;inset:auto;max-height:47vh}
+ header{flex-wrap:wrap}
+ .switch{width:100%}.switch button{flex:1;padding:9px 2px;font-size:14px}
+ .switch small{margin-left:4px}
+ .strip{gap:8px;align-items:start}#next{font-size:14px;padding:7px 10px}#details{font-size:13px}
+ nav button{grid-template-columns:110px minmax(0,1fr)}
+}
+</style>
+<main>
+<header>
+<div class="brand"><svg width="49" height="36" viewBox="0 0 64 48" fill="currentColor" aria-hidden="true"><path d="M1 9Q17 13 26 7L32 1L38 7Q47 13 63 9Q54 29 36 25L32 47L28 25Q10 29 1 9Z"/><path fill="#0d4950" d="M32 8L23 18L32 26L41 18Z"/></svg>Lagün<h1>Derine</h1></div>
+<div class="switch" role="group" aria-label="Film kurgusu">
+<button data-mode="1">Uzun çekim<small></small></button><button data-mode="0">Önemli anlar<small></small></button>
+</div></header>
+<div class="layout">
+<section class="stage">
+<video controls playsinline preload="metadata" aria-label="Derine, Boğazlar Denizi belgeseli"></video>
+<p id="error" role="alert" hidden>Film açılamadı. Filmler klasöründeki MP4 dosyasını kontrol et.</p>
+<div class="strip"><div><h2 id="scene"></h2><div id="details"></div></div>
+<button id="next">Sonraki an<span aria-hidden="true">›</span></button></div>
+</section>
+<aside><h2>Yakın çekimler<span>19 sahne</span></h2><nav aria-label="Yakın çekimler"></nav></aside>
+</div>
+<footer><span>İlk sahne ata dünyasında geçiyor. İki deneyde de adımlar sıfırdan başlıyor.</span>
+<a href="Belgesel.html">İlk belgesel</a><a id="mp4">MP4 dosyasını aç</a></footer>
+</main>
+<script>
+const film=/*RECORD*/null
+const {chapters,files,fps,durations}=film
+const $=s=>document.querySelector(s),v=$('video'),nav=$('nav'),switches=[...document.querySelectorAll('[data-mode]')]
+let mode=1,active=-1
+const start=(c,m=mode)=>m?c.full:c.frame
+const frame=()=>Math.round(v.currentTime*fps)
+const clock=f=>[Math.floor(f/fps/60),Math.floor(f/fps)%60].map(n=>String(n).padStart(2,'0')).join(':')
+const mark=c=>c.tick.toLocaleString('tr-TR')+'. adım'
+function play(){v.play().catch(err=>{if(err.name!=='AbortError')$('#error').hidden=false})}
+function go(i){
+ v.currentTime=start(chapters[i])/fps
+ play();sync()
+}
+const rows=chapters.map((c,i)=>{
+ const b=document.createElement('button')
+ b.innerHTML='<img alt=""><span><strong></strong><small></small></span>'
+ b.querySelector('img').src=c.image
+ b.querySelector('strong').textContent=c.title
+ b.onclick=()=>go(i)
+ nav.append(b)
+ return b
+})
+function sync(){
+ const t=frame()
+ const i=Math.max(0,chapters.findLastIndex(c=>start(c)<=t))
+ const c=chapters[i],gap=t>=start(c)+c.length&&i+1<rows.length
+ const key=gap?-i-2:i
+ if(key===active)return
+ active=key
+ rows.forEach((b,j)=>b.setAttribute('aria-current',String(!gap&&j===i)))
+ const b=rows[gap?i+1:i]
+ if(b.offsetTop<nav.scrollTop||b.offsetTop+b.offsetHeight>nav.scrollTop+nav.clientHeight)
+  nav.scrollTop=Math.max(0,b.offsetTop-10)
+ $('#scene').textContent=gap?'Boğazlar Denizi kuşbakışı':c.title
+ $('#details').textContent=gap?'Sıradaki çekim  ·  '+chapters[i+1].title+'  ·  '+clock(start(chapters[i+1])):
+  c.label+'   ·   '+mark(c)+'   ·   #'+c.actor
+ $('#next').firstChild.textContent=i===rows.length-1?'Başa dön':'Sonraki an'
+ $('#next').onclick=()=>go((i+1)%rows.length)
+}
+function select(m,initial=false){
+ if(!initial&&m===mode)return
+ const t=frame(),running=!v.paused
+ let i=Math.max(0,chapters.findLastIndex(c=>start(c)<=t)),offset=t-start(chapters[i])
+ if(offset>=chapters[i].length){i=(i+1)%rows.length;offset=0}
+ mode=m;active=-1
+ switches.forEach(b=>{
+  b.setAttribute('aria-pressed',String(+b.dataset.mode===mode))
+  b.querySelector('small').textContent=clock(durations[+b.dataset.mode]+fps/2)
+ })
+ rows.forEach((b,j)=>b.querySelector('small').textContent=clock(start(chapters[j]))+'   ·   '+mark(chapters[j]))
+ $('#error').hidden=true
+ const url='Filmler/'+files[mode]
+ $('#mp4').href=url
+ v.src=url
+ if(!initial)v.currentTime=(start(chapters[i])+offset)/fps
+ if(running)play()
+ sync()
+}
+v.poster=film.poster
+v.onerror=()=>$('#error').hidden=false
+v.ontimeupdate=v.onseeked=sync
+switches.forEach(b=>b.onclick=()=>select(+b.dataset.mode))
+select(1,true)
+</script>
+</html>

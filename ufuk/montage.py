@@ -134,7 +134,7 @@ def player():
     for i,(s,chapter) in enumerate(zip(short,full,strict=True)):
         s['full'] = chapter['frame']
         s['image'] = still(i,.565,208)
-    data = dict(chapters=short,poster=still(17,.56,1056),files=FILMS,durations=[total_short,total_full],fps=FPS)
+    data = dict(chapters=short,poster=still(0,.40,1056),files=FILMS,durations=[total_short,total_full],fps=FPS)
     template = (ROOT/'derine.html').read_text('utf8')
     (BASE/'Derine.html').write_bytes(template.replace('/*RECORD*/null',
         json.dumps(data,separators=(',',':'),ensure_ascii=False)).encode())

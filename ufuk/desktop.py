@@ -16,9 +16,10 @@ from .journal import BASE, ROOT
 from .station import Station
 from .viewer import Local, three
 
-MOVIES=('/Filmler/Yeni-genler.mp4','/Filmler/Devralinan-soy.mp4','/Filmler/Bogazlar.mp4')
+MOVIES=('/Filmler/Yeni-genler.mp4','/Filmler/Devralinan-soy.mp4','/Filmler/Bogazlar.mp4',
+        '/Filmler/Derine.mp4','/Filmler/Derine-uzun.mp4')
 SIGNATURE = 'Lagun-Web6-' + hashlib.sha256(str(BASE.resolve()).encode()).hexdigest()[:16]
-REPORTS = ('Belgesel.html', 'Denge-200000.html', 'Av-Savunma.html', 'Siginaklar.html', 'Avcilik-155000.html', 'Turler-150000.html', 'Turler.html', 'Av-Anlari.html', 'Besin-Agi.html', 'Devre-80000.html', 'Atim-75500.html', 'Evrim-75000.html', 'Gecmis.html', 'Beyin-Deneyi.html')
+REPORTS = ('Derine.html', 'Belgesel.html', 'Denge-200000.html', 'Av-Savunma.html', 'Siginaklar.html', 'Avcilik-155000.html', 'Turler-150000.html', 'Turler.html', 'Av-Anlari.html', 'Besin-Agi.html', 'Devre-80000.html', 'Atim-75500.html', 'Evrim-75000.html', 'Gecmis.html', 'Beyin-Deneyi.html')
 
 
 def page(token):
@@ -28,6 +29,9 @@ def page(token):
     if (BASE/'Belgesel.html').is_file():
         replay=('<a href="/Belgesel.html" target="_blank" rel="noopener">'
                 '<svg><use href="#eye"/></svg>Belgesel · İki başlangıç</a>')+replay
+    if (BASE/'Derine.html').is_file() and all((BASE/path[1:]).is_file() for path in MOVIES[-2:]):
+        replay=('<a href="/Derine.html" target="_blank" rel="noopener">'
+                '<svg><use href="#eye"/></svg>Derine · Uzun çekim</a>')+replay
     experiment = ('<a href="/Avcilik-155000.html" target="_blank" rel="noopener">'
                   '<svg><use href="#plot"/></svg>Avcılık deneyi</a>')
     if (BASE/'Siginaklar.html').is_file():
@@ -60,6 +64,8 @@ class StationHandler(Local):
     def send_header(self, keyword, value):
         if keyword == 'Content-Security-Policy':
             value = value.replace("script-src 'unsafe-inline'", "script-src 'self' 'unsafe-inline'")
+            if self.path.split('?',1)[0]=='/Derine.html':
+                value += "; media-src 'self'"
         super().send_header(keyword, value)
 
     def movie(self,path):
