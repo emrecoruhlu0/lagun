@@ -117,7 +117,7 @@ def build(scenes):
     page=page.replace('/*DATA*/null',json.dumps(data,separators=(',',':'),ensure_ascii=False))
     if (OUTPUT/'Devralinan-soy.mp4').is_file():
         page=page.replace('<!--EVOLVED-->','<a href="Filmler/Devralinan-soy.mp4" target="_blank" rel="noopener">200.000 soyu · Tüm adımlar ↗</a>')
-    PAGE.write_bytes(page.encode())
+    PAGE.write_bytes(('\n'.join(line.rstrip() for line in page.splitlines())+'\n').encode())
 
 
 def movie(preview=False):
