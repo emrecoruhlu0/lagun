@@ -184,6 +184,8 @@ class Volume(Sea):
             if a.genes.meat<=.8:
                 for i in ids:
                     p = self.plants[i]
+                    if hasattr(self,'visible') and not self.visible(a,p):
+                        continue
                     dx,dy,dz = offset(a,p,self.dimensions)
                     angle = (math.atan2(dy,dx)-a.angle+math.pi)%math.tau-math.pi
                     k = math.floor((angle/math.radians(a.fov)+.5)*a.rays)
@@ -198,7 +200,7 @@ class Volume(Sea):
                 best = 36
                 for s in self.scraps:
                     d = squared(a,s,self.dimensions)
-                    if d<best:
+                    if d<best and (not hasattr(self,'visible') or self.visible(a,s)):
                         best,target = d,s
                 if best<36:
                     x,y,z = offset(a,target,self.dimensions)

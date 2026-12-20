@@ -145,6 +145,8 @@ class Agent:
         
         dx = np.cos(self.angle) * self.speed * config.DT
         dy = np.sin(self.angle) * self.speed * config.DT
+        if hasattr(world, 'swim'):
+            dx, dy = world.swim(self, outs, config.DT)
         
         self.x += dx
         self.y += dy

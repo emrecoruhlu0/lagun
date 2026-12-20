@@ -359,7 +359,8 @@ class FoodWeb(Fauna):
             if action in ('pursuit','ambush'):
                 distance = squared(a,b,self.dimensions)
                 exposure = .42 if action=='ambush' else 1.
-                if distance<min(threats.get(b.id,(math.inf,))[0], (b.sight*b.alert*exposure)**2):
+                if (distance<min(threats.get(b.id,(math.inf,))[0], (b.sight*b.alert*exposure)**2)
+                        and (not hasattr(self,'visible') or self.visible(b,a))):
                     threats[b.id] = (distance,a)
         for a in self.prey:
             if a.id in threats:
@@ -386,6 +387,9 @@ class FoodWeb(Fauna):
     def strike_odds(self,b,hunters,action,odds):
         return odds
 
+    def in_reach(self,a,b,reach):
+        return squared(a,b,self.dimensions)<=reach**2
+
     def strike(self,b,group):
         """Resolve one target once. Only close, committed hunters can share a kill."""
         if not b.alive:
@@ -395,7 +399,7 @@ class FoodWeb(Fauna):
             if not a.alive or relatives(a,b) or a.rest_until>self.step:
                 continue
             reach = .68*a.size+.46*b.size+(.38*a.patience if action=='ambush' else 0.)
-            if squared(a,b,self.dimensions)<=reach**2:
+            if self.in_reach(a,b,reach):
                 contenders.append((a,action))
         if not contenders:
             return set()

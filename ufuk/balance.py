@@ -134,7 +134,7 @@ class Balanced(Contest):
                         or relatives(a,target)):
                     continue
                 d=squared(a,target,self.dimensions)
-                if d<min(a.sight,5.)**2:
+                if d<min(a.sight,5.)**2 and (not hasattr(self,'visible') or self.visible(a,target)):
                     candidates.append((d,a.id,a))
             if not candidates:
                 continue
@@ -171,6 +171,8 @@ class Balanced(Contest):
         score=.18 if chosen else .0
         for i in options:
             b=self.plants[i]
+            if hasattr(self,'visible') and not self.visible(a,b):
+                continue
             fit=self.yield_fraction(a,b.kind)/(1.+.10*squared(a,b,self.dimensions))
             if fit>score:
                 score,best=fit,b

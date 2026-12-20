@@ -123,6 +123,9 @@ def pack(r):
                 obj['layers']=r.w.pools[0].export_layers()
                 if 'ecology' in r.w.pools[0].fork:
                     obj['ufuk']=11 if 'balance' in r.w.pools[0].fork else 10
+    if 'wild' in r.w.pools[0].fork:
+        obj['ufuk']=12
+        obj['wild']=r.w.pools[0].export_wild()
     if rounds!=3:
         obj['rounds']=rounds
     return gzip.compress(json.dumps(obj,allow_nan=False,separators=(',',':')).encode(),3,mtime=0)
@@ -163,6 +166,11 @@ def load(blob):
         if expected!=10:
             raise ValueError('Missing defence parent')
         expected=11
+    if 'wild' in obj['fork']:
+        if expected!=11 or 'wild' not in obj:
+            raise ValueError('Missing physical state')
+        expected=12
+        wild=obj.pop('wild')
     if (version!=expected or obj['fork']['seed']!=SEED or
             obj['fork']['shape']!=[W,H,D] or obj['fork']['arm'] not in (*ARMS,'V')):
         raise ValueError('Wrong ocean checkpoint')
@@ -191,9 +199,12 @@ def load(blob):
             if survey['geography']==STRAITS and pool.bed!=pool.atlas.bed:
                 raise ValueError('Mismatched seabed')
             restore_types(pool,types)
-            if version==11:
+            if version in (11,12):
                 from .balance import install
                 install(pool,state=layers)
+                if version==12:
+                    from .wild import install as resume
+                    resume(pool,state=wild)
             elif version==10:
                 from .ecology import install
                 install(pool,state=layers)
