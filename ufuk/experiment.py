@@ -58,6 +58,9 @@ def main():
     from .ecology import MODES as ECOLOGY
     mobile.add_argument('--ecology',choices=ECOLOGY,help='Branch from a 160000 shelter checkpoint')
     ap.add_argument('--future',type=int,default=0,help='Future food and mobile RNG streams only')
+    from .defense import CAMOUFLAGE
+    ap.add_argument('--camouflage',choices=CAMOUFLAGE,
+                    help='With --ecology race: reshuffle camouflage among individuals by --future, with or without its effect')
     mobile.add_argument('--web2',action='store_true',help='Extend a 150000 survey with a second food web')
     ap.add_argument('--name',help='Unique local journal name')
     ap.add_argument('--journal',type=Path,help='Branch from a journal instead of an archived checkpoint')
@@ -66,6 +69,8 @@ def main():
         ap.error('Choose a positive number of steps')
     if args.future and not args.ecology:
         ap.error('--future requires --ecology')
+    if args.camouflage and (args.ecology!='race' or not args.future):
+        ap.error('--camouflage requires --ecology race and --future')
     if (args.ecology or args.balance) and any((args.limit is not None,args.rounds,args.brain_mode,args.food_web,args.survey)):
         ap.error('Ecology conditions use their own parameters')
     if args.journal:
@@ -90,7 +95,7 @@ def main():
         install(r.w.pools[0],args.balance)
     if args.ecology:
         from .ecology import install
-        install(r.w.pools[0],args.ecology,future=args.future)
+        install(r.w.pools[0],args.ecology,future=args.future,camouflage=args.camouflage)
     if args.web3:
         from .web3 import install
         install(r.w.pools[0],stage=args.web3)

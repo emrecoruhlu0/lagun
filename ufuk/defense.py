@@ -9,7 +9,10 @@ from .ecology import OpenWeb
 GUARD=('camouflage','burst','shoal')
 
 
-def arm(p,state):
+CAMOUFLAGE=('active','neutral')
+
+
+def arm(p,state,camouflage=None):
     p.__class__=Contest
     if state is None:
         # Same initial variation in all future-stream replicates. No new
@@ -17,6 +20,20 @@ def arm(p,state):
         for b in p.micro:
             rng=random.Random(f'guard/{b.id}')
             b.guard=tuple(rng.uniform(.15,.85) for _ in GUARD)
+        if camouflage is not None:
+            # Deal the same camouflage values to other individuals of the
+            # same kind. Means and other traits stay, but the link between
+            # camouflage and the rest of each lineage is random in each draw.
+            effect,draw=camouflage
+            if effect not in CAMOUFLAGE or type(draw) is not int or draw<=0:
+                raise ValueError('Invalid camouflage treatment')
+            p.fork['camouflage']=dict(version=1,effect=effect,draw=draw)
+            for kind in range(4):
+                group=[b for b in p.micro if b.kind==kind]
+                values=[b.guard[0] for b in group]
+                random.Random(f'{draw}/camouflage/{kind}').shuffle(values)
+                for b,v in zip(group,values,strict=True):
+                    b.guard=(v,*b.guard[1:])
     else:
         genes=state['guard']
         if len(genes)!=len(p.micro):
@@ -25,6 +42,13 @@ def arm(p,state):
             if b.id!=key or len(v)!=len(GUARD) or any(not 0<=x<=1 for x in v):
                 raise ValueError('Invalid defence genes')
             b.guard=tuple(v)
+    config=p.fork.get('camouflage')
+    if config is not None:
+        if (config.get('effect') not in CAMOUFLAGE or type(config.get('draw')) is not int or config['draw']<=0
+                or config!=dict(version=1,effect=config['effect'],draw=config['draw'])):
+            raise ValueError('Unknown camouflage treatment')
+        if config['effect']=='neutral':
+            p.__class__=Unseen
 
 
 def neighbors(animals,targets,box,radius):
@@ -148,3 +172,20 @@ class Contest(OpenWeb):
             row[3]+=z
         w['guard']=[[round(x/n,5) for x in sums] if n else [] for n,*sums in totals]
         return w
+
+
+class Unseen(Contest):
+    """Camouflage is inherited and mutates as before, without benefit or cost."""
+    def visible_guard(self,b,method,*args):
+        guard=b.guard
+        b.guard=(0.,*guard[1:])
+        try:
+            return method(*args)
+        finally:
+            b.guard=guard
+
+    def small_cost(self,b):
+        return self.visible_guard(b,super().small_cost,b)
+
+    def detection(self,a,b):
+        return self.visible_guard(b,super().detection,a,b)

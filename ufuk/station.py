@@ -91,6 +91,8 @@ def journal_row(file, detailed=False, since=None, *, at=None):
             item['title']=sea+' · '+('Üreme','Üreme ve sığınak','Sınırlı algı','Sığınaklar')[stage-1]
             if 'ecology' in info:
                 item['title']=sea+' · '+ECO_TITLES[info['ecology']['experiment']]
+                if 'camouflage' in info:
+                    item['title']+=' · Karışık kamuflaj, '+('etkisiz' if info['camouflage']['effect']=='neutral' else 'etkili')
             elif file.stem.startswith('V-Eco-control-'):
                 item['title']=sea+' · Eski sınırlar'
             if 'balance' in info:

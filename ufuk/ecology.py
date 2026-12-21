@@ -12,13 +12,15 @@ def configuration(mode):
     return dict(version=1,experiment=mode,start=START,main=MAIN,mobile=MOBILE)
 
 
-def install(p,mode=None,*,state=None,future=0):
+def install(p,mode=None,*,state=None,future=0,camouflage=None):
     if state is None:
         if (type(p) is not Web3 or p.step!=START or p.stage!=len(STAGES)
                 or p.limit!=506 or 'future' in p.fork or mode not in MODES):
             raise ValueError('Use the original 160000 shelter checkpoint')
         if type(future) is not int or not 0<=future<2**32:
             raise ValueError('Invalid future stream')
+        if camouflage is not None and (mode!='race' or not future):
+            raise ValueError('Camouflage treatments need the defence arm and a stream')
         if future:
             p.fork['future']=future
             p.web_rng.seed(f'{future}/web')
@@ -41,7 +43,7 @@ def install(p,mode=None,*,state=None,future=0):
     p.__class__=OpenWeb
     if mode=='race':
         from .defense import arm
-        arm(p,state)
+        arm(p,state,(camouflage,future) if camouflage is not None else None)
     return p
 
 

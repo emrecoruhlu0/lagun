@@ -123,6 +123,49 @@ class Defense(unittest.TestCase):
         b=install(world(),'race',future=41).micro[0]
         self.assertEqual(b.guard,self.b.guard)
 
+class CamouflageControl(unittest.TestCase):
+    def draw(self,effect,future=160101):
+        p=world()
+        first=p.micro[0]
+        p.micro=[Small(-i,i%4,first.x,first.y,first.z,0.,28.,.6,.8,2,30) for i in range(1,81)]
+        return install(p,'race',future=future,camouflage=effect)
+
+    def test_reshuffle_keeps_values_and_other_traits(self):
+        a,b,c=self.draw('active'),self.draw('neutral'),self.draw('active',160137)
+        self.assertEqual([x.guard for x in a.micro],[x.guard for x in b.micro])
+        self.assertNotEqual([x.guard for x in a.micro],[x.guard for x in c.micro])
+        old=world()
+        old.micro=[Small(x.id,x.kind,x.x,x.y,x.z,0.,28.,.6,.8,2,30) for x in a.micro]
+        install(old,'race',future=160101)
+        for kind in range(4):
+            before,after=[[x.guard for x in p.micro if x.kind==kind] for p in (old,a)]
+            self.assertEqual(sorted(g[0] for g in before),sorted(g[0] for g in after))
+            self.assertEqual([g[1:] for g in before],[g[1:] for g in after])
+        self.assertEqual(old.small_rng.getstate(),a.small_rng.getstate())
+        self.assertNotIn('camouflage',old.fork)
+
+    def test_neutral_has_no_benefit_or_cost(self):
+        hunter=Item(id=1,x=.1,y=10.,z=1.,nose=0.,chase=.5,sight=9.,twilight=.5)
+        for effect in ('active','neutral'):
+            p=self.draw(effect)
+            p.width,p.height=300,180
+            p.dimensions=(300,180)
+            p.floor=lambda x,y: 20.
+            p.refuges=[[.9]*300 for _ in range(180)]
+            b=p.micro[0]
+            results=[]
+            for hide in (0.,.9):
+                b.guard=(hide,.5,.8)
+                results.append((p.small_cost(b),p.detection(hunter,b)))
+                self.assertEqual(b.guard,(hide,.5,.8))
+            (self.assertEqual if effect=='neutral' else self.assertNotEqual)(*results)
+
+    def test_only_with_defence_and_stream(self):
+        for mode,future in (('room',160101),('race',0)):
+            with self.assertRaises(ValueError):
+                install(world(),mode,future=future,camouflage='neutral')
+
+
 class ArchivedBranches(unittest.TestCase):
     def test_restoration(self):
         from contextlib import closing

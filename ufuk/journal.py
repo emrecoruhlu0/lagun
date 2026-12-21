@@ -172,6 +172,8 @@ class Journal:
                         self.set(future=p.fork['future'])
                     if 'ecology' in p.fork:
                         self.set(food_web=4,ecology=p.fork['ecology'])
+                        if 'camouflage' in p.fork:
+                            self.set(camouflage=p.fork['camouflage'])
                         if 'balance' in p.fork:
                             self.set(food_web=5,balance=p.fork['balance'])
                             if 'wild' in p.fork:
