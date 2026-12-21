@@ -928,9 +928,33 @@ Akışlar arasındaki tutarlılık tek başına seçilim kanıtı değil. Bunu g
 
 Algı her denizde yedi akışın yedisinde aynı yöne gitti. Ama iki denizde zıt yönlere. Yedi akış aynı 160.000 bireyleriyle başladığından aynı soyların öne geçmesi beklenir. Bu soyların bütün özellikleri birlikte taşınır. Bu yüzden bir denizdeki yedi akışın aynı yöne gitmesi, o özelliğin yararlı olduğunu göstermez.
 
-Kamuflaj, yüzme ve kaçış iki denizde de çoğunlukla arttı, sürü desteği iki denizde de çoğunlukla azaldı. Üç savunma özelliğinin hepsi enerji maliyeti taşıdığı için bu desen yalnızca maliyetle açıklanamaz. Desen seçilimle uyumlu olabilir. Yine de her deniz tek bir kurucu topluluğu sayılır. İki bağımsız başlangıç, yön için ancak iki tekrar sağlar. Nedeni ayırmak için farklı kurucularla başlayan tekrarlar veya kamuflajı etkisiz bırakan bir kontrol kolu gerekir.
+Kamuflaj, yüzme ve kaçış iki denizde de çoğunlukla arttı, sürü desteği iki denizde de çoğunlukla azaldı. Üç savunma özelliğinin hepsi enerji maliyeti taşıdığı için bu desen yalnızca maliyetle açıklanamaz. Desen seçilimle uyumlu olabilir. Yine de her deniz tek bir kurucu topluluğu sayılır. İki bağımsız başlangıç, yön için ancak iki tekrar sağlar. Nedeni ayırmak için [kamuflajı etkisiz bırakan bir kontrol deneyi](#kamuflajın-kontrol-deneyi) yapıldı.
 
 **Yeniden üretme.** Yeni 24 kayıt `python -X utf8 -m ufuk.freeze_run {ad} --until 162000` ile bağımsız olarak yeniden oynatıldı ve [history/runs](history/runs/) içine alındı. Adlar `V-Eco-{kol}-{deniz}-{akış}-160000-162000`. Tablolar `python -X utf8 -m ufuk.contest_replicates` ile yeniden üretilir. Etkileşimli rapor ve `ufuk.contest_report` yalnızca ilk üç akışı gösterir.
+
+### Kamuflajın kontrol deneyi
+
+21 Aralık 2026 · [Eşleştirilmiş sonuçlar](history/kamuflaj_kontrol.csv) · [Koşu başına ölçümler](history/kamuflaj_kontrol.json) · [Çözümleme kodu](ufuk/camouflage_control.py) · [Etki sayfası](Etkiler.html)
+
+Yukarıdaki yedi akışta kamuflaj 14 koşunun 13'ünde yükselmişti. Bütün akışlarda aynı bireyler aynı kamuflaj değerleriyle başladığı için bunun nedeni ayırt edilemiyordu. Bu deney iki açıklamayı ayırır.
+
+- **Karıştırma.** 160.000'deki küçük canlıların kamuflaj değerleri aynı grubun bireyleri arasında rastgele yeniden dağıtıldı. Ortalamalar ve diğer bütün özellikler aynı kaldı. Böylece kamuflajın belirli soylarla bağı her çekilişte değişti.
+- **İki kol.** `active` kolunda kamuflaj görülme mesafesini azaltır ve enerji harcatır. `neutral` kolunda ikisini de yapmaz, yalnızca kalıtılır ve mutasyona uğrar. İki kol aynı dağıtımı ve aynı rastgelelik akışlarını kullanır. Başlangıçların kol etiketi dışında aynı olduğu doğrulandı.
+- **Düzen.** Başlangıç `V-Web3-{deniz}-155000-160000` kaydının 160.000. adımı, `race` kuralları, adım aralığı 160.000–162.000. Çekilişler `161003`, `161017`, `161039`, `161051`, `161077`, `161093`, `161111`. İki denizde toplam 28 koşu, 56.000 yeni adım. Hepsi `b82e4fe` sürümüyle açıldı ve `ufuk.freeze_run` ile yeniden oynatılarak doğrulandı.
+- **Ana ölçü** koşulardan önce seçildi: küçük yüzücülerin kamuflaj ortalamasındaki değişim, aynı deniz ve çekilişte `active` − `neutral`.
+
+| Ölçü, 14 çift | Etkisiz kamuflaj | Etkili kamuflaj | Artan / azalan çift | p |
+|---|---:|---:|---:|---:|
+| Küçük yüzücüde kamuflaj değişimi (ana ölçü) | −0,003 | +0,002 | 9 / 5 | 0,50 |
+| Küçük av sıklığı | 922 | 701 | 0 / 14 | 0,0001 |
+| Ortalama küçük yüzücü sayısı | 1.092 | 1.210 | 13 / 1 | 0,0002 |
+| Ortalama ana nüfus | 135 | 123 | 1 / 13 | 0,003 |
+
+**Kamuflaj işe yarıyor, ama seçildiğine dair kanıt yok.** Kamuflaj etkili olduğunda küçük canlılar 14 çiftin 14'ünde daha az avlandı. Buna karşın değeri karıştırılmış bir başlangıçtan sonra yükselmedi. Etkili kolda 8 koşuda arttı, 6 koşuda azaldı. Yedi akıştaki 13'e 1'lik artış bu yüzden büyük olasılıkla kamuflajın kendi yararından değil, zaten öne geçen soyların o değeri taşımasından geliyordu.
+
+**Sınırlar.** Çiftler arasındaki fark −0,087 ile +0,179 arasında değişti. Bu yayılım, küçük bir seçilim etkisini gizleyebilir. 2.000 adım kısa bir süre. Daha uzun koşular farklı sonuç verebilir. Kamuflajın etkisi yalnızca ana canlıların görmesiyle ilgilidir. `race` kurallarında küçük yüzücüler zooplanktonu avlarken kamuflaj hesaba katılmaz. Ayrıştırıcı ve küçük leşçildeki farklar ikincil ölçülerdir ve çiftler arasında anlamlı değildir (p 0,058 ve 0,12).
+
+**Yeniden üretme.** `python -X utf8 -m ufuk.experiment --journal history/runs/V-Web3-{deniz}-155000-160000.sqlite --at 160000 --steps 2000 --ecology race --camouflage {active|neutral} --future {çekiliş} --name {yeni_ad}`. Tablolar `python -X utf8 -m ufuk.camouflage_control`, etki sayfası `python -X utf8 -m ufuk.effects` ile üretilir.
 
 ## Gözlem defteri
 

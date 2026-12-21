@@ -1,6 +1,6 @@
 # NeuroEcosystem deney laboratuvarı
 
-**[Lagün masaüstü](Lagun-Masaustu.cmd)** · [Kurulum ve kullanım](GECMIS.md#lagün-masaüstü) · [Deney geçmişi](Lagun-Gecmis.cmd) · [Kodun haritası](MIMARI.md)
+**[Lagün masaüstü](Lagun-Masaustu.cmd)** · [Kurulum ve kullanım](GECMIS.md#lagün-masaüstü) · [Deney geçmişi](Lagun-Gecmis.cmd) · [Kodun haritası](MIMARI.md) · [Eklediklerimizin etkisi](Etkiler.html) · [Eklenebilecekler](FIKIRLER.md)
 
 Masaüstündeki **Lagün** simgesini aç. **Hızlı başlat** yeni bir yerel kayıt açar. **Canlı izle** çalışan dünyaya bağlanır. Kayıtlı bir tercihin yoksa **Besin ağı** dünyası 77.600. adımdan başlar ve 500 adım ilerler. Düğmelerin altındaki ayar satırından dünyayı, adım sayısını ve hızı değiştirebilirsin.
 
