@@ -1,5 +1,6 @@
 """Read-only step browser for verified historical intervals and new experiments."""
 import base64
+from concurrent.futures import ProcessPoolExecutor
 from contextlib import closing
 import gzip
 import json
@@ -7,6 +8,7 @@ import sqlite3
 import subprocess
 import zlib
 import numpy as np
+from .columns import pack,unpack
 from .journal import BASE,ROOT,LOCAL,ARCHIVES,readonly,metadata,find_run,positions
 
 
@@ -53,6 +55,7 @@ def list_runs(local=LOCAL):
                     groups.setdefault(key,dict(key=key,arm=info['arm'],kind=info['kind'],
                         geography=info.get('survey',{}).get('geography'),
                         experiment=info.get('ecology',{}).get('experiment'),future=info.get('future'),
+                        camouflage=info.get('camouflage',{}).get('effect'),
                         balanceStage=len(info.get('balance',{}).get('rules',[])),
                         founders=info.get('founders'),
                         webVersion=info.get('food_web'),mobileStage=len(info.get('web3',{}).get('rules',[])),
@@ -159,7 +162,23 @@ def comparison():
     return results
 
 
-def page(token=None,local=LOCAL,*,desktop=False):
+def embed(group,local=LOCAL):
+    """One run for the standalone page: columnar rows and density, deflated, as ASCII."""
+    data=table(group,local,heat=True)
+    # Compare with what the previous JSON payload would have shown.
+    rows=json.loads(json.dumps(data['rows']))
+    heat=base64.b64decode(data['heat'])
+    raw=pack(rows,heat)
+    if unpack(raw)!=(rows,heat):
+        raise ValueError('Packing is not lossless '+group['key'])
+    # Five safe ASCII characters per four bytes. Avoid '<' in inline
+    # scripts. Prefix the padding count for strict gzip readers.
+    compressed=gzip.compress(raw,9,mtime=0)
+    text=base64.b85encode(compressed,pad=True).decode().replace('<','.')
+    return dict(cellBytes=data['cellBytes'],text=str((-len(compressed))%4)+text)
+
+
+def page(token=None,local=LOCAL,*,desktop=False,workers=1):
     groups=list_runs(local)
     catalog=dict(groups=groups,log=history(),token=token,trials=comparison(),study=(BASE/'Beyin-Deneyi.html').is_file(),
                  circuit=(BASE/'Devre-80000.html').is_file(),
@@ -167,15 +186,13 @@ def page(token=None,local=LOCAL,*,desktop=False):
     if desktop:
         catalog['desktop']=True
     if token is None:
-        catalog['data']={}
-        catalog['codec']='b85'
-        for g in groups:
-            raw=json.dumps(table(g,local,heat=True),separators=(',',':'),ensure_ascii=False).encode()
-            # Five safe ASCII characters per four bytes. Avoid '<' in inline
-            # scripts. Prefix the padding count for strict gzip readers.
-            compressed=gzip.compress(raw,6,mtime=0)
-            data=base64.b85encode(compressed,pad=True).decode().replace('<','.')
-            catalog['data'][g['key']]=str((-len(compressed))%4)+data
+        catalog['codec']='columns'
+        if workers>1:
+            with ProcessPoolExecutor(workers) as pool:
+                packed=list(pool.map(embed,groups,[local]*len(groups)))
+        else:
+            packed=[embed(g,local) for g in groups]
+        catalog['data']={g['key']:v for g,v in zip(groups,packed,strict=True)}
     payload=json.dumps(catalog,ensure_ascii=False).replace('<','\\u003c')
     return (ROOT/'timeline.html').read_text(encoding='utf8').replace('/*CATALOG*/null',payload)
 
@@ -185,7 +202,7 @@ if __name__=='__main__':
     from tempfile import TemporaryDirectory
     with TemporaryDirectory() as temp:
         from pathlib import Path
-        result=page(local=Path(temp))
+        result=page(local=Path(temp),workers=3)
     target=BASE/'Gecmis.html'
     out=target.with_suffix('.partial')
     out.write_text(result,encoding='utf8')

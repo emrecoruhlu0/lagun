@@ -96,7 +96,7 @@ function mapName(g){
  const name=g.geography==='straits-v1'?'Boğazlar Denizi':'Ufuk Denizi'
  if(g.founders)return name+' · Denge + fizik · '+(g.founders.origin==='fresh'?'Yeni genler':'200.000 soyu')+' · '+g.founders.n+' kurucu'
  if(g.balanceStage)return name+' · '+['','Yavru alanları','Besin geçişi','Sürü ve av','Denge'][g.balanceStage]
- if(g.experiment||g.key.startsWith('V-Eco-control-'))return name+' · '+({race:'Av ve savunma',room:'Geniş sınırlar'}[g.experiment]||'Eski sınırlar')+' · '+(g.future?'Tohum '+g.future:'Kayıt akışı')
+ if(g.experiment||g.key.startsWith('V-Eco-control-'))return name+' · '+({race:'Av ve savunma',room:'Geniş sınırlar'}[g.experiment]||'Eski sınırlar')+(g.camouflage?' · Karışık kamuflaj, '+(g.camouflage==='neutral'?'etkisiz':'etkili'):'')+' · '+(g.future?'Tohum '+g.future:'Kayıt akışı')
  return g.mobileStage?name+' · '+['','Üreme','Üreme ve sığınak','Sınırlı algı','Sığınaklar'][g.mobileStage]:
         name+(g.geography==='straits-v1'?'':' · Kontrol')
 }
@@ -121,9 +121,7 @@ async function api(op,q){
  if(!r.ok)throw Error('Kayıt okunamadı.')
  return r.json()
 }
-function bytes(s){return Uint8Array.from(atob(s),v=>v.charCodeAt(0))}
 function embedded(s){
- if(catalog.codec!=='b85')return bytes(s)
  const alphabet='0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz!#$%&()*+-;.=>?@^_`{|}~'
  const table=new Int16Array(128).fill(-1)
  for(let i=0;i<alphabet.length;i++)table[alphabet.charCodeAt(i)]=i
@@ -142,15 +140,68 @@ function embedded(s){
  }
  return buffer.subarray(0,buffer.length-pad)
 }
+// Reader for ufuk/columns.py. The node forms are described there.
+function columns(buffer){
+ const size=new DataView(buffer).getUint32(0,true),head=JSON.parse(new TextDecoder().decode(new Uint8Array(buffer,4,size)))
+ const extra=new Uint8Array(buffer.slice(4+size,4+size+head.extra)),data=new Uint8Array(buffer,4+size+head.extra)
+ const absent=Symbol()
+ function read(node,n){
+  const kind=node[0]
+  if(kind==='v')return node[1]
+  if(kind==='i'){
+   const [,width,at,delta]=node,out=new Array(n)
+   let sum=0
+   for(let i=0;i<n;i++){
+    let z=0
+    for(let j=width-1;j>=0;j--)z=z*256+data[at+j*n+i]
+    const v=z%2?-(z+1)/2:z/2
+    out[i]=delta?sum+=v:v
+   }
+   return out
+  }
+  if(kind==='f'){const scale=10**node[1];return read(node[2],n).map(v=>v/scale)}
+  if(kind==='m'){
+   const rest=read(node[3],node[2])
+   let k=0
+   return read(node[1],n).map(f=>f===0?absent:f===1?null:rest[k++])
+  }
+  if(kind==='o'){
+   const out=Array.from({length:n},()=>({}))
+   for(const [key,sub] of node[1])read(sub,n).forEach((v,i)=>{if(v!==absent)out[i][key]=v})
+   return out
+  }
+  if(kind==='t'){
+   const parts=node[1].map(c=>read(c,n))
+   return Array.from({length:n},(_,i)=>parts.map(c=>c[i]))
+  }
+  if(kind==='k'){
+   const groups=node[2].map(([word,count,sub])=>[word,read(sub,count),0])
+   return read(node[1],n).map(g=>{const q=groups[g];return [q[0],...q[1][q[2]++]]})
+  }
+  if(kind==='l'){
+   const flat=read(node[3],node[2])
+   let at=0
+   return read(node[1],n).map(size=>flat.slice(at,at+=size))
+  }
+  throw Error('Kayıt okunamadı')
+ }
+ return {rows:read(head.tree,head.n),heat:extra}
+}
+async function load(g){
+ if(catalog.token)return api('timeline',{key:g.key})
+ const {text,cellBytes}=catalog.data[g.key]
+ const raw=await new Response(new Blob([embedded(text)]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()
+ return {...columns(raw),cellBytes}
+}
 async function choose(){
  stop();const id=++seq,g=catalog.groups[$('select').selectedIndex]
  if(!g)return
  note('');$('dashboard').hidden=true
- const blob=catalog.token?await api('timeline',{key:g.key}):await new Response(new Blob([embedded(catalog.data[g.key])]).stream().pipeThrough(new DecompressionStream('gzip'))).json()
+ const blob=await load(g)
  if(id!==seq)return
  group=g;rows=blob.rows;heat=null
  if(blob.heat){
-  const raw=bytes(blob.heat)
+  const raw=blob.heat
   heat=blob.cellBytes===1?raw:new Uint16Array(raw.buffer)
   if(blob.cellBytes)for(let i=240;i<heat.length;i++)heat[i]+=heat[i-240]
  }
