@@ -19,7 +19,7 @@ from .viewer import Local, three
 MOVIES=('/Filmler/Iki-yuz-bin-adim.mp4','/Filmler/Yeni-genler.mp4','/Filmler/Devralinan-soy.mp4','/Filmler/Bogazlar.mp4',
         '/Filmler/Derine.mp4','/Filmler/Derine-uzun.mp4')
 SIGNATURE = 'Lagun-Web6-' + hashlib.sha256(str(BASE.resolve()).encode()).hexdigest()[:16]
-REPORTS = ('Derine.html', 'Belgesel.html', 'Denge-200000.html', 'Av-Savunma.html', 'Siginaklar.html', 'Avcilik-155000.html', 'Turler-150000.html', 'Turler.html', 'Av-Anlari.html', 'Besin-Agi.html', 'Devre-80000.html', 'Atim-75500.html', 'Evrim-75000.html', 'Gecmis.html', 'Beyin-Deneyi.html')
+REPORTS = ('Etkiler.html', 'Derine.html', 'Belgesel.html', 'Denge-200000.html', 'Av-Savunma.html', 'Siginaklar.html', 'Avcilik-155000.html', 'Turler-150000.html', 'Turler.html', 'Av-Anlari.html', 'Besin-Agi.html', 'Devre-80000.html', 'Atim-75500.html', 'Evrim-75000.html', 'Gecmis.html', 'Beyin-Deneyi.html')
 
 
 def page(token):

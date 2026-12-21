@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eklediklerimizin etkisi · Lagün</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#12383d;--faded:#496a6d;--line:#d5e3dd;--up:#2a78d6;--down:#c8452f;--upbg:#d6e6f9;--downbg:#f8dcd6;--weakup:#edf4fc;--weakdown:#fcf0ed}
+body{margin:0;color:var(--ink);background:#f4f6f0;font:15px/1.55 'Segoe UI',sans-serif;font-variant-numeric:tabular-nums}
+header{background:#10373d;color:#fffdf0;padding:26px 0}
+main,.wrap{max-width:1280px;margin:auto;padding:0 4%}
+h1,h2,p{margin:0}h1,h2{font-family:Georgia,serif;font-weight:500;letter-spacing:-.03em}
+h1{font-size:clamp(32px,4.4vw,54px);line-height:1.2}h2{font-size:26px;line-height:1.3}
+header p{color:#d4eee3;margin-top:6px;max-width:70ch}header a{color:#8ddac7}
+section{border:1px solid var(--line);border-radius:16px;background:#fffefa;padding:20px 22px;margin:16px 0;min-width:0}
+section>p,.note{color:var(--faded);font-size:14px;margin-top:6px;max-width:85ch}
+.scroll{overflow:auto;margin-top:14px}
+table{border-collapse:separate;border-spacing:2px;width:100%;font-size:13.5px}
+th{color:var(--faded);font-size:12px;font-weight:600;text-align:center;padding:6px 5px;vertical-align:bottom;line-height:1.3}
+#matrix th:first-child{text-align:left;min-width:175px;position:sticky;left:0;background:#fffefa;color:var(--ink);font-size:13.5px}
+#matrix tbody th small{display:block;color:var(--faded);font-weight:400}
+#matrix td{padding:0;height:46px;min-width:76px}
+#matrix button{font:inherit;color:inherit;width:100%;height:100%;border:1px solid #e2e9e4;border-radius:5px;background:#fff;cursor:pointer;padding:3px 2px;line-height:1.25}
+#matrix button small{display:block;font-size:11px;color:var(--faded)}
+#matrix button.clear.up{background:var(--upbg);border-color:var(--up);font-weight:600}
+#matrix button.clear.down{background:var(--downbg);border-color:var(--down);font-weight:600}
+#matrix button.weak.up{background:var(--weakup)}#matrix button.weak.down{background:var(--weakdown)}
+#matrix button.hint{border:1px dashed #9db4b0}
+#matrix button[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:-1px}
+:focus-visible{outline:3px solid #b96621;outline-offset:2px}
+td.none{color:#8ba09f;text-align:center}
+.key{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px;font-size:13px;color:var(--faded);align-items:center}
+.key b{display:inline-block;width:26px;height:16px;border-radius:4px;border:1px solid #e2e9e4;vertical-align:-3px;margin-right:6px}
+#plot{display:block;width:100%;margin-top:12px}
+#plot text{font:13px 'Segoe UI',sans-serif;fill:var(--ink)}#plot .soft{fill:var(--faded);font-size:12px}
+#plot g.row:hover rect{fill:#eff4ec}
+#tip{position:fixed;pointer-events:none;background:#10373d;color:#fffdf0;border-radius:7px;padding:7px 11px;font-size:13px;white-space:pre-line;z-index:3}
+#values td,#values th{text-align:right;padding:6px 10px;border-bottom:1px solid #e2e9e4}#values td:first-child,#values th:first-child{text-align:left}
+a{color:#00675f;text-underline-offset:3px}summary{cursor:pointer;font-weight:600;margin-top:12px}
+@media(max-width:740px){section{padding:14px 11px}}
+</style></head><body>
+<header><div class="wrap"><h1>Eklediklerimizin etkisi</h1>
+<p>Her satır eklediğimiz bir kural. Kuralın olduğu ve olmadığı koşular aynı kayıttan başladı. Bir hücreye tıklayınca koşuları tek tek görürsün.</p>
+<p><span id="ideas"><a href="FIKIRLER.md">Eklenebilecekler listesi</a> · </span><a href="Gecmis.html">Adım adım geçmiş</a></p></div></header>
+<main>
+<section><h2>Ne değişti?</h2>
+<p>Yüzde, kural eklenince görülen ortanca değişim. Altındaki sayılar kaç çiftte arttığını ve azaldığını gösterir.</p>
+<div class="scroll"><table id="matrix"></table></div>
+<div class="key"><span><b style="background:var(--upbg);border-color:var(--up)"></b>Net artış</span><span><b style="background:var(--downbg);border-color:var(--down)"></b>Net azalış</span><span><b style="background:var(--weakup)"></b><b style="background:var(--weakdown)"></b>Zayıf işaret</span><span><b></b>Belirsiz</span><span><b style="border:1px dashed #9db4b0"></b>Yalnızca 1–2 çift, ipucu</span><span>— Ölçülemiyor</span></div>
+<p class="note">Net: en az 7 çift ve p &lt; 0,01. Zayıf: p &lt; 0,05. Çok sayıda ölçüye birlikte bakıldığı için tek bir zayıf işarete güvenme. Çiftler aynı birkaç kayıttan başlar, sonuçlar başka başlangıçlara genellenemez.</p></section>
+<section aria-live="polite"><h2 id="title"></h2><p id="what"></p><svg id="plot" role="img"></svg>
+<details><summary>Tablo olarak göster</summary><div class="scroll"><table id="values"></table></div></details></section>
+</main><div id="tip" hidden></div>
+<script>
+const data=/*DATA*/null
+const $=id=>document.getElementById(id)
+const fmt=(v,d=0)=>v.toLocaleString('tr-TR',{minimumFractionDigits:d,maximumFractionDigits:d})
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')
+const side=e=>e.up>e.down?'up':e.down>e.up?'down':''
+const pct=(e,k)=>e.verdict==='same'?'aynı':k==='groups'||e.percent==null?fmt(e.before,1).replace(',0','')+' → '+fmt(e.after,1).replace(',0',''):e.percent>=300?fmt(1+e.percent/100)+' kat':(e.percent>0?'+':e.percent<0?'−':'')+'%'+fmt(Math.abs(e.percent),Math.abs(e.percent)<10?1:0)
+let at=0,key='main'
+function matrix(){
+ $('matrix').innerHTML='<thead><tr><th scope="col">Eklenti</th>'+data.measures.map(m=>'<th scope="col">'+m.label+'</th>').join('')+'</tr></thead><tbody>'+
+ data.additions.map((a,i)=>'<tr><th scope="row">'+esc(a.title)+'<small>'+a.pairs.length+' çift · '+fmt(a.last-a.first)+' adım</small></th>'+data.measures.map(m=>{
+  const e=a.effects[m.key]
+  if(!e)return '<td class="none">—</td>'
+  return '<td><button class="'+e.verdict+' '+side(e)+'" data-a="'+i+'" data-k="'+m.key+'" aria-pressed="'+(i===at&&m.key===key)+'" aria-label="'+esc(a.title+', '+m.label+', '+pct(e,m.key)+', '+e.up+' artış, '+e.down+' azalış')+'">'+pct(e,m.key)+'<small>↑'+e.up+' ↓'+e.down+'</small></button></td>'
+ }).join('')+'</tr>').join('')+'</tbody>'
+}
+function detail(){
+ const a=data.additions[at],m=data.measures.find(m=>m.key===key),e=a.effects[key]
+ $('title').textContent=a.title+' · '+m.label
+ const words={clear:'Net bir fark.',weak:'Zayıf bir işaret.',open:'Belirgin bir yön yok.',hint:'Çift sayısı az, bu yalnızca bir ipucu.',same:'Hiçbir çiftte değişmedi.'}
+ $('what').textContent=a.what+' Karşılaştırma: '+a.against+'. '+fmt(a.first)+'–'+fmt(a.last)+'. adımlar. '+words[e.verdict]+(e.p==null?'':' p = '+e.p.toLocaleString('tr-TR',{maximumSignificantDigits:2})+'.')+' Birim: '+m.unit+'.'
+ const W=Math.max(340,$('plot').clientWidth),left=Math.min(170,W*.38),right=24,rowH=26,top=34,H=top+rowH*e.points.length+30
+ const peak=Math.max(1e-9,...e.points.flatMap(p=>p.slice(1))),unit=10**Math.floor(Math.log10(peak/4)),step=unit*[1,2,2.5,5,10].find(q=>q*unit*4.6>=peak),max=Math.max(peak*1.03,step),x=v=>left+(W-left-right)*v/max
+ let s='<circle cx="'+left+'" cy="13" r="4.5" fill="#fffefa" stroke="#496a6d" stroke-width="2"/><text class="soft" x="'+(left+11)+'" y="17">Eklenmeden</text><circle cx="'+(left+101)+'" cy="13" r="5" fill="#12383d"/><text class="soft" x="'+(left+112)+'" y="17">Eklenince · mavi artış, kırmızı azalış</text>'
+ for(let v=0;v<=max*1.0001;v+=step)s+='<line x1="'+x(v)+'" x2="'+x(v)+'" y1="'+top+'" y2="'+(H-26)+'" stroke="#e2e9e4"/><text class="soft" text-anchor="middle" x="'+x(v)+'" y="'+(H-8)+'">'+fmt(+v.toPrecision(6),step<.1?2:step%1?1:0)+'</text>'
+ e.points.forEach(([label,b,c],i)=>{
+  const y=top+rowH*(i+.5),d=Math.max(m.digits,1),color=c>b?'var(--up)':'var(--down)'
+  s+='<g class="row" data-tip="'+esc(label+'\n'+fmt(b,d)+' → '+fmt(c,d))+'"><rect x="0" y="'+(y-rowH/2)+'" width="'+W+'" height="'+rowH+'" fill="transparent"/><text x="0" y="'+(y+4)+'">'+esc(label)+'</text><line x1="'+x(b)+'" x2="'+x(c)+'" y1="'+y+'" y2="'+y+'" stroke="'+color+'" stroke-width="2"/><circle cx="'+x(b)+'" cy="'+y+'" r="4.5" fill="#fffefa" stroke="#496a6d" stroke-width="2"/><circle cx="'+x(c)+'" cy="'+y+'" r="5" fill="'+(c===b?'#12383d':color)+'" stroke="#fffefa" stroke-width="1"/></g>'
+ })
+ $('plot').setAttribute('viewBox','0 0 '+W+' '+H);$('plot').style.height=H+'px';$('plot').innerHTML=s
+ $('plot').setAttribute('aria-label',$('title').textContent+'. Değerler aşağıdaki tabloda.')
+ const d=Math.max(m.digits,1)
+ $('values').innerHTML='<tr><th>Koşu çifti</th><th>Eklenmeden</th><th>Eklenince</th><th>Fark</th></tr>'+e.points.map(([l,b,c])=>'<tr><td>'+esc(l)+'</td><td>'+fmt(b,d)+'</td><td>'+fmt(c,d)+'</td><td>'+(c>b?'+':'')+fmt(c-b,d)+'</td></tr>').join('')
+}
+$('matrix').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;at=+b.dataset.a;key=b.dataset.k
+ for(const q of $('matrix').querySelectorAll('button'))q.setAttribute('aria-pressed',q===b)
+ detail();$('title').scrollIntoView({block:'nearest',behavior:'smooth'})}
+$('plot').onmousemove=ev=>{const g=ev.target.closest('.row');$('tip').hidden=!g;if(g){$('tip').textContent=g.dataset.tip;$('tip').style.left=Math.min(innerWidth-190,ev.clientX+14)+'px';$('tip').style.top=ev.clientY+14+'px'}}
+$('plot').onmouseleave=()=>$('tip').hidden=true
+at=Math.max(0,data.additions.findIndex(a=>a.pairs.length>=7));key='smallRate'
+$('ideas').hidden=location.protocol!=='file:'
+matrix();detail();onresize=detail
+</script></body></html>
