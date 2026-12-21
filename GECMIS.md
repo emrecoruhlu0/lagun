@@ -909,13 +909,26 @@ Eşleştirilmiş farklar. Yön sütunu artan ve azalan akış sayısıdır.
 | Ana av sıklığı | Eski → geniş | 1 / 6 · −3,7 · p 0,031 | 1 / 6 · −1,3 · p 0,16 | 2 / 12 · p 0,003 |
 | Son ana nüfus | Geniş → savunma | 7 azalış · −19 · p 0,016 | 1 / 6 · −25 · p 0,047 | 1 / 13 · p 0,001 |
 | Son küçük nüfus | Geniş → savunma | 1 / 6 · −150 · p 0,047 | 6 / 1 · +193 · p 0,16 | 7 / 7 · p 0,86 |
-| Kamuflaj, son − başlangıç | Savunmalı kol | 6 / 1 · +0,039 · p 0,047 | 7 / 0 · +0,079 · p 0,016 | 13 / 1 · p 0,0006 |
 
 **Doğrulanan bulgular.** Küçük av sıklığının geniş sınırlarla artması, savunma eklenince düşmesi ve eski düzeyin üzerinde kalması 14 eşleşmenin 14'ünde tekrarlandı. Küçük avın enerji payı aynı yönde ve yine 14'te 14 değişti. Geniş sınır kullanan 28 koşunun tamamında zooplankton 160.876–161.348 arasında tükendi. 14 kontrolün hiçbirinde tükenmedi.
 
 **Yeni ve daha zayıf bulgular.** Savunma, geniş sınırlara göre son ana nüfusu 14 eşleşmenin 13'ünde düşürdü. Ana canlıların birbirini avlama sıklığı geniş sınırlarla 12'sinde azaldı. Ufuk'ta bu fark tek başına anlamlı değil. Savunmanın son küçük nüfusa etkisi tutarsız. Boğazlar'da azaltma, Ufuk'ta artırma eğiliminde, toplamda 7'ye 7.
 
-**Kamuflaj.** Savunmalı 14 koşunun 13'ünde küçük yüzücülerin kamuflaj ortalaması yükseldi. Ortanca artış 0,054. Artışı iki parçaya ayırınca 160.000'deki soyların pay değişimi bileşeninin ortancası 0,049, soy içi değişim bileşeninin ortancası 0,013 çıktı. Ortancalar toplanmaz, ama ağırlığın soy paylarında olduğu açık. Değişim mutasyonu simetrik ve [0, 1] ile sınırlı. Ortalaması 0,5 civarındaki bir değerde bu sınır belirgin bir artışa yol açmaz. Bu nedenle yükseliş seçilimle uyumlu. Yine de artışın çoğu birkaç soyun öne geçmesinden geliyor. Soy payları rastlantıyla da değişebildiği için bu ayrım seçilimi kanıtlamaz. Kamuflajsız bir savunma kolu gibi bir kontrol olmadan nedeni ayıramayız.
+**Kamuflaj.** Savunmalı 14 koşunun 13'ünde küçük yüzücülerin kamuflaj ortalaması yükseldi. Ortanca artış 0,054. Artışı iki parçaya ayırınca 160.000'deki soyların pay değişimi bileşeninin ortancası 0,049, soy içi değişim bileşeninin ortancası 0,013 çıktı. Ortancalar toplanmaz, ama ağırlığın soy paylarında olduğu açık. Değişim mutasyonu simetrik ve [0, 1] ile sınırlı. Ortalaması 0,5 civarındaki bir değerde bu sınır belirgin bir artışa yol açmaz.
+
+Akışlar arasındaki tutarlılık tek başına seçilim kanıtı değil. Bunu görmek için küçük yüzücülerin beş özelliğinin hepsine aynı ölçüyü uyguladık. Her hücrede yön sütunu artan ve azalan koşu sayısı, sayı ortanca değişimdir.
+
+| Özellik | Boğazlar, 7 | Ufuk, 7 | İkisi, 14 |
+|---|---|---|---|
+| Kamuflaj | 6 / 1 · +0,039 | 7 / 0 · +0,079 | 13 / 1 · p 0,0006 |
+| Yüzme | 7 / 0 · +0,041 | 5 / 2 · +0,012 | 12 / 2 · p 0,002 |
+| Kaçış | 6 / 1 · +0,039 | 5 / 2 · +0,018 | 11 / 3 · p 0,068 |
+| Sürü desteği | 0 / 7 · −0,027 | 1 / 6 · −0,025 | 1 / 13 · p 0,007 |
+| Algı | 0 / 7 · −0,011 | 7 / 0 · +0,014 | 7 / 7 · p 0,86 |
+
+Algı her denizde yedi akışın yedisinde aynı yöne gitti. Ama iki denizde zıt yönlere. Yedi akış aynı 160.000 bireyleriyle başladığından aynı soyların öne geçmesi beklenir. Bu soyların bütün özellikleri birlikte taşınır. Bu yüzden bir denizdeki yedi akışın aynı yöne gitmesi, o özelliğin yararlı olduğunu göstermez.
+
+Kamuflaj, yüzme ve kaçış iki denizde de çoğunlukla arttı, sürü desteği iki denizde de çoğunlukla azaldı. Üç savunma özelliğinin hepsi enerji maliyeti taşıdığı için bu desen yalnızca maliyetle açıklanamaz. Desen seçilimle uyumlu olabilir. Yine de her deniz tek bir kurucu topluluğu sayılır. İki bağımsız başlangıç, yön için ancak iki tekrar sağlar. Nedeni ayırmak için farklı kurucularla başlayan tekrarlar veya kamuflajı etkisiz bırakan bir kontrol kolu gerekir.
 
 **Yeniden üretme.** Yeni 24 kayıt `python -X utf8 -m ufuk.freeze_run {ad} --until 162000` ile bağımsız olarak yeniden oynatıldı ve [history/runs](history/runs/) içine alındı. Adlar `V-Eco-{kol}-{deniz}-{akış}-160000-162000`. Tablolar `python -X utf8 -m ufuk.contest_replicates` ile yeniden üretilir. Etkileşimli rapor ve `ufuk.contest_report` yalnızca ilk üç akışı gösterir.
 

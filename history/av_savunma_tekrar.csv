@@ -15,6 +15,10 @@ Straits,"Küçük avın enerji payı, %",control → room,7,7,0,8.22531,7.8043,1
 Straits,"Küçük avın enerji payı, %",room → race,7,0,7,-2.86889,-4.19589,-1.65319,0.01562,,
 Straits,"Küçük avın enerji payı, %",control → race,7,7,0,5.61467,5.25136,6.23854,0.01562,,
 Straits,"Küçük yüzücü kamuflajı, son − başlangıç",race,7,6,1,0.0389,-0.02594,0.07819,0.04688,0.03243,0.00742
+Straits,"Küçük yüzücü yüzme, son − başlangıç",race,7,7,0,0.04076,0.02552,0.04936,0.01562,0.05849,-0.01497
+Straits,"Küçük yüzücü algı, son − başlangıç",race,7,0,7,-0.01139,-0.02867,-0.00339,0.01562,0.01243,-0.02304
+Straits,"Küçük yüzücü kaçış, son − başlangıç",race,7,6,1,0.03926,-0.00589,0.0682,0.03125,0.03838,0.00088
+Straits,"Küçük yüzücü sürü desteği, son − başlangıç",race,7,0,7,-0.027,-0.05651,-0.00427,0.01562,-0.02601,-0.00642
 Reference,Küçük av sıklığı,control → room,7,7,0,550.12411,429.44222,661.21858,0.01562,,
 Reference,Küçük av sıklığı,room → race,7,0,7,-262.13443,-442.07757,-155.76396,0.01562,,
 Reference,Küçük av sıklığı,control → race,7,7,0,270.15637,186.86973,341.64077,0.01562,,
@@ -31,6 +35,10 @@ Reference,"Küçük avın enerji payı, %",control → room,7,7,0,4.76998,3.6613
 Reference,"Küçük avın enerji payı, %",room → race,7,0,7,-2.59259,-5.22375,-1.05699,0.01562,,
 Reference,"Küçük avın enerji payı, %",control → race,7,7,0,2.09088,0.4324,2.93945,0.01562,,
 Reference,"Küçük yüzücü kamuflajı, son − başlangıç",race,7,7,0,0.07913,0.0194,0.12317,0.01562,0.0814,0.01786
+Reference,"Küçük yüzücü yüzme, son − başlangıç",race,7,5,2,0.01217,-0.01382,0.02345,0.21875,0.02586,-0.01554
+Reference,"Küçük yüzücü algı, son − başlangıç",race,7,7,0,0.0137,0.00865,0.02493,0.01562,0.02856,-0.01644
+Reference,"Küçük yüzücü kaçış, son − başlangıç",race,7,5,2,0.01806,-0.09546,0.1313,0.57812,0.0131,0.00636
+Reference,"Küçük yüzücü sürü desteği, son − başlangıç",race,7,1,6,-0.02475,-0.07406,0.05445,0.15625,-0.02858,0.00382
 İkisi,Küçük av sıklığı,control → room,14,14,0,762.14684,429.44222,1003.49644,0.00012,,
 İkisi,Küçük av sıklığı,room → race,14,0,14,-294.31427,-445.80855,-155.76396,0.00012,,
 İkisi,Küçük av sıklığı,control → race,14,14,0,434.34985,186.86973,648.71306,0.00012,,
@@ -47,3 +55,7 @@ Reference,"Küçük yüzücü kamuflajı, son − başlangıç",race,7,7,0,0.079
 İkisi,"Küçük avın enerji payı, %",room → race,14,0,14,-2.73074,-5.22375,-1.05699,0.00012,,
 İkisi,"Küçük avın enerji payı, %",control → race,14,14,0,4.09541,0.4324,6.23854,0.00012,,
 İkisi,"Küçük yüzücü kamuflajı, son − başlangıç",race,14,13,1,0.05351,-0.02594,0.12317,0.00061,0.04917,0.01326
+İkisi,"Küçük yüzücü yüzme, son − başlangıç",race,14,12,2,0.02449,-0.01382,0.04936,0.00171,0.03703,-0.01549
+İkisi,"Küçük yüzücü algı, son − başlangıç",race,14,7,7,0.00263,-0.02867,0.02493,0.85522,0.02101,-0.01826
+İkisi,"Küçük yüzücü kaçış, son − başlangıç",race,14,11,3,0.03565,-0.09546,0.1313,0.06763,0.03396,0.00092
+İkisi,"Küçük yüzücü sürü desteği, son − başlangıç",race,14,1,13,-0.02588,-0.07406,0.05445,0.00671,-0.02622,-0.002
