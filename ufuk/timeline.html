@@ -95,10 +95,17 @@ const modes={motor:'1 · Motor birikimi',polarity:'2 · Hücre tipleri',stdp:'3 
 function mapName(g){
  const name=g.geography==='straits-v1'?'Boğazlar Denizi':'Ufuk Denizi'
  if(g.founders)return name+' · Denge + fizik · '+(g.founders.origin==='fresh'?'Yeni genler':'200.000 soyu')+' · '+g.founders.n+' kurucu'
+ if(g.rules&&!['nurseries','switching','coordination','nursery_return'].slice(0,g.rules.length).every((r,i)=>g.rules[i]===r))return name+' · Denge'+ruleNote(g)
+ if(g.rules?.length===5)return name+' · Denge'+ruleNote(g)
  if(g.balanceStage)return name+' · '+['','Yavru alanları','Besin geçişi','Sürü ve av','Denge'][g.balanceStage]
  if(g.experiment||g.key.startsWith('V-Eco-control-'))return name+' · '+({race:'Av ve savunma',room:'Geniş sınırlar'}[g.experiment]||'Eski sınırlar')+(g.camouflage?' · Karışık kamuflaj, '+(g.camouflage==='neutral'?'etkisiz':'etkili'):'')+' · '+(g.future?'Tohum '+g.future:'Kayıt akışı')
  return g.mobileStage?name+' · '+['','Üreme','Üreme ve sığınak','Sınırlı algı','Sığınaklar'][g.mobileStage]:
         name+(g.geography==='straits-v1'?'':' · Kontrol')
+}
+function ruleNote(g){
+ const all=['nurseries','switching','coordination','nursery_return'],names={nurseries:'yavru alanları',switching:'besin değiştirme',coordination:'sürü',nursery_return:'üreme alanı'}
+ const gone=all.filter(r=>!g.rules.includes(r))
+ return (gone.length?' · '+gone.map(r=>names[r]).join(', ')+' çıkarıldı':'')+(g.rules.includes('apex')?' · Tepe avcı':'')+(g.future?' · Tohum '+g.future:'')
 }
 function label(g){
  if(g.geography)return (g.key.startsWith('Lag-')?'Masaüstü':'V')+' · '+mapName(g)+(g.webVersion===2?' · Yeni besin ağı':g.key.startsWith('V-Web1-')?' · İlk besin ağı':'')+' · '+fmt(g.parts.at(-1).last)+' · '+new Date(g.created).toLocaleString('tr-TR')

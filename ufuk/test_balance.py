@@ -115,3 +115,89 @@ class BalanceTests(unittest.TestCase):
             install(world(),0)
         with self.assertRaises(ValueError):
             install(self.p,1)
+
+
+class AblationAndApex(unittest.TestCase):
+    def full(self,rules):
+        p=self.bare()
+        install(p,rules=rules,future=160101)
+        p.shelter=lambda b:0.
+        return p
+
+    def bare(self):
+        from .test_ecology import world
+        p=world()
+        p.small_serial=1
+        p.small_events=[]
+        p.width,p.height=300,180
+        p.dimensions=(300,180)
+        p.box=(300,180,120)
+        p.floor=lambda x,y:20.
+        p.bound=lambda a,z:min(19.55,max(.45,z))
+        return p
+
+    def test_rule_sets(self):
+        from .balance import STAGES
+        from .test_ecology import world
+        old=install(world(),4)
+        self.assertEqual((old.balance,old.fork['balance']['rules']),(4,list(STAGES)))
+        p=self.full(['nurseries','switching','nursery_return'])
+        self.assertIsNone(p.balance)
+        self.assertNotIn('coordination',p.rules)
+        self.assertEqual(p.fork['future'],160101)
+        for bad in ([],['apex','nurseries'],['nurseries','nurseries'],['wings']):
+            with self.assertRaises(ValueError):
+                install(world(),rules=bad)
+        with self.assertRaises(ValueError):
+            install(world(),4,rules=list(STAGES))
+
+    def test_removed_nurseries_restore_old_split(self):
+        from .test_ecology import world
+        p=self.full(['switching'])
+        b=p.micro[0]
+        b.kind,b.age,b.energy=0,6,19.
+        self.assertFalse(p.can_split(b))
+        self.assertTrue(install(world(),1).can_split(b))
+
+    def test_apex_hunts_divides_and_roundtrips(self):
+        from .apex import START, arm
+        from .web2 import Small
+        p=self.full(['nurseries','apex'])
+        self.assertEqual(len(p.apex),START)
+        a=p.apex[0]
+        minnow=Small(-5,1,a.x+.3,a.y,a.z,0.,20.,0.,.5,0,0)
+        minnow.guard=(0.,.5,.5)
+        p.micro=[minnow]
+        p.recycle=lambda item,e:None
+        for other in p.apex[1:]:
+            other.x=(a.x+150)%300
+        a.energy=50.
+        with patch.object(p.apex_rng,'random',return_value=0.):
+            p.update_apex()
+        self.assertFalse(minnow.alive)
+        self.assertEqual(p.apex_counts['kills'],1)
+        self.assertNotIn(minnow,p.micro)
+        a.age,a.energy=200,120.
+        p.update_apex()
+        self.assertEqual(p.apex_counts['born'],1)
+        self.assertEqual(len(p.apex),START+1)
+        state=p.export_layers()['apex']
+        q=self.full(['nurseries','apex'])
+        arm(q,state)
+        self.assertEqual(q.apex,p.apex)
+        self.assertEqual(q.apex_rng.random(),p.apex_rng.random())
+        self.assertNotIn('apex',self.full(['nurseries']).export_layers())
+
+    def test_apex_stream_is_separate(self):
+        from .test_ecology import world
+        a,b=self.full(['nurseries','apex']),install(self.bare(),rules=['nurseries'],future=160101)
+        self.assertEqual(a.small_rng.getstate(),b.small_rng.getstate())
+        self.assertEqual(a.web_rng.getstate(),b.web_rng.getstate())
+
+
+class ArchivedBalance(unittest.TestCase):
+    def test_cumulative_records_replay(self):
+        from .journal import ARCHIVES,restore
+        for name,t in (('V-Bal2-Straits-160000-161000',160060),('V-Bal4-Reference-160000-162000',160060)):
+            with self.subTest(name=name):
+                restore(ARCHIVES/(name+'.sqlite'),t)

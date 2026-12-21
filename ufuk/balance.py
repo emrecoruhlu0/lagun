@@ -9,32 +9,59 @@ from pelagic.volume import squared, offset, xyz
 from .ecology import install as expand
 from .defense import Contest
 from .web2 import Small
+from .apex import TopPredator, export as export_apex
 
 STAGES=('nurseries','switching','coordination','nursery_return')
+# Rules that can be added after the four stages. Any ordered subset of RULES
+# can be selected, so each rule can also be removed alone (ablation).
+RULES=STAGES+('apex',)
 # Space scales for density-dependent settlement, not population ceilings.
 SPACE=(255.,82.,52.,82.)
 
 
-def install(p,stage=None,*,state=None):
+def valid(rules):
+    return (type(rules) is list and len(rules)>0 and len(set(rules))==len(rules)
+            and all(r in RULES for r in rules) and rules==sorted(rules,key=RULES.index))
+
+
+def install(p,stage=None,*,rules=None,state=None,future=0):
+    """Cumulative stages keep their original records. A rule list selects any subset."""
     if state is None:
-        if type(stage) is not int or not 1<=stage<=len(STAGES):
-            raise ValueError('Unknown balance stage')
-        expand(p,'race')
-        p.fork['balance']=dict(version=1,rules=list(STAGES[:stage]))
+        if rules is None:
+            if type(stage) is not int or not 1<=stage<=len(STAGES):
+                raise ValueError('Unknown balance stage')
+            rules=list(STAGES[:stage])
+        elif stage is not None or not valid(rules):
+            raise ValueError('Unknown balance rules')
+        expand(p,'race',future=future)
+        p.fork['balance']=dict(version=1,rules=list(rules))
     else:
         data=p.fork['balance']
-        stage=len(data['rules'])
-        if (not 1<=stage<=len(STAGES) or data!=dict(version=1,rules=list(STAGES[:stage]))
+        if (set(data)!={'version','rules'} or data['version']!=1 or not valid(data['rules'])
                 or p.fork['ecology']['experiment']!='race'):
             raise ValueError('Inconsistent balance rules')
+        rules=data['rules']
         expand(p,state=state)
     p.__class__=Balanced
-    p.balance=stage
+    p.rules=frozenset(rules)
+    # The old stage number for cumulative stages, kept for reports and labels.
+    p.balance=len(rules) if list(rules)==list(STAGES[:len(rules)]) else None
+    if 'apex' in p.rules:
+        from .apex import arm
+        arm(p,None if state is None else state.get('apex'),future)
     return p
 
 
-class Balanced(Contest):
+class Balanced(TopPredator,Contest):
+    def export_layers(self):
+        state=super().export_layers()
+        if 'apex' in self.rules:
+            state['apex']=export_apex(self)
+        return state
+
     def can_split(self,b):
+        if 'nurseries' not in self.rules:
+            return super().can_split(b)
         # Early division for small filter feeders. Both halves still pay
         # their own metabolism, and total energy is unchanged by division.
         return b.age>=6 and b.energy>=19. if b.kind==0 else super().can_split(b)
@@ -42,6 +69,8 @@ class Balanced(Contest):
     def has_space(self,b,counts):
         if not super().has_space(b,counts):
             return False
+        if 'nurseries' not in self.rules:
+            return True
         # An available nursery becomes rarer with competition. Failure
         # leaves reserves with the parent and does not remove a living animal.
         k=b.kind
@@ -55,7 +84,7 @@ class Balanced(Contest):
     def small_food_visible(self,b,item):
         if not super().small_food_visible(b,item):
             return False
-        if isinstance(item,Small):
+        if isinstance(item,Small) and 'nurseries' in self.rules:
             # Small grazers can hide among bottom relief and use camouflage
             # against minnows too. Sight alone does not guarantee capture.
             cover=.40*self.shelter(item)+.23*item.guard[0]
@@ -65,7 +94,7 @@ class Balanced(Contest):
         return True
 
     def feed_small(self,b,target):
-        if isinstance(target,Small):
+        if isinstance(target,Small) and 'nurseries' in self.rules:
             dodge=.22+.35*target.guard[1]+.20*target.sense-.16*b.swim
             if self.small_rng.random()<dodge:
                 self.small_counts['dodge_minnow']+=1
@@ -75,15 +104,17 @@ class Balanced(Contest):
     def cache_frame_data(self):
         self.fallback={}
         super().cache_frame_data()
-        if self.balance>=3:
+        if 'coordination' in self.rules:
             self.coordinate()
-        if self.balance>=4:
+        if 'nursery_return' in self.rules:
             self.seek_nursery()
 
     def update_small(self):
-        if self.balance>=3:
+        if 'coordination' in self.rules:
             self.school_small()
         super().update_small()
+        if 'apex' in self.rules:
+            self.update_apex()
 
     def school_small(self):
         # Compute all headings before turning. Keep spacing at close range,
@@ -117,7 +148,7 @@ class Balanced(Contest):
 
     def small_cost(self,b):
         cost=super().small_cost(b)
-        return cost+self.turn_cost.get(b.id,0.) if self.balance>=3 else cost
+        return cost+self.turn_cost.get(b.id,0.) if 'coordination' in self.rules else cost
 
     def coordinate(self):
         # A neighbouring adult can answer a visible pursuit. The original
@@ -150,7 +181,7 @@ class Balanced(Contest):
 
     def plan(self,a,items,near):
         chosen=super().plan(a,items,near)
-        if self.balance<2 or a.energy>=135. or a.gut>8.*a.size:
+        if 'switching' not in self.rules or a.energy>=135. or a.gut>8.*a.size:
             return chosen
         # Use the animal's fading receipts to identify its habitual prey.
         k=max(range(5,10),key=a.receipts.__getitem__)
@@ -185,7 +216,7 @@ class Balanced(Contest):
 
     def receive(self,a,k,raw,source,action,victim=0,level=1.):
         super().receive(a,k,raw,source,action,victim,level)
-        if self.balance>=2 and a.id in self.fallback and self.fallback[a.id]!=k:
+        if 'switching' in self.rules and a.id in self.fallback and self.fallback[a.id]!=k:
             self.small_counts['switch_meals']+=1
             self.small_counts['switch_'+str(k)]+=1
             self.small_events.append(['switch',a.id,self.fallback[a.id],k])
@@ -212,7 +243,7 @@ class Balanced(Contest):
                 self.small_counts['home_turns']+=1
 
     def breeding_access(self,a,b):
-        if self.balance<4:
+        if 'nursery_return' not in self.rules:
             return True
         # A ridge between two swimmers can block approach even across the
         # map seam. It cannot alter their compatibility in a common habitat.
@@ -233,13 +264,21 @@ class Balanced(Contest):
         self.small_counts['accessible']+=1
         return True
 
-    def web_stats(self):
+    def balance_stats(self):
         w=super().web_stats()
-        if self.balance<4:
+        if 'nursery_return' not in self.rules:
             w['balance']=dict(stage=self.balance)
             return w
         zones=[[0,0] for _ in range(6)]
         for a in self.prey:
             zones[self.habitat(a)][int(a.eco>=.5)]+=1
         w['balance']=dict(stage=self.balance,zones=zones)
+        return w
+
+    def web_stats(self):
+        w=self.balance_stats()
+        if 'apex' in self.rules:
+            n=len(self.apex)
+            w['apex']=dict(pop=n,counts=dict(self.apex_counts),
+                           traits=[round(sum(a.swim for a in self.apex)/n,5),round(sum(a.sense for a in self.apex)/n,5)] if n else [])
         return w

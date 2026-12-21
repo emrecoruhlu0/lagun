@@ -55,6 +55,9 @@ def main():
                         help='Restart at 150000 with cumulative mobile food changes')
     from .balance import STAGES as BALANCE
     mobile.add_argument('--balance',type=int,choices=range(1,len(BALANCE)+1),help='Cumulative balanced food web at 160000')
+    from .balance import RULES
+    ap.add_argument('--without',action='append',choices=BALANCE,default=[],help='With --balance 4: remove one rule (ablation)')
+    ap.add_argument('--apex',action='store_true',help='With --balance 4: add the top predator')
     from .ecology import MODES as ECOLOGY
     mobile.add_argument('--ecology',choices=ECOLOGY,help='Branch from a 160000 shelter checkpoint')
     ap.add_argument('--future',type=int,default=0,help='Future food and mobile RNG streams only')
@@ -67,8 +70,10 @@ def main():
     args=ap.parse_args()
     if args.steps<1:
         ap.error('Choose a positive number of steps')
-    if args.future and not args.ecology:
-        ap.error('--future requires --ecology')
+    if args.future and not (args.ecology or args.balance):
+        ap.error('--future requires --ecology or --balance')
+    if (args.without or args.apex) and args.balance!=len(BALANCE):
+        ap.error('--without and --apex require --balance 4')
     if args.camouflage and (args.ecology!='race' or not args.future):
         ap.error('--camouflage requires --ecology race and --future')
     if (args.ecology or args.balance) and any((args.limit is not None,args.rounds,args.brain_mode,args.food_web,args.survey)):
@@ -92,7 +97,11 @@ def main():
         start_survey(r,args.survey)
     if args.balance:
         from .balance import install
-        install(r.w.pools[0],args.balance)
+        if args.without or args.apex:
+            rules=[k for k in RULES if (k in BALANCE and k not in args.without) or (k=='apex' and args.apex)]
+            install(r.w.pools[0],rules=rules,future=args.future)
+        else:
+            install(r.w.pools[0],args.balance,future=args.future)
     if args.ecology:
         from .ecology import install
         install(r.w.pools[0],args.ecology,future=args.future,camouflage=args.camouflage)

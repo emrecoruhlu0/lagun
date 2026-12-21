@@ -57,6 +57,7 @@ def list_runs(local=LOCAL):
                         experiment=info.get('ecology',{}).get('experiment'),future=info.get('future'),
                         camouflage=info.get('camouflage',{}).get('effect'),
                         balanceStage=len(info.get('balance',{}).get('rules',[])),
+                        rules=info.get('balance',{}).get('rules'),
                         founders=info.get('founders'),
                         webVersion=info.get('food_web'),mobileStage=len(info.get('web3',{}).get('rules',[])),
                         limit=info['limit'],rounds=info.get('rounds',3),mode=info.get('brain_mode','plain'),web=bool(info.get('food_web')),created=info['created'],parts=[]))['parts'].append(

@@ -96,7 +96,14 @@ def journal_row(file, detailed=False, since=None, *, at=None):
             elif file.stem.startswith('V-Eco-control-'):
                 item['title']=sea+' · Eski sınırlar'
             if 'balance' in info:
-                name=('Yavru alanları','Besin geçişi','Sürü','Denge')[len(info['balance']['rules'])-1]
+                rules=info['balance']['rules']
+                name=('Yavru alanları','Besin geçişi','Sürü','Denge')[len(rules)-1] if len(rules)<=4 else 'Denge'
+                from .balance import STAGES
+                gone=[r for r in STAGES if r not in rules] if rules!=list(STAGES[:len(rules)]) else []
+                if gone:
+                    name='Denge · '+', '.join(gone)+' çıkarıldı'
+                if 'apex' in rules:
+                    name+=' · Tepe avcı'
                 item['title']=sea+' · '+name
             if info.get('founders'):
                 f=info['founders']
