@@ -1,0 +1,73 @@
+﻿sea,measure,arm,n,up,down,median,low,high,p
+Straits,"Kamuflaj, küçük yüzücü, değişim",active,7,4,3,0.00119,-0.03232,0.07752,0.9375
+Straits,"Kamuflaj, küçük yüzücü, değişim",neutral,7,2,5,-0.00429,-0.06347,0.06708,0.6875
+Straits,"Kamuflaj, küçük yüzücü, değişim",active − neutral,7,5,2,0.01679,-0.06589,0.07983,0.46875
+Straits,"Kamuflaj, küçük yüzücü, soy payları",active,7,4,3,0.00708,-0.04033,0.07265,0.46875
+Straits,"Kamuflaj, küçük yüzücü, soy payları",neutral,7,3,4,-0.01146,-0.0645,0.0359,0.8125
+Straits,"Kamuflaj, küçük yüzücü, soy payları",active − neutral,7,5,2,0.02361,-0.07624,0.07158,0.375
+Straits,"Kamuflaj, küçük yüzücü, soy içi",active,7,3,4,-0.00343,-0.02805,0.00801,0.8125
+Straits,"Kamuflaj, küçük yüzücü, soy içi",neutral,7,4,3,0.00102,-0.03016,0.03667,0.9375
+Straits,"Kamuflaj, küçük yüzücü, soy içi",active − neutral,7,4,3,0.00297,-0.06472,0.01541,0.8125
+Straits,"Kamuflaj, küçük leşçil, değişim",active,7,1,6,-0.02107,-0.06611,0.01304,0.04688
+Straits,"Kamuflaj, küçük leşçil, değişim",neutral,7,5,2,0.01229,-0.02241,0.06893,0.21875
+Straits,"Kamuflaj, küçük leşçil, değişim",active − neutral,7,2,5,-0.01566,-0.12934,0.00243,0.07812
+Straits,"Kamuflaj, ayrıştırıcı, değişim",active,7,0,7,-0.01622,-0.07003,-0.0012,0.01562
+Straits,"Kamuflaj, ayrıştırıcı, değişim",neutral,7,2,5,-0.01224,-0.03472,0.03451,0.375
+Straits,"Kamuflaj, ayrıştırıcı, değişim",active − neutral,7,1,6,-0.02172,-0.05695,0.01104,0.04688
+Straits,Küçük av sıklığı,active,7,,,866.6538,815.21612,937.93871,
+Straits,Küçük av sıklığı,neutral,7,,,1086.99539,1015.23275,1148.94018,
+Straits,Küçük av sıklığı,active − neutral,7,0,7,-220.34159,-297.78783,-93.37215,0.01562
+Straits,Son ana nüfus,active,7,,,20,13,24,
+Straits,Son ana nüfus,neutral,7,,,23,18,28,
+Straits,Son ana nüfus,active − neutral,7,1,5,-6,-15,6,0.15625
+Straits,Son küçük nüfus,active,7,,,2676,2583,2688,
+Straits,Son küçük nüfus,neutral,7,,,2732,2654,2949,
+Straits,Son küçük nüfus,active − neutral,7,1,6,-69,-269,33,0.04688
+Reference,"Kamuflaj, küçük yüzücü, değişim",active,7,4,3,0.00224,-0.05245,0.13078,0.46875
+Reference,"Kamuflaj, küçük yüzücü, değişim",neutral,7,4,3,0.01707,-0.05094,0.08001,0.375
+Reference,"Kamuflaj, küçük yüzücü, değişim",active − neutral,7,4,3,0.00661,-0.08738,0.17885,0.8125
+Reference,"Kamuflaj, küçük yüzücü, soy payları",active,7,5,2,0.00395,-0.07998,0.0886,0.46875
+Reference,"Kamuflaj, küçük yüzücü, soy payları",neutral,7,4,3,0.00771,-0.05481,0.07158,0.375
+Reference,"Kamuflaj, küçük yüzücü, soy payları",active − neutral,7,3,4,-0.03904,-0.07781,0.1434,0.8125
+Reference,"Kamuflaj, küçük yüzücü, soy içi",active,7,5,2,0.00094,-0.00584,0.07234,0.29688
+Reference,"Kamuflaj, küçük yüzücü, soy içi",neutral,7,4,3,0.00161,-0.01001,0.00979,0.9375
+Reference,"Kamuflaj, küçük yüzücü, soy içi",active − neutral,7,4,3,0.00214,-0.00957,0.0813,0.46875
+Reference,"Kamuflaj, küçük leşçil, değişim",active,7,2,5,-0.02364,-0.07319,0.03393,0.57812
+Reference,"Kamuflaj, küçük leşçil, değişim",neutral,7,4,3,0.01159,-0.06521,0.05566,0.9375
+Reference,"Kamuflaj, küçük leşçil, değişim",active − neutral,7,4,3,0.00147,-0.08552,0.03788,0.57812
+Reference,"Kamuflaj, ayrıştırıcı, değişim",active,7,2,5,-0.00237,-0.03566,0.01417,0.29688
+Reference,"Kamuflaj, ayrıştırıcı, değişim",neutral,7,3,4,-0.00371,-0.03949,0.02649,0.46875
+Reference,"Kamuflaj, ayrıştırıcı, değişim",active − neutral,7,4,3,0.00142,-0.03632,0.02092,0.57812
+Reference,Küçük av sıklığı,active,7,,,517.9287,442.62563,586.70417,
+Reference,Küçük av sıklığı,neutral,7,,,734.79004,668.65436,828.63513,
+Reference,Küçük av sıklığı,active − neutral,7,0,7,-198.59386,-368.51511,-109.59648,0.01562
+Reference,Son ana nüfus,active,7,,,21,15,31,
+Reference,Son ana nüfus,neutral,7,,,42,23,54,
+Reference,Son ana nüfus,active − neutral,7,1,6,-20,-39,8,0.03125
+Reference,Son küçük nüfus,active,7,,,2266,2159,2416,
+Reference,Son küçük nüfus,neutral,7,,,2083,1958,2473,
+Reference,Son küçük nüfus,active − neutral,7,5,2,199,-314,458,0.29688
+İkisi,"Kamuflaj, küçük yüzücü, değişim",active,14,8,6,0.00171,-0.05245,0.13078,0.42627
+İkisi,"Kamuflaj, küçük yüzücü, değişim",neutral,14,6,8,-0.0033,-0.06347,0.08001,0.6698
+İkisi,"Kamuflaj, küçük yüzücü, değişim",active − neutral,14,9,5,0.0117,-0.08738,0.17885,0.50159
+İkisi,"Kamuflaj, küçük yüzücü, soy payları",active,14,9,5,0.00552,-0.07998,0.0886,0.21655
+İkisi,"Kamuflaj, küçük yüzücü, soy payları",neutral,14,7,7,0.00173,-0.0645,0.07158,0.71484
+İkisi,"Kamuflaj, küçük yüzücü, soy payları",active − neutral,14,8,6,0.00889,-0.07781,0.1434,0.80774
+İkisi,"Kamuflaj, küçük yüzücü, soy içi",active,14,8,6,0.00058,-0.02805,0.07234,0.54163
+İkisi,"Kamuflaj, küçük yüzücü, soy içi",neutral,14,8,6,0.00132,-0.03016,0.03667,0.9032
+İkisi,"Kamuflaj, küçük yüzücü, soy içi",active − neutral,14,8,6,0.00256,-0.06472,0.0813,0.39099
+İkisi,"Kamuflaj, küçük leşçil, değişim",active,14,3,11,-0.02235,-0.07319,0.03393,0.05798
+İkisi,"Kamuflaj, küçük leşçil, değişim",neutral,14,9,5,0.01194,-0.06521,0.06893,0.26758
+İkisi,"Kamuflaj, küçük leşçil, değişim",active − neutral,14,6,8,-0.01404,-0.12934,0.03788,0.1189
+İkisi,"Kamuflaj, ayrıştırıcı, değişim",active,14,2,12,-0.01046,-0.07003,0.01417,0.00854
+İkisi,"Kamuflaj, ayrıştırıcı, değişim",neutral,14,5,9,-0.0038,-0.03949,0.03451,0.24121
+İkisi,"Kamuflaj, ayrıştırıcı, değişim",active − neutral,14,5,9,-0.01781,-0.05695,0.02092,0.05798
+İkisi,Küçük av sıklığı,active,14,,,700.96015,442.62563,937.93871,
+İkisi,Küçük av sıklığı,neutral,14,,,921.93394,668.65436,1148.94018,
+İkisi,Küçük av sıklığı,active − neutral,14,0,14,-213.20011,-368.51511,-93.37215,0.00012
+İkisi,Son ana nüfus,active,14,,,21.0,13,31,
+İkisi,Son ana nüfus,neutral,14,,,27.0,18,54,
+İkisi,Son ana nüfus,active − neutral,14,2,11,-10.0,-39,8,0.00806
+İkisi,Son küçük nüfus,active,14,,,2499.5,2159,2688,
+İkisi,Son küçük nüfus,neutral,14,,,2563.5,1958,2949,
+İkisi,Son küçük nüfus,active − neutral,14,6,8,-16.5,-314,458,1.0
