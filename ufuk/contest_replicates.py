@@ -47,6 +47,9 @@ def one(job):
     if mode == 'race' and shift:
         c = shift[CAMOUFLAGE]
         row.update(camoStart=c['start'], camoEnd=c['end'], camoBetween=c['between'], camoWithin=c['within'])
+        # Every trait of the defended minnows. Shifts that are only lineage drift
+        # should not favour one trait or one direction.
+        row['traits'] = {name: shift[i] for i, name in enumerate(report.TRAITS)}
     return row
 
 
@@ -76,6 +79,16 @@ def summarize(rows):
                         change='race', n=len(d), up=sum(v > 0 for v in d), down=sum(v < 0 for v in d),
                         median=median(d), low=min(d), high=max(d), p=None if test is None else float(test.pvalue),
                         between=median(r['camoBetween'] for r in race), within=median(r['camoWithin'] for r in race)))
+        for name in report.TRAITS:
+            if name == report.TRAITS[CAMOUFLAGE]:
+                continue
+            parts = [r['traits'][name] for r in race]
+            d = [x['end'] - x['start'] for x in parts]
+            test = wilcoxon(d, method='exact') if len(d) >= 5 and any(d) else None
+            out.append(dict(sea=sea or 'İkisi', measure=f'Küçük yüzücü {name.lower()}, son − başlangıç',
+                            key='trait', change='race', n=len(d), up=sum(v > 0 for v in d), down=sum(v < 0 for v in d),
+                            median=median(d), low=min(d), high=max(d), p=None if test is None else float(test.pvalue),
+                            between=median(x['between'] for x in parts), within=median(x['within'] for x in parts)))
     return out
 
 
