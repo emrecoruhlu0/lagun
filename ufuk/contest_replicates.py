@@ -6,7 +6,8 @@ içinde hesaplanır. Wilcoxon işaretli sıra testi tam dağılımla, iki yönl�
 
     python -X utf8 -m ufuk.contest_replicates
 
-Arşivdeki üç akış history/runs içinden, yeni akışlar ufuk/journal içinden okunur.
+Bütün akışlar history/runs içindeki doğrulanmış arşivlerden okunur. --local yeni
+akışları freeze_run öncesinde ufuk/journal içinden okur.
 Sonuç history/av_savunma_tekrar.json ve .csv dosyalarına yazılır.
 """
 from concurrent.futures import ProcessPoolExecutor
@@ -16,6 +17,7 @@ import json
 from statistics import median
 from scipy.stats import wilcoxon
 from . import contest_report as report
+import sys
 from .journal import ARCHIVES, BASE, LOCAL, metadata, readonly
 
 OLD = report.FUTURES
@@ -26,7 +28,7 @@ MEASURES = dict(smallRate='Küçük av sıklığı', mainRate='Ana av sıklığ�
 
 
 def folder(future):
-    return ARCHIVES if future in OLD else LOCAL
+    return LOCAL if future not in OLD and '--local' in sys.argv else ARCHIVES
 
 
 def one(job):
