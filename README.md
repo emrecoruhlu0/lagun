@@ -14,6 +14,8 @@ Her iki denizde de dört küçük grup tüm 40.000 adım boyunca hayatta kaldı.
 
 **[Av ve savunma · 162.000](Av-Savunma.html)** · [Yöntem ve sonuçlar](GECMIS.md#av-ve-savunma) · [Koşu tablosu](history/av_savunma.csv) · [Ekotipler ve biçimler](history/av_gruplari.csv) · [Soylar](history/av_soylari.csv) · [Özellik değişimi](history/av_secim.csv)
 
+Aynı deney her denizde yedi rastgelelik akışıyla tekrarlandı. Küçük av sıklığı geniş sınırlarla 14 eşleşmenin 14'ünde arttı, savunma eklenince 14'ünde azaldı. Kamuflaj 14 savunmalı koşunun 13'ünde yükseldi. [Tekrar ve istatistikler](GECMIS.md#yedi-akışla-tekrar)
+
 **Lagün → Başlangıç ayarları** altında iki deniz için **Sığınaklar · 160.000** eski sınırları korur. **Geniş sınırlar** ve **Av ve savunma** dünyalarını 160.000’den yeniden başlatabilir veya kayıt akışının 162.000’deki canlılarıyla ilerletebilirsin. **Besin ağı → Kaynaklar** ortak kullanım ve kaçış sayaçlarını gösterir. Raporda deniz, akış ve dönemi seç. Grafiği tıklayarak tek adımı, **Günlük** bağlantısından da o koşunun bütün adımlarını inceleyebilirsin.
 
 **[Sığınaklar · 160.000](Siginaklar.html)** · [Küçük canlılar](history/siginaklar_kucuk.csv) · [Kurucu soylar](history/siginaklar_soy.csv) · [Avlar ve ekotipler](history/siginaklar_av.csv) · [Yöntem ve kayıtlar](GECMIS.md#sığınaklar-ve-küçük-canlıların-devamlılığı)

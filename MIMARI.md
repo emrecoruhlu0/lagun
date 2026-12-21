@@ -65,7 +65,7 @@ Ufuk katmanları bir dünyaya `install(...)` işleviyle takılır. Bu işlev kay
 - **İsimsiz katsayılar.** Fizik ve ekoloji katsayılarının çoğu satır içinde sayı olarak yazılı, örneğin [ufuk/wild.py](ufuk/wild.py) içindeki ışık ve bulanıklık değerleri. Bir değeri değiştirmek eski sonuçları değiştirir. Bu yüzden sabitleri adlandırırken değerler korunmalı.
 - **Büyük üretilmiş dosyalar.** [Gecmis.html](Gecmis.html) yaklaşık 100 MB. Her yenilemede Git'e yeni bir kopya girer. 17 sürümü toplam 942 MB yer kaplıyor. `history/runs` 7,2 GB. Git sıkıştırması bu dosyalarda yer kazandırmıyor.
 - **Uzak yedek yok.** Depo yalnızca bu bilgisayarda ve OneDrive klasöründe. Bağımsız bir Git yedeği önerilir.
-- **İstatistiksel tekrar eksik.** Karşılaştırmaların çoğu tek tohum ve tek soy geçmişine dayanır. GECMIS.md bunu her deneyde belirtiyor.
+- **İstatistiksel tekrar eksik.** Karşılaştırmaların çoğu tek tohum ve tek soy geçmişine dayanır. GECMIS.md bunu her deneyde belirtiyor. İlk örnek olarak [av ve savunma deneyi](GECMIS.md#yedi-akışla-tekrar) yedi akışla tekrarlandı. [ufuk/contest_replicates.py](ufuk/contest_replicates.py) eşleştirilmiş farkları ve Wilcoxon testini hesaplar. Diğer deneyler için de aynı düzen kullanılabilir. Akışlar aynı kuruculardan başladığı için farklı başlangıçlarla tekrar hâlâ eksik.
 
 ## Eski belgeler
 

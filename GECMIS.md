@@ -878,6 +878,47 @@ Boğazlar’da küçük yüzücülerin 120’si de 150.000’deki #−167 kurucu
 3. `python -X utf8 -m ufuk.contest_report` arşivlerden JSON, CSV ve HTML üretir. `python -X utf8 -m ufuk.check_contest` nüfus dengesini, alt dönemleri, soy katkılarını ve etkileşimli raporu denetler. CSV dosyalarındaki toplam ve iki alt dönem üst üste eklenmemelidir. Ekotip ve gövde sınıfları aynı ana nüfusun iki ayrı dağılımıdır. Karışık ortak avda her katılımcı grubun sayısı artar, toplamda tek hedef sayılır.
 4. [Geçmiş](Gecmis.html) her adımdaki sayı ve olayları gösterir. Çevrimdışı HTML yalnızca görünümde kullanılan verileri taşır. Tam olaylar, genler ve ham konumlar [SQLite arşivlerinde](history/runs/) saklıdır. Arşiv kodu ve başlangıç özeti her koşunun günlüğünde ve JSON’da yer alır. Yeni kontrol noktası şeması 10, önceki kayıtların okuyucuları korunur.
 
+### Yedi akışla tekrar
+
+21 Aralık 2026 · [Eşleştirilmiş karşılaştırmalar](history/av_savunma_tekrar.csv) · [Koşu başına ölçümler](history/av_savunma_tekrar.json) · [Çözümleme kodu](ufuk/contest_replicates.py)
+
+Yukarıdaki bulgular her denizde üç akışa dayanıyordu. Aynı deneyi dört yeni akışla genişlettik. Her hücrede artık yedi koşu var. Toplam 42 koşu, 84.000 adım. 48.000 adım bu çalışmada yeni kaydedildi.
+
+- **Başlangıç ve kollar değişmedi.** Her deniz kendi `V-Web3-{deniz}-155000-160000` kaydının 160.000. adımından başladı. Kollar `control`, `room` ve `race`, adım aralığı 160.000–162.000. Komut yukarıdaki birinci maddeyle aynı. Yalnızca akış `160101`, `160137`, `160159` veya `160187` oldu. Akış yalnızca besin ağı ve küçük canlı üreteçlerini yeniden başlatır. Ana dünya üreteci kayıttaki durumundan sürer. Bu nedenle yedi akış aynı kuruculara koşulludur. Sonuçlar bu iki başlangıcın rastlantısal yayılımını ölçer, başka başlangıçlara genellenemez.
+- **Kod sürümleri.** Yeni koşuların 12'si `68a89fb`, 12'si `2ac32d1` sürümüyle açıldı. İkisi arasındaki tek fark çözümleme modülüdür. Simülasyon kodu aynı. Arşivdeki 18 koşu daha eski sürümlerle alınmıştı. Güncel kodun bu kayıtları tekrar ettiğini doğrulamak için her koldan bir arşiv koşusunu (`control-Straits-160073`, `room-Reference-160019`, `race-Straits-160019`) 160.000'den 160.999'a yeniden oynattık. 999 adımın her birinin imzası arşivle eşleşti.
+- **Ölçütler değişmedi.** `ufuk.contest_replicates`, `ufuk.contest_report` içindeki okuma ve ölçüm işlevlerini aynen kullanır. Arşivdeki koşular için hesaplanan değerler [av_savunma.json](history/av_savunma.json) ile eşleşti. Kollar arasındaki farklar aynı deniz ve aynı akış içinde alındı. p değerleri tam Wilcoxon işaretli sıra testinden, iki yönlü. Yedi eşleşmede en küçük olası p 0,0156, on dörtte 0,0001.
+
+Her satır yedi akışın ortancası.
+
+| Deniz | Koşul | Son ana nüfus | Son küçük nüfus | Ana av sıklığı | Küçük av sıklığı | Küçük avın enerji payı | Küçük av uzmanı |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Boğazlar | Eski sınırlar | 101 | 652 | 33,38 | 287 | %2,71 | 13 |
+| Boğazlar | Geniş sınırlar | 31 | 2.835 | 27,66 | 1.198 | %11,05 | 53 |
+| Boğazlar | Geniş + savunma | 14 | 2.666 | 25,66 | 868 | %8,52 | 31 |
+| Ufuk | Eski sınırlar | 99 | 664 | 21,30 | 282 | %3,88 | 17 |
+| Ufuk | Geniş sınırlar | 40 | 2.273 | 20,03 | 830 | %8,65 | 48 |
+| Ufuk | Geniş + savunma | 18 | 2.343 | 18,24 | 542 | %5,80 | 24 |
+
+Eşleştirilmiş farklar. Yön sütunu artan ve azalan akış sayısıdır.
+
+| Ölçü | Değişim | Boğazlar, 7 akış | Ufuk, 7 akış | İkisi, 14 akış |
+|---|---|---|---|---|
+| Küçük av sıklığı | Eski → geniş | 7 artış · +911 · p 0,016 | 7 artış · +550 · p 0,016 | 14 / 0 · p 0,0001 |
+| Küçük av sıklığı | Geniş → savunma | 7 azalış · −332 · p 0,016 | 7 azalış · −262 · p 0,016 | 0 / 14 · p 0,0001 |
+| Küçük av sıklığı | Eski → savunma | 7 artış · +581 · p 0,016 | 7 artış · +270 · p 0,016 | 14 / 0 · p 0,0001 |
+| Ana av sıklığı | Eski → geniş | 1 / 6 · −3,7 · p 0,031 | 1 / 6 · −1,3 · p 0,16 | 2 / 12 · p 0,003 |
+| Son ana nüfus | Geniş → savunma | 7 azalış · −19 · p 0,016 | 1 / 6 · −25 · p 0,047 | 1 / 13 · p 0,001 |
+| Son küçük nüfus | Geniş → savunma | 1 / 6 · −150 · p 0,047 | 6 / 1 · +193 · p 0,16 | 7 / 7 · p 0,86 |
+| Kamuflaj, son − başlangıç | Savunmalı kol | 6 / 1 · +0,039 · p 0,047 | 7 / 0 · +0,079 · p 0,016 | 13 / 1 · p 0,0006 |
+
+**Doğrulanan bulgular.** Küçük av sıklığının geniş sınırlarla artması, savunma eklenince düşmesi ve eski düzeyin üzerinde kalması 14 eşleşmenin 14'ünde tekrarlandı. Küçük avın enerji payı aynı yönde ve yine 14'te 14 değişti. Geniş sınır kullanan 28 koşunun tamamında zooplankton 160.876–161.348 arasında tükendi. 14 kontrolün hiçbirinde tükenmedi.
+
+**Yeni ve daha zayıf bulgular.** Savunma, geniş sınırlara göre son ana nüfusu 14 eşleşmenin 13'ünde düşürdü. Ana canlıların birbirini avlama sıklığı geniş sınırlarla 12'sinde azaldı. Ufuk'ta bu fark tek başına anlamlı değil. Savunmanın son küçük nüfusa etkisi tutarsız. Boğazlar'da azaltma, Ufuk'ta artırma eğiliminde, toplamda 7'ye 7.
+
+**Kamuflaj.** Savunmalı 14 koşunun 13'ünde küçük yüzücülerin kamuflaj ortalaması yükseldi. Ortanca artış 0,054. Artışı iki parçaya ayırınca 160.000'deki soyların pay değişimi bileşeninin ortancası 0,049, soy içi değişim bileşeninin ortancası 0,013 çıktı. Ortancalar toplanmaz, ama ağırlığın soy paylarında olduğu açık. Değişim mutasyonu simetrik ve [0, 1] ile sınırlı. Ortalaması 0,5 civarındaki bir değerde bu sınır belirgin bir artışa yol açmaz. Bu nedenle yükseliş seçilimle uyumlu. Yine de artışın çoğu birkaç soyun öne geçmesinden geliyor. Soy payları rastlantıyla da değişebildiği için bu ayrım seçilimi kanıtlamaz. Kamuflajsız bir savunma kolu gibi bir kontrol olmadan nedeni ayıramayız.
+
+**Yeniden üretme.** Yeni 24 kayıt `python -X utf8 -m ufuk.freeze_run {ad} --until 162000` ile bağımsız olarak yeniden oynatıldı ve [history/runs](history/runs/) içine alındı. Adlar `V-Eco-{kol}-{deniz}-{akış}-160000-162000`. Tablolar `python -X utf8 -m ufuk.contest_replicates` ile yeniden üretilir. Etkileşimli rapor ve `ufuk.contest_report` yalnızca ilk üç akışı gösterir.
+
 ## Gözlem defteri
 
 [3B ortak av](history/Ortak-av-161626.png) · [Oynatıcı ve av istatistikleri](history/Gozlem-161626.png) · [Bireyin sinir ağı](history/Noron-162000.png)
