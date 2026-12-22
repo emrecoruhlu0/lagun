@@ -33,7 +33,13 @@ def streams(before, after, values):
 ECO = 'V-Eco-{}-{{sea}}-{{v}}-160000-162000'
 RACE = 'V-Eco-race-{sea}-0-160000-162000'
 CAMO = 'V-Camo-{}-{{sea}}-{{v}}-160000-162000'
-# Title, what changed, what it is compared with, first step, last step, pairs.
+ABL = 'V-Abl-{}-{{sea}}-{{v}}-160000-162000'
+ABLATION = (162011, 162029, 162043, 162061, 162079, 162097, 162113)
+# Rule, title, what it does, the measure chosen before the runs.
+REMOVED = [('nurseries', 'Yavru alanları', 'zoo'), ('switching', 'Besin değiştirme', 'variety'),
+           ('coordination', 'Sürü ve ava katılma', 'smallRate'), ('nursery_return', 'Üreme alanı', 'isolation')]
+# Title, what changed, what it is compared with, first step, last step, pairs,
+# and optionally the main measure chosen before the runs.
 ADDITIONS = [
     ('İlk besin ağı', 'Leş, yumurta ve av yenebilir. Mineral döngüsü başlar.', 'Eski beslenme kuralları',
      77000, 77600, [('Ufuk', 'V-Base-77000-77600', 'V-Web-77000-77600')]),
@@ -55,7 +61,11 @@ ADDITIONS = [
      160000, 161000, seas('V-Bal2-{sea}-160000-161000', 'V-Bal3-{sea}-160000-161000')),
     ('Üreme alanı', 'Yetişkin doğduğu yere benzer yer arar. Sırtlar karşılaşmayı engeller.', 'Sürü ve ava katılma',
      160000, 161000, seas('V-Bal3-{sea}-160000-161000', 'V-Bal4-{sea}-160000-162000')),
-]
+    ('Tepe avcı', 'Küçük yüzücüleri avlayan 12 basit avcıyla başlar. Bölünerek çoğalır.', 'Tam denge',
+     160000, 162000, streams(ABL.format('full'), ABL.format('apex'), ABLATION), 'minnow'),
+] + [(f'{title} · çıkarma deneyi', f'Dört denge kuralının hepsi ile {title.lower()} çıkarılmış hâli karşılaştırılır.',
+      f'{title} olmadan', 160000, 162000, streams(ABL.format('no-' + rule), ABL.format('full'), ABLATION), key)
+     for rule, title, key in REMOVED]
 # key, label, unit, decimals
 MEASURES = [
     ('main', 'Ana canlı', 'ortalama', 0), ('plants', 'Üretici', 'ortalama', 0),
@@ -66,6 +76,8 @@ MEASURES = [
     ('smallRate', 'Küçük av sıklığı', '100.000 canlı-adımda', 0),
     ('meat', 'Canlı avın enerji payı', '%', 2),
     ('variety', 'Besin çeşitliliği', 'eşdeğer besin sayısı', 2),
+    ('isolation', 'Gözlenen yalıtım', 'son ölçüm, %', 1),
+    ('apex', 'Tepe avcı', 'ortalama', 1),
 ]
 SMALL = ('zoo', 'minnow', 'scavenger', 'decomposer')
 
@@ -76,12 +88,15 @@ def measure(job):
         info = metadata(db)
         if info['start'] != lo or info['end'] < hi:
             raise ValueError('Wrong interval ' + name)
-        rows = db.execute('select t,pop,plants,events from steps where t<=? order by t', (hi,))
-        n = exposure = main = plants = 0
+        rows = db.execute('select t,pop,plants,observed,events from steps where t<=? order by t', (hi,))
+        n = exposure = main = plants = apex = 0
+        isolation = None
         small = [0] * 4
         energy = [0.] * 10
         first = previous = web = None
-        for t, pop, plant, events in rows:
+        for t, pop, plant, observed, events in rows:
+            if observed is not None and t > lo:
+                isolation = observed
             events = json.loads(events)
             web = events.get('web')
             if previous is None:
@@ -94,12 +109,17 @@ def measure(job):
                 if web:
                     for _, k, _, gain, *_ in events['links']:
                         energy[k] += gain
+                    apex += web.get('apex', {}).get('pop', 0)
                     if 'small' in web:
                         small = [a + b for a, b in zip(small, web['small']['pop'], strict=True)]
             previous = pop
         if n != hi - lo:
             raise ValueError('Missing steps ' + name)
     out = dict(main=main / n, plants=plants / n)
+    if isolation is not None:
+        out['isolation'] = 100 * isolation
+    if web and 'apex' in web:
+        out['apex'] = apex / n
     if web:
         out['mainRate'] = 1e5 * (sum(web['tactics']) - sum(first['tactics'])) / exposure
         total = sum(energy)
@@ -139,14 +159,14 @@ def compare(pairs, data):
 
 
 def build():
-    jobs = sorted({(name, lo, hi) for *_, lo, hi, pairs in ADDITIONS for pair in pairs for name in pair[1:]})
+    jobs = sorted({(name, a[3], a[4]) for a in ADDITIONS for pair in a[5] for name in pair[1:]})
     with ProcessPoolExecutor(6) as pool:
         found = list(pool.map(measure, jobs))
     table = {(job[0], job[2]): out for job, (*_, out) in zip(jobs, found, strict=True)}
     additions = []
-    for title, what, against, lo, hi, pairs in ADDITIONS:
+    for title, what, against, lo, hi, pairs, *primary in ADDITIONS:
         data = {name: table[name, hi] for pair in pairs for name in pair[1:]}
-        additions.append(dict(title=title, what=what, against=against, first=lo, last=hi,
+        additions.append(dict(title=title, what=what, against=against, first=lo, last=hi, primary=primary[0] if primary else None,
                               pairs=[dict(label=label, before=a, after=b) for label, a, b in pairs],
                               effects=compare(pairs, data)))
     return dict(measures=[dict(zip(('key', 'label', 'unit', 'digits'), m)) for m in MEASURES], additions=additions,

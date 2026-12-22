@@ -33,7 +33,7 @@ class Effects(unittest.TestCase):
 
     def test_pairs_are_archived_once(self):
         from .journal import ARCHIVES
-        for title, *_, pairs in ADDITIONS:
+        for title, *_, pairs in (a[:6] for a in ADDITIONS):
             names = [name for pair in pairs for name in pair[1:]]
             self.assertEqual(len(names), len(set(names)), title)
             for name in names:

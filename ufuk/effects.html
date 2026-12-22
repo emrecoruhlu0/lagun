@@ -24,6 +24,8 @@ th{color:var(--faded);font-size:12px;font-weight:600;text-align:center;padding:6
 #matrix button.clear.down{background:var(--downbg);border-color:var(--down);font-weight:600}
 #matrix button.weak.up{background:var(--weakup)}#matrix button.weak.down{background:var(--weakdown)}
 #matrix button.hint{border:1px dashed #9db4b0}
+#matrix button.primary::after{content:'★';position:absolute;top:2px;right:4px;font-size:10px;color:var(--ink)}
+#matrix button{position:relative}
 #matrix button[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:-1px}
 :focus-visible{outline:3px solid #b96621;outline-offset:2px}
 td.none{color:#8ba09f;text-align:center}
@@ -44,8 +46,8 @@ a{color:#00675f;text-underline-offset:3px}summary{cursor:pointer;font-weight:600
 <section><h2>Ne değişti?</h2>
 <p>Yüzde, kural eklenince görülen ortanca değişim. Altındaki sayılar kaç çiftte arttığını ve azaldığını gösterir.</p>
 <div class="scroll"><table id="matrix"></table></div>
-<div class="key"><span><b style="background:var(--upbg);border-color:var(--up)"></b>Net artış</span><span><b style="background:var(--downbg);border-color:var(--down)"></b>Net azalış</span><span><b style="background:var(--weakup)"></b><b style="background:var(--weakdown)"></b>Zayıf işaret</span><span><b></b>Belirsiz</span><span><b style="border:1px dashed #9db4b0"></b>Yalnızca 1–2 çift, ipucu</span><span>— Ölçülemiyor</span></div>
-<p class="note">Net: en az 7 çift ve p &lt; 0,01. Zayıf: p &lt; 0,05. Çok sayıda ölçüye birlikte bakıldığı için tek bir zayıf işarete güvenme. Çiftler aynı birkaç kayıttan başlar, sonuçlar başka başlangıçlara genellenemez.</p></section>
+<div class="key"><span><b style="background:var(--upbg);border-color:var(--up)"></b>Net artış</span><span><b style="background:var(--downbg);border-color:var(--down)"></b>Net azalış</span><span><b style="background:var(--weakup)"></b><b style="background:var(--weakdown)"></b>Zayıf işaret</span><span><b></b>Belirsiz</span><span><b style="border:1px dashed #9db4b0"></b>Yalnızca 1–2 çift, ipucu</span><span>★ Koşulardan önce seçilen ana ölçü</span><span>— Ölçülemiyor</span></div>
+<p class="note">Net: en az 7 çift ve p &lt; 0,01. Zayıf: p &lt; 0,05. Çok sayıda ölçüye birlikte bakıldığı için yıldızlı ana ölçü dışındaki tek bir zayıf işarete güvenme. <b>Çıkarma deneyi</b> satırlarında kural tam modelden tek başına çıkarıldı. Önceki birikimli satırlar ise kuralları sırayla ekledi. Çiftler aynı birkaç kayıttan başlar, sonuçlar başka başlangıçlara genellenemez.</p></section>
 <section aria-live="polite"><h2 id="title"></h2><p id="what"></p><svg id="plot" role="img"></svg>
 <details><summary>Tablo olarak göster</summary><div class="scroll"><table id="values"></table></div></details></section>
 </main><div id="tip" hidden></div>
@@ -62,14 +64,14 @@ function matrix(){
  data.additions.map((a,i)=>'<tr><th scope="row">'+esc(a.title)+'<small>'+a.pairs.length+' çift · '+fmt(a.last-a.first)+' adım</small></th>'+data.measures.map(m=>{
   const e=a.effects[m.key]
   if(!e)return '<td class="none">—</td>'
-  return '<td><button class="'+e.verdict+' '+side(e)+'" data-a="'+i+'" data-k="'+m.key+'" aria-pressed="'+(i===at&&m.key===key)+'" aria-label="'+esc(a.title+', '+m.label+', '+pct(e,m.key)+', '+e.up+' artış, '+e.down+' azalış')+'">'+pct(e,m.key)+'<small>↑'+e.up+' ↓'+e.down+'</small></button></td>'
+  return '<td><button class="'+e.verdict+' '+side(e)+(a.primary===m.key?' primary':'')+'" data-a="'+i+'" data-k="'+m.key+'" aria-pressed="'+(i===at&&m.key===key)+'" aria-label="'+esc(a.title+', '+m.label+', '+pct(e,m.key)+', '+e.up+' artış, '+e.down+' azalış')+'">'+pct(e,m.key)+'<small>↑'+e.up+' ↓'+e.down+'</small></button></td>'
  }).join('')+'</tr>').join('')+'</tbody>'
 }
 function detail(){
  const a=data.additions[at],m=data.measures.find(m=>m.key===key),e=a.effects[key]
  $('title').textContent=a.title+' · '+m.label
  const words={clear:'Net bir fark.',weak:'Zayıf bir işaret.',open:'Belirgin bir yön yok.',hint:'Çift sayısı az, bu yalnızca bir ipucu.',same:'Hiçbir çiftte değişmedi.'}
- $('what').textContent=a.what+' Karşılaştırma: '+a.against+'. '+fmt(a.first)+'–'+fmt(a.last)+'. adımlar. '+words[e.verdict]+(e.p==null?'':' p = '+e.p.toLocaleString('tr-TR',{maximumSignificantDigits:2})+'.')+' Birim: '+m.unit+'.'
+ $('what').textContent=a.what+' Karşılaştırma: '+a.against+'. '+fmt(a.first)+'–'+fmt(a.last)+'. adımlar. '+(a.primary===key?'Bu, koşulardan önce seçilen ana ölçü. ':'')+words[e.verdict]+(e.p==null?'':' p = '+e.p.toLocaleString('tr-TR',{maximumSignificantDigits:2})+'.')+' Birim: '+m.unit+'.'
  const W=Math.max(340,$('plot').clientWidth),left=Math.min(170,W*.38),right=24,rowH=26,top=34,H=top+rowH*e.points.length+30
  const peak=Math.max(1e-9,...e.points.flatMap(p=>p.slice(1))),unit=10**Math.floor(Math.log10(peak/4)),step=unit*[1,2,2.5,5,10].find(q=>q*unit*4.6>=peak),max=Math.max(peak*1.03,step),x=v=>left+(W-left-right)*v/max
  let s='<circle cx="'+left+'" cy="13" r="4.5" fill="#fffefa" stroke="#496a6d" stroke-width="2"/><text class="soft" x="'+(left+11)+'" y="17">Eklenmeden</text><circle cx="'+(left+101)+'" cy="13" r="5" fill="#12383d"/><text class="soft" x="'+(left+112)+'" y="17">Eklenince · mavi artış, kırmızı azalış</text>'
