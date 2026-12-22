@@ -25,17 +25,23 @@ Yeni bir sohbete buradan başla. Çalışma kuralları [AGENTS.md](AGENTS.md), k
 - **Besin değiştirme** ve **üreme alanı** 2.000 adımda hiçbir ölçüde etki göstermedi.
 - **Tepe avcı** 14 koşunun hepsinde tutundu, 12'den 23–45 bireye çıktı. Küçük yüzücüleri 14 / 14 azalttı. 2.000. adımda sayısı hâlâ artıyordu.
 
+## Süren iş
+
+Kullanıcı 22 Aralık'ta önerilen sırayı onayladı: yedek, geçmiş sayfası, uzun koşu, farklı başlangıçlar, parazit. Ön kayıt [FIKIRLER.md](FIKIRLER.md) içinde, kod `5010a7e`.
+
+- **Bitti:** Dell yedeği ([DEPOLAMA.md](DEPOLAMA.md)) ve `Gecmis.html` sayfasının bölünmesi (`f517296`, `c5afd7c`).
+- **Durduruldu:** Koşular kullanıcının isteğiyle durduruldu. Yeniden başlatmadan önce sor. Parazitte 14 koşunun 10'u tamam. 5'i `history/runs` içinde ama commitlenmedi, 5'i `ufuk/journal` içinde ve `freeze_run` bekliyor. Eksik dört koşu: iki denizde `162097` ve `162113`. Farklı başlangıçlar (20 koşu) ve uzun koşu (80 bölüm) başlamadı.
+- **Parazit sonucundan önce:** Birkaç `V-Abl-full` kaydının yeni kodla baştan sona aynı çıktığını doğrula. Karşılaştırma onlara dayanıyor.
+
 ## Bekleyen kararlar
 
-Kullanıcıya soruldu, henüz yanıt yok.
-
-1. **Tepe avcıyla uzun koşu.** En az 10.000 adım. Soru: tepe avcı nüfusu dengeleniyor mu, küçük yüzücüyü tüketiyor mu? Aynı akışlarla `full` ve `apex` kolları yeterli. Başlangıç olarak `V-Abl-{full|apex}-{deniz}-{akış}-160000-162000` kayıtlarının 162.000. adımı kullanılabilir. Bu durumda karşılaştırmada önceki 2.000 adımın da sayılacağını açıkla.
-2. **Dell'e yedek.** Ayrıntılar [DEPOLAMA.md](DEPOLAMA.md) içinde. Öneri: önce 12 GB'lık `history/runs` arşivi Dell'e doğrulanarak kopyalansın. Sonra `ufuk/journal` içindeki 179 fazla yerel kopya silinsin, yaklaşık 7 GB. Dört `Lag-*` canlı oturumu kalır. Kullanıcı onayı olmadan hiçbir şey aktarılmaz ve silinmez.
+1. Koşulara ne zaman devam edileceği.
+2. `ufuk/journal` içindeki 179 fazla yerel kopyanın silinmesi, yaklaşık 7 GB. Dört `Lag-*` canlı oturumu ve yeni `V-Para-*` kayıtları kalır.
 
 ## Dikkat edilecekler
 
-- **Gecmis.html 99 MB.** GitHub 100 MB üzerini kabul etmez. Bir sonraki büyük deneyden önce sayfa koşu gruplarına bölünmeli ya da eski koşular özet olarak gömülmeli. Depo şu an hiçbir yere gönderilmiyor.
-- **Disk.** C: sürücüsünde 24 GB boş yer var. Bir 2.000 adımlık koşu arşivde yaklaşık 36 MB tutar, `.git` her yenilenen Gecmis.html için yeni bir kopya saklar.
+- **Gecmis.html** artık 0,3 MB. Koşuların verisi `Gecmis-veri` klasöründe, ikisi yan yana durmalı.
+- **Disk.** C: sürücüsünde 24 GB boş yer var. Bir 2.000 adımlık koşu arşivde yaklaşık 36 MB tutar. `.git` her arşivlenen koşunun bir kopyasını saklar.
 - **Bellek.** `python -m ufuk.timeline` en çok 3 işçiyle çalışır. 6 işçi belleği aştı. Deney koşuları 9–10 paralel işle, `OMP_NUM_THREADS=1` ile çalıştı.
 - **Kaynak özeti.** Bir koşunun `source_hash` değeri bütün `.py` dosyalarını kapsar. Koşular başlarken `.py` dosyası değiştirme. Kodu koşulardan önce commitle.
 - **Başka ajan.** Aynı ağaçta Codex de commit atabilir. Commitlerde dosya yollarını açıkça ver.
