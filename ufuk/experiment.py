@@ -58,6 +58,9 @@ def main():
     from .balance import RULES
     ap.add_argument('--without',action='append',choices=BALANCE,default=[],help='With --balance 4: remove one rule (ablation)')
     ap.add_argument('--apex',action='store_true',help='With --balance 4: add the top predator')
+    ap.add_argument('--parasite',action='store_true',help='With --balance 4 or --rearrange: add the contagious parasite')
+    mobile.add_argument('--rearrange',action='store_true',
+                        help='Branch a saved balanced world at any step with the four rules, --without, --apex, --parasite and a new --future')
     from .ecology import MODES as ECOLOGY
     mobile.add_argument('--ecology',choices=ECOLOGY,help='Branch from a 160000 shelter checkpoint')
     ap.add_argument('--future',type=int,default=0,help='Future food and mobile RNG streams only')
@@ -70,13 +73,15 @@ def main():
     args=ap.parse_args()
     if args.steps<1:
         ap.error('Choose a positive number of steps')
-    if args.future and not (args.ecology or args.balance):
-        ap.error('--future requires --ecology or --balance')
-    if (args.without or args.apex) and args.balance!=len(BALANCE):
-        ap.error('--without and --apex require --balance 4')
+    if args.future and not (args.ecology or args.balance or args.rearrange):
+        ap.error('--future requires --ecology, --balance or --rearrange')
+    if args.rearrange and not (args.journal and args.future):
+        ap.error('--rearrange requires --journal and --future')
+    if (args.without or args.apex or args.parasite) and args.balance!=len(BALANCE) and not args.rearrange:
+        ap.error('--without, --apex and --parasite require --balance 4 or --rearrange')
     if args.camouflage and (args.ecology!='race' or not args.future):
         ap.error('--camouflage requires --ecology race and --future')
-    if (args.ecology or args.balance) and any((args.limit is not None,args.rounds,args.brain_mode,args.food_web,args.survey)):
+    if (args.ecology or args.balance or args.rearrange) and any((args.limit is not None,args.rounds,args.brain_mode,args.food_web,args.survey)):
         ap.error('Ecology conditions use their own parameters')
     if args.journal:
         with closing(readonly(args.journal)) as db:
@@ -95,10 +100,14 @@ def main():
     if args.survey:
         from .straits import start_survey
         start_survey(r,args.survey)
+    rules=[k for k in RULES if (k in BALANCE and k not in args.without) or (k=='apex' and args.apex)
+           or (k=='parasite' and args.parasite)]
+    if args.rearrange:
+        from .balance import rearrange
+        rearrange(r.w.pools[0],rules,args.future)
     if args.balance:
         from .balance import install
-        if args.without or args.apex:
-            rules=[k for k in RULES if (k in BALANCE and k not in args.without) or (k=='apex' and args.apex)]
+        if args.without or args.apex or args.parasite:
             install(r.w.pools[0],rules=rules,future=args.future)
         else:
             install(r.w.pools[0],args.balance,future=args.future)

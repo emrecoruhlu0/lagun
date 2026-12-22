@@ -104,6 +104,8 @@ def journal_row(file, detailed=False, since=None, *, at=None):
                     name='Denge · '+', '.join(gone)+' çıkarıldı'
                 if 'apex' in rules:
                     name+=' · Tepe avcı'
+                if 'parasite' in rules:
+                    name+=' · Parazit'
                 item['title']=sea+' · '+name
             if info.get('founders'):
                 f=info['founders']

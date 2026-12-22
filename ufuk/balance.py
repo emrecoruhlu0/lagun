@@ -10,11 +10,12 @@ from .ecology import install as expand
 from .defense import Contest
 from .web2 import Small
 from .apex import TopPredator, export as export_apex
+from .parasite import Parasitized, export as export_parasite, stats as parasite_stats
 
 STAGES=('nurseries','switching','coordination','nursery_return')
 # Rules that can be added after the four stages. Any ordered subset of RULES
 # can be selected, so each rule can also be removed alone (ablation).
-RULES=STAGES+('apex',)
+RULES=STAGES+('apex','parasite')
 # Space scales for density-dependent settlement, not population ceilings.
 SPACE=(255.,82.,52.,82.)
 
@@ -43,20 +44,60 @@ def install(p,stage=None,*,rules=None,state=None,future=0):
         rules=data['rules']
         expand(p,state=state)
     p.__class__=Balanced
-    p.rules=frozenset(rules)
-    # The old stage number for cumulative stages, kept for reports and labels.
-    p.balance=len(rules) if list(rules)==list(STAGES[:len(rules)]) else None
+    select(p,rules)
     if 'apex' in p.rules:
         from .apex import arm
         arm(p,None if state is None else state.get('apex'),future)
+    if 'parasite' in p.rules:
+        from .parasite import arm
+        arm(p,None if state is None else state.get('parasite'),future)
     return p
 
 
-class Balanced(TopPredator,Contest):
+def select(p,rules):
+    p.rules=frozenset(rules)
+    # The old stage number for cumulative stages, kept for reports and labels.
+    p.balance=len(rules) if list(rules)==list(STAGES[:len(rules)]) else None
+
+
+def rearrange(p,rules,future):
+    """Branch a saved balanced world at any step, with other rules and new streams.
+
+    Both arms of a comparison should pass through here with the same stream.
+    The main world generator continues from its saved state, as in install().
+    """
+    if type(p) is not Balanced or not valid(rules):
+        raise ValueError('Use a saved balanced world and known rules')
+    if type(future) is not int or not 0<future<2**32 or future==p.fork.get('future'):
+        raise ValueError('A new branch needs a new future stream')
+    old=p.rules
+    p.fork['future']=future
+    p.web_rng.seed(f'{future}/web')
+    p.small_rng.seed(f'{future}/micro')
+    p.fork['balance']=dict(version=1,rules=list(rules))
+    select(p,rules)
+    if 'apex' in p.rules:
+        if 'apex' in old:
+            p.apex_rng.seed(f'{future}/apex')
+        else:
+            from .apex import arm
+            arm(p,None,future)
+    if 'parasite' in p.rules:
+        if 'parasite' in old:
+            p.parasite_rng.seed(f'{future}/parasite')
+        else:
+            from .parasite import arm
+            arm(p,None,future)
+    return p
+
+
+class Balanced(TopPredator,Parasitized,Contest):
     def export_layers(self):
         state=super().export_layers()
         if 'apex' in self.rules:
             state['apex']=export_apex(self)
+        if 'parasite' in self.rules:
+            state['parasite']=export_parasite(self)
         return state
 
     def can_split(self,b):
@@ -115,6 +156,8 @@ class Balanced(TopPredator,Contest):
         super().update_small()
         if 'apex' in self.rules:
             self.update_apex()
+        if 'parasite' in self.rules:
+            self.update_parasites()
 
     def school_small(self):
         # Compute all headings before turning. Keep spacing at close range,
@@ -281,4 +324,6 @@ class Balanced(TopPredator,Contest):
             n=len(self.apex)
             w['apex']=dict(pop=n,counts=dict(self.apex_counts),
                            traits=[round(sum(a.swim for a in self.apex)/n,5),round(sum(a.sense for a in self.apex)/n,5)] if n else [])
+        if 'parasite' in self.rules:
+            w['parasite']=parasite_stats(self)
         return w

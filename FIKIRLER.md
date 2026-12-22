@@ -27,6 +27,22 @@ Yeni fikirler buraya yazılır. Bir fikir eklendiğinde **Eklenenler** tablosuna
 
 Diğer bütün ölçüler ikincildir. Beklenen yönler tahmindir.
 
+## Sıradaki üç deney, ön kayıt
+
+22 Aralık 2026, koşulardan **önce** yazıldı. Diğer bütün ölçüler ikincildir.
+
+| Deney | Başlangıç ve düzen | Ana ölçü | Beklenen yön |
+|---|---|---|---|
+| Tepe avcıyla uzun koşu | `V-Abl-{full,apex}` kayıtlarının 162.000. adımı. Akışlar `162011`, `162029`, `162043`, `162061`. İki deniz, 8 çift, 162.000–172.000 | 167.001–172.000 ortalama küçük yüzücü sayısı | Tepe avcı varken az |
+| Farklı başlangıçlarla yavru alanları | `V-Bal4` kayıtlarının 168.000, 176.000, 184.000, 192.000 ve 200.000. adımı. İki deniz, 10 çift, her biri 2.000 adım. İki kol da `--rearrange` ile aynı yeni akışı alır | Ortalama zooplankton sayısı | Yavru alanları olmadan az |
+| Parazit | `V-Web3` kaydının 160.000. adımı. Yedi eski akış, iki deniz, 14 çift, 160.000–162.000. Karşılaştırma `V-Abl-full` kayıtlarıyla | Ortalama ana canlı sayısı | Parazit varken az |
+
+- **Tepe avcı dengelendi mi?** Bir koşuda 169.001–172.000 ortalaması, 166.001–169.000 ortalamasından en çok %15 farklıysa o koşu dengelenmiş sayılır. Kaç koşuda böyle olduğu yazılır.
+- **Uzun koşu yeni bir rastlantı akışı almaz.** 160.000–162.000 arasındaki farklar başlangıca taşınır. Bu yüzden sonuç 12.000 adımlık etkinin son bölümüdür.
+- **Farklı başlangıçlar tam bağımsız değildir.** Her denizde beş başlangıç aynı geçmişin 8.000 adım arayla alınmış hâlleridir.
+- **Yeni akışlar:** 168.000 için `163003`, 176.000 için `163019`, 184.000 için `163027`, 192.000 için `163061`, 200.000 için `163063`. İki denizde aynı.
+- **Parazit ayarı** sabitlendi. Ayrı bir akışla (`162999`) iki denizde 1.000 adımlık denemede parazit 12 konakla başladı, 11 ve 15 konakla bitti. İlk değerler değiştirilmedi. Tek çiftlik bu denemede 161.000. adımdaki ana canlı sayısı Boğazlar'da 198 yerine 173, Ufuk'ta 200 yerine 152 oldu. Deneme arşivlenmedi, sonuçlara katılmaz.
+
 ## Sırada
 
 Yavru alanları dengeyi taşıyor. Besin değiştirme ve üreme alanının 2.000 adımda etkisi görülmedi. Sıradaki adım tepe avcıyla daha uzun bir koşu, en az 10.000 adım: nüfusu dengeleniyor mu? Ardından aşağıdaki adaylar.
