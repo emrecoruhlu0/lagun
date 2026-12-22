@@ -194,9 +194,22 @@ function columns(buffer){
  }
  return {rows:read(head.tree,head.n),heat:extra}
 }
+const arrived={}
+function gecmisVerisi(key,data){arrived[key]=data}
+function fetchRun(key){
+ // One script per run, loaded when it is chosen. Works from file:// as well.
+ return new Promise((done,fail)=>{
+  const el=document.createElement('script')
+  const src=catalog.folder+'/'+key+'.js'
+  el.onload=()=>{el.remove();const data=arrived[key];delete arrived[key];data?done(data):fail(Error('Kayıt okunamadı: '+src))}
+  el.onerror=()=>{el.remove();fail(Error('Veri dosyası bulunamadı: '+src+'. Gecmis.html ile '+catalog.folder+' klasörü yan yana durmalı.'))}
+  el.src=src
+  document.head.append(el)
+ })
+}
 async function load(g){
  if(catalog.token)return api('timeline',{key:g.key})
- const {text,cellBytes}=catalog.data[g.key]
+ const {text,cellBytes}=await fetchRun(g.key)
  const raw=await new Response(new Blob([embedded(text)]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()
  return {...columns(raw),cellBytes}
 }

@@ -4,6 +4,7 @@ from concurrent.futures import ProcessPoolExecutor
 from contextlib import closing
 import gzip
 import json
+import re
 import sqlite3
 import subprocess
 import zlib
@@ -164,7 +165,7 @@ def comparison():
 
 
 def embed(group,local=LOCAL):
-    """One run for the standalone page: columnar rows and density, deflated, as ASCII."""
+    """One run beside the standalone page: columnar rows and density, deflated, as ASCII."""
     data=table(group,local,heat=True)
     # Compare with what the previous JSON payload would have shown.
     rows=json.loads(json.dumps(data['rows']))
@@ -179,7 +180,32 @@ def embed(group,local=LOCAL):
     return dict(cellBytes=data['cellBytes'],text=str((-len(compressed))%4)+text)
 
 
-def page(token=None,local=LOCAL,*,desktop=False,workers=1):
+def script(key,data):
+    """A data file. Pages opened from disk cannot fetch, but they can load scripts."""
+    if not re.fullmatch('[A-Za-z0-9_-]+',key):
+        raise ValueError('Unsafe file name '+key)
+    return f'gecmisVerisi({json.dumps(key)},{json.dumps(data)})\n'
+
+
+def write(folder,key,data):
+    """Replace a data file only when its content changes, so Git keeps one copy per run."""
+    raw=script(key,data).encode('ascii')
+    target=folder/(key+'.js')
+    if target.is_file() and target.read_bytes()==raw:
+        return False
+    out=target.with_suffix('.partial')
+    out.write_bytes(raw)
+    out.replace(target)
+    return True
+
+
+def export(key_group,folder,local):
+    key,group=key_group
+    return write(folder,key,embed(group,local))
+
+
+def page(token=None,local=LOCAL,*,desktop=False,workers=1,folder=None):
+    """The live page, or with token None the offline page and its data folder."""
     groups=list_runs(local)
     catalog=dict(groups=groups,log=history(),token=token,trials=comparison(),study=(BASE/'Beyin-Deneyi.html').is_file(),
                  circuit=(BASE/'Devre-80000.html').is_file(),
@@ -187,13 +213,20 @@ def page(token=None,local=LOCAL,*,desktop=False,workers=1):
     if desktop:
         catalog['desktop']=True
     if token is None:
-        catalog['codec']='columns'
+        if folder is None:
+            raise ValueError('The offline page needs a data folder')
+        folder.mkdir(exist_ok=True)
+        catalog['folder']=folder.name
+        jobs=[(g['key'],g) for g in groups]
         if workers>1:
             with ProcessPoolExecutor(workers) as pool:
-                packed=list(pool.map(embed,groups,[local]*len(groups)))
+                changed=list(pool.map(export,jobs,[folder]*len(jobs),[local]*len(jobs)))
         else:
-            packed=[embed(g,local) for g in groups]
-        catalog['data']={g['key']:v for g,v in zip(groups,packed,strict=True)}
+            changed=[export(j,folder,local) for j in jobs]
+        extra=sorted({f.stem for f in folder.glob('*.js')}-{g['key'] for g in groups})
+        print(sum(changed),'data files written,',len(changed)-sum(changed),'unchanged')
+        if extra:
+            print('Not used by the page:',*extra)
     payload=json.dumps(catalog,ensure_ascii=False).replace('<','\\u003c')
     return (ROOT/'timeline.html').read_text(encoding='utf8').replace('/*CATALOG*/null',payload)
 
@@ -203,7 +236,7 @@ if __name__=='__main__':
     from tempfile import TemporaryDirectory
     with TemporaryDirectory() as temp:
         from pathlib import Path
-        result=page(local=Path(temp),workers=3)
+        result=page(local=Path(temp),workers=3,folder=BASE/'Gecmis-veri')
     target=BASE/'Gecmis.html'
     out=target.with_suffix('.partial')
     out.write_text(result,encoding='utf8')
