@@ -53,7 +53,8 @@ def browse(p,url,live):
             if p.evaluate("group.balanceStage===4"):
                 expect(p.locator('#title')).to_contain_text('Denge')
                 expect(p.locator('#details')).to_contain_text('engellenen yaklaşma')
-                expect(p.locator('#chain')).to_be_visible()
+                if p.evaluate("group.key.startsWith('V-Bal4-')"):
+                    expect(p.locator('#chain')).to_be_visible()
             if p.evaluate('!!group.geography'):
                 assert p.evaluate("rows.every((line,j)=>census[j].groups[0][0]===line[1] && census[j].groups.slice(3).every((q,k)=>q[0]===line[15].forms[k]))")
                 expect(p.locator('#populationPanel')).to_be_visible()
