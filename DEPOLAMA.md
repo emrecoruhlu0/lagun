@@ -1,6 +1,8 @@
 # Lagün verileri ve Dell arşivi
 
-21 Aralık 2026 tarihli öneri. Henüz Dell’e veri aktarılmadı. Eski konuşma dizinindeki `Simu` bağlantısının hedefi `Bilgisayar_Ders\Simu`. İkisi aynı dosyaları açar. Bağlantı üzerinden silinen bir dosya gerçek depodan da silinir.
+21 Aralık 2026 tarihli öneri. Henüz Dell’e veri aktarılmadı.
+
+**22 Aralık 2026 kontrolü.** Dell'e `ssh dell` ile VDS üzerinden bağlanılabiliyor. Bağlantı Windows'un kendi OpenSSH istemcisiyle, yani PowerShell'den çalışıyor. Git Bash'in `ssh` istemcisi VDS'de anahtar hatası veriyor. Dell'de 303 GB boş yer var, bu projeye ait bir klasör yok. Şu an `history/runs` 12 GB ve bu bilgisayar dışında kopyası yok. `ufuk/journal` 7 GB, 183 dosya. Dört `Lag-*` dışındakilerin arşivde karşılığı var. Önerilen yeni sıra: önce `history/runs` arşivi Dell'de ayrı bir klasöre, örneğin `~/projeler/Simu-arsiv`, kopyalansın ve her dosyanın SHA-256 değeri iki tarafta karşılaştırılsın. Fazla yerel kopyalar ancak bundan sonra ve kullanıcı onayıyla silinsin. Kullanıcı henüz karar vermedi. Eski konuşma dizinindeki `Simu` bağlantısının hedefi `Bilgisayar_Ders\Simu`. İkisi aynı dosyaları açar. Bağlantı üzerinden silinen bir dosya gerçek depodan da silinir.
 
 ## İlk envanter
 

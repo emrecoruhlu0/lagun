@@ -1,6 +1,10 @@
 # NeuroEcosystem deney laboratuvarı
 
-**[Lagün masaüstü](Lagun-Masaustu.cmd)** · [Kurulum ve kullanım](GECMIS.md#lagün-masaüstü) · [Deney geçmişi](Lagun-Gecmis.cmd) · [Kodun haritası](MIMARI.md) · [Eklediklerimizin etkisi](Etkiler.html) · [Eklenebilecekler](FIKIRLER.md)
+**[Lagün masaüstü](Lagun-Masaustu.cmd)** · [Kurulum ve kullanım](GECMIS.md#lagün-masaüstü) · [Deney geçmişi](Lagun-Gecmis.cmd) · [Kodun haritası](MIMARI.md) · [Eklediklerimizin etkisi](Etkiler.html) · [Eklenebilecekler](FIKIRLER.md) · **[Projenin durumu](DURUM.md)**
+
+**[Tepe avcı ve kural çıkarma · 162.000](Etkiler.html)** · [Yöntem ve sonuçlar](GECMIS.md#tepe-avcı-ve-denge-kurallarının-çıkarma-deneyi)
+
+Dört denge kuralı tam modelden tek tek çıkarıldı, ayrıca tepe avcı eklendi. Her kol iki denizde yedi akışla, 14 çiftle ölçüldü. Yavru alanları çıkarılınca zooplankton çöktü ve bir küçük grup yok oldu. Sürü küçük avı biraz azalttı. Besin değiştirme ile üreme alanının 2.000 adımda etkisi görülmedi. Tepe avcı 14 koşunun hepsinde tutundu ve küçük yüzücüleri azalttı.
 
 Masaüstündeki **Lagün** simgesini aç. **Hızlı başlat** yeni bir yerel kayıt açar. **Canlı izle** çalışan dünyaya bağlanır. Kayıtlı bir tercihin yoksa **Besin ağı** dünyası 77.600. adımdan başlar ve 500 adım ilerler. Düğmelerin altındaki ayar satırından dünyayı, adım sayısını ve hızı değiştirebilirsin.
 
