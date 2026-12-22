@@ -4,16 +4,32 @@
 
 Yeni fikirler buraya yazılır. Bir fikir eklendiğinde **Eklenenler** tablosuna taşınır ve etkisi [Etkiler.html](Etkiler.html) sayfasına girer.
 
+## Son deney
+
+### Tepe avcı ve denge kurallarının çıkarma deneyi
+
+22 Aralık 2026. Kod `1106568`. Sonuçlar [GECMIS.md](GECMIS.md) ve [Etkiler.html](Etkiler.html) içinde.
+
+- **Başlangıç:** Her denizin `V-Web3-{deniz}-155000-160000` kaydındaki 160.000. adım. Adım aralığı 160.000–162.000.
+- **Akışlar:** `162011`, `162029`, `162043`, `162061`, `162079`, `162097`, `162113`. Her akışta altı kol aynı başlangıçtan çıkar.
+- **Kollar:** Tam denge (dört kural). Tam denge ve tepe avcı. Dört kuraldan yalnız biri çıkarılmış dört kol. Bir kuralın etkisi, tam denge ile o kural çıkarılmış kol arasındaki farktır.
+- **Tepe avcı:** 12 birey, yalnız küçük yüzücüleri avlar. Kamuflaj ve örtü onu da etkiler. Kendi rastgelelik akışı var. İlk 1.000 adımlık denemede sayısı 12'den 7'ye düştü. Görüş mesafesi `3 + 6 × algı` yerine `6 + 8 × algı`, temel harcama 0,11 yerine 0,07 yapıldı. İkinci denemede 1.000 adımda 25 ve 16 oldu. Bu ayar sonuçlardan önce, ayrı akışla yapıldı.
+
+**Ana ölçüler, koşulardan önce seçildi:**
+
+| Kol | Ana ölçü | Beklenen yön | Sonuç |
+|---|---|---|---|
+| Tepe avcı | Ortalama küçük yüzücü sayısı | Azalır | Doğrulandı, 14 çiftin 14'ünde |
+| Yavru alanları çıkarılınca | Ortalama zooplankton sayısı | Azalır, tükenebilir | Doğrulandı, 14 çiftin 14'ünde |
+| Besin değiştirme çıkarılınca | Besin çeşitliliği | Azalır | Desteklenmedi |
+| Sürü çıkarılınca | Küçük av sıklığı | Artar | Doğrulandı, 14 çiftin 11'inde |
+| Üreme alanı çıkarılınca | Gözlenen yalıtım | Azalır | Desteklenmedi |
+
+Diğer bütün ölçüler ikincildir. Beklenen yönler tahmindir.
+
 ## Sırada
 
-### 1. Tepe avcı
-
-- **Ne:** Küçük yüzücülerle beslenen, sayıca az, ayrı bir avcı grubu.
-- **Neden:** Ana canlılar enerjilerinin yalnızca %0,6 kadarını birbirini avlayarak alıyor (160.000–200.000, iki deniz). Zincirin üst basamağı neredeyse boş.
-- **Beklenen etki:** Küçük yüzücüler azalır. Onların yediği zooplankton artar. Zooplankton artınca fitoplankton azalabilir. Bu bir tahmin, deneyle sınanacak.
-- **Bakılacak ölçüler:** Dört küçük grubun nüfusu, üretici sayısı, ana nüfus, yaşayan grup sayısı.
-- **Risk:** Avını tüketip kendisi de yok olabilir. Bu yüzden önce kısa bir deneme yapılır.
-- **Karar bekleyen:** Avcı küçük canlılar gibi basit kurallarla mı yaşasın, yoksa ana canlılar gibi sinir ağı mı taşısın? Öneri: önce basit kurallar. Etkisi daha kolay ayırt edilir ve koşu yavaşlamaz.
+Yavru alanları dengeyi taşıyor. Besin değiştirme ve üreme alanının 2.000 adımda etkisi görülmedi. Sıradaki adım tepe avcıyla daha uzun bir koşu, en az 10.000 adım: nüfusu dengeleniyor mu? Ardından aşağıdaki adaylar.
 
 ## Adaylar
 
@@ -45,6 +61,8 @@ Etki sütunu yalnızca eşleştirilmiş koşulardan gelir. Çift sayısı azsa s
 | Sürü ve ava katılma | 160.000 | 2 |
 | Üreme alanı | 160.000 | 2 |
 | Yalnız kamuflaj | 160.000 | 14 |
+| Tepe avcı | 160.000 | 14 |
+| Dört kuralın tek tek çıkarılması | 160.000 | her biri 14 |
 
 ## Bir fikri eklerken
 

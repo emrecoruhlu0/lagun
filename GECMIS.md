@@ -956,6 +956,36 @@ Yukarıdaki yedi akışta kamuflaj 14 koşunun 13'ünde yükselmişti. Bütün a
 
 **Yeniden üretme.** `python -X utf8 -m ufuk.experiment --journal history/runs/V-Web3-{deniz}-155000-160000.sqlite --at 160000 --steps 2000 --ecology race --camouflage {active|neutral} --future {çekiliş} --name {yeni_ad}`. Tablolar `python -X utf8 -m ufuk.camouflage_control`, etki sayfası `python -X utf8 -m ufuk.effects` ile üretilir.
 
+### Tepe avcı ve denge kurallarının çıkarma deneyi
+
+22 Aralık 2026 · [Etki sayfası](Etkiler.html) · [Önceden yazılan plan](FIKIRLER.md) · [Tepe avcı kodu](ufuk/apex.py)
+
+Önceki denge deneyi dört kuralı sırayla ekledi. Bu yüzden bir kuralın etkisi, kendisinden önce eklenenlerden ayrılamıyordu. Bu deney her kuralı tam modelden tek başına çıkarır. Aynı deneyde beşinci kural olarak tepe avcı da denendi.
+
+- **Düzen.** Başlangıç `V-Web3-{deniz}-155000-160000` kaydının 160.000. adımı, adım aralığı 160.000–162.000. Akışlar `162011`, `162029`, `162043`, `162061`, `162079`, `162097`, `162113`. Her akışta ve denizde altı kol: tam denge, tam denge ve tepe avcı, dört kuraldan biri çıkarılmış dört kol. Toplam 84 koşu, 168.000 yeni adım. Hepsi `1106568` sürümüyle açıldı ve `ufuk.freeze_run` ile yeniden oynatılarak doğrulandı.
+- **Tepe avcı.** 12 bireyle başlar ve yalnızca küçük yüzücüleri avlar. Kamuflaj ve örtü onu da etkiler. Bölünerek çoğalır, kendi rastgelelik akışını kullanır. Kod kapalıyken eski denge kayıtları adım adım aynı sonucu verir. İlk 1.000 adımlık denemede tutunamadı. Görüş mesafesi ve temel harcama, asıl koşulardan önce ve ayrı bir akışla ayarlandı.
+- **Ana ölçüler** koşulardan önce [FIKIRLER.md](FIKIRLER.md) içine yazıldı.
+
+| Kol, 14 çift | Ana ölçü | Kural yokken | Kural varken | Artan / azalan çift | p | Tahmin |
+|---|---|---:|---:|---:|---:|---|
+| Tepe avcı | Küçük yüzücü sayısı | 138 | 123 | 0 / 14 | 0,0001 | Doğrulandı |
+| Yavru alanları | Zooplankton sayısı | 86 | 413 | 14 / 0 | 0,0001 | Doğrulandı |
+| Besin değiştirme | Besin çeşitliliği | 3,56 | 3,54 | 10 / 4 | 0,30 | Desteklenmedi |
+| Sürü ve ava katılma | Küçük av sıklığı | 203 | 193 | 3 / 11 | 0,009 | Doğrulandı |
+| Üreme alanı | Gözlenen yalıtım, % | 28,7 | 28,2 | 7 / 7 | 0,71 | Desteklenmedi |
+
+**Yavru alanları dengenin taşıyıcısı.** Bu kural çıkarılınca 14 koşunun 14'ünde zooplankton tükenmeye yaklaştı ve bir küçük grup yok oldu. Küçük yüzücü sayısı 138'den 1.046'ya çıktı. Ana canlı 227'den 150'ye, üretici 331'den 130'a düştü. Diğer üç kuralın etkisi bunun yanında küçük kaldı.
+
+**Sürü küçük avı biraz korur.** Kural varken ana canlılar küçük canlıları daha az avladı ve canlı avdan daha az enerji aldı (14 çiftin 12'sinde). Zooplankton ve küçük yüzücü sayısı biraz düştü, 14 çiftin 13'ünde.
+
+**Besin değiştirme ve üreme alanının 2.000 adımda ölçülebilir etkisi yok.** İki kural da çalışıyor, koşular tam modelden ayrışıyor. Yine de 12 ölçünün hiçbirinde p < 0,05 olmadı. Önceki birikimli deneyde görülen farklar 2 çiftten geliyordu, bu deneyde tekrarlanmadı.
+
+**Tepe avcı tutundu ve küçük yüzücüleri azalttı.** 14 koşunun hepsinde 12 bireyden 23–45 bireye çıktı. Sayısı 2.000. adımda hâlâ artıyordu, yani denge sayısına ulaşmadı. Küçük yüzücü 14 çiftin 14'ünde azaldı (ortanca −%11). Ana canlıların küçük av sıklığı ve canlı avdan aldığı enerji de düştü. Tepe avcı onlarla aynı ava ortaklık ediyor. Besin çeşitliliği biraz azaldı (13 / 1). Ana canlı, üretici ve zooplanktonda anlamlı fark yok.
+
+**Sınırlar.** 2.000 adım kısa bir süre, tepe avcı nüfusu dengelenmedi. Beş kolun beş ana ölçüsü birlikte sınandı. Bonferroni sınırı 0,01 alınırsa üç doğrulanan sonuç yine geçer. Tepe avcı sayısı yalnızca kendi kolunda ölçüldüğü için etki sayfasında sütunu yoktur. Önceki birikimli denge kayıtları değişmedi.
+
+**Yeniden üretme.** `python -X utf8 -m ufuk.experiment --journal history/runs/V-Web3-{deniz}-155000-160000.sqlite --at 160000 --steps 2000 --balance 4 [--apex | --without {kural}] --future {akış} --name {yeni_ad}`. Etki sayfası `python -X utf8 -m ufuk.effects` ile üretilir.
+
 ## Gözlem defteri
 
 [3B ortak av](history/Ortak-av-161626.png) · [Oynatıcı ve av istatistikleri](history/Gozlem-161626.png) · [Bireyin sinir ağı](history/Noron-162000.png)
