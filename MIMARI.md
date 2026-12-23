@@ -26,7 +26,7 @@ Her yeni deney bir öncekinin kurallarını devralan bir alt sınıftır. Eski d
 | | `Balanced` | [ufuk/balance.py](ufuk/balance.py) | Denge uygulamaları |
 | | `Wild` | [ufuk/wild.py](ufuk/wild.py) | Işık, bulanıklık, momentum, yaralar |
 
-Sinir ağları ayrı bir zincirdir. [brain.py](brain.py) içindeki `EvolvableBrain` temel ağdır. [ufuk/memory.py](ufuk/memory.py) hafızayı, [ufuk/spikes.py](ufuk/spikes.py) ateşleyen hücreleri, [ufuk/circuits.py](ufuk/circuits.py) birikimli devreleri ekler.
+Sinir ağları ayrı bir zincirdir. [brain.py](brain.py) içindeki `EvolvableBrain` temel ağdır. [ufuk/memory.py](ufuk/memory.py) hafızayı, [ufuk/spikes.py](ufuk/spikes.py) ateşleyen hücreleri, [ufuk/circuits.py](ufuk/circuits.py) birikimli devreleri ekler. [ufuk/brain_lab.py](ufuk/brain_lab.py) kayıtlı canlıların kopyalarıyla öğrenmeyi dünya ilerletmeden sınar.
 
 Ufuk katmanları bir dünyaya `install(...)` işleviyle takılır. Bu işlev kayıttaki kural sürümünü kontrol eder ve nesnenin sınıfını değiştirir, örneğin `p.__class__ = Wild`. Kaydedilmiş bir dünya geri yüklenirken aynı sıra tekrarlanır.
 
