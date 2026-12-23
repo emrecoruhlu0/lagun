@@ -27,7 +27,70 @@ Yeni fikirler buraya yazılır. Bir fikir eklendiğinde **Eklenenler** tablosuna
 
 Diğer bütün ölçüler ikincildir. Beklenen yönler tahmindir.
 
+## Kuramsal inceleme ve yeni sıra
+
+23 Aralık 2026. Yeni koşu açılmadan, arşiv ve kod okunarak yapıldı. Arşiv sonuçları keşif amaçlıdır. Yarım kalan parazit kayıtlarına bakılmadı.
+
+- **Denge.** Küçük grupların düzeyini büyük ölçüde yerleşme formülü `1/(1+(N/ölçek)^10)` belirliyor. Dalgalanma daha çok besin ve avlanmayla ilişkili. `nurseries` kuralı üç parçayı birlikte açtığı için hangisinin zooplanktonu koruduğu bilinmiyor. Kural çıkarılınca zooplankton 162.000. adımda 14 koşunun 14'ünde sıfırdı.
+- **Türleşme.** Eş seçimi yalnız `eco` özelliğine bakıyor. Bugünkü besin kuralları bu özellikte uçları ödüllendirmiyor.
+- **Avcılık.** Tam uzman avcı kazanabilir, yarı uzman kaybediyor. Bu bir tahmindir.
+- **Öğrenme.** Canlının yönünü neredeyse tümüyle `agents.py` içindeki sabit yönelme refleksi belirliyor. Ağın payı çok küçük.
+
+**Yeni sıra:** beyin laboratuvarı, dengeyi ayırma, türleşme için besin ödünleşimi, avcılıkta leş ve uzman avcı. Son ikisi için önce küçük bir deneme ve daha seyrek arşivleme gerekir.
+
+## Yeni iki deney, ön kayıt
+
+23 Aralık 2026, kod ve koşulardan **önce** yazıldı. Her deneyin tek ana ölçüsü vardır, diğerleri ikincildir. Beklenen yönler tahmindir.
+
+### 1. Beyin laboratuvarı
+
+**Soru:** Bir canlı, anlamı yaşamı içinde değişen bir ipucunu öğrenebilir mi? Öğrenemiyorsa engel sabit refleks ve denemesiz ağ mı?
+
+- **Canlılar:** `V-Bal4-{deniz}-198000-200000` kayıtlarının 200.000. adımındaki 172 Boğazlar ve 124 Ufuk canlısının bellekteki kopyaları. Dünya ilerletilmez, kayıtlar değişmez.
+- **Görev:** Her kararda sol veya sağ ışında bir ipucu yanar. A anlamında besin ipucunun olduğu yanda, B anlamında karşı yandadır. Anlam 200 kararda bir değişir. Beş bölüm vardır: A, B, A, B, A. Doğru yöne dönüş +1, yanlış yöne −1 ödül verir. Dönüş yoksa ödül 0'dır ve sonuç yarım doğru sayılır.
+- **Kollar, 2 × 2:**
+
+| | Öğrenme açık | Öğrenme kapalı |
+|---|---|---|
+| **Mevcut düzen** | Bugünkü canlı | Aynı canlı, öğrenme kazancı 0 |
+| **Denemeli düzen** | Refleks kapalı, dönüşte rastgele deneme, ödülden beklenti çıkarılır | Aynısı, öğrenme kazancı 0 |
+
+- **Eşleştirme:** Dört kolda aynı canlı, aynı genler, aynı ipucu dizisi ve aynı rastgele denemeler kullanılır. Kapalı kol `regions` kipinde kalır, çünkü kip değiştirmek başka devre özelliklerini de kaldırır.
+- **Sabit ayarlar:** Denemenin standart sapması 0,3. Beklenti, ödülün 0,05 hızlı yürüyen ortalaması. Deneme, öğrenme izi hesaplanmadan önce eklenir. Canlı başına 10 ipucu dizisi.
+- **Ana ölçü:** 2–5. bölümlerin son 50 kararında doğru dönüş oranı, açık − kapalı. Bu dört bölümde iki anlam eşit sayıda olduğu için yalnız ipucuna yönelen bir canlı 0,50 alır.
+- **Beklenen yön:** Mevcut düzende fark yok. Denemeli düzende öğrenme açıkken oran daha yüksek.
+- **Geçme koşulu:** Denemeli düzende fark iki denizde de en az 0,05 ve %95 aralığının altı sıfırın üstünde. Aralık, aynı ebeveynden gelen canlılar birlikte örneklenerek hesaplanır.
+- **Görev sınaması:** Önce bilinen basit bir öğrenici aynı görevde en az 0,70 almalı. Alamazsa görev düzeltilir ve deney başlamaz.
+- **Karar:** Koşul sağlanırsa refleksin gücünü evrime bırakan bir dünya kuralı tasarlanır. Sağlanmazsa öğrenme için dünya koşusu açılmaz, önce öğrenme kuralı değiştirilir.
+- **Sınırlar:** Doğrudan duyu–motor bağları öğrenmeye kapalıdır, bu tek başına başarısızlık nedeni olabilir. 1.000 karar, ortanca ömürden uzundur. Sonuç bu iki topluluk için geçerlidir ve dünyada yarar sağladığını göstermez.
+
+### 2. Dengeyi üç parçaya ayırma
+
+**Soru:** `nurseries` kuralının hangi parçası zooplanktonu koruyor?
+
+- **Parçalar:** **K** kota, dört küçük grupta kalabalıkta bölünmeyi zorlaştıran formül. **E** zooplanktonun 6 yaş ve 19 enerjiyle erken bölünmesi. **S** zooplanktonun küçük yüzücülerden saklanması ve kaçması.
+- **Düzen:** `V-Web3-{deniz}-155000-160000` kaydının 160.000. adımı, 160.000–162.000. Akışlar `162011`, `162029`, `162043`, `162061`, `162079`, `162097`, `162113`. İki deniz, kol başına 14 koşu. Diğer üç denge kuralı her kolda açık.
+
+| Kol | Açık parçalar | Kayıt | Zooplankton için beklenen yön |
+|---|---|---|---|
+| Tam | K, E, S | Var, `V-Abl-full` | Karşılaştırma |
+| Kotasız | E, S | Yeni, 14 koşu | Artar, en belirsiz tahmin |
+| Erken bölünmesiz | K, S | Yeni, 14 koşu | Az düşer veya değişmez |
+| Sığınaksız | K, E | Yeni, 14 koşu | Az düşer |
+| Hiçbiri | — | Var, `V-Abl-no-nurseries` | Azaldığı biliniyor |
+
+- **Ana ölçü:** 160.001–162.000 ortalama zooplankton sayısının, aynı deniz ve akıştaki tam kola oranının logaritması.
+- **Sınama:** Üç yeni kolun her biri tam kolla Wilcoxon işaretli sıra testiyle karşılaştırılır. Üç sınama için sınır 0,05 / 3 = 0,0167.
+- **Tekrar sayısı:** Çift farklarının standart sapması 0,05 olursa 14 çift yaklaşık %5'lik farkı %82 güçle yakalar. Sapma daha büyükse güç düşer. Anlamlı fark çıkmaması "etkisi yok" demek değildir, aralık da yazılır.
+- **İkincil ölçüler:** 161.001–162.000 ortalaması, zooplanktonun tükendiği koşu sayısı, küçük yüzücü, ana canlı ve üretici sayısı. Kota kalkınca bekleyen canlılar ilk adımlarda birlikte bölünebilir, bu yüzden ikinci yarı ayrıca yazılır.
+- **Karar:** Yalnız kotasız kolda çöküş olursa dengeyi kota taşıyor demektir. Sonraki adım, kotayı ölçeği ayarlanmış daha yumuşak bir eğriyle değiştirmektir. Kotasız kol ayakta kalırsa kotanın kaldırılması uzun koşuda sınanır.
+- **Koşulardan önce uyumluluk:** Üç parça açıkken `V-Abl-full`, üçü kapalıyken `V-Abl-no-nurseries` kayıtlarının birkaçı adım adım aynı çıkmalı. Kapalı parça rastgele sayı çekmemeli. Eski kayıtlar aynı okuyucuyla açılmalı. Bu sağlanmadan koşu başlamaz.
+- **Sınırlar:** 14 çift iki başlangıç durumundan gelir. Erken bölünme ile sığınağın kotasız ortamdaki ayrı etkileri bu düzende ölçülmez.
+- **Maliyet:** 42 koşu, 84.000 adım, arşivde yaklaşık 1,5 GB. Git kopyasıyla yaklaşık 3 GB.
+
 ## Sıradaki üç deney, ön kayıt
+
+> **23 Aralık 2026 durumu.** Aşağıdaki ön kayıt değiştirilmedi. Parazitin 14 koşusundan 10'u tamam. "Farklı başlangıçlarla yavru alanları" yerine yukarıdaki parçalara ayırma deneyi önerildi. Tepe avcıyla uzun koşu ondan sonraya bırakıldı. İkisi de başlamadı.
 
 22 Aralık 2026, koşulardan **önce** yazıldı. Diğer bütün ölçüler ikincildir.
 
@@ -45,7 +108,7 @@ Diğer bütün ölçüler ikincildir. Beklenen yönler tahmindir.
 
 ## Sırada
 
-Yavru alanları dengeyi taşıyor. Besin değiştirme ve üreme alanının 2.000 adımda etkisi görülmedi. Sıradaki adım tepe avcıyla daha uzun bir koşu, en az 10.000 adım: nüfusu dengeleniyor mu? Ardından aşağıdaki adaylar.
+Önce [yeni iki deney](#yeni-iki-deney-ön-kayıt): beyin laboratuvarı ve dengeyi üç parçaya ayırma. Tepe avcıyla uzun koşu bunlardan sonra. Ardından aşağıdaki adaylar.
 
 ## Adaylar
 

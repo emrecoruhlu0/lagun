@@ -1,6 +1,6 @@
 # Projenin durumu
 
-22 Aralık 2026 · Dal `codex/fizik-belgesel` · Son deney commiti `9b9dc35`
+23 Aralık 2026 · Dal `codex/fizik-belgesel` · Son deney commiti `9b9dc35`
 
 Yeni bir sohbete buradan başla. Çalışma kuralları [AGENTS.md](AGENTS.md), kodun haritası [MIMARI.md](MIMARI.md), bütün deneyler [GECMIS.md](GECMIS.md), sıradaki fikirler [FIKIRLER.md](FIKIRLER.md), eklentilerin ölçülen etkisi [Etkiler.html](Etkiler.html) içinde.
 
@@ -33,9 +33,11 @@ Kullanıcı 22 Aralık'ta önerilen sırayı onayladı: yedek, geçmiş sayfası
 - **Durduruldu:** Koşular kullanıcının isteğiyle durduruldu. Yeniden başlatmadan önce sor. Parazitte 14 koşunun 10'u tamam. 5'i `history/runs` içinde ama commitlenmedi, 5'i `ufuk/journal` içinde ve `freeze_run` bekliyor. Eksik dört koşu: iki denizde `162097` ve `162113`. Farklı başlangıçlar (20 koşu) ve uzun koşu (80 bölüm) başlamadı.
 - **Parazit sonucundan önce:** Birkaç `V-Abl-full` kaydının yeni kodla baştan sona aynı çıktığını doğrula. Karşılaştırma onlara dayanıyor.
 
+- **Kuramsal inceleme (23 Aralık):** Koşu açılmadan yapıldı. Sıra değişti: beyin laboratuvarı ve dengeyi üç parçaya ayırma öne alındı. İkisinin ön kaydı [FIKIRLER.md](FIKIRLER.md#yeni-iki-deney-ön-kayıt) içinde. Kodları yazılmadı, koşuları başlamadı.
+
 ## Bekleyen kararlar
 
-1. Koşulara ne zaman devam edileceği.
+1. Yeni iki deneyin kodunun yazılması ve koşulara ne zaman devam edileceği. Parazitin eksik dört koşusu da buna bağlı.
 2. `ufuk/journal` içindeki 179 fazla yerel kopyanın silinmesi, yaklaşık 7 GB. Dört `Lag-*` canlı oturumu ve yeni `V-Para-*` kayıtları kalır.
 
 ## Dikkat edilecekler
