@@ -6,6 +6,8 @@
 
 [Bölüm seçici](Derine.html) · [Uzun çekim](Filmler/Derine-uzun.mp4) · [Önemli anlar](Filmler/Derine.mp4)
 
+**Filmlerin yeri.** `Derine-uzun.mp4`, `Derine.mp4` ve `Devralinan-soy.mp4` 24 Aralık 2026’da Dell’e taşındı. Lagün’den (`Lagun-Masaustu.cmd`) açıldıklarında Dell’den oynarlar. Bu sayfadaki doğrudan bağlantıları çalışmaz. [Ayrıntılar](Filmler/VERI_NEREDE.md).
+
 Uzun çekimde harita 30 adım/saniye hızında ilerler. İşaretli konuma yaklaşırken kamera eğilir ve olayın öncesi, temas anı ve sonrası yavaşlatılır. Çıkışta kamera aynı haritanın olay sonundaki görüntüsüne yükselir. Ardından ilk yeni adım gelir. 19 yakın çekimin her biri 21–28 saniye sürer. İki filmi de 1080p ve 30 kare/saniye olarak hazırladık. Bölüm seçicide bir yakın çekimi izlerken kurguyu değiştirirsen o sahnedeki süren korunur. Genel plandan önemli anlara geçersen sıradaki sahne açılır.
 
 İlk bölümde 199.940–200.000 arasındaki 61 adımı izliyoruz. Bu bölüm için 199.000 kontrol kaydından 1.000 adımı yeniden hesaplayıp her birini eski günlüğün özetiyle karşılaştırdık. Oksijen, yorgunluk ve yara bilgisi o dönemde ölçülmedi. Ardından iki ayrı kol başlıyor. Yeni genler 0–2.955, devralınan soy 0–50.000 arasında izlenebiliyor. Yeni sayaçlar eski dünyanın devamına eklenmez.
@@ -46,7 +48,7 @@ Süreler sahnenin başına doğru tam saniyeye yuvarlandı. 43.004. adımdaki sa
 
 ### Filmleri yeniden oluşturma
 
-Mevcut 19 bölüm `Filmler/Dalislar` altında saklanır. Önce iki sabit kamera filmi hazır olmalıdır. Aşağıdaki ilk komut, orijinal çekimlerle arşivdeki 19 dalışı birleştirir. Geçici dosyalar `history/.work/dive` altındadır.
+Mevcut 19 bölüm `Filmler/Dalislar` altında saklanır. Önce iki sabit kamera filmi bu bilgisayarda hazır olmalıdır, `Devralinan-soy.mp4` Dell’den geri getirilir. Aşağıdaki ilk komut, orijinal çekimlerle arşivdeki 19 dalışı birleştirir. Geçici dosyalar `history/.work/dive` altındadır.
 
 ```powershell
 python -X utf8 -m ufuk.montage
@@ -73,7 +75,7 @@ Kamera görüntülerini tekrar üretmek için `python -X utf8 -m ufuk.dive` çal
 | 01:12 | 49.005 | Bir vatoz ve bir şerit aynı avı paylaşıyor |
 | 01:20 | 50.000 | Son güncel toplulukta 186. nesilden bir vatoz |
 
-Genel çekimler sessizdir. Yeni genler filmi 2.956 kare, devralınan soy filmi 50.001 kare içerir. Uzun filmin [25 ayrı bölümü](Filmler/Bolumler) Git’te saklanır. Birleşik kopya tek dosyada izlemek için yerelde bulunur. Yeni bir çalışma kopyasında `python -m ufuk.overhead evolved` ile simülasyon çalıştırmadan, görüntüyü yeniden kodlamadan aynı dosya oluşturulabilir. Bu bilgisayarda bölüm birleştirmesi öncesinde ve sonrasında SHA-256 aynı çıktı.
+Genel çekimler sessizdir. Yeni genler filmi 2.956 kare, devralınan soy filmi 50.001 kare içerir. Uzun filmin [25 ayrı bölümü](Filmler/Bolumler) Git’te saklanır. Birleşik kopya tek dosyada izlemek için Dell’de bulunur. Yeni bir çalışma kopyasında `python -m ufuk.overhead evolved` ile simülasyon çalıştırmadan, görüntüyü yeniden kodlamadan aynı dosya oluşturulabilir. Bu bilgisayarda bölüm birleştirmesi öncesinde ve sonrasında SHA-256 aynı çıktı.
 
 ## Süre ve dosya boyutları
 

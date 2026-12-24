@@ -34,6 +34,7 @@ def check():
                 page.set_viewport_size(dict(width=390,height=844))
                 assert page.evaluate('document.body.scrollWidth<=innerWidth')
                 page.set_viewport_size(dict(width=1440,height=850))
+            # Dell'deki filmlerin aralıklarını ufuk.test_remote_film sınar.
             for path in OUTPUT.glob('*.mp4'):
                 resp=page.request.get(url+'Filmler/'+path.name,headers={'Range':'bytes=2-45'})
                 with path.open('rb') as f:

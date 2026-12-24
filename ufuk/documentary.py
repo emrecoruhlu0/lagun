@@ -168,7 +168,8 @@ def build(scenes):
     code='\n'.join([three(),(ROOT/'shelf.js').read_text('utf8'),(ROOT/'scene.js').read_text('utf8')])
     page=(ROOT/'documentary.html').read_text('utf8').replace('/*LIB*/',code)
     page=page.replace('/*DATA*/null',json.dumps(data,separators=(',',':'),ensure_ascii=False))
-    if (OUTPUT/'Devralinan-soy.mp4').is_file():
+    from .remote_film import available
+    if available('Devralinan-soy.mp4'):
         page=page.replace('<!--EVOLVED-->','<a href="Filmler/Devralinan-soy.mp4" target="_blank" rel="noopener">200.000 soyu · Tüm adımlar ↗</a>')
     PAGE.write_bytes(('\n'.join(line.rstrip() for line in page.splitlines())+'\n').encode())
 

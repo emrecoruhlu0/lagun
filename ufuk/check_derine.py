@@ -93,7 +93,9 @@ def check_player():
             page.goto(url)
             assert page.locator('a[href="/Derine.html"]').is_visible()
             WORK.mkdir(exist_ok=True,parents=True)
-            for src in [(BASE/'Derine.html').as_uri(),url+'Derine.html']:
+            # Diskten açılan sayfa yalnızca yerel filmleri oynatır, Lagün Dell'dekileri de.
+            local=all((OUTPUT/name).is_file() for name in FILMS)
+            for src in [(BASE/'Derine.html').as_uri()]*local+[url+'Derine.html']:
                 page.goto(src)
                 wait('v.readyState>=1 && v.duration>2200')
                 assert page.locator('nav button').count()==19

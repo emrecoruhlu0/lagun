@@ -1,5 +1,5 @@
 """Launch a single local Lagün station, reused by the desktop shortcut."""
-from contextlib import closing
+from contextlib import closing, nullcontext
 import hashlib
 import http.client
 from http.server import ThreadingHTTPServer
@@ -12,6 +12,7 @@ import threading
 import time
 import webbrowser
 
+from . import remote_film
 from .journal import BASE, ROOT
 from .station import Station
 from .viewer import Local, three
@@ -29,7 +30,7 @@ def page(token):
     if (BASE/'Belgesel.html').is_file():
         replay=('<a href="/Belgesel.html" target="_blank" rel="noopener">'
                 '<svg><use href="#eye"/></svg>Belgesel · İki başlangıç</a>')+replay
-    if (BASE/'Derine.html').is_file() and all((BASE/path[1:]).is_file() for path in MOVIES[-2:]):
+    if (BASE/'Derine.html').is_file() and all(remote_film.available(Path(path).name) for path in MOVIES[-2:]):
         replay=('<a href="/Derine.html" target="_blank" rel="noopener">'
                 '<svg><use href="#eye"/></svg>Derine · Uzun çekim</a>')+replay
     experiment = ('<a href="/Avcilik-155000.html" target="_blank" rel="noopener">'
@@ -69,10 +70,12 @@ class StationHandler(Local):
         super().send_header(keyword, value)
 
     def movie(self,path):
-        # Explicit allowlist in do_GET. Stream only the requested local range.
+        # Explicit allowlist in do_GET. Stream only the requested range, from
+        # this disk or, for the films kept there, from Dell.
         import re
-        with path.open('rb') as data:
-            length=data.seek(0,2)
+        remote=None if path.is_file() else remote_film.catalog()[path.name]
+        with nullcontext() if remote else path.open('rb') as data:
+            length=remote['bytes'] if remote else data.seek(0,2)
             header=self.headers.get('Range')
             low,high=0,length-1
             if header:
@@ -88,23 +91,38 @@ class StationHandler(Local):
                     low=max(0,length-int(b))
                 if low>high:
                     return self.send_error(416)
+            if remote:
+                opened=remote_film.start(path.name,low,high-low+1)
+                if opened is None:
+                    return self.send_error(502)
+                proc,first=opened
             self.send_response(206 if header else 200)
             self.send_header('Content-Type','video/mp4')
             self.send_header('Accept-Ranges','bytes')
             self.send_header('Content-Length',str(high-low+1))
             if header:
                 self.send_header('Content-Range',f'bytes {low}-{high}/{length}')
-            self.end_headers()
-            data.seek(low)
             try:
+                self.end_headers()
+                if not remote:
+                    data.seek(low)
                 while low<=high:
-                    block=data.read(min(256*1024,high-low+1))
+                    if remote:
+                        block,first=first or proc.stdout.read1(remote_film.BLOCK),b''
+                    else:
+                        block=data.read(min(256*1024,high-low+1))
                     if not block:
+                        self.close_connection=True
                         break
                     self.wfile.write(block)
                     low+=len(block)
+                    # A long film keeps the station open while it plays.
+                    self.server.session.last_visit=time.monotonic()
             except (ConnectionAbortedError,ConnectionResetError,BrokenPipeError):
                 self.close_connection=True
+            finally:
+                if remote:
+                    remote_film.stop(proc)
 
     def do_GET(self):
         if not self.local():
@@ -123,7 +141,7 @@ class StationHandler(Local):
         elif path in ('/history','/Gecmis.html'):
             from .timeline import page as timeline
             self.reply(timeline(self.server.token, self.server.session.folder, desktop=True), 'text/html')
-        elif path in MOVIES and (BASE/path[1:]).is_file():
+        elif path in MOVIES and remote_film.available(Path(path).name):
             self.movie(BASE/path[1:])
         elif path[1:] in REPORTS or path in ALIASES:
             self.reply((BASE/ALIASES.get(path, path[1:])).read_text(encoding='utf8'), 'text/html')

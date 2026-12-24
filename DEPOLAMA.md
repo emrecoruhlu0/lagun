@@ -2,6 +2,8 @@
 
 **22 Aralık 2026 · İlk yedek tamamlandı.** `history/runs` içindeki 332 kayıt (12.429.799.424 bayt) Dell'de `~/projeler/Simu-arsiv/history/runs` klasörüne kopyalandı. 332 dosyanın SHA-256 değeri Dell'de yeniden hesaplandı ve [yerel listeyle](history/dell-yedek.sha256) eşleşti. Dell'den geri alma denemesi yapılmadı. Sonradan eklenen koşular bu yedekte yok. Bu bilgisayardan hiçbir şey silinmedi, `ufuk/journal` kopyalarını silmek için kullanıcı onayı gerekir.
 
+**24 Aralık 2026 · Üç büyük film taşındı.** `Derine-uzun.mp4`, `Derine.mp4` ve `Devralinan-soy.mp4` (toplam 3,0 GB) Dell’de `~/veri/simu/Filmler` klasörüne kopyalandı, SHA-256 değerleri eşleşti ve kullanıcının isteğiyle bu bilgisayardan kaldırıldı. Lagün bunları Dell’den akıtır. [Ayrıntılar](Filmler/VERI_NEREDE.md).
+
 Aşağısı 21 Aralık 2026 tarihli öneridir.
 
 **22 Aralık 2026 kontrolü.** Dell'e `ssh dell` ile VDS üzerinden bağlanılabiliyor. Bağlantı Windows'un kendi OpenSSH istemcisiyle, yani PowerShell'den çalışıyor. Git Bash'in `ssh` istemcisi VDS'de anahtar hatası veriyor. Dell'de 303 GB boş yer var, bu projeye ait bir klasör yok. Şu an `history/runs` 12 GB ve bu bilgisayar dışında kopyası yok. `ufuk/journal` 7 GB, 183 dosya. Dört `Lag-*` dışındakilerin arşivde karşılığı var. Önerilen yeni sıra: önce `history/runs` arşivi Dell'de ayrı bir klasöre, örneğin `~/projeler/Simu-arsiv`, kopyalansın ve her dosyanın SHA-256 değeri iki tarafta karşılaştırılsın. Fazla yerel kopyalar ancak bundan sonra ve kullanıcı onayıyla silinsin. Kullanıcı henüz karar vermedi. Eski konuşma dizinindeki `Simu` bağlantısının hedefi `Bilgisayar_Ders\Simu`. İkisi aynı dosyaları açar. Bağlantı üzerinden silinen bir dosya gerçek depodan da silinir.
