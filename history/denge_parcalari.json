@@ -1,0 +1,2149 @@
+{
+ "code": "7c29b52ae6a772b9c0bb2ae0adbc4667196e1453",
+ "start": 160000,
+ "end": 162000,
+ "limit": 0.016666666666666666,
+ "collapse": 0.5,
+ "ceiling": 3072,
+ "results": [
+  {
+   "arm": "no-quota",
+   "title": "Kotasız",
+   "n": 14,
+   "gone": 14,
+   "blocked": 8,
+   "highest": 3072,
+   "whole": {
+    "zoo": 0.3070433401414673,
+    "minnow": 7.624703859156842,
+    "main": 0.6316621195227354,
+    "plants": 0.38001611528608215
+   },
+   "late": {
+    "zoo": 0.005158485458326478,
+    "minnow": 10.03641288596479,
+    "main": 0.395374482987415,
+    "plants": 0.2825380417588858
+   },
+   "d": [
+    -1.2039404510179816,
+    -1.3379001965162807,
+    -1.3570867098023058,
+    -1.4633125888281635,
+    -1.290684369205277,
+    -1.3944445594220176,
+    -1.219430821291258,
+    -1.0203694329837587,
+    -1.0065335502374417,
+    -0.9362115533749139,
+    -1.1581171825632568,
+    -1.1378163341165237,
+    -0.9833447891286539,
+    -0.9486754673075112
+   ],
+   "up": 0,
+   "down": 14,
+   "p": 0.0001220703125,
+   "clear": true,
+   "centre": -1.1722168733768612,
+   "low": -1.3142922828607788,
+   "high": -1.0370139437457189,
+   "collapsed": true
+  },
+  {
+   "arm": "no-early_split",
+   "title": "Erken bölünmesiz",
+   "n": 14,
+   "gone": 0,
+   "blocked": 0,
+   "highest": 950,
+   "whole": {
+    "zoo": 0.9865117497890374,
+    "minnow": 1.0088938154395386,
+    "main": 0.9834669885481327,
+    "plants": 0.9595896728468989
+   },
+   "late": {
+    "zoo": 0.9960698079902697,
+    "minnow": 1.0153497403958256,
+    "main": 0.9759410725015063,
+    "plants": 0.9446057189537262
+   },
+   "d": [
+    -0.05907567934247626,
+    -0.06902254419696223,
+    -0.0008314449177894943,
+    -0.0038225037630201016,
+    -0.02521858405617191,
+    -0.03070442750905582,
+    0.011868088296782443,
+    -0.02469475760248554,
+    -0.0026928700839633523,
+    -0.022069394101239558,
+    0.013829163495829409,
+    -0.013852359091426741,
+    -0.013307801061443336,
+    -0.0032322419470988775
+   ],
+   "up": 2,
+   "down": 12,
+   "p": 0.008544921875,
+   "clear": true,
+   "centre": -0.013963499774792209,
+   "low": -0.036191740201959796,
+   "high": -0.000992135397322149,
+   "collapsed": false
+  },
+  {
+   "arm": "no-refuge",
+   "title": "Sığınaksız",
+   "n": 14,
+   "gone": 0,
+   "blocked": 0,
+   "highest": 951,
+   "whole": {
+    "zoo": 0.9946332513596192,
+    "minnow": 1.0040180463238921,
+    "main": 1.0077835201637528,
+    "plants": 1.0745981920147831
+   },
+   "late": {
+    "zoo": 0.9961136419949814,
+    "minnow": 0.9922147452862706,
+    "main": 1.0260782343625878,
+    "plants": 1.0203312876781134
+   },
+   "d": [
+    -0.028886650044701055,
+    -0.04615406642759483,
+    0.0013912793769636895,
+    -0.015617751833801301,
+    0.03430911222704007,
+    0.0012656402608719015,
+    -0.02263145382186422,
+    -0.013840079805110806,
+    0.023340545254553237,
+    -0.0073680604672262924,
+    0.015195579391517871,
+    -0.0035860062873506525,
+    -0.0010677316774837377,
+    -0.007179624971718379
+   ],
+   "up": 5,
+   "down": 9,
+   "p": 0.3575439453125,
+   "clear": false,
+   "centre": -0.005477033377288472,
+   "low": -0.021363364924905932,
+   "high": 0.010234516210964632,
+   "collapsed": false
+  },
+  {
+   "arm": "no-nurseries",
+   "title": "Hiçbiri",
+   "n": 14,
+   "gone": 14,
+   "blocked": 7,
+   "highest": 3072,
+   "whole": {
+    "zoo": 0.20940544580306153,
+    "minnow": 7.543578544682697,
+    "main": 0.6512007375442947,
+    "plants": 0.3963895556266725
+   },
+   "late": {
+    "zoo": 0.002810282563656873,
+    "minnow": 9.799302175758537,
+    "main": 0.4320784641183725,
+    "plants": 0.30029191172836056
+   },
+   "d": [
+    -1.7420954314792303,
+    -1.7749154532522151,
+    -1.7140009740724425,
+    -1.7143499468060366,
+    -1.6858219568111863,
+    -1.6585854843456775,
+    -1.704620219733868,
+    -1.2749763443280038,
+    -1.47664468817903,
+    -1.244731705839928,
+    -1.3227976784279971,
+    -1.3402129677557382,
+    -1.2935222829327866,
+    -1.4062557008372845
+   ],
+   "up": 0,
+   "down": 14,
+   "p": 0.0001220703125,
+   "clear": true,
+   "centre": -1.5183993262502198,
+   "low": -1.7094850832699522,
+   "high": -1.3402129677557382,
+   "collapsed": true
+  }
+ ],
+ "conclusion": "Yalnız kotasız kol çöktü. Dengeyi kota taşıyor. Sonraki adım daha yumuşak bir eğri.",
+ "runs": [
+  {
+   "arm": "full",
+   "sea": "Straits",
+   "stream": 162011,
+   "name": "V-Abl-full-Straits-162011-160000-162000",
+   "code": "110656848c546e919d6b524c947b63a7814f0977",
+   "source_hash": "77ef67bdc9f4152c3fcc18afd85ac281a4a94d3fb0701eb5334e21ab840faa3b",
+   "origin": "ef2852543b4316a2db3179c52829f0a54c07c3f8211ef7caa406572f2c68c74a",
+   "whole": {
+    "main": 226.4255,
+    "plants": 337.3765,
+    "zoo": 406.9585,
+    "minnow": 139.957,
+    "scavenger": 96.5825,
+    "decomposer": 159.6905
+   },
+   "late": {
+    "main": 234.241,
+    "plants": 234.363,
+    "zoo": 427.355,
+    "minnow": 146.233,
+    "scavenger": 96.701,
+    "decomposer": 160.453
+   },
+   "gone": false,
+   "blocked": 0,
+   "highest": 954
+  },
+  {
+   "arm": "full",
+   "sea": "Straits",
+   "stream": 162029,
+   "name": "V-Abl-full-Straits-162029-160000-162000",
+   "code": "110656848c546e919d6b524c947b63a7814f0977",
+   "source_hash": "77ef67bdc9f4152c3fcc18afd85ac281a4a94d3fb0701eb5334e21ab840faa3b",
+   "origin": "f2fd76187a34ddca428af3c5e35b116b0cda4e03d28a01b3b87f42b79c63ca0c",
+   "whole": {
+    "main": 219.546,
+    "plants": 268.3495,
+    "zoo": 409.2325,
+    "minnow": 138.634,
+    "scavenger": 97.2195,
+    "decomposer": 157.816
+   },
+   "late": {
+    "main": 208.566,
+    "plants": 165.693,
+    "zoo": 427.196,
+    "minnow": 140.741,
+    "scavenger": 98.117,
+    "decomposer": 157.377
+   },
+   "gone": false,
+   "blocked": 0,
+   "highest": 944
+  },
+  {
+   "arm": "full",
+   "sea": "Straits",
+   "stream": 162043,
+   "name": "V-Abl-full-Straits-162043-160000-162000",
+   "code": "110656848c546e919d6b524c947b63a7814f0977",
+   "source_hash": "77ef67bdc9f4152c3fcc18afd85ac281a4a94d3fb0701eb5334e21ab840faa3b",
+   "origin": "c653befdd4c171dc00b9d142cae3ad291819e92c540f7cb2dce71c015494eac1",
+   "whole": {
+    "main": 229.314,
+    "plants": 355.303,
+    "zoo": 400.0725,
+    "minnow": 134.766,
+    "scavenger": 95.9415,
+    "decomposer": 160.156
+   },
+   "late": {
+    "main": 239.907,
+    "plants": 250.909,
+    "zoo": 420.191,
+    "minnow": 138.416,
+    "scavenger": 95.224,
+    "decomposer": 160.201
+   },
+   "gone": false,
+   "blocked": 0,
+   "highest": 939
+  },
+  {
+   "arm": "full",
+   "sea": "Straits",
+   "stream": 162061,
+   "name": "V-Abl-full-Straits-162061-160000-162000",
+   "code": "110656848c546e919d6b524c947b63a7814f0977",
+   "source_hash": "77ef67bdc9f4152c3fcc18afd85ac281a4a94d3fb0701eb5334e21ab840faa3b",
+   "origin": "c7b18f0b9fff09a0e41ba663446520425241ac8231c8c841af05784899eb624a",
+   "whole": {
+    "main": 227.8285,
+    "plants": 363.0765,
+    "zoo": 405.3515,
+    "minnow": 137.0125,
+    "scavenger": 96.256,
+    "decomposer": 157.3885
+   },
+   "late": {
+    "main": 242.365,
+    "plants": 284.808,
+    "zoo": 419.666,
+    "minnow": 138.078,
+    "scavenger": 96.31,
+    "decomposer": 157.053
+   },
+   "gone": false,
+   "blocked": 0,
+   "highest": 954
+  },
+  {
+   "arm": "full",
+   "sea": "Straits",
+   "stream": 162079,
+   "name": "V-Abl-full-Straits-162079-160000-162000",
+   "code": "110656848c546e919d6b524c947b63a7814f0977",
+   "source_hash": "77ef67bdc9f4152c3fcc18afd85ac281a4a94d3fb0701eb5334e21ab840faa3b",
+   "origin": "2bf833757cd9f35946856c5be46d2b9b09b8847ee1963af5274a5ecae70b69fe",
+   "whole": {
+    "main": 226.6975,
+    "plants": 337.4115,
+    "zoo": 405.951,
+    "minnow": 137.4575,
+    "scavenger": 98.151,
+    "decomposer": 158.6825
+   },
+   "late": {
+    "main": 228.075,
+    "plants": 241.198,
+    "zoo": 413.24,
+    "minnow": 138.665,
+    "scavenger": 99.049,
+    "decomposer": 159.3
+   },
+   "gone": false,
+   "blocked": 0,
+   "highest": 940
+  },
+  {
+   "arm": "full",
+   "sea": "Straits",
+   "stream": 162097,
+   "name": "V-Abl-full-Straits-162097-160000-162000",
+   "code": "110656848c546e919d6b524c947b63a7814f0977",
+   "source_hash": "77ef67bdc9f4152c3fcc18afd85ac281a4a94d3fb0701eb5334e21ab840faa3b",
+   "origin": "077ab4d3cdfa435eacc9ca9c0f620c64dbe568c7d02305f089e7deef1b37b74d",
+   "whole": {
+    "main": 227.138,
+    "plants": 346.561,
+    "zoo": 405.072,
+    "minnow": 135.4505,
+    "scavenger": 97.908,
+    "decomposer": 159.1705
+   },
+   "late": {
+    "main": 234.306,
+    "plants": 289.579,
+    "zoo": 422.994,
+    "minnow": 140.453,
+    "scavenger": 98.534,
+    "decomposer": 158.199
+   },
+   "gone": false,
+   "blocked": 0,
+   "highest": 942
+  },
+  {
+   "arm": "full",
+   "sea": "Straits",
+   "stream": 162113,
+   "name": "V-Abl-full-Straits-162113-160000-162000",
+   "code": "110656848c546e919d6b524c947b63a7814f0977",
+   "source_hash": "77ef67bdc9f4152c3fcc18afd85ac281a4a94d3fb0701eb5334e21ab840faa3b",
+   "origin": "2dcb29fec357d3aa8b649b8372f60baa4f2e4e6194a27741c2e0cbe35e66874b",
+   "whole": {
+    "main": 222.0735,
+    "plants": 316.3345,
+    "zoo": 408.584,
+    "minnow": 141.086,
+    "scavenger": 95.51,
+    "decomposer": 160.1755
+   },
+   "late": {
+    "main": 227.805,
+    "plants": 218.683,
+    "zoo": 419.628,
+    "minnow": 144.598,
+    "scavenger": 94.081,
+    "decomposer": 158.862
+   },
+   "gone": false,
+   "blocked": 0,
+   "highest": 944
+  },
+  {
+   "arm": "full",
+   "sea": "Reference",
+   "stream": 162011,
+   "name": "V-Abl-full-Reference-162011-160000-162000",
+   "code": "110656848c546e919d6b524c947b63a7814f0977",
+   "source_hash": "77ef67bdc9f4152c3fcc18afd85ac281a4a94d3fb0701eb5334e21ab840faa3b",
+   "origin": "a17e57bf1ceaf9d3422f7bc714960a045a9984b840b698b080cdb48d26867908",
+   "whole": {
+    "main": 236.611,
+    "plants": 354.6035,
+    "zoo": 419.5785,
+    "minnow": 133.338,
+    "scavenger": 93.0005,
+    "decomposer": 153.9765
+   },
+   "late": {
+    "main": 263.44,
+    "plants": 299.6,
+    "zoo": 423.438,
+    "minnow": 135.099,
+    "scavenger": 97.594,
+    "decomposer": 155.27
+   },
+   "gone": false,
+   "blocked": 0,
+   "highest": 911
+  },
+  {
+   "arm": "full",
+   "sea": "Reference",
+   "stream": 162029,
+   "name": "V-Abl-full-Reference-162029-160000-162000",
+   "code": "110656848c546e919d6b524c947b63a7814f0977",
+   "source_hash": "77ef67bdc9f4152c3fcc18afd85ac281a4a94d3fb0701eb5334e21ab840faa3b",
+   "origin": "7dcf8c5c645e7572c51f970ae3e1555848009c55075aa8d3e2eca68ae619da8a",
+   "whole": {
+    "main": 235.163,
+    "plants": 324.1155,
+    "zoo": 417.403,
+    "minnow": 137.5945,
+    "scavenger": 91.319,
+    "decomposer": 152.711
+   },
+   "late": {
+    "main": 252.241,
+    "plants": 233.741,
+    "zoo": 422.097,
+    "minnow": 140.537,
+    "scavenger": 92.701,
+    "decomposer": 152.114
+   },
+   "gone": false,
+   "blocked": 0,
+   "highest": 910
+  },
+  {
+   "arm": "full",
+   "sea": "Reference",
+   "stream": 162043,
+   "name": "V-Abl-full-Reference-162043-160000-162000",
+   "code": "110656848c546e919d6b524c947b63a7814f0977",
+   "source_hash": "77ef67bdc9f4152c3fcc18afd85ac281a4a94d3fb0701eb5334e21ab840faa3b",
+   "origin": "8288ed4fa84f090959cccb3482a0676460301a7ed84c2007692d428d3ceb54b9",
+   "whole": {
+    "main": 224.393,
+    "plants": 291.899,
+    "zoo": 422.423,
+    "minnow": 135.7815,
+    "scavenger": 91.9025,
+    "decomposer": 153.419
+   },
+   "late": {
+    "main": 237.031,
+    "plants": 220.031,
+    "zoo": 432.721,
+    "minnow": 140.465,
+    "scavenger": 92.531,
+    "decomposer": 153.422
+   },
+   "gone": false,
+   "blocked": 0,
+   "highest": 894
+  },
+  {
+   "arm": "full",
+   "sea": "Reference",
+   "stream": 162061,
+   "name": "V-Abl-full-Reference-162061-160000-162000",
+   "code": "110656848c546e919d6b524c947b63a7814f0977",
+   "source_hash": "77ef67bdc9f4152c3fcc18afd85ac281a4a94d3fb0701eb5334e21ab840faa3b",
+   "origin": "babf7120406f871d94d055ab4d914e568f0665e64edcec1abf8c058103d90299",
+   "whole": {
+    "main": 220.358,
+    "plants": 233.3995,
+    "zoo": 415.828,
+    "minnow": 138.378,
+    "scavenger": 89.76,
+    "decomposer": 156.637
+   },
+   "late": {
+    "main": 218.007,
+    "plants": 141.985,
+    "zoo": 411.796,
+    "minnow": 141.192,
+    "scavenger": 91.29,
+    "decomposer": 155.522
+   },
+   "gone": false,
+   "blocked": 0,
+   "highest": 913
+  },
+  {
+   "arm": "full",
+   "sea": "Reference",
+   "stream": 162079,
+   "name": "V-Abl-full-Reference-162079-160000-162000",
+   "code": "110656848c546e919d6b524c947b63a7814f0977",
+   "source_hash": "77ef67bdc9f4152c3fcc18afd85ac281a4a94d3fb0701eb5334e21ab840faa3b",
+   "origin": "dd45577befd3ee929f35ca3200666fd3153c29ff7215f923c03ca229e981a7f2",
+   "whole": {
+    "main": 235.743,
+    "plants": 353.5865,
+    "zoo": 424.77,
+    "minnow": 138.207,
+    "scavenger": 92.2,
+    "decomposer": 153.386
+   },
+   "late": {
+    "main": 254.256,
+    "plants": 295.648,
+    "zoo": 443.155,
+    "minnow": 139.641,
+    "scavenger": 92.833,
+    "decomposer": 153.163
+   },
+   "gone": false,
+   "blocked": 0,
+   "highest": 912
+  },
+  {
+   "arm": "full",
+   "sea": "Reference",
+   "stream": 162097,
+   "name": "V-Abl-full-Reference-162097-160000-162000",
+   "code": "110656848c546e919d6b524c947b63a7814f0977",
+   "source_hash": "77ef67bdc9f4152c3fcc18afd85ac281a4a94d3fb0701eb5334e21ab840faa3b",
+   "origin": "4c8a87922d737a0c7899b2749271806616a5dcb9e1aaae8999e73c9382ef9145",
+   "whole": {
+    "main": 223.215,
+    "plants": 294.2825,
+    "zoo": 425.4275,
+    "minnow": 140.124,
+    "scavenger": 91.926,
+    "decomposer": 153.9025
+   },
+   "late": {
+    "main": 232.395,
+    "plants": 228.589,
+    "zoo": 437.89,
+    "minnow": 144.165,
+    "scavenger": 92.238,
+    "decomposer": 152.118
+   },
+   "gone": false,
+   "blocked": 0,
+   "highest": 940
+  },
+  {
+   "arm": "full",
+   "sea": "Reference",
+   "stream": 162113,
+   "name": "V-Abl-full-Reference-162113-160000-162000",
+   "code": "110656848c546e919d6b524c947b63a7814f0977",
+   "source_hash": "77ef67bdc9f4152c3fcc18afd85ac281a4a94d3fb0701eb5334e21ab840faa3b",
+   "origin": "c569c05021be48e8cf69c1704469d6cde31106710bf8b778c5c30c3d604d87e7",
+   "whole": {
+    "main": 227.091,
+    "plants": 291.042,
+    "zoo": 418.652,
+    "minnow": 137.9915,
+    "scavenger": 90.6915,
+    "decomposer": 155.449
+   },
+   "late": {
+    "main": 234.894,
+    "plants": 201.025,
+    "zoo": 419.142,
+    "minnow": 139.893,
+    "scavenger": 92.399,
+    "decomposer": 154.207
+   },
+   "gone": false,
+   "blocked": 0,
+   "highest": 928
+  },
+  {
+   "arm": "no-quota",
+   "sea": "Straits",
+   "stream": 162011,
+   "name": "V-Abl-no-quota-Straits-162011-160000-162000",
+   "code": "7c29b52ae6a772b9c0bb2ae0adbc4667196e1453",
+   "source_hash": "322051a5a5aada8a60acc2276951d2bd46be610dbef126361c2b286909df8191",
+   "origin": "ef2852543b4316a2db3179c52829f0a54c07c3f8211ef7caa406572f2c68c74a",
+   "whole": {
+    "main": 135.571,
+    "plants": 106.071,
+    "zoo": 122.0915,
+    "minnow": 1099.6205,
+    "scavenger": 212.1965,
+    "decomposer": 693.3455
+   },
+   "late": {
+    "main": 75.856,
+    "plants": 62.085,
+    "zoo": 7.251,
+    "minnow": 1509.109,
+    "scavenger": 196.18,
+    "decomposer": 888.541
+   },
+   "gone": true,
+   "blocked": 82077,
+   "highest": 3072
+  },
+  {
+   "arm": "no-quota",
+   "sea": "Straits",
+   "stream": 162029,
+   "name": "V-Abl-no-quota-Straits-162029-160000-162000",
+   "code": "7c29b52ae6a772b9c0bb2ae0adbc4667196e1453",
+   "source_hash": "322051a5a5aada8a60acc2276951d2bd46be610dbef126361c2b286909df8191",
+   "origin": "f2fd76187a34ddca428af3c5e35b116b0cda4e03d28a01b3b87f42b79c63ca0c",
+   "whole": {
+    "main": 131.645,
+    "plants": 102.5665,
+    "zoo": 107.381,
+    "minnow": 1121.5215,
+    "scavenger": 178.4,
+    "decomposer": 691.016
+   },
+   "late": {
+    "main": 74.507,
+    "plants": 59.062,
+    "zoo": 4.196,
+    "minnow": 1523.371,
+    "scavenger": 162.582,
+    "decomposer": 868.014
+   },
+   "gone": true,
+   "blocked": 58404,
+   "highest": 3072
+  },
+  {
+   "arm": "no-quota",
+   "sea": "Straits",
+   "stream": 162043,
+   "name": "V-Abl-no-quota-Straits-162043-160000-162000",
+   "code": "7c29b52ae6a772b9c0bb2ae0adbc4667196e1453",
+   "source_hash": "322051a5a5aada8a60acc2276951d2bd46be610dbef126361c2b286909df8191",
+   "origin": "c653befdd4c171dc00b9d142cae3ad291819e92c540f7cb2dce71c015494eac1",
+   "whole": {
+    "main": 131.165,
+    "plants": 117.1235,
+    "zoo": 102.9825,
+    "minnow": 1226.83,
+    "scavenger": 195.3365,
+    "decomposer": 699.416
+   },
+   "late": {
+    "main": 69.995,
+    "plants": 60.586,
+    "zoo": 5.226,
+    "minnow": 1697.474,
+    "scavenger": 176.706,
+    "decomposer": 897.769
+   },
+   "gone": true,
+   "blocked": 174374,
+   "highest": 3072
+  },
+  {
+   "arm": "no-quota",
+   "sea": "Straits",
+   "stream": 162061,
+   "name": "V-Abl-no-quota-Straits-162061-160000-162000",
+   "code": "7c29b52ae6a772b9c0bb2ae0adbc4667196e1453",
+   "source_hash": "322051a5a5aada8a60acc2276951d2bd46be610dbef126361c2b286909df8191",
+   "origin": "c7b18f0b9fff09a0e41ba663446520425241ac8231c8c841af05784899eb624a",
+   "whole": {
+    "main": 137.4325,
+    "plants": 115.9315,
+    "zoo": 93.826,
+    "minnow": 1182.854,
+    "scavenger": 171.9965,
+    "decomposer": 709.167
+   },
+   "late": {
+    "main": 76.627,
+    "plants": 59.919,
+    "zoo": 1.491,
+    "minnow": 1644.636,
+    "scavenger": 149.708,
+    "decomposer": 881.333
+   },
+   "gone": true,
+   "blocked": 135717,
+   "highest": 3072
+  },
+  {
+   "arm": "no-quota",
+   "sea": "Straits",
+   "stream": 162079,
+   "name": "V-Abl-no-quota-Straits-162079-160000-162000",
+   "code": "7c29b52ae6a772b9c0bb2ae0adbc4667196e1453",
+   "source_hash": "322051a5a5aada8a60acc2276951d2bd46be610dbef126361c2b286909df8191",
+   "origin": "2bf833757cd9f35946856c5be46d2b9b09b8847ee1963af5274a5ecae70b69fe",
+   "whole": {
+    "main": 136.146,
+    "plants": 110.3545,
+    "zoo": 111.67,
+    "minnow": 1129.8885,
+    "scavenger": 178.1835,
+    "decomposer": 692.3405
+   },
+   "late": {
+    "main": 78.825,
+    "plants": 65.61,
+    "zoo": 0.553,
+    "minnow": 1564.416,
+    "scavenger": 159.089,
+    "decomposer": 846.978
+   },
+   "gone": true,
+   "blocked": 48431,
+   "highest": 3072
+  },
+  {
+   "arm": "no-quota",
+   "sea": "Straits",
+   "stream": 162097,
+   "name": "V-Abl-no-quota-Straits-162097-160000-162000",
+   "code": "7c29b52ae6a772b9c0bb2ae0adbc4667196e1453",
+   "source_hash": "322051a5a5aada8a60acc2276951d2bd46be610dbef126361c2b286909df8191",
+   "origin": "077ab4d3cdfa435eacc9ca9c0f620c64dbe568c7d02305f089e7deef1b37b74d",
+   "whole": {
+    "main": 135.246,
+    "plants": 106.743,
+    "zoo": 100.446,
+    "minnow": 1135.25,
+    "scavenger": 203.081,
+    "decomposer": 693.9575
+   },
+   "late": {
+    "main": 75.184,
+    "plants": 60.9,
+    "zoo": 0.705,
+    "minnow": 1547.661,
+    "scavenger": 189.953,
+    "decomposer": 886.534
+   },
+   "gone": true,
+   "blocked": 57022,
+   "highest": 3072
+  },
+  {
+   "arm": "no-quota",
+   "sea": "Straits",
+   "stream": 162113,
+   "name": "V-Abl-no-quota-Straits-162113-160000-162000",
+   "code": "7c29b52ae6a772b9c0bb2ae0adbc4667196e1453",
+   "source_hash": "322051a5a5aada8a60acc2276951d2bd46be610dbef126361c2b286909df8191",
+   "origin": "2dcb29fec357d3aa8b649b8372f60baa4f2e4e6194a27741c2e0cbe35e66874b",
+   "whole": {
+    "main": 142.5305,
+    "plants": 109.831,
+    "zoo": 120.695,
+    "minnow": 1021.0075,
+    "scavenger": 193.7275,
+    "decomposer": 730.7425
+   },
+   "late": {
+    "main": 88.315,
+    "plants": 64.087,
+    "zoo": 8.565,
+    "minnow": 1352.013,
+    "scavenger": 171.213,
+    "decomposer": 911.813
+   },
+   "gone": true,
+   "blocked": 32850,
+   "highest": 3072
+  },
+  {
+   "arm": "no-quota",
+   "sea": "Reference",
+   "stream": 162011,
+   "name": "V-Abl-no-quota-Reference-162011-160000-162000",
+   "code": "7c29b52ae6a772b9c0bb2ae0adbc4667196e1453",
+   "source_hash": "322051a5a5aada8a60acc2276951d2bd46be610dbef126361c2b286909df8191",
+   "origin": "a17e57bf1ceaf9d3422f7bc714960a045a9984b840b698b080cdb48d26867908",
+   "whole": {
+    "main": 147.0555,
+    "plants": 156.097,
+    "zoo": 151.242,
+    "minnow": 1108.2245,
+    "scavenger": 108.561,
+    "decomposer": 585.2125
+   },
+   "late": {
+    "main": 106.185,
+    "plants": 67.848,
+    "zoo": 2.502,
+    "minnow": 1527.923,
+    "scavenger": 86.193,
+    "decomposer": 748.067
+   },
+   "gone": true,
+   "blocked": 10374,
+   "highest": 3072
+  },
+  {
+   "arm": "no-quota",
+   "sea": "Reference",
+   "stream": 162029,
+   "name": "V-Abl-no-quota-Reference-162029-160000-162000",
+   "code": "7c29b52ae6a772b9c0bb2ae0adbc4667196e1453",
+   "source_hash": "322051a5a5aada8a60acc2276951d2bd46be610dbef126361c2b286909df8191",
+   "origin": "7dcf8c5c645e7572c51f970ae3e1555848009c55075aa8d3e2eca68ae619da8a",
+   "whole": {
+    "main": 160.1,
+    "plants": 169.8545,
+    "zoo": 152.554,
+    "minnow": 996.5755,
+    "scavenger": 99.805,
+    "decomposer": 537.279
+   },
+   "late": {
+    "main": 129.584,
+    "plants": 95.818,
+    "zoo": 7.365,
+    "minnow": 1347.06,
+    "scavenger": 69.252,
+    "decomposer": 652.871
+   },
+   "gone": true,
+   "blocked": 0,
+   "highest": 2742
+  },
+  {
+   "arm": "no-quota",
+   "sea": "Reference",
+   "stream": 162043,
+   "name": "V-Abl-no-quota-Reference-162043-160000-162000",
+   "code": "7c29b52ae6a772b9c0bb2ae0adbc4667196e1453",
+   "source_hash": "322051a5a5aada8a60acc2276951d2bd46be610dbef126361c2b286909df8191",
+   "origin": "8288ed4fa84f090959cccb3482a0676460301a7ed84c2007692d428d3ceb54b9",
+   "whole": {
+    "main": 164.3445,
+    "plants": 153.6475,
+    "zoo": 165.6365,
+    "minnow": 921.6835,
+    "scavenger": 111.629,
+    "decomposer": 566.6375
+   },
+   "late": {
+    "main": 133.679,
+    "plants": 83.227,
+    "zoo": 2.244,
+    "minnow": 1225.575,
+    "scavenger": 77.838,
+    "decomposer": 700.237
+   },
+   "gone": true,
+   "blocked": 0,
+   "highest": 2716
+  },
+  {
+   "arm": "no-quota",
+   "sea": "Reference",
+   "stream": 162061,
+   "name": "V-Abl-no-quota-Reference-162061-160000-162000",
+   "code": "7c29b52ae6a772b9c0bb2ae0adbc4667196e1453",
+   "source_hash": "322051a5a5aada8a60acc2276951d2bd46be610dbef126361c2b286909df8191",
+   "origin": "babf7120406f871d94d055ab4d914e568f0665e64edcec1abf8c058103d90299",
+   "whole": {
+    "main": 149.718,
+    "plants": 153.865,
+    "zoo": 130.602,
+    "minnow": 1022.968,
+    "scavenger": 114.627,
+    "decomposer": 593.4835
+   },
+   "late": {
+    "main": 108.717,
+    "plants": 74.236,
+    "zoo": 2.113,
+    "minnow": 1377.036,
+    "scavenger": 91.794,
+    "decomposer": 750.565
+   },
+   "gone": true,
+   "blocked": 0,
+   "highest": 2846
+  },
+  {
+   "arm": "no-quota",
+   "sea": "Reference",
+   "stream": 162079,
+   "name": "V-Abl-no-quota-Reference-162079-160000-162000",
+   "code": "7c29b52ae6a772b9c0bb2ae0adbc4667196e1453",
+   "source_hash": "322051a5a5aada8a60acc2276951d2bd46be610dbef126361c2b286909df8191",
+   "origin": "dd45577befd3ee929f35ca3200666fd3153c29ff7215f923c03ca229e981a7f2",
+   "whole": {
+    "main": 154.5725,
+    "plants": 133.592,
+    "zoo": 136.1465,
+    "minnow": 997.9915,
+    "scavenger": 92.746,
+    "decomposer": 570.4065
+   },
+   "late": {
+    "main": 109.703,
+    "plants": 68.056,
+    "zoo": 1.583,
+    "minnow": 1338.809,
+    "scavenger": 58.252,
+    "decomposer": 686.777
+   },
+   "gone": true,
+   "blocked": 0,
+   "highest": 2784
+  },
+  {
+   "arm": "no-quota",
+   "sea": "Reference",
+   "stream": 162097,
+   "name": "V-Abl-no-quota-Reference-162097-160000-162000",
+   "code": "7c29b52ae6a772b9c0bb2ae0adbc4667196e1453",
+   "source_hash": "322051a5a5aada8a60acc2276951d2bd46be610dbef126361c2b286909df8191",
+   "origin": "4c8a87922d737a0c7899b2749271806616a5dcb9e1aaae8999e73c9382ef9145",
+   "whole": {
+    "main": 153.1115,
+    "plants": 162.175,
+    "zoo": 159.1345,
+    "minnow": 1000.9875,
+    "scavenger": 97.457,
+    "decomposer": 573.5315
+   },
+   "late": {
+    "main": 113.759,
+    "plants": 88.853,
+    "zoo": 2.151,
+    "minnow": 1351.754,
+    "scavenger": 71.64,
+    "decomposer": 731.375
+   },
+   "gone": true,
+   "blocked": 0,
+   "highest": 2859
+  },
+  {
+   "arm": "no-quota",
+   "sea": "Reference",
+   "stream": 162113,
+   "name": "V-Abl-no-quota-Reference-162113-160000-162000",
+   "code": "7c29b52ae6a772b9c0bb2ae0adbc4667196e1453",
+   "source_hash": "322051a5a5aada8a60acc2276951d2bd46be610dbef126361c2b286909df8191",
+   "origin": "c569c05021be48e8cf69c1704469d6cde31106710bf8b778c5c30c3d604d87e7",
+   "whole": {
+    "main": 161.335,
+    "plants": 153.4825,
+    "zoo": 162.1245,
+    "minnow": 982.884,
+    "scavenger": 102.9575,
+    "decomposer": 517.52
+   },
+   "late": {
+    "main": 123.363,
+    "plants": 72.525,
+    "zoo": 1.214,
+    "minnow": 1356.353,
+    "scavenger": 73.351,
+    "decomposer": 633.051
+   },
+   "gone": true,
+   "blocked": 0,
+   "highest": 2937
+  },
+  {
+   "arm": "no-early_split",
+   "sea": "Straits",
+   "stream": 162011,
+   "name": "V-Abl-no-early_split-Straits-162011-160000-162000",
+   "code": "7c29b52ae6a772b9c0bb2ae0adbc4667196e1453",
+   "source_hash": "322051a5a5aada8a60acc2276951d2bd46be610dbef126361c2b286909df8191",
+   "origin": "ef2852543b4316a2db3179c52829f0a54c07c3f8211ef7caa406572f2c68c74a",
+   "whole": {
+    "main": 221.9705,
+    "plants": 295.1885,
+    "zoo": 383.6135,
+    "minnow": 135.828,
+    "scavenger": 96.477,
+    "decomposer": 158.742
+   },
+   "late": {
+    "main": 225.9,
+    "plants": 198.635,
+    "zoo": 401.605,
+    "minnow": 137.72,
+    "scavenger": 97.27,
+    "decomposer": 158.664
+   },
+   "gone": false,
+   "blocked": 0,
+   "highest": 934
+  },
+  {
+   "arm": "no-early_split",
+   "sea": "Straits",
+   "stream": 162029,
+   "name": "V-Abl-no-early_split-Straits-162029-160000-162000",
+   "code": "7c29b52ae6a772b9c0bb2ae0adbc4667196e1453",
+   "source_hash": "322051a5a5aada8a60acc2276951d2bd46be610dbef126361c2b286909df8191",
+   "origin": "f2fd76187a34ddca428af3c5e35b116b0cda4e03d28a01b3b87f42b79c63ca0c",
+   "whole": {
+    "main": 213.602,
+    "plants": 263.159,
+    "zoo": 381.939,
+    "minnow": 138.6855,
+    "scavenger": 95.6185,
+    "decomposer": 158.3365
+   },
+   "late": {
+    "main": 205.957,
+    "plants": 154.795,
+    "zoo": 394.137,
+    "minnow": 142.776,
+    "scavenger": 95.886,
+    "decomposer": 158.788
+   },
+   "gone": false,
+   "blocked": 0,
+   "highest": 930
+  },
+  {
+   "arm": "no-early_split",
+   "sea": "Straits",
+   "stream": 162043,
+   "name": "V-Abl-no-early_split-Straits-162043-160000-162000",
+   "code": "7c29b52ae6a772b9c0bb2ae0adbc4667196e1453",
+   "source_hash": "322051a5a5aada8a60acc2276951d2bd46be610dbef126361c2b286909df8191",
+   "origin": "c653befdd4c171dc00b9d142cae3ad291819e92c540f7cb2dce71c015494eac1",
+   "whole": {
+    "main": 218.0935,
+    "plants": 329.5745,
+    "zoo": 399.74,
+    "minnow": 136.4135,
+    "scavenger": 96.9365,
+    "decomposer": 158.8875
+   },
+   "late": {
+    "main": 218.188,
+    "plants": 239.614,
+    "zoo": 414.503,
+    "minnow": 137.511,
+    "scavenger": 97.983,
+    "decomposer": 159.221
+   },
+   "gone": false,
+   "blocked": 0,
+   "highest": 949
+  },
+  {
+   "arm": "no-early_split",
+   "sea": "Straits",
+   "stream": 162061,
+   "name": "V-Abl-no-early_split-Straits-162061-160000-162000",
+   "code": "7c29b52ae6a772b9c0bb2ae0adbc4667196e1453",
+   "source_hash": "322051a5a5aada8a60acc2276951d2bd46be610dbef126361c2b286909df8191",
+   "origin": "c7b18f0b9fff09a0e41ba663446520425241ac8231c8c841af05784899eb624a",
+   "whole": {
+    "main": 235.2765,
+    "plants": 387.3395,
+    "zoo": 403.805,
+    "minnow": 137.9495,
+    "scavenger": 96.4845,
+    "decomposer": 158.133
+   },
+   "late": {
+    "main": 253.39,
+    "plants": 324.19,
+    "zoo": 426.0,
+    "minnow": 142.479,
+    "scavenger": 96.186,
+    "decomposer": 158.894
+   },
+   "gone": false,
+   "blocked": 0,
+   "highest": 950
+  },
+  {
+   "arm": "no-early_split",
+   "sea": "Straits",
+   "stream": 162079,
+   "name": "V-Abl-no-early_split-Straits-162079-160000-162000",
+   "code": "7c29b52ae6a772b9c0bb2ae0adbc4667196e1453",
+   "source_hash": "322051a5a5aada8a60acc2276951d2bd46be610dbef126361c2b286909df8191",
+   "origin": "2bf833757cd9f35946856c5be46d2b9b09b8847ee1963af5274a5ecae70b69fe",
+   "whole": {
+    "main": 226.044,
+    "plants": 333.2655,
+    "zoo": 395.8415,
+    "minnow": 139.905,
+    "scavenger": 95.5835,
+    "decomposer": 158.4175
+   },
+   "late": {
+    "main": 230.398,
+    "plants": 242.595,
+    "zoo": 417.027,
+    "minnow": 141.097,
+    "scavenger": 96.526,
+    "decomposer": 159.514
+   },
+   "gone": false,
+   "blocked": 0,
+   "highest": 932
+  },
+  {
+   "arm": "no-early_split",
+   "sea": "Straits",
+   "stream": 162097,
+   "name": "V-Abl-no-early_split-Straits-162097-160000-162000",
+   "code": "7c29b52ae6a772b9c0bb2ae0adbc4667196e1453",
+   "source_hash": "322051a5a5aada8a60acc2276951d2bd46be610dbef126361c2b286909df8191",
+   "origin": "077ab4d3cdfa435eacc9ca9c0f620c64dbe568c7d02305f089e7deef1b37b74d",
+   "whole": {
+    "main": 220.7215,
+    "plants": 279.958,
+    "zoo": 392.8235,
+    "minnow": 137.5045,
+    "scavenger": 94.3245,
+    "decomposer": 159.9955
+   },
+   "late": {
+    "main": 216.055,
+    "plants": 171.313,
+    "zoo": 415.377,
+    "minnow": 143.208,
+    "scavenger": 93.014,
+    "decomposer": 159.191
+   },
+   "gone": false,
+   "blocked": 0,
+   "highest": 936
+  },
+  {
+   "arm": "no-early_split",
+   "sea": "Straits",
+   "stream": 162113,
+   "name": "V-Abl-no-early_split-Straits-162113-160000-162000",
+   "code": "7c29b52ae6a772b9c0bb2ae0adbc4667196e1453",
+   "source_hash": "322051a5a5aada8a60acc2276951d2bd46be610dbef126361c2b286909df8191",
+   "origin": "2dcb29fec357d3aa8b649b8372f60baa4f2e4e6194a27741c2e0cbe35e66874b",
+   "whole": {
+    "main": 247.844,
+    "plants": 482.4755,
+    "zoo": 413.462,
+    "minnow": 137.3425,
+    "scavenger": 97.6595,
+    "decomposer": 159.015
+   },
+   "late": {
+    "main": 277.409,
+    "plants": 503.81,
+    "zoo": 425.218,
+    "minnow": 139.5,
+    "scavenger": 99.47,
+    "decomposer": 160.515
+   },
+   "gone": false,
+   "blocked": 0,
+   "highest": 939
+  },
+  {
+   "arm": "no-early_split",
+   "sea": "Reference",
+   "stream": 162011,
+   "name": "V-Abl-no-early_split-Reference-162011-160000-162000",
+   "code": "7c29b52ae6a772b9c0bb2ae0adbc4667196e1453",
+   "source_hash": "322051a5a5aada8a60acc2276951d2bd46be610dbef126361c2b286909df8191",
+   "origin": "a17e57bf1ceaf9d3422f7bc714960a045a9984b840b698b080cdb48d26867908",
+   "whole": {
+    "main": 231.5485,
+    "plants": 302.2455,
+    "zoo": 409.344,
+    "minnow": 138.093,
+    "scavenger": 91.652,
+    "decomposer": 155.3825
+   },
+   "late": {
+    "main": 243.763,
+    "plants": 228.099,
+    "zoo": 430.375,
+    "minnow": 138.508,
+    "scavenger": 91.202,
+    "decomposer": 156.674
+   },
+   "gone": false,
+   "blocked": 0,
+   "highest": 928
+  },
+  {
+   "arm": "no-early_split",
+   "sea": "Reference",
+   "stream": 162029,
+   "name": "V-Abl-no-early_split-Reference-162029-160000-162000",
+   "code": "7c29b52ae6a772b9c0bb2ae0adbc4667196e1453",
+   "source_hash": "322051a5a5aada8a60acc2276951d2bd46be610dbef126361c2b286909df8191",
+   "origin": "7dcf8c5c645e7572c51f970ae3e1555848009c55075aa8d3e2eca68ae619da8a",
+   "whole": {
+    "main": 221.64,
+    "plants": 264.469,
+    "zoo": 416.2805,
+    "minnow": 139.101,
+    "scavenger": 91.694,
+    "decomposer": 152.913
+   },
+   "late": {
+    "main": 222.131,
+    "plants": 168.188,
+    "zoo": 421.162,
+    "minnow": 140.002,
+    "scavenger": 90.135,
+    "decomposer": 153.846
+   },
+   "gone": false,
+   "blocked": 0,
+   "highest": 899
+  },
+  {
+   "arm": "no-early_split",
+   "sea": "Reference",
+   "stream": 162043,
+   "name": "V-Abl-no-early_split-Reference-162043-160000-162000",
+   "code": "7c29b52ae6a772b9c0bb2ae0adbc4667196e1453",
+   "source_hash": "322051a5a5aada8a60acc2276951d2bd46be610dbef126361c2b286909df8191",
+   "origin": "8288ed4fa84f090959cccb3482a0676460301a7ed84c2007692d428d3ceb54b9",
+   "whole": {
+    "main": 238.191,
+    "plants": 339.8,
+    "zoo": 413.2025,
+    "minnow": 140.149,
+    "scavenger": 91.2795,
+    "decomposer": 151.7525
+   },
+   "late": {
+    "main": 259.422,
+    "plants": 274.21,
+    "zoo": 421.653,
+    "minnow": 142.876,
+    "scavenger": 90.595,
+    "decomposer": 151.276
+   },
+   "gone": false,
+   "blocked": 0,
+   "highest": 905
+  },
+  {
+   "arm": "no-early_split",
+   "sea": "Reference",
+   "stream": 162061,
+   "name": "V-Abl-no-early_split-Reference-162061-160000-162000",
+   "code": "7c29b52ae6a772b9c0bb2ae0adbc4667196e1453",
+   "source_hash": "322051a5a5aada8a60acc2276951d2bd46be610dbef126361c2b286909df8191",
+   "origin": "babf7120406f871d94d055ab4d914e568f0665e64edcec1abf8c058103d90299",
+   "whole": {
+    "main": 239.8885,
+    "plants": 372.01,
+    "zoo": 421.6185,
+    "minnow": 137.514,
+    "scavenger": 91.099,
+    "decomposer": 156.102
+   },
+   "late": {
+    "main": 265.223,
+    "plants": 322.234,
+    "zoo": 430.361,
+    "minnow": 143.485,
+    "scavenger": 94.823,
+    "decomposer": 156.086
+   },
+   "gone": false,
+   "blocked": 0,
+   "highest": 926
+  },
+  {
+   "arm": "no-early_split",
+   "sea": "Reference",
+   "stream": 162079,
+   "name": "V-Abl-no-early_split-Reference-162079-160000-162000",
+   "code": "7c29b52ae6a772b9c0bb2ae0adbc4667196e1453",
+   "source_hash": "322051a5a5aada8a60acc2276951d2bd46be610dbef126361c2b286909df8191",
+   "origin": "dd45577befd3ee929f35ca3200666fd3153c29ff7215f923c03ca229e981a7f2",
+   "whole": {
+    "main": 224.654,
+    "plants": 288.045,
+    "zoo": 418.9265,
+    "minnow": 138.249,
+    "scavenger": 92.976,
+    "decomposer": 154.5475
+   },
+   "late": {
+    "main": 230.167,
+    "plants": 197.441,
+    "zoo": 424.347,
+    "minnow": 136.582,
+    "scavenger": 93.948,
+    "decomposer": 154.208
+   },
+   "gone": false,
+   "blocked": 0,
+   "highest": 909
+  },
+  {
+   "arm": "no-early_split",
+   "sea": "Reference",
+   "stream": 162097,
+   "name": "V-Abl-no-early_split-Reference-162097-160000-162000",
+   "code": "7c29b52ae6a772b9c0bb2ae0adbc4667196e1453",
+   "source_hash": "322051a5a5aada8a60acc2276951d2bd46be610dbef126361c2b286909df8191",
+   "origin": "4c8a87922d737a0c7899b2749271806616a5dcb9e1aaae8999e73c9382ef9145",
+   "whole": {
+    "main": 220.226,
+    "plants": 276.1905,
+    "zoo": 419.8035,
+    "minnow": 137.268,
+    "scavenger": 93.8425,
+    "decomposer": 155.1375
+   },
+   "late": {
+    "main": 219.494,
+    "plants": 201.378,
+    "zoo": 435.418,
+    "minnow": 138.301,
+    "scavenger": 95.832,
+    "decomposer": 154.585
+   },
+   "gone": false,
+   "blocked": 0,
+   "highest": 918
+  },
+  {
+   "arm": "no-early_split",
+   "sea": "Reference",
+   "stream": 162113,
+   "name": "V-Abl-no-early_split-Reference-162113-160000-162000",
+   "code": "7c29b52ae6a772b9c0bb2ae0adbc4667196e1453",
+   "source_hash": "322051a5a5aada8a60acc2276951d2bd46be610dbef126361c2b286909df8191",
+   "origin": "c569c05021be48e8cf69c1704469d6cde31106710bf8b778c5c30c3d604d87e7",
+   "whole": {
+    "main": 246.693,
+    "plants": 405.62,
+    "zoo": 417.301,
+    "minnow": 141.741,
+    "scavenger": 92.388,
+    "decomposer": 154.1675
+   },
+   "late": {
+    "main": 277.623,
+    "plants": 354.953,
+    "zoo": 426.62,
+    "minnow": 145.324,
+    "scavenger": 94.181,
+    "decomposer": 156.922
+   },
+   "gone": false,
+   "blocked": 0,
+   "highest": 911
+  },
+  {
+   "arm": "no-refuge",
+   "sea": "Straits",
+   "stream": 162011,
+   "name": "V-Abl-no-refuge-Straits-162011-160000-162000",
+   "code": "7c29b52ae6a772b9c0bb2ae0adbc4667196e1453",
+   "source_hash": "322051a5a5aada8a60acc2276951d2bd46be610dbef126361c2b286909df8191",
+   "origin": "ef2852543b4316a2db3179c52829f0a54c07c3f8211ef7caa406572f2c68c74a",
+   "whole": {
+    "main": 223.357,
+    "plants": 305.368,
+    "zoo": 395.371,
+    "minnow": 139.028,
+    "scavenger": 96.707,
+    "decomposer": 159.2985
+   },
+   "late": {
+    "main": 221.066,
+    "plants": 195.295,
+    "zoo": 410.73,
+    "minnow": 142.111,
+    "scavenger": 98.437,
+    "decomposer": 159.767
+   },
+   "gone": false,
+   "blocked": 0,
+   "highest": 925
+  },
+  {
+   "arm": "no-refuge",
+   "sea": "Straits",
+   "stream": 162029,
+   "name": "V-Abl-no-refuge-Straits-162029-160000-162000",
+   "code": "7c29b52ae6a772b9c0bb2ae0adbc4667196e1453",
+   "source_hash": "322051a5a5aada8a60acc2276951d2bd46be610dbef126361c2b286909df8191",
+   "origin": "f2fd76187a34ddca428af3c5e35b116b0cda4e03d28a01b3b87f42b79c63ca0c",
+   "whole": {
+    "main": 221.9445,
+    "plants": 312.1445,
+    "zoo": 390.774,
+    "minnow": 136.2725,
+    "scavenger": 99.419,
+    "decomposer": 158.0865
+   },
+   "late": {
+    "main": 223.974,
+    "plants": 208.773,
+    "zoo": 410.823,
+    "minnow": 136.868,
+    "scavenger": 101.476,
+    "decomposer": 157.654
+   },
+   "gone": false,
+   "blocked": 0,
+   "highest": 939
+  },
+  {
+   "arm": "no-refuge",
+   "sea": "Straits",
+   "stream": 162043,
+   "name": "V-Abl-no-refuge-Straits-162043-160000-162000",
+   "code": "7c29b52ae6a772b9c0bb2ae0adbc4667196e1453",
+   "source_hash": "322051a5a5aada8a60acc2276951d2bd46be610dbef126361c2b286909df8191",
+   "origin": "c653befdd4c171dc00b9d142cae3ad291819e92c540f7cb2dce71c015494eac1",
+   "whole": {
+    "main": 230.0705,
+    "plants": 384.9325,
+    "zoo": 400.6295,
+    "minnow": 135.9585,
+    "scavenger": 98.6055,
+    "decomposer": 158.5015
+   },
+   "late": {
+    "main": 245.071,
+    "plants": 320.092,
+    "zoo": 419.882,
+    "minnow": 135.315,
+    "scavenger": 99.43,
+    "decomposer": 159.118
+   },
+   "gone": false,
+   "blocked": 0,
+   "highest": 946
+  },
+  {
+   "arm": "no-refuge",
+   "sea": "Straits",
+   "stream": 162061,
+   "name": "V-Abl-no-refuge-Straits-162061-160000-162000",
+   "code": "7c29b52ae6a772b9c0bb2ae0adbc4667196e1453",
+   "source_hash": "322051a5a5aada8a60acc2276951d2bd46be610dbef126361c2b286909df8191",
+   "origin": "c7b18f0b9fff09a0e41ba663446520425241ac8231c8c841af05784899eb624a",
+   "whole": {
+    "main": 223.1895,
+    "plants": 311.4865,
+    "zoo": 399.07,
+    "minnow": 139.017,
+    "scavenger": 97.3905,
+    "decomposer": 158.3455
+   },
+   "late": {
+    "main": 225.491,
+    "plants": 205.144,
+    "zoo": 410.703,
+    "minnow": 143.892,
+    "scavenger": 96.766,
+    "decomposer": 156.54
+   },
+   "gone": false,
+   "blocked": 0,
+   "highest": 951
+  },
+  {
+   "arm": "no-refuge",
+   "sea": "Straits",
+   "stream": 162079,
+   "name": "V-Abl-no-refuge-Straits-162079-160000-162000",
+   "code": "7c29b52ae6a772b9c0bb2ae0adbc4667196e1453",
+   "source_hash": "322051a5a5aada8a60acc2276951d2bd46be610dbef126361c2b286909df8191",
+   "origin": "2bf833757cd9f35946856c5be46d2b9b09b8847ee1963af5274a5ecae70b69fe",
+   "whole": {
+    "main": 249.2275,
+    "plants": 494.4025,
+    "zoo": 420.1205,
+    "minnow": 137.507,
+    "scavenger": 95.772,
+    "decomposer": 156.2245
+   },
+   "late": {
+    "main": 287.666,
+    "plants": 516.891,
+    "zoo": 448.787,
+    "minnow": 138.391,
+    "scavenger": 97.329,
+    "decomposer": 158.888
+   },
+   "gone": false,
+   "blocked": 0,
+   "highest": 942
+  },
+  {
+   "arm": "no-refuge",
+   "sea": "Straits",
+   "stream": 162097,
+   "name": "V-Abl-no-refuge-Straits-162097-160000-162000",
+   "code": "7c29b52ae6a772b9c0bb2ae0adbc4667196e1453",
+   "source_hash": "322051a5a5aada8a60acc2276951d2bd46be610dbef126361c2b286909df8191",
+   "origin": "077ab4d3cdfa435eacc9ca9c0f620c64dbe568c7d02305f089e7deef1b37b74d",
+   "whole": {
+    "main": 229.777,
+    "plants": 373.423,
+    "zoo": 405.585,
+    "minnow": 137.5285,
+    "scavenger": 97.0,
+    "decomposer": 159.224
+   },
+   "late": {
+    "main": 244.463,
+    "plants": 284.938,
+    "zoo": 420.677,
+    "minnow": 137.878,
+    "scavenger": 98.115,
+    "decomposer": 159.44
+   },
+   "gone": false,
+   "blocked": 0,
+   "highest": 943
+  },
+  {
+   "arm": "no-refuge",
+   "sea": "Straits",
+   "stream": 162113,
+   "name": "V-Abl-no-refuge-Straits-162113-160000-162000",
+   "code": "7c29b52ae6a772b9c0bb2ae0adbc4667196e1453",
+   "source_hash": "322051a5a5aada8a60acc2276951d2bd46be610dbef126361c2b286909df8191",
+   "origin": "2dcb29fec357d3aa8b649b8372f60baa4f2e4e6194a27741c2e0cbe35e66874b",
+   "whole": {
+    "main": 228.0165,
+    "plants": 352.828,
+    "zoo": 399.441,
+    "minnow": 140.0105,
+    "scavenger": 98.0625,
+    "decomposer": 158.893
+   },
+   "late": {
+    "main": 234.783,
+    "plants": 272.753,
+    "zoo": 426.519,
+    "minnow": 144.166,
+    "scavenger": 98.842,
+    "decomposer": 159.615
+   },
+   "gone": false,
+   "blocked": 0,
+   "highest": 939
+  },
+  {
+   "arm": "no-refuge",
+   "sea": "Reference",
+   "stream": 162011,
+   "name": "V-Abl-no-refuge-Reference-162011-160000-162000",
+   "code": "7c29b52ae6a772b9c0bb2ae0adbc4667196e1453",
+   "source_hash": "322051a5a5aada8a60acc2276951d2bd46be610dbef126361c2b286909df8191",
+   "origin": "a17e57bf1ceaf9d3422f7bc714960a045a9984b840b698b080cdb48d26867908",
+   "whole": {
+    "main": 244.929,
+    "plants": 382.6765,
+    "zoo": 413.8115,
+    "minnow": 134.3615,
+    "scavenger": 93.2605,
+    "decomposer": 155.5965
+   },
+   "late": {
+    "main": 277.027,
+    "plants": 330.363,
+    "zoo": 413.992,
+    "minnow": 138.108,
+    "scavenger": 96.707,
+    "decomposer": 156.862
+   },
+   "gone": false,
+   "blocked": 0,
+   "highest": 915
+  },
+  {
+   "arm": "no-refuge",
+   "sea": "Reference",
+   "stream": 162029,
+   "name": "V-Abl-no-refuge-Reference-162029-160000-162000",
+   "code": "7c29b52ae6a772b9c0bb2ae0adbc4667196e1453",
+   "source_hash": "322051a5a5aada8a60acc2276951d2bd46be610dbef126361c2b286909df8191",
+   "origin": "7dcf8c5c645e7572c51f970ae3e1555848009c55075aa8d3e2eca68ae619da8a",
+   "whole": {
+    "main": 236.786,
+    "plants": 332.2595,
+    "zoo": 427.26,
+    "minnow": 137.527,
+    "scavenger": 93.704,
+    "decomposer": 152.298
+   },
+   "late": {
+    "main": 255.487,
+    "plants": 246.625,
+    "zoo": 437.39,
+    "minnow": 138.022,
+    "scavenger": 94.616,
+    "decomposer": 152.602
+   },
+   "gone": false,
+   "blocked": 0,
+   "highest": 919
+  },
+  {
+   "arm": "no-refuge",
+   "sea": "Reference",
+   "stream": 162043,
+   "name": "V-Abl-no-refuge-Reference-162043-160000-162000",
+   "code": "7c29b52ae6a772b9c0bb2ae0adbc4667196e1453",
+   "source_hash": "322051a5a5aada8a60acc2276951d2bd46be610dbef126361c2b286909df8191",
+   "origin": "8288ed4fa84f090959cccb3482a0676460301a7ed84c2007692d428d3ceb54b9",
+   "whole": {
+    "main": 217.004,
+    "plants": 262.6875,
+    "zoo": 419.322,
+    "minnow": 136.831,
+    "scavenger": 91.1505,
+    "decomposer": 153.8985
+   },
+   "late": {
+    "main": 217.145,
+    "plants": 165.997,
+    "zoo": 418.227,
+    "minnow": 139.042,
+    "scavenger": 93.491,
+    "decomposer": 154.804
+   },
+   "gone": false,
+   "blocked": 0,
+   "highest": 917
+  },
+  {
+   "arm": "no-refuge",
+   "sea": "Reference",
+   "stream": 162061,
+   "name": "V-Abl-no-refuge-Reference-162061-160000-162000",
+   "code": "7c29b52ae6a772b9c0bb2ae0adbc4667196e1453",
+   "source_hash": "322051a5a5aada8a60acc2276951d2bd46be610dbef126361c2b286909df8191",
+   "origin": "babf7120406f871d94d055ab4d914e568f0665e64edcec1abf8c058103d90299",
+   "whole": {
+    "main": 222.2675,
+    "plants": 267.9055,
+    "zoo": 422.195,
+    "minnow": 142.548,
+    "scavenger": 91.979,
+    "decomposer": 153.65
+   },
+   "late": {
+    "main": 226.383,
+    "plants": 193.131,
+    "zoo": 428.463,
+    "minnow": 144.03,
+    "scavenger": 92.203,
+    "decomposer": 153.891
+   },
+   "gone": false,
+   "blocked": 0,
+   "highest": 928
+  },
+  {
+   "arm": "no-refuge",
+   "sea": "Reference",
+   "stream": 162079,
+   "name": "V-Abl-no-refuge-Reference-162079-160000-162000",
+   "code": "7c29b52ae6a772b9c0bb2ae0adbc4667196e1453",
+   "source_hash": "322051a5a5aada8a60acc2276951d2bd46be610dbef126361c2b286909df8191",
+   "origin": "dd45577befd3ee929f35ca3200666fd3153c29ff7215f923c03ca229e981a7f2",
+   "whole": {
+    "main": 230.569,
+    "plants": 304.3245,
+    "zoo": 423.2495,
+    "minnow": 139.4525,
+    "scavenger": 91.263,
+    "decomposer": 153.6275
+   },
+   "late": {
+    "main": 244.573,
+    "plants": 226.494,
+    "zoo": 429.154,
+    "minnow": 142.197,
+    "scavenger": 91.617,
+    "decomposer": 153.124
+   },
+   "gone": false,
+   "blocked": 0,
+   "highest": 923
+  },
+  {
+   "arm": "no-refuge",
+   "sea": "Reference",
+   "stream": 162097,
+   "name": "V-Abl-no-refuge-Reference-162097-160000-162000",
+   "code": "7c29b52ae6a772b9c0bb2ae0adbc4667196e1453",
+   "source_hash": "322051a5a5aada8a60acc2276951d2bd46be610dbef126361c2b286909df8191",
+   "origin": "4c8a87922d737a0c7899b2749271806616a5dcb9e1aaae8999e73c9382ef9145",
+   "whole": {
+    "main": 232.25,
+    "plants": 315.3785,
+    "zoo": 424.9735,
+    "minnow": 139.271,
+    "scavenger": 91.8,
+    "decomposer": 155.2985
+   },
+   "late": {
+    "main": 247.58,
+    "plants": 225.284,
+    "zoo": 436.885,
+    "minnow": 139.443,
+    "scavenger": 91.48,
+    "decomposer": 154.35
+   },
+   "gone": false,
+   "blocked": 0,
+   "highest": 926
+  },
+  {
+   "arm": "no-refuge",
+   "sea": "Reference",
+   "stream": 162113,
+   "name": "V-Abl-no-refuge-Reference-162113-160000-162000",
+   "code": "7c29b52ae6a772b9c0bb2ae0adbc4667196e1453",
+   "source_hash": "322051a5a5aada8a60acc2276951d2bd46be610dbef126361c2b286909df8191",
+   "origin": "c569c05021be48e8cf69c1704469d6cde31106710bf8b778c5c30c3d604d87e7",
+   "whole": {
+    "main": 219.3075,
+    "plants": 260.7475,
+    "zoo": 415.657,
+    "minnow": 137.3465,
+    "scavenger": 89.0775,
+    "decomposer": 154.591
+   },
+   "late": {
+    "main": 221.563,
+    "plants": 164.542,
+    "zoo": 420.547,
+    "minnow": 139.132,
+    "scavenger": 90.514,
+    "decomposer": 153.269
+   },
+   "gone": false,
+   "blocked": 0,
+   "highest": 901
+  },
+  {
+   "arm": "no-nurseries",
+   "sea": "Straits",
+   "stream": 162011,
+   "name": "V-Abl-no-nurseries-Straits-162011-160000-162000",
+   "code": "110656848c546e919d6b524c947b63a7814f0977",
+   "source_hash": "77ef67bdc9f4152c3fcc18afd85ac281a4a94d3fb0701eb5334e21ab840faa3b",
+   "origin": "ef2852543b4316a2db3179c52829f0a54c07c3f8211ef7caa406572f2c68c74a",
+   "whole": {
+    "main": 144.281,
+    "plants": 123.963,
+    "zoo": 71.28,
+    "minnow": 1111.385,
+    "scavenger": 181.4935,
+    "decomposer": 707.5975
+   },
+   "late": {
+    "main": 86.237,
+    "plants": 69.146,
+    "zoo": 1.469,
+    "minnow": 1508.421,
+    "scavenger": 155.285,
+    "decomposer": 909.39
+   },
+   "gone": true,
+   "blocked": 73469,
+   "highest": 3072
+  },
+  {
+   "arm": "no-nurseries",
+   "sea": "Straits",
+   "stream": 162029,
+   "name": "V-Abl-no-nurseries-Straits-162029-160000-162000",
+   "code": "110656848c546e919d6b524c947b63a7814f0977",
+   "source_hash": "77ef67bdc9f4152c3fcc18afd85ac281a4a94d3fb0701eb5334e21ab840faa3b",
+   "origin": "f2fd76187a34ddca428af3c5e35b116b0cda4e03d28a01b3b87f42b79c63ca0c",
+   "whole": {
+    "main": 138.3515,
+    "plants": 125.817,
+    "zoo": 69.364,
+    "minnow": 1171.146,
+    "scavenger": 191.1365,
+    "decomposer": 692.2555
+   },
+   "late": {
+    "main": 87.968,
+    "plants": 64.054,
+    "zoo": 1.211,
+    "minnow": 1577.886,
+    "scavenger": 175.444,
+    "decomposer": 899.991
+   },
+   "gone": true,
+   "blocked": 141123,
+   "highest": 3072
+  },
+  {
+   "arm": "no-nurseries",
+   "sea": "Straits",
+   "stream": 162043,
+   "name": "V-Abl-no-nurseries-Straits-162043-160000-162000",
+   "code": "110656848c546e919d6b524c947b63a7814f0977",
+   "source_hash": "77ef67bdc9f4152c3fcc18afd85ac281a4a94d3fb0701eb5334e21ab840faa3b",
+   "origin": "c653befdd4c171dc00b9d142cae3ad291819e92c540f7cb2dce71c015494eac1",
+   "whole": {
+    "main": 136.382,
+    "plants": 112.784,
+    "zoo": 72.0705,
+    "minnow": 1121.9175,
+    "scavenger": 185.9265,
+    "decomposer": 672.909
+   },
+   "late": {
+    "main": 77.656,
+    "plants": 56.195,
+    "zoo": 0.4,
+    "minnow": 1527.995,
+    "scavenger": 165.891,
+    "decomposer": 843.451
+   },
+   "gone": true,
+   "blocked": 69071,
+   "highest": 3072
+  },
+  {
+   "arm": "no-nurseries",
+   "sea": "Straits",
+   "stream": 162061,
+   "name": "V-Abl-no-nurseries-Straits-162061-160000-162000",
+   "code": "110656848c546e919d6b524c947b63a7814f0977",
+   "source_hash": "77ef67bdc9f4152c3fcc18afd85ac281a4a94d3fb0701eb5334e21ab840faa3b",
+   "origin": "c7b18f0b9fff09a0e41ba663446520425241ac8231c8c841af05784899eb624a",
+   "whole": {
+    "main": 139.832,
+    "plants": 116.373,
+    "zoo": 72.996,
+    "minnow": 1128.505,
+    "scavenger": 195.3745,
+    "decomposer": 697.543
+   },
+   "late": {
+    "main": 86.381,
+    "plants": 64.905,
+    "zoo": 3.357,
+    "minnow": 1492.043,
+    "scavenger": 180.075,
+    "decomposer": 876.064
+   },
+   "gone": true,
+   "blocked": 87020,
+   "highest": 3072
+  },
+  {
+   "arm": "no-nurseries",
+   "sea": "Straits",
+   "stream": 162079,
+   "name": "V-Abl-no-nurseries-Straits-162079-160000-162000",
+   "code": "110656848c546e919d6b524c947b63a7814f0977",
+   "source_hash": "77ef67bdc9f4152c3fcc18afd85ac281a4a94d3fb0701eb5334e21ab840faa3b",
+   "origin": "2bf833757cd9f35946856c5be46d2b9b09b8847ee1963af5274a5ecae70b69fe",
+   "whole": {
+    "main": 135.1095,
+    "plants": 112.6095,
+    "zoo": 75.2195,
+    "minnow": 1122.241,
+    "scavenger": 200.3385,
+    "decomposer": 667.9865
+   },
+   "late": {
+    "main": 81.74,
+    "plants": 61.148,
+    "zoo": 1.185,
+    "minnow": 1503.146,
+    "scavenger": 179.28,
+    "decomposer": 827.15
+   },
+   "gone": true,
+   "blocked": 70483,
+   "highest": 3072
+  },
+  {
+   "arm": "no-nurseries",
+   "sea": "Straits",
+   "stream": 162097,
+   "name": "V-Abl-no-nurseries-Straits-162097-160000-162000",
+   "code": "110656848c546e919d6b524c947b63a7814f0977",
+   "source_hash": "77ef67bdc9f4152c3fcc18afd85ac281a4a94d3fb0701eb5334e21ab840faa3b",
+   "origin": "077ab4d3cdfa435eacc9ca9c0f620c64dbe568c7d02305f089e7deef1b37b74d",
+   "whole": {
+    "main": 143.6655,
+    "plants": 110.3445,
+    "zoo": 77.129,
+    "minnow": 1015.72,
+    "scavenger": 179.6215,
+    "decomposer": 734.382
+   },
+   "late": {
+    "main": 85.795,
+    "plants": 61.626,
+    "zoo": 6.637,
+    "minnow": 1350.902,
+    "scavenger": 152.632,
+    "decomposer": 942.756
+   },
+   "gone": true,
+   "blocked": 26398,
+   "highest": 3072
+  },
+  {
+   "arm": "no-nurseries",
+   "sea": "Straits",
+   "stream": 162113,
+   "name": "V-Abl-no-nurseries-Straits-162113-160000-162000",
+   "code": "110656848c546e919d6b524c947b63a7814f0977",
+   "source_hash": "77ef67bdc9f4152c3fcc18afd85ac281a4a94d3fb0701eb5334e21ab840faa3b",
+   "origin": "2dcb29fec357d3aa8b649b8372f60baa4f2e4e6194a27741c2e0cbe35e66874b",
+   "whole": {
+    "main": 138.669,
+    "plants": 115.7185,
+    "zoo": 74.2975,
+    "minnow": 1070.607,
+    "scavenger": 176.8675,
+    "decomposer": 700.752
+   },
+   "late": {
+    "main": 82.869,
+    "plants": 61.192,
+    "zoo": 1.169,
+    "minnow": 1433.439,
+    "scavenger": 156.661,
+    "decomposer": 916.527
+   },
+   "gone": true,
+   "blocked": 34847,
+   "highest": 3072
+  },
+  {
+   "arm": "no-nurseries",
+   "sea": "Reference",
+   "stream": 162011,
+   "name": "V-Abl-no-nurseries-Reference-162011-160000-162000",
+   "code": "110656848c546e919d6b524c947b63a7814f0977",
+   "source_hash": "77ef67bdc9f4152c3fcc18afd85ac281a4a94d3fb0701eb5334e21ab840faa3b",
+   "origin": "a17e57bf1ceaf9d3422f7bc714960a045a9984b840b698b080cdb48d26867908",
+   "whole": {
+    "main": 157.5175,
+    "plants": 134.592,
+    "zoo": 117.246,
+    "minnow": 968.511,
+    "scavenger": 98.9075,
+    "decomposer": 511.055
+   },
+   "late": {
+    "main": 116.541,
+    "plants": 67.383,
+    "zoo": 1.298,
+    "minnow": 1308.479,
+    "scavenger": 67.778,
+    "decomposer": 600.51
+   },
+   "gone": true,
+   "blocked": 0,
+   "highest": 2656
+  },
+  {
+   "arm": "no-nurseries",
+   "sea": "Reference",
+   "stream": 162029,
+   "name": "V-Abl-no-nurseries-Reference-162029-160000-162000",
+   "code": "110656848c546e919d6b524c947b63a7814f0977",
+   "source_hash": "77ef67bdc9f4152c3fcc18afd85ac281a4a94d3fb0701eb5334e21ab840faa3b",
+   "origin": "7dcf8c5c645e7572c51f970ae3e1555848009c55075aa8d3e2eca68ae619da8a",
+   "whole": {
+    "main": 156.428,
+    "plants": 153.5875,
+    "zoo": 95.336,
+    "minnow": 1126.934,
+    "scavenger": 105.61,
+    "decomposer": 512.924
+   },
+   "late": {
+    "main": 119.073,
+    "plants": 80.025,
+    "zoo": 0.422,
+    "minnow": 1550.369,
+    "scavenger": 81.229,
+    "decomposer": 624.623
+   },
+   "gone": true,
+   "blocked": 0,
+   "highest": 3001
+  },
+  {
+   "arm": "no-nurseries",
+   "sea": "Reference",
+   "stream": 162043,
+   "name": "V-Abl-no-nurseries-Reference-162043-160000-162000",
+   "code": "110656848c546e919d6b524c947b63a7814f0977",
+   "source_hash": "77ef67bdc9f4152c3fcc18afd85ac281a4a94d3fb0701eb5334e21ab840faa3b",
+   "origin": "8288ed4fa84f090959cccb3482a0676460301a7ed84c2007692d428d3ceb54b9",
+   "whole": {
+    "main": 179.9685,
+    "plants": 169.4865,
+    "zoo": 121.6655,
+    "minnow": 861.4705,
+    "scavenger": 105.1265,
+    "decomposer": 503.83
+   },
+   "late": {
+    "main": 157.37,
+    "plants": 96.015,
+    "zoo": 1.498,
+    "minnow": 1130.696,
+    "scavenger": 82.353,
+    "decomposer": 591.692
+   },
+   "gone": true,
+   "blocked": 0,
+   "highest": 2554
+  },
+  {
+   "arm": "no-nurseries",
+   "sea": "Reference",
+   "stream": 162061,
+   "name": "V-Abl-no-nurseries-Reference-162061-160000-162000",
+   "code": "110656848c546e919d6b524c947b63a7814f0977",
+   "source_hash": "77ef67bdc9f4152c3fcc18afd85ac281a4a94d3fb0701eb5334e21ab840faa3b",
+   "origin": "babf7120406f871d94d055ab4d914e568f0665e64edcec1abf8c058103d90299",
+   "whole": {
+    "main": 163.53,
+    "plants": 160.929,
+    "zoo": 110.772,
+    "minnow": 996.263,
+    "scavenger": 112.0005,
+    "decomposer": 529.2655
+   },
+   "late": {
+    "main": 130.149,
+    "plants": 81.338,
+    "zoo": 0.5,
+    "minnow": 1356.886,
+    "scavenger": 84.496,
+    "decomposer": 663.777
+   },
+   "gone": true,
+   "blocked": 0,
+   "highest": 2690
+  },
+  {
+   "arm": "no-nurseries",
+   "sea": "Reference",
+   "stream": 162079,
+   "name": "V-Abl-no-nurseries-Reference-162079-160000-162000",
+   "code": "110656848c546e919d6b524c947b63a7814f0977",
+   "source_hash": "77ef67bdc9f4152c3fcc18afd85ac281a4a94d3fb0701eb5334e21ab840faa3b",
+   "origin": "dd45577befd3ee929f35ca3200666fd3153c29ff7215f923c03ca229e981a7f2",
+   "whole": {
+    "main": 161.484,
+    "plants": 146.11,
+    "zoo": 111.2005,
+    "minnow": 965.738,
+    "scavenger": 126.627,
+    "decomposer": 502.136
+   },
+   "late": {
+    "main": 128.879,
+    "plants": 90.334,
+    "zoo": 0.928,
+    "minnow": 1240.123,
+    "scavenger": 109.144,
+    "decomposer": 586.252
+   },
+   "gone": true,
+   "blocked": 0,
+   "highest": 2810
+  },
+  {
+   "arm": "no-nurseries",
+   "sea": "Reference",
+   "stream": 162097,
+   "name": "V-Abl-no-nurseries-Reference-162097-160000-162000",
+   "code": "110656848c546e919d6b524c947b63a7814f0977",
+   "source_hash": "77ef67bdc9f4152c3fcc18afd85ac281a4a94d3fb0701eb5334e21ab840faa3b",
+   "origin": "4c8a87922d737a0c7899b2749271806616a5dcb9e1aaae8999e73c9382ef9145",
+   "whole": {
+    "main": 156.35,
+    "plants": 157.5425,
+    "zoo": 116.696,
+    "minnow": 1021.061,
+    "scavenger": 97.6325,
+    "decomposer": 543.8645
+   },
+   "late": {
+    "main": 113.934,
+    "plants": 78.199,
+    "zoo": 0.277,
+    "minnow": 1373.316,
+    "scavenger": 70.094,
+    "decomposer": 690.477
+   },
+   "gone": true,
+   "blocked": 0,
+   "highest": 2832
+  },
+  {
+   "arm": "no-nurseries",
+   "sea": "Reference",
+   "stream": 162113,
+   "name": "V-Abl-no-nurseries-Reference-162113-160000-162000",
+   "code": "110656848c546e919d6b524c947b63a7814f0977",
+   "source_hash": "77ef67bdc9f4152c3fcc18afd85ac281a4a94d3fb0701eb5334e21ab840faa3b",
+   "origin": "c569c05021be48e8cf69c1704469d6cde31106710bf8b778c5c30c3d604d87e7",
+   "whole": {
+    "main": 161.162,
+    "plants": 146.313,
+    "zoo": 102.5945,
+    "minnow": 981.718,
+    "scavenger": 108.5,
+    "decomposer": 518.208
+   },
+   "late": {
+    "main": 124.486,
+    "plants": 76.046,
+    "zoo": 0.392,
+    "minnow": 1277.961,
+    "scavenger": 91.116,
+    "decomposer": 642.473
+   },
+   "gone": true,
+   "blocked": 0,
+   "highest": 2721
+  }
+ ]
+}
