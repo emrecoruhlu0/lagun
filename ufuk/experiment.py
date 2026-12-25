@@ -55,8 +55,10 @@ def main():
                         help='Restart at 150000 with cumulative mobile food changes')
     from .balance import STAGES as BALANCE
     mobile.add_argument('--balance',type=int,choices=range(1,len(BALANCE)+1),help='Cumulative balanced food web at 160000')
-    from .balance import RULES
+    from .balance import RULES,PARTS,without_parts
     ap.add_argument('--without',action='append',choices=BALANCE,default=[],help='With --balance 4: remove one rule (ablation)')
+    ap.add_argument('--without-part',action='append',choices=PARTS,default=[],
+                    help='With --balance 4 or --rearrange: remove one piece of the nursery rule')
     ap.add_argument('--apex',action='store_true',help='With --balance 4: add the top predator')
     ap.add_argument('--parasite',action='store_true',help='With --balance 4 or --rearrange: add the contagious parasite')
     mobile.add_argument('--rearrange',action='store_true',
@@ -77,8 +79,10 @@ def main():
         ap.error('--future requires --ecology, --balance or --rearrange')
     if args.rearrange and not (args.journal and args.future):
         ap.error('--rearrange requires --journal and --future')
-    if (args.without or args.apex or args.parasite) and args.balance!=len(BALANCE) and not args.rearrange:
-        ap.error('--without, --apex and --parasite require --balance 4 or --rearrange')
+    if (args.without or args.without_part or args.apex or args.parasite) and args.balance!=len(BALANCE) and not args.rearrange:
+        ap.error('--without, --without-part, --apex and --parasite require --balance 4 or --rearrange')
+    if args.without_part and 'nurseries' in args.without:
+        ap.error('--without nurseries already removes every part')
     if args.camouflage and (args.ecology!='race' or not args.future):
         ap.error('--camouflage requires --ecology race and --future')
     if (args.ecology or args.balance or args.rearrange) and any((args.limit is not None,args.rounds,args.brain_mode,args.food_web,args.survey)):
@@ -102,12 +106,14 @@ def main():
         start_survey(r,args.survey)
     rules=[k for k in RULES if (k in BALANCE and k not in args.without) or (k=='apex' and args.apex)
            or (k=='parasite' and args.parasite)]
+    if args.without_part:
+        rules=without_parts(rules,args.without_part)
     if args.rearrange:
         from .balance import rearrange
         rearrange(r.w.pools[0],rules,args.future)
     if args.balance:
         from .balance import install
-        if args.without or args.apex or args.parasite:
+        if args.without or args.without_part or args.apex or args.parasite:
             install(r.w.pools[0],rules=rules,future=args.future)
         else:
             install(r.w.pools[0],args.balance,future=args.future)

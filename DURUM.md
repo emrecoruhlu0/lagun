@@ -31,14 +31,14 @@ Kullanıcı 22 Aralık'ta önerilen sırayı onayladı: yedek, geçmiş sayfası
 
 - **Bitti:** Dell yedeği ([DEPOLAMA.md](DEPOLAMA.md)) ve `Gecmis.html` sayfasının bölünmesi (`f517296`, `c5afd7c`).
 - **Durduruldu:** Koşular kullanıcının isteğiyle durduruldu. Yeniden başlatmadan önce sor. Parazitte 14 koşunun 10'u tamam. 5'i `history/runs` içinde ama commitlenmedi, 5'i `ufuk/journal` içinde ve `freeze_run` bekliyor. Eksik dört koşu: iki denizde `162097` ve `162113`. Farklı başlangıçlar (20 koşu) ve uzun koşu (80 bölüm) başlamadı.
-- **Parazit sonucundan önce:** Birkaç `V-Abl-full` kaydının yeni kodla baştan sona aynı çıktığını doğrula. Karşılaştırma onlara dayanıyor.
+- **Parazit sonucundan önce:** Birkaç `V-Abl-full` kaydının yeni kodla baştan sona aynı çıktığını doğrula. Karşılaştırma onlara dayanıyor. 25 Aralık: `162011` akışında iki denizin kaydı aynı çıktı (`ufuk.nursery_parts --check`).
 
-- **Kuramsal inceleme (23 Aralık):** Koşu açılmadan yapıldı. Sıra değişti: beyin laboratuvarı ve dengeyi üç parçaya ayırma öne alındı. İkisinin ön kaydı [FIKIRLER.md](FIKIRLER.md#yeni-iki-deney-ön-kayıt) içinde. Beyin laboratuvarının kodu hazır ([ufuk/brain_lab.py](ufuk/brain_lab.py)), hızlı öğrenen üçüncü düzen de eklendi, asıl deneyi çalıştırılmadı. Denge deneyinin kodu yazılmadı.
+- **Kuramsal inceleme (23 Aralık):** Koşu açılmadan yapıldı. Sıra değişti: beyin laboratuvarı ve dengeyi üç parçaya ayırma öne alındı. İkisinin ön kaydı [FIKIRLER.md](FIKIRLER.md#yeni-iki-deney-ön-kayıt) içinde. Beyin laboratuvarının kodu hazır ([ufuk/brain_lab.py](ufuk/brain_lab.py)), hızlı öğrenen üçüncü düzen de eklendi, asıl deneyi çalıştırılmadı. Denge deneyinin kodu da hazır ([ufuk/nursery_parts.py](ufuk/nursery_parts.py)), koşuları başlamadı.
 
 ## Bekleyen kararlar
 
 1. Beyin laboratuvarının asıl deneyinin ne zaman çalıştırılacağı: `python -X utf8 -m ufuk.brain_lab --run -j 4`, en az bir saat.
-2. Denge deneyinin kodunun yazılması ve koşulara ne zaman devam edileceği. Parazitin eksik dört koşusu da buna bağlı.
+2. Denge deneyinin 42 koşusunun ne zaman başlatılacağı: `python -X utf8 -m ufuk.nursery_parts --run -j 4`. Parazitin eksik dört koşusu da bekliyor.
 3. `ufuk/journal` içindeki 179 fazla yerel kopyanın silinmesi, yaklaşık 7 GB. Dört `Lag-*` canlı oturumu ve yeni `V-Para-*` kayıtları kalır.
 
 ## Dikkat edilecekler
@@ -53,7 +53,7 @@ Kullanıcı 22 Aralık'ta önerilen sırayı onayladı: yedek, geçmiş sayfası
 
 ```
 python -X utf8 run_tests.py --all -j 6
-python -X utf8 -m ufuk.experiment --journal history/runs/V-Web3-{deniz}-155000-160000.sqlite --at 160000 --steps 2000 --balance 4 [--apex | --without KURAL] --future AKIŞ --name AD
+python -X utf8 -m ufuk.experiment --journal history/runs/V-Web3-{deniz}-155000-160000.sqlite --at 160000 --steps 2000 --balance 4 [--apex | --without KURAL | --without-part PARÇA] --future AKIŞ --name AD
 python -X utf8 -m ufuk.freeze_run AD
 python -X utf8 -m ufuk.effects
 python -X utf8 -m ufuk.timeline

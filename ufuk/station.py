@@ -98,8 +98,11 @@ def journal_row(file, detailed=False, since=None, *, at=None):
             if 'balance' in info:
                 rules=info['balance']['rules']
                 name=('Yavru alanları','Besin geçişi','Sürü','Denge')[len(rules)-1] if len(rules)<=4 else 'Denge'
-                from .balance import STAGES
+                from .balance import STAGES,PARTS
                 gone=[r for r in STAGES if r not in rules] if rules!=list(STAGES[:len(rules)]) else []
+                if set(rules)&set(PARTS):
+                    # Only some pieces of the nursery rule are missing.
+                    gone=[r for r in gone if r!='nurseries']+[r for r in PARTS if r not in rules]
                 if gone:
                     name='Denge · '+', '.join(gone)+' çıkarıldı'
                 if 'apex' in rules:

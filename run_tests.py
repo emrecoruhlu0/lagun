@@ -24,7 +24,7 @@ SLOW = {
     'ufuk.test_station', 'ufuk.test_journal', 'ufuk.test_web3', 'ufuk.test_ecology',
     'dallar.test_branches', 'ufuk.test_straits', 'ufuk.test_wide', 'ufuk.test_foodweb',
     'ufuk.test_hunting', 'ufuk.test_memory', 'ufuk.test_spikes', 'ufuk.test_rounds',
-    'ufuk.test_circuits', 'ufuk.test_founders', 'pelagic.test_volume',
+    'ufuk.test_circuits', 'ufuk.test_founders', 'pelagic.test_volume', 'ufuk.test_nursery_parts',
 }
 
 

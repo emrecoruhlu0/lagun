@@ -103,8 +103,8 @@ function mapName(g){
         name+(g.geography==='straits-v1'?'':' · Kontrol')
 }
 function ruleNote(g){
- const all=['nurseries','switching','coordination','nursery_return'],names={nurseries:'yavru alanları',switching:'besin değiştirme',coordination:'sürü',nursery_return:'üreme alanı'}
- const gone=all.filter(r=>!g.rules.includes(r))
+ const all=['nurseries','switching','coordination','nursery_return'],names={nurseries:'yavru alanları',switching:'besin değiştirme',coordination:'sürü',nursery_return:'üreme alanı',quota:'kota',early_split:'erken bölünme',refuge:'sığınak'},parts=['quota','early_split','refuge']
+ const split=parts.some(r=>g.rules.includes(r)),gone=[...all.filter(r=>!g.rules.includes(r)&&!(split&&r==='nurseries')),...(split?parts.filter(r=>!g.rules.includes(r)):[])]
  return (gone.length?' · '+gone.map(r=>names[r]).join(', ')+' çıkarıldı':'')+(g.rules.includes('apex')?' · Tepe avcı':'')+(g.future?' · Tohum '+g.future:'')
 }
 function label(g){

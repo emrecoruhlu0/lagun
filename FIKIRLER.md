@@ -112,6 +112,16 @@ Diğer bütün ölçüler ikincildir. Beklenen yönler tahmindir.
 - **Sınırlar:** 14 çift iki başlangıç durumundan gelir. Erken bölünme ile sığınağın kotasız ortamdaki ayrı etkileri bu düzende ölçülmez.
 - **Maliyet:** 42 koşu, 84.000 adım, arşivde yaklaşık 1,5 GB. Git kopyasıyla yaklaşık 3 GB.
 
+**Kod ve ön kayda ek, 25 Aralık 2026.** Hiçbir yeni koşu başlamadan yazıldı. Yukarıdaki düzen, ana ölçü ve sınama değişmedi. Kod: [ufuk/nursery_parts.py](ufuk/nursery_parts.py).
+
+- **Çöküş tanımı.** Ön kayıtta eksikti. Koşuların en az yarısında zooplankton 162.000. adımda sıfırsa o kol çökmüş sayılır.
+- **Birden çok kol çökerse:** Kotasız kol başka bir kolla birlikte çökerse dengeyi tek başına kotaya bağlamayız.
+- **Aralık:** Hodges–Lehmann merkezi ve işaretli sıra testinin tersinden gelen %98,3 aralığı. Üç sınamanın 0,0167 sınırıyla aynı kararı verir.
+- **Ortak sınır:** Kota kalkınca 3.072 canlılık küçük canlı sınırı devreye girebilir. Sınıra dayanan koşu sayısı yazılır, çünkü o zaman kol tamamen sınırsız değildir.
+- **Uyumluluk:** Sağlandı. `162011` akışında `V-Abl-full` ve `V-Abl-no-nurseries`, iki denizde baştan sona yeniden oynatıldı. Dört kaydın 2.000 adımının hepsi ve son durumları aynı çıktı. Kapalı parçaların rastgele sayı çekmediği testte doğrulanıyor.
+- **Kurallar:** Tam kural eskisi gibi `nurseries` adıyla kaydedilir. Yeni kollar kalan parçaları `quota`, `early_split`, `refuge` adlarıyla yazar. Kayıt biçimi değişmedi.
+- **Sıra:** `--check`, `--run -j 4`, `--archive -j 4`, `--report`. `--run` commitlenmemiş veya bu sınamadan geçmemiş kodla başlamaz, biten koşuları atlar. `--report` 42 koşunun hepsi arşivde değilse sonuç göstermez.
+
 ## Sıradaki üç deney, ön kayıt
 
 > **23 Aralık 2026 durumu.** Aşağıdaki ön kayıt değiştirilmedi. Parazitin 14 koşusundan 10'u tamam. "Farklı başlangıçlarla yavru alanları" yerine yukarıdaki parçalara ayırma deneyi önerildi. Tepe avcıyla uzun koşu ondan sonraya bırakıldı. İkisi de başlamadı.

@@ -15,14 +15,27 @@ from .parasite import Parasitized, export as export_parasite, stats as parasite_
 STAGES=('nurseries','switching','coordination','nursery_return')
 # Rules that can be added after the four stages. Any ordered subset of RULES
 # can be selected, so each rule can also be removed alone (ablation).
-RULES=STAGES+('apex','parasite')
+# 'nurseries' can also be split. PARTS select its pieces in place of the whole:
+# crowding odds, early division of zooplankton, hiding and dodging from minnows.
+PARTS=('quota','early_split','refuge')
+RULES=STAGES+('apex','parasite')+PARTS
 # Space scales for density-dependent settlement, not population ceilings.
 SPACE=(255.,82.,52.,82.)
 
 
 def valid(rules):
     return (type(rules) is list and len(rules)>0 and len(set(rules))==len(rules)
-            and all(r in RULES for r in rules) and rules==sorted(rules,key=RULES.index))
+            and all(r in RULES for r in rules) and rules==sorted(rules,key=RULES.index)
+            # One spelling per world: all three pieces together are 'nurseries'.
+            and not ('nurseries' in rules and set(rules)&set(PARTS)) and not set(PARTS)<=set(rules))
+
+
+def without_parts(rules,removed):
+    """Rule list with some pieces of 'nurseries' taken out."""
+    if 'nurseries' not in rules or not removed or not set(removed)<=set(PARTS):
+        raise ValueError('Choose pieces of an active nursery rule')
+    kept=[k for k in PARTS if k not in removed]
+    return sorted([r for r in rules if r!='nurseries']+kept,key=RULES.index)
 
 
 def install(p,stage=None,*,rules=None,state=None,future=0):
@@ -56,6 +69,7 @@ def install(p,stage=None,*,rules=None,state=None,future=0):
 
 def select(p,rules):
     p.rules=frozenset(rules)
+    p.nursery=frozenset(PARTS) if 'nurseries' in rules else p.rules&set(PARTS)
     # The old stage number for cumulative stages, kept for reports and labels.
     p.balance=len(rules) if list(rules)==list(STAGES[:len(rules)]) else None
 
@@ -101,7 +115,7 @@ class Balanced(TopPredator,Parasitized,Contest):
         return state
 
     def can_split(self,b):
-        if 'nurseries' not in self.rules:
+        if 'early_split' not in self.nursery:
             return super().can_split(b)
         # Early division for small filter feeders. Both halves still pay
         # their own metabolism, and total energy is unchanged by division.
@@ -110,7 +124,7 @@ class Balanced(TopPredator,Parasitized,Contest):
     def has_space(self,b,counts):
         if not super().has_space(b,counts):
             return False
-        if 'nurseries' not in self.rules:
+        if 'quota' not in self.nursery:
             return True
         # An available nursery becomes rarer with competition. Failure
         # leaves reserves with the parent and does not remove a living animal.
@@ -125,7 +139,7 @@ class Balanced(TopPredator,Parasitized,Contest):
     def small_food_visible(self,b,item):
         if not super().small_food_visible(b,item):
             return False
-        if isinstance(item,Small) and 'nurseries' in self.rules:
+        if isinstance(item,Small) and 'refuge' in self.nursery:
             # Small grazers can hide among bottom relief and use camouflage
             # against minnows too. Sight alone does not guarantee capture.
             cover=.40*self.shelter(item)+.23*item.guard[0]
@@ -135,7 +149,7 @@ class Balanced(TopPredator,Parasitized,Contest):
         return True
 
     def feed_small(self,b,target):
-        if isinstance(target,Small) and 'nurseries' in self.rules:
+        if isinstance(target,Small) and 'refuge' in self.nursery:
             dodge=.22+.35*target.guard[1]+.20*target.sense-.16*b.swim
             if self.small_rng.random()<dodge:
                 self.small_counts['dodge_minnow']+=1
