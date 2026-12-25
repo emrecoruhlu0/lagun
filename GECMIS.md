@@ -986,6 +986,64 @@ Yukarıdaki yedi akışta kamuflaj 14 koşunun 13'ünde yükselmişti. Bütün a
 
 **Yeniden üretme.** `python -X utf8 -m ufuk.experiment --journal history/runs/V-Web3-{deniz}-155000-160000.sqlite --at 160000 --steps 2000 --balance 4 [--apex | --without {kural}] --future {akış} --name {yeni_ad}`. Etki sayfası `python -X utf8 -m ufuk.effects` ile üretilir.
 
+### Yavru alanlarının üç parçası
+
+25 Aralık 2026 · [Ön kayıt](FIKIRLER.md#2-dengeyi-üç-parçaya-ayırma) · [Ölçümler](history/denge_parcalari.json) · [Kod](ufuk/nursery_parts.py)
+
+Önceki deney yavru alanları kuralının dengeyi taşıdığını gösterdi, ama kural üç parçayı birlikte açıyordu. Bu deney parçaları tek tek çıkarır.
+
+- **Parçalar.** Kota, dört küçük grupta kalabalıkta bölünmeyi zorlaştırır. Erken bölünme, zooplanktonun daha genç ve az enerjiyle bölünmesidir. Sığınak, zooplanktonun küçük yüzücülerden saklanması ve kaçmasıdır.
+- **Düzen.** Başlangıç `V-Web3-{deniz}-155000-160000` kaydının 160.000. adımı, adım aralığı 160.000–162.000. Akışlar `162011`, `162029`, `162043`, `162061`, `162079`, `162097`, `162113`. Üç yeni kol, iki deniz, 42 koşu, 84.000 yeni adım, hepsi `7c29b52` sürümüyle. Besin, başlangıç nüfusu ve nüfus sınırı kollarda aynıdır. Tam kural ve hiçbiri kolları önceki deneyin kayıtlarıdır.
+- **Doğrulama.** 42 koşu yeniden oynatılarak arşivlendi. `162011` akışının altı koşusu Python ile, 36'sı Rust çekirdeğiyle doğrulandı.
+
+| Çıkarılan parça, 14 çift | Zooplankton oranı | %98,3 aralığı | Artan / azalan çift | p | Sonda tükenen |
+|---|---:|---:|---:|---:|---:|
+| Kota | 0,310 | 0,269–0,355 | 0 / 14 | 0,0001 | 14 / 14 |
+| Erken bölünme | 0,986 | 0,964–0,999 | 2 / 12 | 0,0085 | 0 / 14 |
+| Sığınak | 0,995 | 0,979–1,010 | 5 / 9 | 0,36 | 0 / 14 |
+| Üçü birden, önceden biliniyordu | 0,219 | 0,181–0,262 | 0 / 14 | sınama dışı | 14 / 14 |
+
+Oran, 160.001–162.000 ortalamasının aynı deniz ve akıştaki tam kurala oranıdır. Sınama sınırı 0,0167.
+
+**Dengeyi kota taşıyor.** Kota kalkınca zooplankton 14 koşunun 14'ünde 162.000. adıma kadar tükendi. Erken bölünme ve sığınak açık olduğu hâlde bunu önleyemedi. Önceden yazılan tahmin zooplanktonun artmasıydı, tersi çıktı.
+
+**Olası yol küçük yüzücüler.** Kotasız kolda son 1.000 adımda küçük yüzücü yaklaşık 10 katına çıktı (ortanca 140'tan 1.443'e). Ana canlı oranı 0,40, üretici oranı 0,28 oldu. Kota dört gruba birden uygulandığı için hangi grubun kotasının belirleyici olduğu bu deneyde ayrılamıyor.
+
+**Erken bölünmenin etkisi çok küçük.** Çıkarılınca zooplankton yaklaşık %1,4 azaldı. Fark sınamayı geçti, ama dengeyi etkileyecek büyüklükte değil. **Sığınakta fark bulunmadı.** Bu, etkisinin sıfır olduğunu göstermez. İkisi de yalnız kota açıkken ölçüldü.
+
+**Sınırlar.** 14 çift iki başlangıç durumundan gelir. Kotasız 8 koşu 3.072 canlılık ortak sınıra dayandı, yani bu kol tamamen sınırsız değildi. Adım sayısı 2.000 ile sınırlı.
+
+**Yeniden üretme.** `python -X utf8 -m ufuk.nursery_parts --check`, `--run -j 4`, `--archive -j 4`, `--report`.
+
+### Beyin laboratuvarı
+
+25 Aralık 2026 · [Ön kayıt](FIKIRLER.md#1-beyin-laboratuvarı) · [Ölçümler](history/beyin_laboratuvari.json) · [Kod](ufuk/brain_lab.py)
+
+Soru: bir canlı, anlamı yaşamı içinde değişen bir ipucunu öğrenebilir mi? `V-Bal4-{deniz}-198000-200000` kayıtlarının 200.000. adımındaki 172 Boğazlar ve 124 Ufuk canlısının kopyaları sınandı. Dünya ilerletilmedi. Beş kol, canlı başına 10 ipucu dizisi, 14,8 milyon karar, sürüm `7c29b52`.
+
+| Öğrenme açık − kapalı | Boğazlar | Ufuk |
+|---|---:|---:|
+| Mevcut düzen | 0,0000 | 0,0000 |
+| Denemeli düzen, ana karşılaştırma | 0,0000 | 0,0000 |
+| Hızlı düzen, katsayı 0,25 | 0,0000 | −0,0001 |
+
+**Geçme koşulu sağlanmadı.** Fark iki denizde de en az 0,05 olmalıydı. Doğru dönüş oranı bütün kollarda 0,50 dolayında kaldı. Aynı görevde basit bir öğrenici 0,988 alıyor, yani görev öğrenilebilir. Hızlı düzen de geçmediği için ön kayda göre dünya koşusu açılmaz, önce ağların yapısı incelenir.
+
+**Sonradan yapılan inceleme.** Ön kayıtta yoktu. [Betik](history/analiz_beyin_yollari.py) hızlı düzende bir dizinin ilk 200 kararına bakar.
+
+| 296 canlıdan | Sayı |
+|---|---:|
+| Dönüşe giden, öğrenebilen bağı olan | 296 |
+| Bu bağlara sol ışından yolu olan | 122 |
+| Bu bağlara sağ ışından yolu olan | 5 |
+| İki ışından da yolu olan | 0 |
+| Bu bağları besleyen bir hücresi görevde ateşleyen | 2 |
+| Herhangi bir ağırlığı 0,01'den çok değişen | 293 |
+
+Ağırlıklar değişiyor, ama değişim dönüşe ulaşmıyor. Dönüşü besleyen hücreler bu görevde susuyor. Yalnız iki uç ışın yandığı için bu tablo, hücrelerin dünyada da sustuğunu göstermez.
+
+**Yeniden üretme.** `python -X utf8 -m ufuk.brain_lab --run -j 4`. Var olan sonucun üzerine yazmaz.
+
 ## Gözlem defteri
 
 [3B ortak av](history/Ortak-av-161626.png) · [Oynatıcı ve av istatistikleri](history/Gozlem-161626.png) · [Bireyin sinir ağı](history/Noron-162000.png)

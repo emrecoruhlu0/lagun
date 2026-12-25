@@ -44,6 +44,8 @@ Diğer bütün ölçüler ikincildir. Beklenen yönler tahmindir.
 
 ### 1. Beyin laboratuvarı
 
+> **Sonuç, 25 Aralık 2026:** Geçmedi, hızlı düzen de geçmedi. Dünya koşusu açılmaz, önce ağların yapısı incelenir. [Ayrıntılar](GECMIS.md#beyin-laboratuvarı). Aşağıdaki ön kayıt değiştirilmedi.
+
 **Soru:** Bir canlı, anlamı yaşamı içinde değişen bir ipucunu öğrenebilir mi? Öğrenemiyorsa engel sabit refleks ve denemesiz ağ mı?
 
 - **Canlılar:** `V-Bal4-{deniz}-198000-200000` kayıtlarının 200.000. adımındaki 172 Boğazlar ve 124 Ufuk canlısının bellekteki kopyaları. Dünya ilerletilmez, kayıtlar değişmez.
@@ -89,6 +91,8 @@ Diğer bütün ölçüler ikincildir. Beklenen yönler tahmindir.
 - **Süre:** 14,8 milyon karar. Önceki 1 ms tahmini kayıt yüklemeyi de içeriyordu. Yeniden ölçüm: Python ile 0,35 ms, Rust çekirdeğiyle 0,04 ms. İki yol aynı sonucu verir. Dört süreçte yaklaşık 5 dakika.
 
 ### 2. Dengeyi üç parçaya ayırma
+
+> **Sonuç, 25 Aralık 2026:** Yalnız kotasız kol çöktü, 14 / 14. Kotasız kol için yazılan tahmin yanlış çıktı. [Ayrıntılar](GECMIS.md#yavru-alanlarının-üç-parçası). Aşağıdaki ön kayıt değiştirilmedi.
 
 **Soru:** `nurseries` kuralının hangi parçası zooplanktonu koruyor?
 
@@ -143,7 +147,12 @@ Diğer bütün ölçüler ikincildir. Beklenen yönler tahmindir.
 
 ## Sırada
 
-Önce [yeni iki deney](#yeni-iki-deney-ön-kayıt): beyin laboratuvarı ve dengeyi üç parçaya ayırma. Tepe avcıyla uzun koşu bunlardan sonra. Ardından aşağıdaki adaylar.
+[Yeni iki deney](#yeni-iki-deney-ön-kayıt) 25 Aralık'ta bitti. Sonuçlarından çıkan iki adım, ikisinin de ön kaydı henüz yazılmadı:
+
+1. **Daha yumuşak kota.** Bugünkü eğri (üs 10) bölünmeyi sınırda neredeyse aniden kesiyor. Daha yumuşak bir eğrinin zooplanktonu koruyup korumadığı sınanır.
+2. **Işından dönüşe yol.** Ağlarda dönüşü besleyen hücreler laboratuvar görevinde susuyor. Öğrenmeden önce bu yolun nasıl oluşabileceği incelenir.
+
+Tepe avcıyla uzun koşu bunlardan sonra. Ardından aşağıdaki adaylar.
 
 ## Adaylar
 
