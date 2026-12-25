@@ -50,8 +50,11 @@ class Web3(Web2):
     def shelter(self,b):
         if self.stage < 2:
             return 0.
+        cover = self.refuges[int(b.y)][int(b.x)]
+        if not cover:
+            return 0.
         gap = self.floor(b.x,b.y) - b.z
-        return self.refuges[int(b.y)][int(b.x)] * max(0.,min(1.,(3.5-gap)/2.5))
+        return cover * max(0.,min(1.,(3.5-gap)/2.5))
 
     def move_small(self,b,target):
         if self.stage >= 2 and target is None:

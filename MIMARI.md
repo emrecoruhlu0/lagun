@@ -28,6 +28,8 @@ Her yeni deney bir öncekinin kurallarını devralan bir alt sınıftır. Eski d
 
 Sinir ağları ayrı bir zincirdir. [brain.py](brain.py) içindeki `EvolvableBrain` temel ağdır. [ufuk/memory.py](ufuk/memory.py) hafızayı, [ufuk/spikes.py](ufuk/spikes.py) ateşleyen hücreleri, [ufuk/circuits.py](ufuk/circuits.py) birikimli devreleri ekler. [ufuk/brain_lab.py](ufuk/brain_lab.py) kayıtlı canlıların kopyalarıyla öğrenmeyi dünya ilerletmeden sınar.
 
+**Hızlı yol.** [ufuk/native.py](ufuk/native.py), sinir ağının [Rust çekirdeğini](ufuk/circuits.rs) derler ve bağlar. Bir süreçte `accelerate()` çağrılmadıkça her şey Python ile çalışır. Çekirdek yalnız `regions` kipini üstlenir. [ufuk/circuits.py](ufuk/circuits.py) asıl tanımdır, birinde yapılan değişiklik ötekinde de yapılmalı ve `ufuk.test_native` geçmelidir.
+
 [ufuk/balance.py](ufuk/balance.py) içindeki `nurseries` kuralı üç parçaya ayrılabilir: `quota`, `early_split`, `refuge`. [ufuk/nursery_parts.py](ufuk/nursery_parts.py) bu parçaları tek tek çıkaran deneyi yürütür ve çözümler.
 
 Ufuk katmanları bir dünyaya `install(...)` işleviyle takılır. Bu işlev kayıttaki kural sürümünü kontrol eder ve nesnenin sınıfını değiştirir, örneğin `p.__class__ = Wild`. Kaydedilmiş bir dünya geri yüklenirken aynı sıra tekrarlanır.

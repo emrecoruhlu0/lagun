@@ -212,9 +212,9 @@ class Analysis(unittest.TestCase):
                   patch.object(lab, 'ProcessPoolExecutor', ThreadPoolExecutor),
                   patch.dict(lab.ANIMALS, {sea: herd for sea in lab.SEAS}),
                   redirect_stdout(io.StringIO()) as text):
-                lab.run(1)
+                lab.run(1, False)
                 with self.assertRaises(SystemExit):
-                    lab.run(1)
+                    lab.run(1, False)
             result = json.loads(out.read_text(encoding='utf8'))
         self.assertEqual(len(result['arms']), 5)
         self.assertEqual(np.shape(result['records']['Straits']['scores']), (4, 5, 1))

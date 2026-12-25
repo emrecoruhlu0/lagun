@@ -4,9 +4,19 @@ from .spikes import Cells, PulseBrain, MAX_CHANGE, hidden, STAGES
 
 QUIET = 64
 MOTOR_RETENTION = .8
+# Set by native.accelerate(). The Python code below stays the reference.
+KERNEL = None
 
 
 class CircuitCells(Cells):
+    # Exploratory turn of the brain laboratory. Worlds never set it.
+    noise = 0.
+    _bound = None
+
+    def __getstate__(self):
+        # Addresses of the native kernel belong to this object only.
+        return {k: v for k, v in self.__dict__.items() if k != '_bound'}
+
     def __init__(self, b, mode, genes=None):
         super().__init__(b, 'lif', genes)
         self.mode = mode
@@ -176,6 +186,9 @@ class CircuitCells(Cells):
     def feedback(self, reward):
         # Two abstract modulators. The body supplies a signed outcome after acting.
         self.reward = reward
+        if KERNEL is not None and KERNEL.suits(self):
+            KERNEL.feedback(self, reward)
+            return
         self.tone[0] = .70 * self.tone[0] + .30 * reward
         self.tone[1] = .92 * self.tone[1] + .08 * max(0., -reward)
         gain = .5 * reward + .5 * self.tone[0]
@@ -186,6 +199,10 @@ class CircuitCells(Cells):
         self.delta[self.cut] = 0.
 
     def run(self, inputs, rounds):
+        if KERNEL is not None and KERNEL.suits(self) and not getattr(self, 'watch', False):
+            return KERNEL.run(self, inputs, rounds)
+        if self.noise:
+            raise ValueError('Exploration needs the laboratory cell or the native kernel')
         values = np.zeros(self.size)
         values[:self.n] = inputs
         values[self.ids] = self.fired

@@ -163,7 +163,7 @@ class Guards(unittest.TestCase):
         with patch.object(lab, 'parallel') as started:
             with patch.object(lab, 'modified', lambda: [' M x.py']), self.assertRaises(SystemExit):
                 lab.run(1)
-            with patch.object(lab, 'modified', lambda: []), patch.object(lab, 'proven', lambda: False), \
+            with patch.object(lab, 'modified', lambda: []), patch.object(lab, 'proven', lambda fast: False), \
                     self.assertRaises(SystemExit):
                 lab.run(1)
             started.assert_not_called()
@@ -171,7 +171,7 @@ class Guards(unittest.TestCase):
     def test_run_resumes_and_never_overwrites(self):
         with tempfile.TemporaryDirectory() as a, tempfile.TemporaryDirectory() as b:
             with patch.object(lab, 'LOCAL', Path(a)), patch.object(lab, 'ARCHIVES', Path(b)), \
-                    patch.object(lab, 'modified', lambda: []), patch.object(lab, 'proven', lambda: True), \
+                    patch.object(lab, 'modified', lambda: []), patch.object(lab, 'proven', lambda fast: True), \
                     patch.object(lab, 'parallel') as started:
                 first, second = lab.runs()[:2]
                 (Path(b) / (lab.run_name(*first) + '.sqlite')).touch()

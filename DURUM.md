@@ -37,14 +37,15 @@ Kullanıcı 22 Aralık'ta önerilen sırayı onayladı: yedek, geçmiş sayfası
 
 ## Bekleyen kararlar
 
-1. Beyin laboratuvarının asıl deneyinin ne zaman çalıştırılacağı: `python -X utf8 -m ufuk.brain_lab --run -j 4`, en az bir saat.
+1. Beyin laboratuvarının asıl deneyinin ne zaman çalıştırılacağı: `python -X utf8 -m ufuk.brain_lab --run -j 4`, yaklaşık 5 dakika.
 2. Denge deneyinin 42 koşusunun ne zaman başlatılacağı: `python -X utf8 -m ufuk.nursery_parts --run -j 4`. Parazitin eksik dört koşusu da bekliyor.
 3. `ufuk/journal` içindeki 179 fazla yerel kopyanın silinmesi, yaklaşık 7 GB. Dört `Lag-*` canlı oturumu ve yeni `V-Para-*` kayıtları kalır.
 
 ## Dikkat edilecekler
 
+- **Hızlı yol.** `ufuk.experiment --fast`, `ufuk.nursery_parts` ve `ufuk.brain_lab` Rust çekirdeğini kullanır, `rustc` ister. Sonuç Python ile birebir aynıdır. Kayıt dahil bir adım dört paralel koşuda 144 ms yerine 78 ms sürer. Koşu başına bir çekirdek ve 250 MB bellek, açılışta kısa süre 630 MB. Elektrik kesilirse son 50 adıma kadar kayıt kaybolur. Derlenen dosya `ufuk/journal/native` içindedir, silinirse yeniden derlenir.
 - **Gecmis.html** artık 0,3 MB. Koşuların verisi `Gecmis-veri` klasöründe, ikisi yan yana durmalı.
-- **Disk.** C: sürücüsünde 24 GB boş yer var. Bir 2.000 adımlık koşu arşivde yaklaşık 36 MB tutar. `.git` her arşivlenen koşunun bir kopyasını saklar.
+- **Disk.** C: sürücüsünde 142 GB boş yer var (25 Aralık). Bir 2.000 adımlık koşu arşivde yaklaşık 36 MB tutar. `.git` her arşivlenen koşunun bir kopyasını saklar.
 - **Bellek.** `python -m ufuk.timeline` en çok 3 işçiyle çalışır. 6 işçi belleği aştı. Deney koşuları 9–10 paralel işle, `OMP_NUM_THREADS=1` ile çalıştı.
 - **Kaynak özeti.** Bir koşunun `source_hash` değeri bütün `.py` dosyalarını kapsar. Koşular başlarken `.py` dosyası değiştirme. Kodu koşulardan önce commitle.
 - **Başka ajan.** Aynı ağaçta Codex de commit atabilir. Commitlerde dosya yollarını açıkça ver.
@@ -53,7 +54,7 @@ Kullanıcı 22 Aralık'ta önerilen sırayı onayladı: yedek, geçmiş sayfası
 
 ```
 python -X utf8 run_tests.py --all -j 6
-python -X utf8 -m ufuk.experiment --journal history/runs/V-Web3-{deniz}-155000-160000.sqlite --at 160000 --steps 2000 --balance 4 [--apex | --without KURAL | --without-part PARÇA] --future AKIŞ --name AD
+python -X utf8 -m ufuk.experiment --journal history/runs/V-Web3-{deniz}-155000-160000.sqlite --at 160000 --steps 2000 --balance 4 [--apex | --without KURAL | --without-part PARÇA] --future AKIŞ --name AD --fast
 python -X utf8 -m ufuk.freeze_run AD
 python -X utf8 -m ufuk.effects
 python -X utf8 -m ufuk.timeline

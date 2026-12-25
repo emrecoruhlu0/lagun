@@ -39,12 +39,34 @@ def dist(dx, span):
 
 
 def offset(a,b,dims=(W,H)):
+    # dist() written out. These two run hundreds of thousands of times per run.
     w,h = dims
-    return dist(b.x-a.x,w),dist(b.y-a.y,h),b.z-a.z
+    x = b.x-a.x
+    if x > w/2:
+        x -= w
+    elif x < -w/2:
+        x += w
+    y = b.y-a.y
+    if y > h/2:
+        y -= h
+    elif y < -h/2:
+        y += h
+    return x,y,b.z-a.z
 
 
 def squared(a,b,dims=(W,H)):
-    x,y,z = offset(a,b,dims)
+    w,h = dims
+    x = b.x-a.x
+    if x > w/2:
+        x -= w
+    elif x < -w/2:
+        x += w
+    y = b.y-a.y
+    if y > h/2:
+        y -= h
+    elif y < -h/2:
+        y += h
+    z = b.z-a.z
     return x*x+y*y+z*z
 
 
@@ -166,8 +188,8 @@ class Volume(Sea):
         self.sun = self.daylight() if hasattr(self,'daylight') else day(self.step)
         self.start = {a.id:xyz(a) for a in self.prey}
         self.pitch,self.school = {},{}
-        self.plant_index = cKDTree(np.array([xyz(p) for p in self.plants]).reshape(-1,3),
-                                   boxsize=self.box)
+        where = [xyz(p) for p in self.plants]
+        self.plant_index = cKDTree(np.array(where).reshape(-1,3),boxsize=self.box)
         if not self.prey:
             return
         pts = np.array(list(self.start.values()))
@@ -178,24 +200,32 @@ class Volume(Sea):
         search = getattr(self,'vision_candidates',None)
         seen = (search(self,pts,ranges) if search is not None else
                 self.plant_index.query_ball_point(pts,ranges,return_sorted=True))
+        obstructed = hasattr(self,'visible')
+        w,h = self.dimensions
         for a,ids,reach in zip(self.prey,seen,ranges):
-            rays = np.zeros(a.rays)
+            n = a.rays
+            rays = [0.]*n
             best = reach
             if a.genes.meat<=.8:
+                x,y,z = xyz(a)
+                heading,fov,rise = float(a.angle),math.radians(a.fov),None
                 for i in ids:
-                    p = self.plants[i]
-                    if hasattr(self,'visible') and not self.visible(a,p):
+                    if obstructed and not self.visible(a,self.plants[i]):
                         continue
-                    dx,dy,dz = offset(a,p,self.dimensions)
-                    angle = (math.atan2(dy,dx)-a.angle+math.pi)%math.tau-math.pi
-                    k = math.floor((angle/math.radians(a.fov)+.5)*a.rays)
-                    if 0<=k<a.rays:
+                    px,py,pz = where[i]
+                    dx,dy,dz = dist(px-x,w),dist(py-y,h),pz-z
+                    angle = (math.atan2(dy,dx)-heading+math.pi)%math.tau-math.pi
+                    k = math.floor((angle/fov+.5)*n)
+                    if 0<=k<n:
                         d = math.hypot(dx,dy,dz)
-                        rays[k] = max(rays[k],1-d/reach)
+                        signal = 1-d/reach
+                        if signal>rays[k]:
+                            rays[k] = signal
                         if d<best:
-                            best = d
-                            self.pitch[a.id] = clip(dz*.75,-1,1)
-            a.vision = rays
+                            best,rise = d,dz
+                if rise is not None:
+                    self.pitch[a.id] = clip(rise*.75,-1,1)
+            a.vision = np.array(rays)
             if self.scraps and a.gut<=5 and a.energy<=115 and a.genes.meat>=.2:
                 best = 36
                 for s in self.scraps:

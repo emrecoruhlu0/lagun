@@ -8,6 +8,10 @@ Tam kol ve parçasız kol arşivdeki V-Abl kayıtlarıdır, yeniden koşulmaz.
     python -X utf8 -m ufuk.nursery_parts --run -j 4       42 yeni koşu, kaldığı yerden sürer
     python -X utf8 -m ufuk.nursery_parts --archive -j 4   biten koşuları doğrulayıp arşivle
     python -X utf8 -m ufuk.nursery_parts --report         42 koşu da arşivdeyken sonuç
+
+Koşular Rust çekirdeğini kullanır (ufuk/native.py). --check hem onu hem Python'u
+sınar. Arşivlerken ilk akışın altı koşusu Python ile, kalanı Rust ile doğrulanır.
+--python her şeyi Rust olmadan yapar.
 """
 import argparse
 from concurrent.futures import ProcessPoolExecutor, as_completed
@@ -72,17 +76,24 @@ def begin(arm, sea, stream):
 
 # Compatibility of the archived arms with the present code.
 
+def engine(fast):
+    if fast:
+        from .native import accelerate
+        return accelerate()
+
+
 def same_start(job):
     """The present code must build the archived starting world, byte for byte."""
     with closing(readonly(ARCHIVES / (run_name(*job) + '.sqlite'))) as db:
         expected = metadata(db)['source_sha']
     if sha(pack(begin(*job))) != expected:
         raise ValueError('Different start ' + run_name(*job))
-    return run_name(*job), START, START
+    return run_name(*job), START, START, 'python'
 
 
-def same_steps(job, lo, hi):
+def same_steps(job, lo, hi, fast):
     """Replay between two stored checkpoints and compare every step."""
+    engine(fast)
     file = ARCHIVES / (run_name(*job) + '.sqlite')
     r = restore(file, lo)
     previous = {a.id for a in r.w.pools[0].prey}
@@ -98,7 +109,7 @@ def same_steps(job, lo, hi):
             raise ValueError(f'{run_name(*job)} differs at {t}')
     if sha(pack(r)) != final:
         raise ValueError(f'{run_name(*job)} ends differently at {hi}')
-    return run_name(*job), lo, hi
+    return run_name(*job), lo, hi, 'rust' if fast else 'python'
 
 
 def quiet(function, *args):
@@ -125,20 +136,30 @@ def parallel(tasks, jobs):
     return done
 
 
-def check(jobs):
-    source = source_hash()
-    tasks = [(same_steps, job, lo, hi) for job in SAMPLE for lo, hi in ((START, HALF), (HALF, END))]
+def versions(fast):
+    from .native import identity
+    return dict(source_hash=source_hash(), kernel=identity() if fast else None)
+
+
+def check(jobs, fast=True):
+    source = versions(fast)
+    tasks = [(same_steps, job, lo, hi, kernel) for kernel in ((False, True) if fast else (False,))
+             for job in SAMPLE for lo, hi in ((START, HALF), (HALF, END))]
     tasks += [(same_start, job) for job in SAMPLE]
     done = parallel(tasks, jobs)
-    if source_hash() != source:
+    if versions(fast) != source:
         raise SystemExit('Sınama sürerken kod değişti. Yeniden çalıştır.')
     PROOF.parent.mkdir(parents=True, exist_ok=True)
-    PROOF.write_text(json.dumps(dict(source_hash=source, checked=sorted(done))), encoding='utf8')
+    PROOF.write_text(json.dumps(dict(source, checked=sorted(done))), encoding='utf8')
     print('Eski kayıtlar bu kodla adım adım aynı çıktı.')
 
 
-def proven():
-    return PROOF.is_file() and json.loads(PROOF.read_text(encoding='utf8'))['source_hash'] == source_hash()
+def proven(fast=True):
+    """A check of the kernel also covers Python, not the other way round."""
+    if not PROOF.is_file():
+        return False
+    proof = json.loads(PROOF.read_text(encoding='utf8'))
+    return all(proof.get(k) == v for k, v in versions(fast).items() if v is not None)
 
 
 # New runs.
@@ -157,31 +178,37 @@ def state(name):
         return 'broken'
 
 
-def simulate(job, source):
-    if source_hash() != source:
+def simulate(job, source, fast):
+    if versions(fast) != source:
         raise ValueError('Code changed during the series')
     r = begin(*job)
-    continue_run(r, END - START, name=run_name(*job), parent=PARENT.format(job[1]))
+    continue_run(r, END - START, name=run_name(*job), parent=PARENT.format(job[1]), fast=fast)
     return run_name(*job)
 
 
-def run(jobs):
+def run(jobs, fast=True):
     if modified():
         raise SystemExit('Önce kodu commitle.')
-    if not proven():
+    if not proven(fast):
         raise SystemExit('Bu kodla uyumluluk sınaması yapılmadı. Önce --check çalıştır.')
     states = {job: state(run_name(*job)) for job in runs()}
     broken = [run_name(*job) for job, s in states.items() if s == 'broken']
     if broken:
         raise SystemExit('Yarım veya açık kayıtlar var. Çalışan koşu yoksa ufuk/journal dışına taşı:\n' + '\n'.join(broken))
-    source = source_hash()
-    parallel([(simulate, job, source) for job, s in states.items() if s is None], jobs)
+    source = versions(fast)
+    parallel([(simulate, job, source, fast) for job, s in states.items() if s is None], jobs)
 
 
-def archive(jobs):
+def store(name, fast):
     from .freeze_run import publish
-    names = [run_name(*job) for job in runs()]
-    parallel([(publish, name) for name in names if state(name) == 'complete'], jobs)
+    engine(fast)
+    return str(publish(name)), 'rust' if fast else 'python'
+
+
+def archive(jobs, fast=True):
+    # Independent of the kernel in one stream: every arm in both seas.
+    parallel([(store, run_name(*job), fast and job[2] != STREAMS[0]) for job in runs()
+              if state(run_name(*job)) == 'complete'], jobs)
 
 
 # Analysis.
@@ -287,7 +314,7 @@ def conclusion(results):
     return text
 
 
-def report(jobs):
+def report(jobs, fast=True):
     wanted = [(arm, sea, stream) for arm in TITLES for sea in SEAS for stream in STREAMS]
     missing = [run_name(*job) for job in wanted if state(run_name(*job)) != 'archived']
     if missing:
@@ -332,10 +359,14 @@ def main(argv=None):
     for name, action in (('check', check), ('run', run), ('archive', archive), ('report', report)):
         group.add_argument('--' + name, dest='action', action='store_const', const=action)
     parser.add_argument('-j', '--jobs', type=int, default=4)
+    parser.add_argument('--python', action='store_true', help='Rust çekirdeğini kullanma')
     args = parser.parse_args(argv)
     # Workers inherit this. One thread each keeps parallel runs from competing.
     os.environ.setdefault('OMP_NUM_THREADS', '1')
-    args.action(args.jobs)
+    if not args.python and args.action is not report:
+        from .native import build
+        build()
+    args.action(args.jobs, not args.python)
 
 
 if __name__ == '__main__':

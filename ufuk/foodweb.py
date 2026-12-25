@@ -300,6 +300,12 @@ class FoodWeb(Fauna):
         # justify a high-value meal in a well-fed animal.
         best = .49+.13*a.selectivity-.22*hunger
         selected = None
+        needs = {}
+        def appetite(k):
+            # The same for every item of one kind during this decision.
+            if k not in needs:
+                needs[k] = self.appetite(a,k)
+            return needs[k]
         for index in near:
             k,b = items[index]
             if b is a:
@@ -317,8 +323,10 @@ class FoodWeb(Fauna):
                 action = 'raid'
             else:
                 if k>=6:
+                    if distance>=a.sight:
+                        continue  # small_score rejects these without random numbers
                     value,action = self.small_score(a,b,drive,distance)
-                    value += self.appetite(a,k)
+                    value += appetite(k)
                     if value-distance*.044>best:
                         best,selected = value-distance*.044,(action,b)
                     continue
@@ -328,7 +336,7 @@ class FoodWeb(Fauna):
                 ambush = a.patience*(1.18 if conceal else .72)
                 action = 'ambush' if ambush>a.chase and distance<4.6 else 'pursuit'
                 value = self.hunt_value(a,b,drive)
-            value += self.appetite(a,k)
+            value += appetite(k)
             value -= distance*.044
             if value>best:
                 best, selected = value,(action,b)

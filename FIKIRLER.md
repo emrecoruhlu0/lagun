@@ -86,7 +86,7 @@ Diğer bütün ölçüler ikincildir. Beklenen yönler tahmindir.
 | Geçmez | Geçmez | Katsayıyı bu düzeye artırmak yetmiyor. Dünya koşusu açılmaz, önce ağların yapısı incelenir |
 
 - **Sınır:** Bu katsayı bugünkü genlerle ulaşılamaz. Hızlı düzenin geçmesi, canlıların bugün öğrendiğini göstermez.
-- **Süre:** 14,8 milyon karar. Karar başına 1 ms ile tek işlemci süresi yaklaşık 4,1 saat, dört süreçte en az bir saat.
+- **Süre:** 14,8 milyon karar. Önceki 1 ms tahmini kayıt yüklemeyi de içeriyordu. Yeniden ölçüm: Python ile 0,35 ms, Rust çekirdeğiyle 0,04 ms. İki yol aynı sonucu verir. Dört süreçte yaklaşık 5 dakika.
 
 ### 2. Dengeyi üç parçaya ayırma
 
@@ -120,6 +120,7 @@ Diğer bütün ölçüler ikincildir. Beklenen yönler tahmindir.
 - **Ortak sınır:** Kota kalkınca 3.072 canlılık küçük canlı sınırı devreye girebilir. Sınıra dayanan koşu sayısı yazılır, çünkü o zaman kol tamamen sınırsız değildir.
 - **Uyumluluk:** Sağlandı. `162011` akışında `V-Abl-full` ve `V-Abl-no-nurseries`, iki denizde baştan sona yeniden oynatıldı. Dört kaydın 2.000 adımının hepsi ve son durumları aynı çıktı. Kapalı parçaların rastgele sayı çekmediği testte doğrulanıyor.
 - **Kurallar:** Tam kural eskisi gibi `nurseries` adıyla kaydedilir. Yeni kollar kalan parçaları `quota`, `early_split`, `refuge` adlarıyla yazar. Kayıt biçimi değişmedi.
+- **Hızlı yol, 25 Aralık.** Koşular Rust çekirdeğiyle ve 50 adımda bir disk yazmasıyla yapılır. Kurallar ve sonuçlar aynıdır. `--check` dört eski kaydı hem Python hem Rust ile baştan sona karşılaştırır. Arşivlerken `162011` akışının altı koşusu Python ile, kalanı Rust ile yeniden oynatılır. `--python` bu yolu kapatır.
 - **Sıra:** `--check`, `--run -j 4`, `--archive -j 4`, `--report`. `--run` commitlenmemiş veya bu sınamadan geçmemiş kodla başlamaz, biten koşuları atlar. `--report` 42 koşunun hepsi arşivde değilse sonuç göstermez.
 
 ## Sıradaki üç deney, ön kayıt

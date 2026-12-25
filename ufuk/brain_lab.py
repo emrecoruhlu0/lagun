@@ -11,6 +11,7 @@ Her kararda soldaki veya sağdaki ışın yanar. A bölümünde besin ışığı
 yanda, B bölümünde karşı yandadır. Mevcut düzen canlının kendi karar yoludur.
 Denemeli düzende refleks kapalıdır, dönüşe rastgele deneme eklenir ve ödülden
 beklenti çıkarılır. Deneme, motor bağlarının öğrenme izine de girer.
+Rust çekirdeği (ufuk/native.py) aynı sonucu daha hızlı verir. --python onu kapatır.
 Hızlı düzen, öğrenme katsayısı 0,25 olan denemeli düzendir. Tanı içindir,
 geçme koşuluna girmez. Öğrenme kapalıyken ikisi aynı olduğundan kapalı kol ortaktır.
 """
@@ -24,6 +25,7 @@ import time
 
 import numpy as np
 
+from . import circuits
 from .circuits import CircuitCells
 from .journal import ARCHIVES, BASE, restore, revision, sha
 
@@ -109,8 +111,11 @@ class Subject:
         elif layout == 'hızlı':
             # Direct sensory-motor edges stay closed, as in the archived rule.
             c.rate = np.where(c.rate > 0, FAST, 0.)
+        # The native kernel adds the exploratory turn to the trace by itself.
+        self.native = circuits.KERNEL is not None and circuits.KERNEL.suits(c)
         if layout in ('denemeli', 'hızlı'):
-            c.__class__ = LabCells
+            if not self.native:
+                c.__class__ = LabCells
         elif layout != 'mevcut':
             raise ValueError('Unknown layout')
         self.expected = 0.
@@ -135,6 +140,9 @@ class Subject:
             k = int(np.argmax(np.abs(x[:self.rays])))
             bearing = (k + .5) * 2 / self.rays - 1
             return float(np.clip(out + self.steering * bearing * x[k], -1, 1))
+        if self.native:
+            c.noise = float(noise)
+            return float(np.clip(self.brain.forward(x)[0] + noise, -1, 1))
         before = c.eligible.copy()
         c.sent, c.watch = [], True
         out = self.brain.forward(x)[0]
@@ -242,7 +250,10 @@ ANIMALS = {}
 
 
 def examine(job):
-    sea, index, sequences, seed = job
+    sea, index, sequences, seed, fast = job
+    if fast:
+        from .native import accelerate
+        accelerate()
     if sea not in ANIMALS:
         ANIMALS[sea] = population(sea)[0]
     a = ANIMALS[sea][index]
@@ -256,10 +267,10 @@ def modified():
     return [line for line in text.splitlines() if not line.startswith('??') or line.endswith('.py')]
 
 
-def pilot():
+def pilot(fast=True):
     """Another seed, few animals. Reports speed and validity only, never the comparison."""
     start = time.perf_counter()
-    rows = [examine((sea, i, [0], SEED + 1)) for sea in SEAS for i in (0, 1)]
+    rows = [examine((sea, i, [0], SEED + 1, fast)) for sea in SEAS for i in (0, 1)]
     if not np.all((np.array(rows) >= 0) & (np.array(rows) <= 1)):
         raise ValueError('Invalid scores')
     decisions = len(rows) * len(ARMS) * BLOCK * BLOCKS
@@ -267,7 +278,7 @@ def pilot():
     print(f'{decisions} karar, {seconds:.1f} sn (kayıt yükleme dahil), karar başına {1000 * seconds / decisions:.2f} ms')
 
 
-def run(jobs):
+def run(jobs, fast=True):
     if OUT.exists():
         raise SystemExit(f'{OUT.name} zaten var. Üzerine yazılmaz.')
     if modified():
@@ -279,7 +290,7 @@ def run(jobs):
     for sea in SEAS:
         animals, digest = population(sea)
         groups = families(animals)
-        work = [(sea, i, range(SEQUENCES), SEED) for i in range(len(animals))]
+        work = [(sea, i, range(SEQUENCES), SEED, fast) for i in range(len(animals))]
         rows = []
         with ProcessPoolExecutor(jobs) as pool:
             for row in pool.map(examine, work):
@@ -289,7 +300,9 @@ def run(jobs):
         summary[sea] = summarize(rows, groups)
         records[sea] = dict(source=RECORD.format(sea), sha=digest, step=STEP, ids=[a.id for a in animals],
                             families=groups, scores=rows)
-    result = dict(code=code, seed=SEED, sequences=SEQUENCES, block=BLOCK, blocks=BLOCKS, tail=TAIL,
+    if fast:
+        from .native import identity
+    result = dict(code=code, engine=identity() if fast else 'python', seed=SEED, sequences=SEQUENCES, block=BLOCK, blocks=BLOCKS, tail=TAIL,
                   noise=NOISE, expectation=EXPECT, fast=FAST, threshold=PASS, task=solved,
                   arms=[f'{layout}, öğrenme {"açık" if on else "kapalı"}' for layout, on in ARMS],
                   summary=summary, passed=verdict(summary), conclusion=conclusion(summary), records=records)
@@ -316,16 +329,20 @@ def main(argv=None):
     group.add_argument('--pilot', action='store_true', help='dört canlıyla hız denemesi')
     group.add_argument('--run', action='store_true', help='asıl deney')
     parser.add_argument('-j', '--jobs', type=int, default=4)
+    parser.add_argument('--python', action='store_true', help='Rust çekirdeğini kullanma')
     args = parser.parse_args(argv)
     if args.check:
         solved = check()
         print(f'Basit öğrenici {solved:.3f}, gereken en az {SOLVABLE:.2f}: '
               + ('görev çözülebilir.' if solved >= SOLVABLE else 'görev düzeltilmeli.'))
         return 0 if solved >= SOLVABLE else 1
+    if not args.python:
+        from .native import build
+        build()
     if args.pilot:
-        pilot()
+        pilot(not args.python)
     else:
-        run(args.jobs)
+        run(args.jobs, not args.python)
     return 0
 
 

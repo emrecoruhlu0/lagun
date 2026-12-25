@@ -227,6 +227,8 @@ class Web2(FoodWeb):
         rng=self.small_rng
         order=self.micro[:]
         rng.shuffle(order)
+        plants=len(self.plants)
+        phyto=[p.kind==0 for p in self.plants]
         food=self.plants+[b for b in order if b.kind==0]
         remains=self.scraps
         choices=[()]*len(order)
@@ -239,14 +241,29 @@ class Web2(FoodWeb):
                 continue
             b.age+=1
             target=None
+            # The nearest option, the first one in a tie.
             if b.kind==2:
-                options=(s for s in remains if s.amount>0 and
-                         squared(b,s,self.dimensions)<(4+8*b.sense)**2)
-                target=min(options,key=lambda c:squared(b,c,self.dimensions),default=None)
+                best=(4+8*b.sense)**2
+                for s in remains:
+                    if s.amount>0:
+                        d=squared(b,s,self.dimensions)
+                        if d<best:
+                            best,target=d,s
             elif b.kind<2 and b.energy<29:
-                options=(food[j] for j in indices if food[j].alive and
-                         self.small_food_visible(b,food[j]))
-                target=min(options,key=lambda c:squared(b,c,self.dimensions),default=None)
+                best=math.inf
+                for j in indices:
+                    # Plants precede animals. Grazers see only phytoplankton,
+                    # minnows see every plant. Rules decide only between animals.
+                    if j>=plants:
+                        if b.kind==0:
+                            break
+                    elif b.kind==0 and not phyto[j]:
+                        continue
+                    item=food[j]
+                    if item.alive and (j<plants or self.small_food_visible(b,item)):
+                        d=squared(b,item,self.dimensions)
+                        if d<best:
+                            best,target=d,item
             self.move_small(b,target)
             if not b.alive or b.age>=650+int(430*b.sense):
                 self.lose_small(b)

@@ -7,8 +7,12 @@ from .memory import configure,MODES
 from .journal import LOCAL,Journal,readonly,restore,metadata
 
 
-def continue_run(r,steps,*,limit=None,rounds=None,brain_mode=None,food_web=False,directory=LOCAL,name=None,parent=None):
+def continue_run(r,steps,*,limit=None,rounds=None,brain_mode=None,food_web=False,directory=LOCAL,name=None,parent=None,fast=False):
+    """fast: native networks and a disk write every 50 steps. Same observations."""
     p=r.w.pools[0]
+    if fast:
+        from .native import accelerate
+        engine=accelerate()
     if limit is not None:
         configure_capacity(p,limit)
     if rounds is not None:
@@ -22,10 +26,16 @@ def continue_run(r,steps,*,limit=None,rounds=None,brain_mode=None,food_web=False
         install(p)
     log=Journal(r,directory=directory,name=name,kind='experiment',parent=parent)
     print(log.file,flush=True)
+    if fast:
+        import gc
+        log.set(engine=engine)
+        # The loaded world is permanent. Spare the collector from rescanning it.
+        gc.collect()
+        gc.freeze()
     end=r.w.step+steps
     try:
         while r.w.step<end:
-            log.advance(r,min(100,end-r.w.step))
+            log.advance(r,min(100,end-r.w.step),durable=not fast)
             print(p.fork['arm'],p.step,len(p.prey),len(p.eggs),len(p.plants),p.peak[0],flush=True)
             if not (p.prey or p.eggs):
                 break
@@ -71,6 +81,7 @@ def main():
                     help='With --ecology race: reshuffle camouflage among individuals by --future, with or without its effect')
     mobile.add_argument('--web2',action='store_true',help='Extend a 150000 survey with a second food web')
     ap.add_argument('--name',help='Unique local journal name')
+    ap.add_argument('--fast',action='store_true',help='Rust networks (needs rustc) and a disk write every 50 steps, identical results')
     ap.add_argument('--journal',type=Path,help='Branch from a journal instead of an archived checkpoint')
     args=ap.parse_args()
     if args.steps<1:
@@ -127,7 +138,7 @@ def main():
         from .web2 import install
         install(r.w.pools[0])
     continue_run(r,args.steps,limit=args.limit,rounds=args.rounds,brain_mode=args.brain_mode,
-                 food_web=args.food_web,parent=parent,name=args.name)
+                 food_web=args.food_web,parent=parent,name=args.name,fast=args.fast)
 
 
 if __name__=='__main__':
