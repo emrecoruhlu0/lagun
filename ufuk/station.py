@@ -98,17 +98,24 @@ def journal_row(file, detailed=False, since=None, *, at=None):
             if 'balance' in info:
                 rules=info['balance']['rules']
                 name=('Yavru alanları','Besin geçişi','Sürü','Denge')[len(rules)-1] if len(rules)<=4 else 'Denge'
-                from .balance import STAGES,PARTS
+                from .balance import STAGES,PARTS,QUOTAS
                 gone=[r for r in STAGES if r not in rules] if rules!=list(STAGES[:len(rules)]) else []
-                if set(rules)&set(PARTS):
+                other=[r for r in QUOTAS if r in rules]
+                if set(rules)&set(PARTS+QUOTAS):
                     # Only some pieces of the nursery rule are missing.
-                    gone=[r for r in gone if r!='nurseries']+[r for r in PARTS if r not in rules]
+                    gone=[r for r in gone if r!='nurseries']+[r for r in PARTS if r not in rules and not (r=='quota' and other)]
                 if gone:
                     name='Denge · '+', '.join(gone)+' çıkarıldı'
                 if 'apex' in rules:
                     name+=' · Tepe avcı'
                 if 'parasite' in rules:
                     name+=' · Parazit'
+                if 'filterer' in rules:
+                    name+=' · Büyük süzücü'
+                if other:
+                    name+=' · '+dict(quota_soft4='Yumuşak kota, üs 4',quota_soft2='Yumuşak kota, üs 2',
+                                     quota_minnow='Kota yalnız küçük yüzücüde',
+                                     quota_rest='Kota küçük yüzücü dışında')[other[0]]
                 item['title']=sea+' · '+name
             if info.get('founders'):
                 f=info['founders']

@@ -127,6 +127,48 @@ Diğer bütün ölçüler ikincildir. Beklenen yönler tahmindir.
 - **Hızlı yol, 25 Aralık.** Koşular Rust çekirdeğiyle ve 50 adımda bir disk yazmasıyla yapılır. Kurallar ve sonuçlar aynıdır. `--check` dört eski kaydı hem Python hem Rust ile baştan sona karşılaştırır. Arşivlerken `162011` akışının altı koşusu Python ile, kalanı Rust ile yeniden oynatılır. `--python` bu yolu kapatır.
 - **Sıra:** `--check`, `--run -j 4`, `--archive -j 4`, `--report`. `--run` commitlenmemiş veya bu sınamadan geçmemiş kodla başlamaz, biten koşuları atlar. `--report` 42 koşunun hepsi arşivde değilse sonuç göstermez.
 
+## 26 Aralık deneyleri, ön kayıt
+
+26 Aralık 2026 gecesi, koşulardan **önce** yazıldı. Beklenen yönler tahmindir. Ortak düzen: `V-Web3-{deniz}-155000-160000` kaydının 160.000. adımı, 160.000–162.000, yedi eski akış, iki deniz, kol başına 14 koşu. Karşılaştırma `V-Abl-full` kayıtlarıyla. Araç: [ufuk/series.py](ufuk/series.py). Çöküş tanımı ve aralık yöntemi dengeyi üç parçaya ayırma deneyiyle aynıdır.
+
+### Kota nasıl ve kimi sınırlamalı?
+
+Bugünkü kota `1/(1+(N/ölçek)^10)` bölünmeyi sınırda neredeyse aniden kesiyor ve dört küçük gruba birden uygulanıyor. Erken bölünme ve sığınak her kolda açık.
+
+| Kol | Kota | Zooplankton için beklenen |
+|---|---|---|
+| Üs 4 | Dört grupta, daha yumuşak | Çökmez |
+| Üs 2 | Dört grupta, çok yumuşak | Çökmez, daha çok dalgalanır. En belirsiz tahmin |
+| Yalnız küçük yüzücü | Eski eğri, yalnız küçük yüzücüde | Çökmez |
+| Küçük yüzücü dışında | Eski eğri, öteki üç grupta | Çöker |
+| Tepe avcı | Kota yok, 12 tepe avcı var | Çöker, avcı yeterince hızlı çoğalamaz |
+
+- **Ölçek ayarı:** Yumuşak eğriler, 14 tam koşunun ortalama sayılarında (412,5, 137,8, 94,3, 157,0) eski eğriyle aynı bölünme olasılığını verir. Yalnız eğim değişir.
+- **Ana ölçü:** Ortalama zooplanktonun tam kola oranının logaritması. Beş sınama, sınır 0,01. Karar çöküşe göre verilir.
+- **İkincil:** Bütün grupların ortalaması, son 1.000 adımdaki dalgalanma (standart sapma / ortalama), tükenen gruplar, ortak sınıra dayanan koşular.
+- **Karar:** Yumuşak bir eğri, hiçbir koşuda grup yitirmez, ortak sınıra dayanmaz ve çökmezse topluluğu taşıyor sayılır. Yalnız "küçük yüzücü dışında" kolu çökerse zooplanktonu küçük yüzücünün kotası koruyor demektir.
+
+### Büyük süzücü
+
+Yeni canlı ([ufuk/filterer.py](ufuk/filterer.py)): yavaş ve büyük, yüzerken fitoplankton ile zooplanktonu birlikte süzer, tek av seçemez. 10 bireyle başlar.
+
+- **Ana ölçü:** Ortalama zooplankton, tam kola göre. Tek sınama, sınır 0,05. Beklenen: azalır.
+- **İkincil:** Üretici, ana canlı ve küçük yüzücü sayısı, dalgalanma, süzücünün sayısı.
+- **Ayar:** Ayrı akışla (`162999`) iki denizde denendi. İlk değerlerle 1.000 adımda 10'dan 40'a çıkıp 40'lık yazılım tavanına dayandı. Tavan 200 yapıldı, başka değer değişmedi. İkinci denemede sayı 100 dolayında kendi kendine durdu. Zooplankton iki denemede de dalgalandı. Denemeler arşivlenmedi, sonuçlara katılmaz.
+
+### Beyinde yol
+
+Beyin laboratuvarında dönüşü besleyen hücreler susuyordu. [ufuk/brain_path.py](ufuk/brain_path.py) aynı 296 canlının kopyalarına ışınlardan dönüşe giden dört ara hücre ekler. Bağların başlangıç değerleri birbirini götürür, yönü ancak öğrenme verebilir. Görev, ipuçları, denemeler ve ölçü aynıdır.
+
+- **Düzenler, 2 × 2:** Dönüşe giren eski bağlar açık veya kapalı. Öğrenme katsayısı bugünkü üst sınır (0,025) veya 0,25. Her biri kendi öğrenmesiz koluyla karşılaştırılır.
+- **Ana karşılaştırma:** Eski bağlar açık, katsayı 0,25. Geçme koşulu eskisi gibi: fark iki denizde de en az 0,05 ve aralığın altı sıfırın üstünde. Beklenen: geçer. Elle kurulmuş ağ bu katsayıda 0,70 almıştı.
+- **Okuma:** Ana düzen geçerse eksik olan yapıdır. Yalnız eski bağlar kapalıyken geçerse eski bağlar da engeldir. İkisi de geçmezse öğrenme kuralı yeniden ele alınır. 0,025 geçmezse bugünkü katsayı sınırı da engeldir.
+- **Sınır:** Yol elle eklenir. Sonuç, evrimin bu yolu kurabildiğini göstermez.
+
+### Parazit
+
+Aşağıdaki 22 Aralık ön kaydı geçerlidir. Eksik dört koşu tamamlanıp sonuç okunur.
+
 ## Sıradaki üç deney, ön kayıt
 
 > **23 Aralık 2026 durumu.** Aşağıdaki ön kayıt değiştirilmedi. Parazitin 14 koşusundan 10'u tamam. "Farklı başlangıçlarla yavru alanları" yerine yukarıdaki parçalara ayırma deneyi önerildi. Tepe avcıyla uzun koşu ondan sonraya bırakıldı. İkisi de başlamadı.
@@ -163,7 +205,6 @@ Sıra önem sırasıdır, değiştirilebilir.
 | Parazit | Kalabalık grupları sınırlar, konağın enerjisini azaltır | Yoğunluk ile ölüm ilişkisi, ana nüfusun dalgalanması | Orta |
 | İkinci bir zooplankton türü | Aynı besin için rekabet, zincirde yedek bir halka | İki türün birlikte kalması, zooplanktonun tükenmesi | Orta |
 | Hastalık | Yakın temasla yayılan ölüm, sürü olmanın bedeli | Sürü desteği özelliğinin yönü, nüfus çöküşleri | Orta |
-| Büyük süzücü | Fitoplankton ve zooplanktonu toplu tüketir | Üretici sayısı, zooplankton nüfusu | Orta |
 | Bitkinin savunması | Yenmesi zor yosun, otlayan ile bitki arasında yarış | Bitkisel besinlerin payı, besin çeşitliliği | Orta |
 | Temizlikçi canlı | Paraziti yiyerek konakla ortak yaşar | Parazitli birey oranı | Zor, önce parazit gerekir |
 | Küçük gruplara sinir ağı | Küçük canlılar da davranış geliştirebilir | Kaçış başarısı, adım başına süre | Zor, koşuyu yavaşlatır |

@@ -11,6 +11,7 @@ from .defense import Contest
 from .web2 import Small
 from .apex import TopPredator, export as export_apex
 from .parasite import Parasitized, export as export_parasite, stats as parasite_stats
+from .filterer import FilterFeeders, export as export_filterer, stats as filterer_stats
 
 STAGES=('nurseries','switching','coordination','nursery_return')
 # Rules that can be added after the four stages. Any ordered subset of RULES
@@ -18,16 +19,26 @@ STAGES=('nurseries','switching','coordination','nursery_return')
 # 'nurseries' can also be split. PARTS select its pieces in place of the whole:
 # crowding odds, early division of zooplankton, hiding and dodging from minnows.
 PARTS=('quota','early_split','refuge')
-RULES=STAGES+('apex','parasite')+PARTS
+# Other forms of the crowding odds, in place of 'quota': the same curve for some
+# kinds only, or a gentler power for all four.
+QUOTAS=('quota_soft4','quota_soft2','quota_minnow','quota_rest')
+RULES=STAGES+('apex','parasite')+PARTS+QUOTAS+('filterer',)
 # Space scales for density-dependent settlement, not population ceilings.
 SPACE=(255.,82.,52.,82.)
+# Gentler curves keep the odds of the original one at the mean densities of the
+# 14 archived full runs (412.5, 137.8, 94.3, 157.0), so only the slope differs.
+CURVES=dict(quota=(10,SPACE,(0,1,2,3)),
+            quota_soft4=(4,(123.9,37.6,21.3,30.9),(0,1,2,3)),
+            quota_soft2=(2,(37.2,10.3,4.8,6.1),(0,1,2,3)),
+            quota_minnow=(10,SPACE,(1,)),quota_rest=(10,SPACE,(0,2,3)))
 
 
 def valid(rules):
     return (type(rules) is list and len(rules)>0 and len(set(rules))==len(rules)
             and all(r in RULES for r in rules) and rules==sorted(rules,key=RULES.index)
             # One spelling per world: all three pieces together are 'nurseries'.
-            and not ('nurseries' in rules and set(rules)&set(PARTS)) and not set(PARTS)<=set(rules))
+            and not ('nurseries' in rules and set(rules)&set(PARTS+QUOTAS)) and not set(PARTS)<=set(rules)
+            and len(set(rules)&set(CURVES))<=1)
 
 
 def without_parts(rules,removed):
@@ -64,12 +75,16 @@ def install(p,stage=None,*,rules=None,state=None,future=0):
     if 'parasite' in p.rules:
         from .parasite import arm
         arm(p,None if state is None else state.get('parasite'),future)
+    if 'filterer' in p.rules:
+        from .filterer import arm
+        arm(p,None if state is None else state.get('filterer'),future)
     return p
 
 
 def select(p,rules):
     p.rules=frozenset(rules)
     p.nursery=frozenset(PARTS) if 'nurseries' in rules else p.rules&set(PARTS)
+    p.curve=CURVES['quota'] if 'nurseries' in rules else next((CURVES[k] for k in CURVES if k in rules),None)
     # The old stage number for cumulative stages, kept for reports and labels.
     p.balance=len(rules) if list(rules)==list(STAGES[:len(rules)]) else None
 
@@ -102,16 +117,24 @@ def rearrange(p,rules,future):
         else:
             from .parasite import arm
             arm(p,None,future)
+    if 'filterer' in p.rules:
+        if 'filterer' in old:
+            p.filter_rng.seed(f'{future}/filterer')
+        else:
+            from .filterer import arm
+            arm(p,None,future)
     return p
 
 
-class Balanced(TopPredator,Parasitized,Contest):
+class Balanced(TopPredator,Parasitized,FilterFeeders,Contest):
     def export_layers(self):
         state=super().export_layers()
         if 'apex' in self.rules:
             state['apex']=export_apex(self)
         if 'parasite' in self.rules:
             state['parasite']=export_parasite(self)
+        if 'filterer' in self.rules:
+            state['filterer']=export_filterer(self)
         return state
 
     def can_split(self,b):
@@ -124,13 +147,14 @@ class Balanced(TopPredator,Parasitized,Contest):
     def has_space(self,b,counts):
         if not super().has_space(b,counts):
             return False
-        if 'quota' not in self.nursery:
+        k=b.kind
+        if self.curve is None or k not in self.curve[2]:
             return True
+        power,space,_=self.curve
         # An available nursery becomes rarer with competition. Failure
         # leaves reserves with the parent and does not remove a living animal.
-        k=b.kind
         suitability=1.+(.27*self.shelter(b) if k==0 else 0.)
-        odds=1./(1.+(counts[k]/(SPACE[k]*suitability))**10)
+        odds=1./(1.+(counts[k]/(space[k]*suitability))**power)
         if self.small_rng.random()<odds:
             return True
         self.small_counts['crowding_'+str(k)]+=1
@@ -172,6 +196,8 @@ class Balanced(TopPredator,Parasitized,Contest):
             self.update_apex()
         if 'parasite' in self.rules:
             self.update_parasites()
+        if 'filterer' in self.rules:
+            self.update_filterers()
 
     def school_small(self):
         # Compute all headings before turning. Keep spacing at close range,
@@ -340,4 +366,6 @@ class Balanced(TopPredator,Parasitized,Contest):
                            traits=[round(sum(a.swim for a in self.apex)/n,5),round(sum(a.sense for a in self.apex)/n,5)] if n else [])
         if 'parasite' in self.rules:
             w['parasite']=parasite_stats(self)
+        if 'filterer' in self.rules:
+            w['filterer']=filterer_stats(self)
         return w

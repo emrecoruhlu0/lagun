@@ -103,9 +103,10 @@ function mapName(g){
         name+(g.geography==='straits-v1'?'':' · Kontrol')
 }
 function ruleNote(g){
- const all=['nurseries','switching','coordination','nursery_return'],names={nurseries:'yavru alanları',switching:'besin değiştirme',coordination:'sürü',nursery_return:'üreme alanı',quota:'kota',early_split:'erken bölünme',refuge:'sığınak'},parts=['quota','early_split','refuge']
- const split=parts.some(r=>g.rules.includes(r)),gone=[...all.filter(r=>!g.rules.includes(r)&&!(split&&r==='nurseries')),...(split?parts.filter(r=>!g.rules.includes(r)):[])]
- return (gone.length?' · '+gone.map(r=>names[r]).join(', ')+' çıkarıldı':'')+(g.rules.includes('apex')?' · Tepe avcı':'')+(g.future?' · Tohum '+g.future:'')
+ const all=['nurseries','switching','coordination','nursery_return'],names={nurseries:'yavru alanları',switching:'besin değiştirme',coordination:'sürü',nursery_return:'üreme alanı',quota:'kota',early_split:'erken bölünme',refuge:'sığınak'},parts=['quota','early_split','refuge'],curves={quota_soft4:'Yumuşak kota, üs 4',quota_soft2:'Yumuşak kota, üs 2',quota_minnow:'Kota yalnız küçük yüzücüde',quota_rest:'Kota küçük yüzücü dışında'}
+ const curve=Object.keys(curves).find(r=>g.rules.includes(r))
+ const split=curve||parts.some(r=>g.rules.includes(r)),gone=[...all.filter(r=>!g.rules.includes(r)&&!(split&&r==='nurseries')),...(split?parts.filter(r=>!g.rules.includes(r)&&!(curve&&r==='quota')):[])]
+ return (gone.length?' · '+gone.map(r=>names[r]).join(', ')+' çıkarıldı':'')+(curve?' · '+curves[curve]:'')+(g.rules.includes('apex')?' · Tepe avcı':'')+(g.rules.includes('parasite')?' · Parazit':'')+(g.rules.includes('filterer')?' · Büyük süzücü':'')+(g.future?' · Tohum '+g.future:'')
 }
 function label(g){
  if(g.geography)return (g.key.startsWith('Lag-')?'Masaüstü':'V')+' · '+mapName(g)+(g.webVersion===2?' · Yeni besin ağı':g.key.startsWith('V-Web1-')?' · İlk besin ağı':'')+' · '+fmt(g.parts.at(-1).last)+' · '+new Date(g.created).toLocaleString('tr-TR')
