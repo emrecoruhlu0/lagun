@@ -68,8 +68,25 @@ Diğer bütün ölçüler ikincildir. Beklenen yönler tahmindir.
 
 - Görev sınaması geçti: basit öğrenici 0,988 aldı.
 - **Koşudan önceki uyarı.** Bu görev için elle kurulmuş küçük bir ağ da denendi, gerçek canlıların karşılaştırmasına bakılmadı. Bugünkü öğrenme katsayısının üst sınırında (0,025) ağ öğrenemedi, oran 0,51. Katsayı 0,25 olunca 0,70, 1,0 olunca 0,74 oldu. Altı ipucu dizisi, ayrı tohum. Bu yüzden denemeli düzende de fark çıkmaması bekleniyor.
-- Hız: tek süreçte karar başına yaklaşık 1 ms, kayıt yükleme dahil. Asıl deney 11,84 milyon karar, tek işlemci süresi yaklaşık 3,3 saat.
+- Hız: tek süreçte karar başına yaklaşık 1 ms, kayıt yükleme dahil. Dört kollu ilk tasarım 11,84 milyon karar, tek işlemci süresi yaklaşık 3,3 saat.
 - Komutlar: `python -X utf8 -m ufuk.brain_lab --check`, `--pilot` ve `--run -j 4`. `--run` commitlenmemiş kodla başlamaz, var olan sonucun üzerine yazmaz.
+
+**Ön kayda ek, 25 Aralık 2026.** Asıl deney çalıştırılmadan önce yazıldı. Yukarıdaki dört kol, ana ölçü ve geçme koşulu aynen geçerlidir.
+
+- **Neden:** İdeal ağ bugünkü katsayı sınırında öğrenemedi. Yalnız ilk iki düzenle olumsuz bir sonuç, yavaş kural ile yetersiz ağ yapısını ayıramaz.
+- **Üçüncü düzen, hızlı:** Denemeli düzenin aynısı, öğrenmeye açık bütün bağlarda katsayı 0,25. Kalıtsal üst sınırın 10 katıdır. Değer, yukarıdaki ideal ağ denemesine bakılarak seçildi. Gerçek canlılarda denenmedi, sonuca göre değiştirilmeyecek. Doğrudan duyu–motor bağları kapalı, ağırlık değişimi en çok ±0,60 kalır.
+- **Kapalı kol ortak:** Öğrenme kapalıyken katsayının etkisi yoktur. Hızlı düzen, denemeli düzenin kapalı koluyla karşılaştırılır. Böylece toplam beş kol olur.
+- **Beklenen yön:** Öğrenme açıkken oran daha yüksek. İdeal ağdan küçük bir fark bekleniyor, çünkü canlıların ağları bu göreve göre kurulmadı.
+- **Rolü:** Tanı içindir ve ikincildir. Aynı eşikle okunur (iki denizde fark en az 0,05, aralığın altı sıfırın üstünde), ama deneyi tek başına geçiremez.
+
+| Denemeli | Hızlı | Okuma |
+|---|---|---|
+| Geçer | Fark etmez | Refleks gücünü evrime bırakan kural tasarlanır |
+| Geçmez | Geçer | Öğrenme katsayısı sınırlayıcı. Dünya koşusu açılmaz, önce öğrenme kuralı değiştirilir |
+| Geçmez | Geçmez | Katsayıyı bu düzeye artırmak yetmiyor. Dünya koşusu açılmaz, önce ağların yapısı incelenir |
+
+- **Sınır:** Bu katsayı bugünkü genlerle ulaşılamaz. Hızlı düzenin geçmesi, canlıların bugün öğrendiğini göstermez.
+- **Süre:** 14,8 milyon karar. Karar başına 1 ms ile tek işlemci süresi yaklaşık 4,1 saat, dört süreçte en az bir saat.
 
 ### 2. Dengeyi üç parçaya ayırma
 

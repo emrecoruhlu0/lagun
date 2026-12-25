@@ -11,6 +11,8 @@ Her kararda soldaki veya sağdaki ışın yanar. A bölümünde besin ışığı
 yanda, B bölümünde karşı yandadır. Mevcut düzen canlının kendi karar yoludur.
 Denemeli düzende refleks kapalıdır, dönüşe rastgele deneme eklenir ve ödülden
 beklenti çıkarılır. Deneme, motor bağlarının öğrenme izine de girer.
+Hızlı düzen, öğrenme katsayısı 0,25 olan denemeli düzendir. Tanı içindir,
+geçme koşuluna girmez. Öğrenme kapalıyken ikisi aynı olduğundan kapalı kol ortaktır.
 """
 import argparse
 from concurrent.futures import ProcessPoolExecutor
@@ -33,9 +35,12 @@ OUT = BASE / 'history' / 'beyin_laboratuvari.json'
 SEED, SEQUENCES = 231226, 10
 BLOCK, BLOCKS, TAIL = 200, 5, 50
 NOISE, EXPECT = .3, .05
+FAST = .25  # Ten times the inherited upper limit. Added on 25 December, before any run.
 PASS, SOLVABLE = .05, .70
 SPEED, ENERGY = .4, .6
-ARMS = [(layout, learning) for layout in ('mevcut', 'denemeli') for learning in (True, False)]
+ARMS = [('mevcut', True), ('mevcut', False), ('denemeli', True), ('denemeli', False), ('hızlı', True)]
+# Without learning the rate has no effect, so both exploring layouts share one closed arm.
+CLOSED = dict(mevcut='mevcut', denemeli='denemeli', hızlı='denemeli')
 STILL = 1e-9
 RESAMPLES = 10000
 
@@ -101,7 +106,10 @@ class Subject:
         if not learning:
             # Same mode, spikes, pruning and reward tone. Only the learning gain is zero.
             c.rate = np.zeros_like(c.rate)
-        if layout == 'denemeli':
+        elif layout == 'hızlı':
+            # Direct sensory-motor edges stay closed, as in the archived rule.
+            c.rate = np.where(c.rate > 0, FAST, 0.)
+        if layout in ('denemeli', 'hızlı'):
             c.__class__ = LabCells
         elif layout != 'mevcut':
             raise ValueError('Unknown layout')
@@ -134,7 +142,7 @@ class Subject:
         return float(np.clip(out + noise, -1, 1))
 
     def learn(self, reward):
-        if self.layout == 'denemeli':
+        if self.layout != 'mevcut':
             surprise = reward - self.expected
             self.expected += EXPECT * surprise
             reward = float(np.clip(surprise, -1., 1.))
@@ -203,15 +211,26 @@ def summarize(rows, groups):
     """rows[animal][arm][sequence], arms in the order of ARMS."""
     data = np.asarray(rows, dtype=float).mean(axis=2)
     result = dict(animals=len(data), families=len(set(groups)))
-    for k, layout in enumerate(('mevcut', 'denemeli')):
-        on, off = data[:, 2 * k], data[:, 2 * k + 1]
+    for k, (layout, closed) in enumerate(CLOSED.items()):
+        on, off = data[:, ARMS.index((layout, True))], data[:, ARMS.index((closed, False))]
         result[layout] = dict(on=float(on.mean()), off=float(off.mean()),
                               **interval(on - off, groups, np.random.default_rng([SEED, k])))
     return result
 
 
-def verdict(summary):
-    return all(s['denemeli']['mean'] >= PASS and s['denemeli']['low'] > 0 for s in summary.values())
+def verdict(summary, layout='denemeli'):
+    return all(s[layout]['mean'] >= PASS and s[layout]['low'] > 0 for s in summary.values())
+
+
+def conclusion(summary):
+    """The preregistered reading. The fast layout never changes the pass condition."""
+    if verdict(summary):
+        return 'Geçme koşulu sağlandı. Refleks gücünü evrime bırakan kural tasarlanabilir.'
+    if verdict(summary, 'hızlı'):
+        return ('Geçme koşulu sağlanmadı, hızlı düzen eşiği geçti. Öğrenme katsayısı sınırlayıcı. '
+                'Önce öğrenme kuralı değiştirilir.')
+    return ('Geçme koşulu sağlanmadı, hızlı düzen de eşiği geçmedi. Katsayıyı artırmak yetmiyor. '
+            'Önce ağların yapısı incelenir.')
 
 
 def population(sea):
@@ -271,9 +290,9 @@ def run(jobs):
         records[sea] = dict(source=RECORD.format(sea), sha=digest, step=STEP, ids=[a.id for a in animals],
                             families=groups, scores=rows)
     result = dict(code=code, seed=SEED, sequences=SEQUENCES, block=BLOCK, blocks=BLOCKS, tail=TAIL,
-                  noise=NOISE, expectation=EXPECT, threshold=PASS, task=solved,
+                  noise=NOISE, expectation=EXPECT, fast=FAST, threshold=PASS, task=solved,
                   arms=[f'{layout}, öğrenme {"açık" if on else "kapalı"}' for layout, on in ARMS],
-                  summary=summary, passed=verdict(summary), records=records)
+                  summary=summary, passed=verdict(summary), conclusion=conclusion(summary), records=records)
     temporary = OUT.with_suffix('.tmp')
     temporary.write_text(json.dumps(result, ensure_ascii=False, separators=(',', ':')), encoding='utf8')
     os.replace(temporary, OUT)
@@ -283,11 +302,11 @@ def run(jobs):
 def report(result):
     for sea, s in result['summary'].items():
         print(f'{SEAS[sea]}: {s["animals"]} canlı, {s["families"]} aile')
-        for layout in ('mevcut', 'denemeli'):
+        for layout in CLOSED:
             r = s[layout]
             print(f'  {layout:9} açık {r["on"]:.3f}  kapalı {r["off"]:.3f}  '
                   f'fark {r["mean"]:+.4f} [{r["low"]:+.4f}; {r["high"]:+.4f}]')
-    print('Geçme koşulu ' + ('sağlandı.' if result['passed'] else 'sağlanmadı.'))
+    print(result['conclusion'])
 
 
 def main(argv=None):
