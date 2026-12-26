@@ -1118,6 +1118,34 @@ Kota bulguları 160.000. adıma özgü değil, 10 başlangıcın 10'unda aynı y
 - **Bitkiler birikti.** Zehirli kolda üretici sayısı yaklaşık 6 katına çıktı. Öğrenen kolda bunun yaklaşık üçte ikisi kadardı.
 - **Bu, beynin öğrenmesi değildir.** Tat öğrenme sinir ağından ayrı, elle yazılmış bir bellektir. Evrimleşmedi.
 
+### Zehri beyinle öğrenmek
+
+26 Aralık 2026 · [Ön kayıt](FIKIRLER.md#zehri-beyinle-öğrenmek) · [Ölçümler](history/seri_beyin.json) · [Kod](ufuk/palate.py)
+
+Her ana canlının beyninin yanına, laboratuvardaki hücreler ve öğrenme kuralıyla çalışan küçük bir devre eklendi. Devre "bu bitkiyi yer miyim?" kararını verir. Hangi türün zehirli olduğu canlıya söylenmez, canlı öğünün net enerjisini kendi beklentisiyle kıyaslar. 42 yeni koşu, ortak düzen, sürüm `abff347`. Her kolun `162011` akışı Python ile, kalanı Rust ile doğrulandı.
+
+| Karşılaştırma, 14 çift | Ana canlı oranı | %98,3 aralığı | Artan / azalan | p | Boğazlar | Ufuk |
+|---|---:|---:|---:|---:|---:|---:|
+| Öğrenen / öğrenmeyen devre, ana karşılaştırma | 1,24 | 1,06–1,46 | 12 / 2 | 0,002 | 1,46 | 1,09 |
+| Bugünkü hızla öğrenen / öğrenmeyen devre | 1,03 | 0,92–1,15 | 10 / 4 | 0,58 | 1,05 | 1,08 |
+| Öğrenmeyen devre / yalnız zehir | 1,05 | 0,98–1,15 | 11 / 3 | 0,058 | 1,05 | 1,04 |
+
+Sınama sınırı 0,0167. Son iki sütun deniz başına yedi çiftin ortancasıdır.
+
+| Kol | Ortanca ana canlı | Zehirli öğün payı |
+|---|---:|---:|
+| Yalnız zehir | 191 | 0,289 |
+| Öğrenmeyen devre | 198 | 0,298 |
+| Bugünkü hızla öğrenen devre | 198 | 0,272 |
+| Öğrenen devre | 249 | 0,220 |
+| Elle yazılmış tat belleği | 235 | 0,182 |
+
+- **Laboratuvardaki öğrenme dünyada da işe yaradı.** Zehirli öğün payı 14 çiftin 14'ünde düştü, ana canlı 12'sinde arttı. Hiçbir grup yitirilmedi.
+- **Bugünkü öğrenme hızının nüfusa etkisi bulunmadı.** Zehirli öğün payı 14 çiftin 11'inde düştü, ama az. Bu, etkinin sıfır olduğunu göstermez.
+- **Elle yazılmış bellek zehirden daha iyi kaçındı.** 14 çiftin 14'ünde zehirli öğün payı daha düşüktü. Buna karşın ana canlı sayısında öğrenen devre geride değildi: ortanca oran 1,06, 14 çiftin 9'unda fazla. Bu iki karşılaştırma için sınama yapılmadı.
+- **Nüfus etkisi yine Boğazlar'da daha büyük.** Kaçınma ise iki denizde de benzer: öğrenen devrede zehirli öğün payı ikisinde de 0,22. Nüfus farkının nedeni ölçülmedi.
+- **Sınırlar.** Devre elle eklendi, genlerde yoktur, yavruya geçmez ve enerji harcamaz. Hızlı düzenin katsayısı (0,25) bugünkü genlerin üst sınırının 10 katıdır. Sonuç, evrimin bunu kurabildiğini göstermez.
+
 ### Büyük süzücü ve parazit
 
 26 Aralık 2026 · [Süzücünün ön kaydı](FIKIRLER.md#büyük-süzücü), [ölçümleri](history/seri_suzucu.json), [kodu](ufuk/filterer.py) · [Parazitin ölçümleri](history/seri_parazit.json), [kodu](ufuk/parasite.py)
@@ -1127,7 +1155,7 @@ Ortak düzen, her birinde 14 koşu. Süzücü `6b1b8e1` sürümüyle, parazitin 
 - **Büyük süzücü tutundu.** 10 bireyden sonda 34–92 bireye çıktı. Zooplanktonu yaklaşık %17 azalttı (oran 0,83, aralık 0,79–0,86, 14 çiftin 14'ünde azalma, p 0,0001). Zooplankton daha çok dalgalandı, hiçbir grup yitirilmedi.
 - **Parazitin ana canlı sayısına etkisi bulunmadı.** Azalma bekleniyordu. Oran 1,00, aralık 0,98–1,02, p 0,76. Taşıyıcı sayısı koşunun içinde 38–110'a kadar çıktı, sonda 4–23'e indi. Fark bulunmaması etkinin sıfır olduğunu göstermez.
 
-**Yeniden üretme.** `python -X utf8 -m ufuk.series {kota|parazit|suzucu|zehir}`, `ufuk.long_run` ve `ufuk.other_starts`. Her biri önce `--run -j 5`, sonra `--archive -j 5`, sonra `--report` ister.
+**Yeniden üretme.** `python -X utf8 -m ufuk.series {kota|parazit|suzucu|zehir|beyin}`, `ufuk.long_run` ve `ufuk.other_starts`. Her biri önce `--run -j 5`, sonra `--archive -j 5`, sonra `--report` ister.
 
 ## Gözlem defteri
 
