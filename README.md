@@ -1,5 +1,43 @@
 # NeuroEcosystem deney laboratuvarı
 
+Sinir ağıyla karar veren, üreyen ve mutasyon geçiren yapay canlıların 2B labirentten 3B denize uzanan evrim deneyi. Aşağıdaki görüntülerin hepsi simülasyon kayıtlarından alındı.
+
+![Turuncu iki avcı aynı balona yaklaşıyor, 77.618. adım](gorseller/av-ani.gif)
+
+*Ortak av, 77.618. adım. İki avcı aynı hedefi paylaşıyor. Konumlar kayıttan gelir, ara kareler hareketi yumuşatır.*
+
+## Simülasyondan görüntüler
+
+| | |
+|---|---|
+| ![Üstten Boğazlar Denizi](history/Bogazlar-100545.png) | ![Dağınık adalar ve kanyonlarla Ufuk Denizi](Ufuk-3D.png) |
+| Boğazlar Denizi, 100.545. adım | Ufuk Denizi, 69.000. adım, dört gövde biçimi |
+| ![Turkuaz vatozun peşindeki turuncu vatoz](gorseller/iki-bicim-tek-av.gif) | ![Vatoz ve o anki sinir ağı](gorseller/karar-ani.gif) |
+| İki biçim, tek av. 200.000 soyunun 173. nesli | Aynı vatozun hareketi ve karar anındaki sinir ağı |
+| ![329. nesilden vatoz](gorseller/soyun-esigi.jpg) | ![Kalabalık sürüde ortak av](gorseller/ortak-av.jpg) |
+| 329. nesilden bir vatoz, 199.978. adım | 581 canlılık kalabalıkta ilk ortak av |
+| ![Avcıyken av olan şerit](gorseller/avciyken-av.jpg) | ![Yumurtadan çıkmayı bekleyen yavru](gorseller/yumurta.jpg) |
+| Avcıyken av olmak, 155. nesil | Çıkmasına 7 adım kalan yumurta, içinde 138. nesil |
+| ![Sığ sularda takip](gorseller/darbogaz.jpg) | ![Mercanlar üzerinde kaçış](gorseller/acik-deniz.jpg) |
+| Darboğaz, 758 canlıdan 49'a | Açık deniz, 186. nesil |
+
+### Nereden nereye
+
+| | |
+|---|---|
+| ![Labirentte av ve avcılar](evrim-42.png) | ![Lagün 2B](Lagoon-preview.png) |
+| 1. Duvarlı 2B laboratuvar | 2. Lagün, sürekli ekoloji |
+| ![Boğaz, iki koy](Bogaz-turlesme.png) | ![Takımada haritası](Takimada.png) |
+| 3. Boğaz, eşeyli üreme ve modelde türleşme | 4. Takımada, sualtı arazisi ve nişler |
+| ![3B Sırtlar Denizi](Okyanus-3D.png) | ![Gözlem defteri](history/Gozlem-161626.png) |
+| 5. Derinlik ekseni, 3B okyanus | 6. Ufuk, besin ağı ve gözlem defteri |
+
+Filmler: [Boğazlar](Filmler/Bogazlar.mp4) · [İki yüz bin adım](Filmler/Iki-yuz-bin-adim.mp4) · [Av anları](Av-Anlari.mp4) · [19 dalış](Filmler/Dalislar)
+
+> **GitHub kopyası hakkında.** Bütün commitler, dallar ve etiketler burada. `history/runs` içindeki ham koşu kayıtları (20 GB'tan fazla) ve `Gecmis.html` dosyasının eski büyük sürümleri boyutları nedeniyle yok. Bu kayıtları okuyan başlangıçlar, kayıt izleme ve canlı geçmiş bu kopyada açılmaz. Ayıklama commit numaralarını değiştirdi, belgelerde yazan numaralar yerel depoya aittir. HTML raporlarını izlemek için depoyu indirip dosyaları tarayıcıda aç. [Ayrıntı](DEPOLAMA.md#github-kopyası)
+
+## Laboratuvar ve deneyler
+
 **[Lagün masaüstü](Lagun-Masaustu.cmd)** · [Kurulum ve kullanım](GECMIS.md#lagün-masaüstü) · [Deney geçmişi](Lagun-Gecmis.cmd) · [Kodun haritası](MIMARI.md) · [Eklediklerimizin etkisi](Etkiler.html) · [Eklenebilecekler](FIKIRLER.md) · **[Projenin durumu](DURUM.md)**
 
 **[Tepe avcı ve kural çıkarma · 162.000](Etkiler.html)** · [Yöntem ve sonuçlar](GECMIS.md#tepe-avcı-ve-denge-kurallarının-çıkarma-deneyi)

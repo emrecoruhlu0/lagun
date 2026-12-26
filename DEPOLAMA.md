@@ -33,3 +33,15 @@ Film hazırlanırken ölçülen yaklaşık mantıksal boyutlar. OneDrive çevrim
 5. Bağımsız ikinci yedek ve kullanıcının silme onayı olmadan hiçbir özgün kaydı kaldırma. OneDrive’da yer açma ve dosya silme işlemleri farklı sonuçlar doğurur. Aktif Git deposu, ana deney arşivi ve filmler bir bütün olarak kullanılabilir kalmalı.
 
 İleride masaüstünde eski bir koşu seçildiğinde yalnızca istenen bölümün Dell’den yerel önbelleğe alınması düşünülebilir. Ağ kesildiğinde son indirilen deneyler ve bütün raporlar açılabilmeli. Bu davranış şu anda uygulanmadı.
+
+## GitHub kopyası
+
+26 Aralık 2026'da deponun ayıklanmış bir kopyası GitHub'a hazırlandı. Yerel depo değişmedi. Ham kayıtlar 20 GB'ı aştığı ve GitHub 100 MB'tan büyük dosya kabul etmediği için geçmişten iki şey çıkarıldı: `history/runs` ve 70 MB'tan büyük dosya sürümleri (`Gecmis.html` eski sürümleri). Kopyada commit numaraları farklıdır, bu nedenle yerel daldan doğrudan `git push` yapılmaz. Aynı ayıklama ayrı bir çıplak kopyada tekrarlanır:
+
+```
+git clone --bare --shared Simu yayin.git
+cd yayin.git
+git filter-repo --force --invert-paths --path history/runs/ --strip-blobs-bigger-than 70M --prune-empty never --prune-degenerate never
+```
+
+`Simu` klasöründe `git filter-repo` çalıştırma, yerel geçmişi yeniden yazar.
