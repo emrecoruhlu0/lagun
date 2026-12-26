@@ -13,6 +13,7 @@ from .apex import TopPredator, export as export_apex
 from .parasite import Parasitized, export as export_parasite, stats as parasite_stats
 from .filterer import FilterFeeders, export as export_filterer, stats as filterer_stats
 from .toxin import ToxicPlants, export as export_toxin, stats as toxin_stats
+from .palate import Tasters, export as export_palate, stats as palate_stats
 
 STAGES=('nurseries','switching','coordination','nursery_return')
 # Rules that can be added after the four stages. Any ordered subset of RULES
@@ -23,7 +24,7 @@ PARTS=('quota','early_split','refuge')
 # Other forms of the crowding odds, in place of 'quota': the same curve for some
 # kinds only, or a gentler power for all four.
 QUOTAS=('quota_soft4','quota_soft2','quota_minnow','quota_rest')
-RULES=STAGES+('apex','parasite')+PARTS+QUOTAS+('filterer','toxin','taste')
+RULES=STAGES+('apex','parasite')+PARTS+QUOTAS+('filterer','toxin','taste','path','learn','learn_slow')
 # Space scales for density-dependent settlement, not population ceilings.
 SPACE=(255.,82.,52.,82.)
 # Gentler curves keep the odds of the original one at the mean densities of the
@@ -39,7 +40,10 @@ def valid(rules):
             and all(r in RULES for r in rules) and rules==sorted(rules,key=RULES.index)
             # One spelling per world: all three pieces together are 'nurseries'.
             and not ('nurseries' in rules and set(rules)&set(PARTS+QUOTAS)) and not set(PARTS)<=set(rules)
-            and len(set(rules)&set(CURVES))<=1 and not ('taste' in rules and 'toxin' not in rules))
+            and len(set(rules)&set(CURVES))<=1 and not ('taste' in rules and 'toxin' not in rules)
+            # A circuit needs something to learn, and one way to avoid it at a time.
+            and not ('path' in rules and ('toxin' not in rules or 'taste' in rules))
+            and not ({'learn','learn_slow'}&set(rules) and 'path' not in rules) and not {'learn','learn_slow'}<=set(rules))
 
 
 def without_parts(rules,removed):
@@ -82,6 +86,9 @@ def install(p,stage=None,*,rules=None,state=None,future=0):
     if 'toxin' in p.rules:
         from .toxin import arm
         arm(p,None if state is None else state.get('toxin'),future)
+    if 'path' in p.rules:
+        from .palate import arm
+        arm(p,None if state is None else state.get('palate'),future)
     return p
 
 
@@ -127,13 +134,17 @@ def rearrange(p,rules,future):
         else:
             from .filterer import arm
             arm(p,None,future)
-    if 'toxin' in p.rules and ('toxin' not in old or ('taste' in old)!=('taste' in p.rules)):
+    learners={'taste','path','learn','learn_slow'}
+    if 'toxin' in p.rules and ('toxin' not in old or old&learners!=p.rules&learners):
         from .toxin import arm
         arm(p,None,future)
+        if 'path' in p.rules:
+            from .palate import arm
+            arm(p,None,future)
     return p
 
 
-class Balanced(TopPredator,Parasitized,FilterFeeders,ToxicPlants,Contest):
+class Balanced(TopPredator,Parasitized,FilterFeeders,ToxicPlants,Tasters,Contest):
     aversions={}
 
     def export_layers(self):
@@ -146,6 +157,8 @@ class Balanced(TopPredator,Parasitized,FilterFeeders,ToxicPlants,Contest):
             state['filterer']=export_filterer(self)
         if 'toxin' in self.rules:
             state['toxin']=export_toxin(self)
+        if 'path' in self.rules:
+            state['palate']=export_palate(self)
         return state
 
     def can_split(self,b):
@@ -211,6 +224,8 @@ class Balanced(TopPredator,Parasitized,FilterFeeders,ToxicPlants,Contest):
             self.update_filterers()
         if 'taste' in self.rules:
             self.fade_aversions()
+        if 'path' in self.rules:
+            self.choose()
 
     def school_small(self):
         # Compute all headings before turning. Keep spacing at close range,
@@ -385,4 +400,6 @@ class Balanced(TopPredator,Parasitized,FilterFeeders,ToxicPlants,Contest):
             w['filterer']=filterer_stats(self)
         if 'toxin' in self.rules:
             w['toxin']=toxin_stats(self)
+        if 'path' in self.rules:
+            w['palate']=palate_stats(self)
         return w

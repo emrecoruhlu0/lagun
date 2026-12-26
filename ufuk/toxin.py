@@ -27,7 +27,7 @@ def arm(p, state, future=0):
     else:
         p.toxin_counts = Counter(state['counts'])
         p.aversions = {i: list(row) for i, row in state['aversions']}
-        if (len(p.aversions) != len(state['aversions']) or ('taste' not in p.rules and p.aversions)
+        if (len(p.aversions) != len(state['aversions']) or (not {'taste', 'path'} & p.rules and p.aversions)
                 or not all(len(row) == 3 and all(0 <= v <= 1 for v in row) for row in p.aversions.values())):
             raise ValueError('Invalid aversions')
 
@@ -54,7 +54,7 @@ class ToxicPlants:
         return bool(self.aversions) and self.averted(a, plant.kind)
 
     def graze(self, a, ids):
-        if 'taste' in self.rules and a.id in self.aversions:
+        if a.id in self.aversions:
             kept = [i for i in ids if not self.averted(a, self.plants[i].kind)]
             self.toxin_counts['refused'] += len(ids) - len(kept)
             ids = kept
@@ -65,14 +65,18 @@ class ToxicPlants:
         if 'toxin' not in self.rules or k >= 3:
             return
         self.toxin_counts['meals'] += 1
-        if k != carrier(self.step):
-            return
         gain = self.links[-1][3]
+        if k != carrier(self.step):
+            if 'path' in self.rules:
+                self.swallow(a, k, 1.)
+            return
         # Leave a trace of energy, the ordinary metabolism decides on death.
         harm = max(0., min(HARM * gain, a.energy - .01))
         a.energy -= harm
         self.recycle(a, harm)
         self.toxin_counts['toxic'] += 1
+        if 'path' in self.rules:
+            self.swallow(a, k, (gain - harm) / gain if gain else 0.)
         if 'taste' in self.rules:
             row = self.aversions.setdefault(a.id, [0., 0., 0.])
             row[k] += LESSON * (1. - row[k])

@@ -114,6 +114,8 @@ def journal_row(file, detailed=False, since=None, *, at=None):
                     name+=' · Büyük süzücü'
                 if 'toxin' in rules:
                     name+=' · Zehirli bitki'+(' ve tat öğrenme' if 'taste' in rules else '')
+                if 'path' in rules:
+                    name+=' · '+('Öğrenen devre' if 'learn' in rules else 'Yavaş öğrenen devre' if 'learn_slow' in rules else 'Öğrenmeyen devre')
                 if other:
                     name+=' · '+dict(quota_soft4='Yumuşak kota, üs 4',quota_soft2='Yumuşak kota, üs 2',
                                      quota_minnow='Kota yalnız küçük yüzücüde',

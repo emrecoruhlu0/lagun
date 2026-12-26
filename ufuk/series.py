@@ -8,7 +8,7 @@ arşivdeki V-Abl-full kayıtlarıdır, yeniden koşulmaz. Aynı başlangıç, ay
     python -X utf8 -m ufuk.series kota --archive -j 4   biten koşuları doğrulayıp arşivle
     python -X utf8 -m ufuk.series kota --report         hepsi arşivdeyken sonuç
 
-Seriler: kota, parazit, suzucu, zehir. Hepsi Rust çekirdeğini kullanır.
+Seriler: kota, parazit, suzucu, zehir, beyin. Hepsi Rust çekirdeğini kullanır.
 """
 import argparse
 from concurrent.futures import ProcessPoolExecutor
@@ -29,7 +29,7 @@ from .nursery_parts import END, HALF, PARENT, SEAS, SMALL, START, STREAMS
 OTHERS = [r for r in STAGES if r != 'nurseries']
 FULL = 'V-Abl-full-{sea}-{stream}'
 GROUPS = ('main', 'plants', *SMALL)
-LAYERS = ('apex', 'parasite', 'filterer', 'toxin')
+LAYERS = ('apex', 'parasite', 'filterer', 'toxin', 'palate')
 
 
 def ruled(*names):
@@ -57,7 +57,18 @@ SERIES = {
     'zehir': dict(primary='main', base=dict(taste='toxin'), arms={
         'toxin': ('Zehirli bitki', 'V-Zehir-yalniz-{sea}-{stream}', ruled(*STAGES, 'toxin')),
         'taste': ('Tat öğrenme', 'V-Zehir-tat-{sea}-{stream}', ruled(*STAGES, 'toxin', 'taste'))}),
+    # The circuit without learning is the control. 'refs' are archived arms of another series.
+    'beyin': dict(primary='main', refs=dict(toxin='zehir', taste='zehir'),
+                  base=dict(path='toxin', learn='path', learn_slow='path'), arms={
+        'path': ('Öğrenmeyen devre', 'V-Beyin-yol-{sea}-{stream}', ruled(*STAGES, 'toxin', 'path')),
+        'learn': ('Öğrenen devre', 'V-Beyin-hizli-{sea}-{stream}', ruled(*STAGES, 'toxin', 'path', 'learn')),
+        'learn_slow': ('Öğrenen devre, bugünkü hız', 'V-Beyin-yavas-{sea}-{stream}',
+                       ruled(*STAGES, 'toxin', 'path', 'learn_slow'))}),
 }
+
+
+def refs(series):
+    return SERIES[series].get('refs', {'full': None})
 
 
 def out(series):
@@ -65,11 +76,15 @@ def out(series):
 
 
 def run_name(series, arm, sea, stream):
+    if arm != 'full' and arm in refs(series):
+        return run_name(refs(series)[arm], arm, sea, stream)
     pattern = FULL if arm == 'full' else SERIES[series]['arms'][arm][1]
     return f'{pattern.format(sea=sea, stream=stream)}-{START}-{END}'
 
 
 def rules(series, arm):
+    if arm != 'full' and arm in refs(series):
+        return rules(refs(series)[arm], arm)
     return list(STAGES) if arm == 'full' else SERIES[series]['arms'][arm][2]
 
 
@@ -176,6 +191,10 @@ def conclusion(series, results):
     if series == 'zehir':
         found = {r['arm']: ('artırdı' if r['centre'] > 0 else 'azalttı') if r['clear'] else 'değiştirmedi' for r in results}
         return f"Zehir ana canlı sayısını {found['toxin']}. Zehirli dünyada öğrenme ana canlı sayısını {found['taste']}."
+    if series == 'beyin':
+        found = {r['arm']: ('artırdı' if r['centre'] > 0 else 'azalttı') if r['clear'] else 'değiştirmedi' for r in results}
+        return (f"Devrede öğrenme ana canlı sayısını {found['learn']}. "
+                f"Bugünkü öğrenme hızı {found['learn_slow']}.")
     if series != 'kota':
         r, = results
         if not r['clear']:
@@ -214,7 +233,7 @@ def analyse(series, rows):
 
 
 def report(series, jobs):
-    wanted = runs(series) + [(series, 'full', sea, stream) for sea in SEAS for stream in STREAMS]
+    wanted = runs(series) + [(series, arm, sea, stream) for arm in refs(series) for sea in SEAS for stream in STREAMS]
     missing = [run_name(*job) for job in wanted if parts.state(run_name(*job)) != 'archived']
     if missing:
         raise SystemExit(f'{len(missing)} koşu arşivde değil. Yarım sonuca bakılmaz.')

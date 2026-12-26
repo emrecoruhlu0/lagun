@@ -6,7 +6,7 @@ import numpy as np
 from . import brain_lab as lab, brain_path as path, circuits, series
 from .balance import CURVES, PARTS, QUOTAS, SPACE, STAGES, valid
 from .filterer import START, arm
-from . import long_run, other_starts, toxin
+from . import long_run, other_starts, palate, toxin
 from .toxin import HARM, carrier
 from .nursery_parts import SEAS, STREAMS
 from .test_ecology import world
@@ -154,7 +154,7 @@ class Reading(unittest.TestCase):
         return series.analyse('kota', rows(series.SERIES['kota']['arms'], **changes))
 
     def test_design(self):
-        self.assertEqual([len(series.runs(k)) for k in series.SERIES], [70, 14, 14, 28])
+        self.assertEqual([len(series.runs(k)) for k in series.SERIES], [70, 14, 14, 28, 42])
         self.assertEqual(series.run_name('parazit', 'parasite', 'Straits', 162011),
                          'V-Para-Straits-162011-160000-162000')
 
@@ -274,6 +274,80 @@ class Toxin(unittest.TestCase):
         self.assertGreater(found['taste']['centre'], .1)
         self.assertIn('Zehir ana canlı sayısını azalttı', result['conclusion'])
         self.assertIn('öğrenme ana canlı sayısını artırdı', result['conclusion'])
+
+
+class Learner(unittest.TestCase):
+    def meals(self, rate, toxic, n=12, x=None):
+        reader, x = palate.Reader(), x or palate.Palate(rate)
+        for t in range(n * palate.LINGER):
+            if t % palate.LINGER == 0:
+                k = t // palate.LINGER % 3
+                x.swallow(k, -.6 if k == toxic else 1.)
+            x.step(6, reader, False)
+        return x
+
+    def test_only_learning_makes_a_choice(self):
+        self.assertEqual(self.meals(0., 1).answers, [0., 0., 0.])
+        for rate in palate.RATES.values():
+            x = self.meals(rate, 1)
+            self.assertLess(x.answers[1], -.1)
+            self.assertGreater(min(x.answers[0], x.answers[2]), .1)
+        # The meaning can change within one life.
+        x = self.meals(.25, 2, 36, self.meals(.25, 1))
+        self.assertLess(x.answers[2], -.1)
+        self.assertGreater(x.answers[1], .1)
+
+    def test_python_and_kernel_agree_and_state_returns(self):
+        from . import circuits, native
+        saved = circuits.KERNEL
+        try:
+            circuits.KERNEL = None
+            slow = self.meals(.25, 1)
+            native.accelerate()
+            fast = self.meals(.25, 1)
+        finally:
+            circuits.KERNEL = saved
+        self.assertEqual(slow.export(), fast.export())
+        fast.swallow(0, 1.)
+        again = palate.Palate(.25)
+        again.restore(json.loads(json.dumps(fast.export())))
+        reader = palate.Reader()
+        for x in (fast, again):
+            for t in range(30):
+                x.step(6, reader, t == 25)
+        self.assertEqual(fast.export(), again.export())
+
+    def test_rules(self):
+        for extra, good in ((['path'], False), (['toxin', 'path'], True), (['toxin', 'learn'], False),
+                            (['toxin', 'taste', 'path'], False), (['toxin', 'path', 'learn'], True),
+                            (['toxin', 'path', 'learn', 'learn_slow'], False)):
+            self.assertEqual(valid([*STAGES, *extra]), good, extra)
+
+    def test_saved_world_continues_exactly(self):
+        from .balance import install
+        from .journal import ARCHIVES, restore
+        from .world import load, pack
+        r = restore(ARCHIVES / 'V-Web3-Straits-155000-160000.sqlite', 160000)
+        p = install(r.w.pools[0], rules=[*STAGES, 'toxin', 'path', 'learn'], future=162999)
+        r.advance(6)
+        self.assertTrue(p.palates and any(any(x.answers) for x in p.palates.values()))
+        saved = pack(r)
+        r.advance(3)
+        through = pack(r)
+        again = load(saved)
+        self.assertEqual(pack(again), saved)
+        again.advance(3)
+        self.assertEqual(pack(again), through)
+
+    def test_comparison(self):
+        self.assertEqual(series.run_name('beyin', 'taste', 'Straits', 162011), series.run_name('zehir', 'taste', 'Straits', 162011))
+        self.assertEqual(series.rules('beyin', 'toxin'), series.rules('zehir', 'toxin'))
+        data = rows(['toxin', 'taste', *series.SERIES['beyin']['arms']], learn=dict(factor=1.4))
+        result = series.analyse('beyin', data)
+        found = {r['arm']: r for r in result['results']}
+        self.assertEqual([found[k]['base'] for k in ('path', 'learn', 'learn_slow')], ['toxin', 'path', 'path'])
+        self.assertIn('Devrede öğrenme ana canlı sayısını artırdı', result['conclusion'])
+        self.assertIn('hızı değiştirmedi', result['conclusion'])
 
 
 class Long(unittest.TestCase):

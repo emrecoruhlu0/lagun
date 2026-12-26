@@ -32,7 +32,7 @@ Sinir ağları ayrı bir zincirdir. [brain.py](brain.py) içindeki `EvolvableBra
 
 [ufuk/balance.py](ufuk/balance.py) içindeki `nurseries` kuralı üç parçaya ayrılabilir: `quota`, `early_split`, `refuge`. [ufuk/nursery_parts.py](ufuk/nursery_parts.py) bu parçaları tek tek çıkaran deneyi yürütür ve çözümler.
 
-[ufuk/series.py](ufuk/series.py), bir kuralı eklenmiş veya değiştirilmiş kolları arşivdeki tam denge kayıtlarıyla karşılaştırır: yumuşak ve kısmi kotalar (`QUOTAS`), parazit, [büyük süzücü](ufuk/filterer.py), [zehirli bitki ve tat öğrenme](ufuk/toxin.py). [ufuk/long_run.py](ufuk/long_run.py) yumuşak kotayı daha uzun sürdürür, [ufuk/other_starts.py](ufuk/other_starts.py) kotayı başka başlangıçlarda sınar. [ufuk/brain_path.py](ufuk/brain_path.py), laboratuvardaki canlılara ışından dönüşe giden bir yol ekler.
+[ufuk/series.py](ufuk/series.py), bir kuralı eklenmiş veya değiştirilmiş kolları arşivdeki tam denge kayıtlarıyla karşılaştırır: yumuşak ve kısmi kotalar (`QUOTAS`), parazit, [büyük süzücü](ufuk/filterer.py), [zehirli bitki ve tat öğrenme](ufuk/toxin.py), [öğrenen tat devresi](ufuk/palate.py). [ufuk/long_run.py](ufuk/long_run.py) yumuşak kotayı daha uzun sürdürür, [ufuk/other_starts.py](ufuk/other_starts.py) kotayı başka başlangıçlarda sınar. [ufuk/brain_path.py](ufuk/brain_path.py), laboratuvardaki canlılara ışından dönüşe giden bir yol ekler.
 
 Ufuk katmanları bir dünyaya `install(...)` işleviyle takılır. Bu işlev kayıttaki kural sürümünü kontrol eder ve nesnenin sınıfını değiştirir, örneğin `p.__class__ = Wild`. Kaydedilmiş bir dünya geri yüklenirken aynı sıra tekrarlanır.
 

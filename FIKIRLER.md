@@ -217,6 +217,23 @@ Kota ve uzun koşu sonuçları görüldükten sonra, bu deneyin koşularından *
 
 Aşağıdaki 22 Aralık ön kaydı geçerlidir. Eksik dört koşu tamamlanıp sonuç okunur.
 
+### Zehri beyinle öğrenmek
+
+26 Aralık 2026 sabahı, bu deneyin koşularından **önce** yazıldı ([ufuk/palate.py](ufuk/palate.py)).
+
+**Soru:** Laboratuvarda işe yarayan öğrenme, dünyada zehirden kaçınmayı sağlayabilir mi?
+
+- **Neden dönüşe değil yeme kararına bağlı?** Dünyada canlıyı bitkiye götüren, beyinden güçlü doğuştan bir refleks var. Erişilen bitki de kendiliğinden yeniyor. Dönüşü değiştiren bir devre zehirli öğünü önleyemezdi.
+- **Devre:** Her ana canlıda, beyninin yanında 6 ara hücre. Laboratuvardaki hücreler, bağ değerleri ve öğrenme kuralı aynen kullanılır. Her bitki türü iki hücreyi besler. Biri yeme kararını artırır, öteki azaltır. Başta birbirlerini götürürler, canlı doğuştan iştahla hemen her şeyi yer.
+- **Öğrenme:** Öğünün tadı 20 adım sürer. Bu sürede devre, öğünün net enerjisinin canlının kendi beklentisinden farkını duyar. Hangi türün zehirli olduğu canlıya söylenmez. Reddedilen türe yönelmez ve onu yemez, elle yazılmış tat belleğinin gücü de aynıdır.
+- **Kollar:** Öğrenmeyen devre (katsayı 0), öğrenen devre (0,25, laboratuvardaki hızlı düzen), bugünkü hızla öğrenen devre (0,025). Kol başına 14 koşu, 42 yeni koşu, aynı ortak düzen. `V-Zehir-yalniz` ve `V-Zehir-tat` kayıtları arşivden okunur.
+- **Ana karşılaştırma:** Ortalama ana canlı sayısı, öğrenen devre ile öğrenmeyen devre. Yanında bugünkü hız ile öğrenmeyen devre ve öğrenmeyen devre ile yalnız zehir. Üç sınama, sınır 0,0167.
+- **Beklenen:** Öğrenen devre artırır. Bugünkü hız daha az artırır, en belirsiz tahmin. Öğrenmeyen devre yalnız zehirden belirgin ayrılmaz.
+- **İkincil:** Zehirli öğünlerin payı, elle yazılmış tat belleğine oran (sınama yok), üretici ve küçük canlı sayıları, deniz başına sonuç.
+- **Okuma:** Öğrenen devre artırır ve zehirli öğün payını düşürürse laboratuvardaki öğrenme dünyada da işe yarıyor demektir. Pay düşer ama nüfus değişmezse canlılar öğrenmiş, bu nüfusa yansımamıştır.
+- **Ayar:** İştah önce 0,50 yazıldı. Devrenin cevabı en çok 0,40 olduğu için tek canlılık denemede 0,25'e, deneme payı 0,30'dan 0,15'e indirildi. Sonra ayrı akışla (`162999`) iki denizde denendi, başka değer değişmedi. O denemede iki öğrenen kol da zehirli türden kaçındı. 162.000. adımdaki ana canlı sayısı ise tek çiftte denizler arasında ters yönde çıktı: hızlı öğrenen ve öğrenmeyen, Boğazlar'da 444 ve 228, Ufuk'ta 72 ve 520. Ayar buna göre değiştirilmedi. Denemeler sonuçlara katılmaz.
+- **Sınırlar:** Devre elle eklenir, genlerde yoktur ve yavruya geçmez. Hücrelerinin enerji bedeli yok. Sonuç, evrimin böyle bir devre kurabildiğini göstermez.
+
 ## Sıradaki üç deney, ön kayıt
 
 > **23 Aralık 2026 durumu.** Aşağıdaki ön kayıt değiştirilmedi. Parazitin 14 koşusundan 10'u tamam. "Farklı başlangıçlarla yavru alanları" yerine yukarıdaki parçalara ayırma deneyi önerildi. Tepe avcıyla uzun koşu ondan sonraya bırakıldı. İkisi de başlamadı.
