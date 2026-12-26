@@ -73,6 +73,8 @@ ADDITIONS = [
      160000, 162000, streams(ABL.format('full'), 'V-Zehir-yalniz-{sea}-{v}-160000-162000', ABLATION), 'main'),
     ('Tat öğrenme', 'Hastalanan canlı o bitkiden bir süre kaçınır.', 'Zehirli bitki',
      160000, 162000, streams('V-Zehir-yalniz-{sea}-{v}-160000-162000', 'V-Zehir-tat-{sea}-{v}-160000-162000', ABLATION), 'main'),
+    ('Öğrenen devre', 'Canlı zehirli bitkiden kaçınmayı sinir hücreleriyle öğrenir.', 'Zehirli bitki, öğrenmeyen devre',
+     160000, 162000, streams('V-Beyin-yol-{sea}-{v}-160000-162000', 'V-Beyin-hizli-{sea}-{v}-160000-162000', ABLATION), 'main'),
 ] + [(f'{title} · çıkarma deneyi', f'Dört denge kuralının hepsi ile {title.lower()} çıkarılmış hâli karşılaştırılır.',
       f'{title} olmadan', 160000, 162000, streams(ABL.format('no-' + rule), ABL.format('full'), ABLATION), key)
      for rule, title, key in REMOVED]

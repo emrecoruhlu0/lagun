@@ -219,6 +219,8 @@ Aşağıdaki 22 Aralık ön kaydı geçerlidir. Eksik dört koşu tamamlanıp so
 
 ### Zehri beyinle öğrenmek
 
+> **Sonuç, 26 Aralık 2026:** Öğrenen devre ana canlıyı artırdı ve zehirli öğün payını düşürdü. Bugünkü hızda nüfusa etki bulunmadı. [Ayrıntılar](GECMIS.md#zehri-beyinle-öğrenmek). Aşağıdaki ön kayıt değiştirilmedi.
+
 26 Aralık 2026 sabahı, bu deneyin koşularından **önce** yazıldı ([ufuk/palate.py](ufuk/palate.py)).
 
 **Soru:** Laboratuvarda işe yarayan öğrenme, dünyada zehirden kaçınmayı sağlayabilir mi?
@@ -256,7 +258,7 @@ Aşağıdaki 22 Aralık ön kaydı geçerlidir. Eksik dört koşu tamamlanıp so
 
 [26 Aralık deneyleri](#26-aralık-deneyleri-ön-kayıt) bitti. Sonuçlarından çıkan adımlar, hiçbirinin ön kaydı henüz yazılmadı:
 
-1. **Öğrenen yolu dünyaya taşımak.** Laboratuvarda yol ve hızlı öğrenme birlikte işe yaradı. Zehirli bitki de dünyada öğrenilecek bir şey sağlıyor. Işınlar bitkinin türünü gösterir, öğrenme hızının üst sınırı evrime açılır, elle yazılmış tat belleğiyle karşılaştırılır.
+1. **Öğrenmeyi evrime açmak.** Devre dünyada işe yaradı, ama elle eklendi ve öğrenme hızı elle seçildi. Hız kalıtsal yapılır, bugünkü değerden başlar ve üst sınırı yükseltilir. Zehirli dünyada kendiliğinden artıp artmadığına bakılır. Karşılaştırma zehirsiz dünyadır. Seçilimi görmek için uzun koşu gerekir.
 2. **Yumuşak kotanın bedeli.** Ana canlı uzun koşuda neden azaldı? Daha çok akışla ve sınamayla ölçülür.
 3. **Tat öğrenmenin genelliği.** Etki Ufuk'ta çok küçüktü. Başka başlangıçlarda ve taşıyıcının başka değişme hızlarında sınanır.
 
@@ -294,6 +296,7 @@ Etki sütunu yalnızca eşleştirilmiş koşulardan gelir. Çift sayısı azsa s
 | Yumuşak kota | 160.000 | 14, ayrıca 10 başka başlangıç |
 | Zehirli bitki | 160.000 | 14 |
 | Tat öğrenme, zehirli dünyada | 160.000 | 14 |
+| Öğrenen devre, zehirli dünyada | 160.000 | 14 |
 
 ## Bir fikri eklerken
 
