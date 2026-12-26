@@ -1,0 +1,920 @@
+{
+ "code": "066b9e023a095aaad15bf72e31bea5cd6ebdfc9f",
+ "starts": {
+  "168000": 163003,
+  "176000": 163019,
+  "184000": 163027,
+  "192000": 163061,
+  "200000": 163063
+ },
+ "steps": 2000,
+ "results": [
+  {
+   "arm": "soft2",
+   "title": "Yumuşak kota, üs 2",
+   "n": 10,
+   "d": [
+    0.3633289979244121,
+    0.20213473744746094,
+    0.17393257764147196,
+    0.14301046775433865,
+    0.10315710030861461,
+    0.2502243234862523,
+    0.12708864627374492,
+    0.2208958431255674,
+    0.20478772181038238,
+    0.1744823023833204
+   ],
+   "p": 0.001953125,
+   "clear": true,
+   "centre": 0.1886564848799986,
+   "low": 0.13854483897504327,
+   "high": 0.26890565015386625,
+   "up": 10,
+   "down": 0,
+   "zoo_gone": 0,
+   "any_gone": 0,
+   "blocked": 0,
+   "collapsed": false,
+   "whole": {
+    "main": 0.9686930169038304,
+    "plants": 0.919202039185872,
+    "zoo": 1.2073212941342817,
+    "minnow": 1.4124486980613546,
+    "scavenger": 1.048378066073861,
+    "decomposer": 1.006034800705864
+   }
+  },
+  {
+   "arm": "rest",
+   "title": "Kota küçük yüzücü dışında",
+   "n": 10,
+   "d": [
+    -2.504777851013446,
+    -1.682664769321446,
+    -2.185129394061127,
+    -2.5234683052662077,
+    -1.9971199822560581,
+    -2.3090914736227584,
+    -1.7932650700433008,
+    -2.003518864956919,
+    -2.200720747051975,
+    -1.909464601769165
+   ],
+   "p": 0.001953125,
+   "clear": true,
+   "centre": -2.1021198060044473,
+   "low": -2.3620945261590913,
+   "high": -1.8430918171391826,
+   "up": 0,
+   "down": 10,
+   "zoo_gone": 10,
+   "any_gone": 10,
+   "blocked": 0,
+   "collapsed": true,
+   "whole": {
+    "main": 0.4389282201991092,
+    "plants": 0.274778865316745,
+    "zoo": 0.1236615371013397,
+    "minnow": 9.5934715200084,
+    "scavenger": 0.984939387524316,
+    "decomposer": 0.9895834685034662
+   }
+  }
+ ],
+ "held": true,
+ "conclusion": "Yumuşak kota bütün başlangıçlarda topluluğu taşıdı. Küçük yüzücünün kotası kalkınca zooplankton burada da çöktü.",
+ "full_gone": 0,
+ "runs": [
+  {
+   "arm": "full",
+   "sea": "Straits",
+   "start": 168000,
+   "stream": 163003,
+   "name": "V-Bas-full-Straits-163003-168000-170000",
+   "code": "066b9e023a095aaad15bf72e31bea5cd6ebdfc9f",
+   "origin": "46363833d83c35a04553a3ab02280833d87d5e57ad4dc291761fa38d45c02a55",
+   "whole": {
+    "main": 241.4455,
+    "plants": 609.629,
+    "zoo": 458.499,
+    "minnow": 150.5775,
+    "scavenger": 97.7595,
+    "decomposer": 159.7345
+   },
+   "late": {
+    "main": 215.233,
+    "plants": 531.2,
+    "zoo": 444.234,
+    "minnow": 151.021,
+    "scavenger": 97.952,
+    "decomposer": 158.137
+   },
+   "gone": [],
+   "blocked": 0
+  },
+  {
+   "arm": "soft2",
+   "sea": "Straits",
+   "start": 168000,
+   "stream": 163003,
+   "name": "V-Bas-soft2-Straits-163003-168000-170000",
+   "code": "066b9e023a095aaad15bf72e31bea5cd6ebdfc9f",
+   "origin": "46363833d83c35a04553a3ab02280833d87d5e57ad4dc291761fa38d45c02a55",
+   "whole": {
+    "main": 225.4455,
+    "plants": 671.505,
+    "zoo": 659.3715,
+    "minnow": 215.5125,
+    "scavenger": 112.8645,
+    "decomposer": 164.6975
+   },
+   "late": {
+    "main": 212.26,
+    "plants": 686.343,
+    "zoo": 634.894,
+    "minnow": 211.966,
+    "scavenger": 121.721,
+    "decomposer": 165.411
+   },
+   "gone": [],
+   "blocked": 0
+  },
+  {
+   "arm": "rest",
+   "sea": "Straits",
+   "start": 168000,
+   "stream": 163003,
+   "name": "V-Bas-rest-Straits-163003-168000-170000",
+   "code": "066b9e023a095aaad15bf72e31bea5cd6ebdfc9f",
+   "origin": "46363833d83c35a04553a3ab02280833d87d5e57ad4dc291761fa38d45c02a55",
+   "whole": {
+    "main": 64.215,
+    "plants": 109.8595,
+    "zoo": 37.4565,
+    "minnow": 1779.0775,
+    "scavenger": 95.277,
+    "decomposer": 158.251
+   },
+   "late": {
+    "main": 38.948,
+    "plants": 66.913,
+    "zoo": 0.0,
+    "minnow": 1843.41,
+    "scavenger": 94.453,
+    "decomposer": 157.139
+   },
+   "gone": [
+    "zoo"
+   ],
+   "blocked": 0
+  },
+  {
+   "arm": "full",
+   "sea": "Reference",
+   "start": 168000,
+   "stream": 163003,
+   "name": "V-Bas-full-Reference-163003-168000-170000",
+   "code": "066b9e023a095aaad15bf72e31bea5cd6ebdfc9f",
+   "origin": "15dc712413b0e476d0aad9f63f6530a9ff8279d93b4588a8f249e9f2c7517eb4",
+   "whole": {
+    "main": 214.818,
+    "plants": 408.8475,
+    "zoo": 450.406,
+    "minnow": 146.7255,
+    "scavenger": 92.1145,
+    "decomposer": 158.325
+   },
+   "late": {
+    "main": 201.248,
+    "plants": 378.953,
+    "zoo": 445.086,
+    "minnow": 144.364,
+    "scavenger": 92.338,
+    "decomposer": 157.766
+   },
+   "gone": [],
+   "blocked": 0
+  },
+  {
+   "arm": "soft2",
+   "sea": "Reference",
+   "start": 168000,
+   "stream": 163003,
+   "name": "V-Bas-soft2-Reference-163003-168000-170000",
+   "code": "066b9e023a095aaad15bf72e31bea5cd6ebdfc9f",
+   "origin": "15dc712413b0e476d0aad9f63f6530a9ff8279d93b4588a8f249e9f2c7517eb4",
+   "whole": {
+    "main": 196.438,
+    "plants": 356.776,
+    "zoo": 578.4625,
+    "minnow": 208.637,
+    "scavenger": 87.4005,
+    "decomposer": 152.8845
+   },
+   "late": {
+    "main": 199.26,
+    "plants": 369.376,
+    "zoo": 578.053,
+    "minnow": 207.416,
+    "scavenger": 92.264,
+    "decomposer": 154.637
+   },
+   "gone": [],
+   "blocked": 0
+  },
+  {
+   "arm": "rest",
+   "sea": "Reference",
+   "start": 168000,
+   "stream": 163003,
+   "name": "V-Bas-rest-Reference-163003-168000-170000",
+   "code": "066b9e023a095aaad15bf72e31bea5cd6ebdfc9f",
+   "origin": "15dc712413b0e476d0aad9f63f6530a9ff8279d93b4588a8f249e9f2c7517eb4",
+   "whole": {
+    "main": 99.0635,
+    "plants": 143.2135,
+    "zoo": 44.7485,
+    "minnow": 1362.1565,
+    "scavenger": 91.4195,
+    "decomposer": 155.1655
+   },
+   "late": {
+    "main": 54.068,
+    "plants": 65.665,
+    "zoo": 0.0,
+    "minnow": 1583.601,
+    "scavenger": 91.854,
+    "decomposer": 155.355
+   },
+   "gone": [
+    "zoo"
+   ],
+   "blocked": 0
+  },
+  {
+   "arm": "full",
+   "sea": "Straits",
+   "start": 176000,
+   "stream": 163019,
+   "name": "V-Bas-full-Straits-163019-176000-178000",
+   "code": "066b9e023a095aaad15bf72e31bea5cd6ebdfc9f",
+   "origin": "e9d23f1d773377c7fab6bd4b0e95aa1eade0221f8d6eeab558f19ef2f228fa1f",
+   "whole": {
+    "main": 191.8855,
+    "plants": 511.197,
+    "zoo": 443.124,
+    "minnow": 151.147,
+    "scavenger": 97.0035,
+    "decomposer": 159.471
+   },
+   "late": {
+    "main": 177.726,
+    "plants": 553.318,
+    "zoo": 440.594,
+    "minnow": 150.463,
+    "scavenger": 94.427,
+    "decomposer": 157.064
+   },
+   "gone": [],
+   "blocked": 0
+  },
+  {
+   "arm": "soft2",
+   "sea": "Straits",
+   "start": 176000,
+   "stream": 163019,
+   "name": "V-Bas-soft2-Straits-163019-176000-178000",
+   "code": "066b9e023a095aaad15bf72e31bea5cd6ebdfc9f",
+   "origin": "e9d23f1d773377c7fab6bd4b0e95aa1eade0221f8d6eeab558f19ef2f228fa1f",
+   "whole": {
+    "main": 187.028,
+    "plants": 556.2225,
+    "zoo": 542.3895,
+    "minnow": 204.131,
+    "scavenger": 100.166,
+    "decomposer": 169.0555
+   },
+   "late": {
+    "main": 175.05,
+    "plants": 550.673,
+    "zoo": 556.851,
+    "minnow": 201.028,
+    "scavenger": 104.496,
+    "decomposer": 170.802
+   },
+   "gone": [],
+   "blocked": 0
+  },
+  {
+   "arm": "rest",
+   "sea": "Straits",
+   "start": 176000,
+   "stream": 163019,
+   "name": "V-Bas-rest-Straits-163019-176000-178000",
+   "code": "066b9e023a095aaad15bf72e31bea5cd6ebdfc9f",
+   "origin": "e9d23f1d773377c7fab6bd4b0e95aa1eade0221f8d6eeab558f19ef2f228fa1f",
+   "whole": {
+    "main": 71.0725,
+    "plants": 78.194,
+    "zoo": 82.367,
+    "minnow": 1552.0245,
+    "scavenger": 94.046,
+    "decomposer": 158.3195
+   },
+   "late": {
+    "main": 36.337,
+    "plants": 62.478,
+    "zoo": 0.0,
+    "minnow": 1884.418,
+    "scavenger": 93.354,
+    "decomposer": 156.865
+   },
+   "gone": [
+    "zoo"
+   ],
+   "blocked": 0
+  },
+  {
+   "arm": "full",
+   "sea": "Reference",
+   "start": 176000,
+   "stream": 163019,
+   "name": "V-Bas-full-Reference-163019-176000-178000",
+   "code": "066b9e023a095aaad15bf72e31bea5cd6ebdfc9f",
+   "origin": "48cf7109a44fe1ba76cdd3b1015ece7b3aa16573e8dc91fb3f1e707d3bcc5c15",
+   "whole": {
+    "main": 178.4935,
+    "plants": 368.9855,
+    "zoo": 445.6725,
+    "minnow": 150.19,
+    "scavenger": 92.668,
+    "decomposer": 156.034
+   },
+   "late": {
+    "main": 163.498,
+    "plants": 374.798,
+    "zoo": 441.668,
+    "minnow": 150.054,
+    "scavenger": 92.59,
+    "decomposer": 155.347
+   },
+   "gone": [],
+   "blocked": 0
+  },
+  {
+   "arm": "soft2",
+   "sea": "Reference",
+   "start": 176000,
+   "stream": 163019,
+   "name": "V-Bas-soft2-Reference-163019-176000-178000",
+   "code": "066b9e023a095aaad15bf72e31bea5cd6ebdfc9f",
+   "origin": "48cf7109a44fe1ba76cdd3b1015ece7b3aa16573e8dc91fb3f1e707d3bcc5c15",
+   "whole": {
+    "main": 176.6055,
+    "plants": 284.601,
+    "zoo": 506.069,
+    "minnow": 183.7975,
+    "scavenger": 87.89,
+    "decomposer": 157.2545
+   },
+   "late": {
+    "main": 166.894,
+    "plants": 302.454,
+    "zoo": 524.398,
+    "minnow": 195.378,
+    "scavenger": 87.426,
+    "decomposer": 157.133
+   },
+   "gone": [],
+   "blocked": 0
+  },
+  {
+   "arm": "rest",
+   "sea": "Reference",
+   "start": 176000,
+   "stream": 163019,
+   "name": "V-Bas-rest-Reference-163019-176000-178000",
+   "code": "066b9e023a095aaad15bf72e31bea5cd6ebdfc9f",
+   "origin": "48cf7109a44fe1ba76cdd3b1015ece7b3aa16573e8dc91fb3f1e707d3bcc5c15",
+   "whole": {
+    "main": 94.893,
+    "plants": 104.068,
+    "zoo": 74.167,
+    "minnow": 1284.168,
+    "scavenger": 91.206,
+    "decomposer": 156.9165
+   },
+   "late": {
+    "main": 55.547,
+    "plants": 73.334,
+    "zoo": 0.553,
+    "minnow": 1562.239,
+    "scavenger": 87.961,
+    "decomposer": 157.304
+   },
+   "gone": [
+    "zoo"
+   ],
+   "blocked": 0
+  },
+  {
+   "arm": "full",
+   "sea": "Straits",
+   "start": 184000,
+   "stream": 163027,
+   "name": "V-Bas-full-Straits-163027-184000-186000",
+   "code": "066b9e023a095aaad15bf72e31bea5cd6ebdfc9f",
+   "origin": "aa46cf4cd1513243c188bd1b94c93c8e394442fc117a173ad4005acc5f7c7f4a",
+   "whole": {
+    "main": 206.041,
+    "plants": 262.33,
+    "zoo": 438.628,
+    "minnow": 150.0275,
+    "scavenger": 97.006,
+    "decomposer": 159.1755
+   },
+   "late": {
+    "main": 200.638,
+    "plants": 164.614,
+    "zoo": 444.566,
+    "minnow": 150.903,
+    "scavenger": 96.465,
+    "decomposer": 158.135
+   },
+   "gone": [],
+   "blocked": 0
+  },
+  {
+   "arm": "soft2",
+   "sea": "Straits",
+   "start": 184000,
+   "stream": 163027,
+   "name": "V-Bas-soft2-Straits-163027-184000-186000",
+   "code": "066b9e023a095aaad15bf72e31bea5cd6ebdfc9f",
+   "origin": "aa46cf4cd1513243c188bd1b94c93c8e394442fc117a173ad4005acc5f7c7f4a",
+   "whole": {
+    "main": 203.1305,
+    "plants": 298.6775,
+    "zoo": 521.9565,
+    "minnow": 210.48,
+    "scavenger": 106.919,
+    "decomposer": 159.1285
+   },
+   "late": {
+    "main": 206.446,
+    "plants": 201.737,
+    "zoo": 552.82,
+    "minnow": 230.646,
+    "scavenger": 108.984,
+    "decomposer": 158.17
+   },
+   "gone": [],
+   "blocked": 0
+  },
+  {
+   "arm": "rest",
+   "sea": "Straits",
+   "start": 184000,
+   "stream": 163027,
+   "name": "V-Bas-rest-Straits-163027-184000-186000",
+   "code": "066b9e023a095aaad15bf72e31bea5cd6ebdfc9f",
+   "origin": "aa46cf4cd1513243c188bd1b94c93c8e394442fc117a173ad4005acc5f7c7f4a",
+   "whole": {
+    "main": 100.359,
+    "plants": 78.279,
+    "zoo": 49.3295,
+    "minnow": 1471.3825,
+    "scavenger": 95.6145,
+    "decomposer": 157.2885
+   },
+   "late": {
+    "main": 35.375,
+    "plants": 60.502,
+    "zoo": 0.0,
+    "minnow": 1860.564,
+    "scavenger": 92.089,
+    "decomposer": 155.758
+   },
+   "gone": [
+    "zoo"
+   ],
+   "blocked": 0
+  },
+  {
+   "arm": "full",
+   "sea": "Reference",
+   "start": 184000,
+   "stream": 163027,
+   "name": "V-Bas-full-Reference-163027-184000-186000",
+   "code": "066b9e023a095aaad15bf72e31bea5cd6ebdfc9f",
+   "origin": "5b87beba8f8d02009472e2f778588a3317436012f395748ad22b5d8f4f5fcb0a",
+   "whole": {
+    "main": 181.449,
+    "plants": 230.676,
+    "zoo": 436.668,
+    "minnow": 146.2465,
+    "scavenger": 95.1225,
+    "decomposer": 156.9405
+   },
+   "late": {
+    "main": 188.741,
+    "plants": 168.57,
+    "zoo": 445.161,
+    "minnow": 148.694,
+    "scavenger": 95.904,
+    "decomposer": 157.629
+   },
+   "gone": [],
+   "blocked": 0
+  },
+  {
+   "arm": "soft2",
+   "sea": "Reference",
+   "start": 184000,
+   "stream": 163027,
+   "name": "V-Bas-soft2-Reference-163027-184000-186000",
+   "code": "066b9e023a095aaad15bf72e31bea5cd6ebdfc9f",
+   "origin": "5b87beba8f8d02009472e2f778588a3317436012f395748ad22b5d8f4f5fcb0a",
+   "whole": {
+    "main": 176.5905,
+    "plants": 277.5505,
+    "zoo": 544.6095,
+    "minnow": 192.8075,
+    "scavenger": 92.3295,
+    "decomposer": 153.4255
+   },
+   "late": {
+    "main": 187.165,
+    "plants": 200.564,
+    "zoo": 621.4,
+    "minnow": 216.79,
+    "scavenger": 91.87,
+    "decomposer": 154.313
+   },
+   "gone": [],
+   "blocked": 0
+  },
+  {
+   "arm": "rest",
+   "sea": "Reference",
+   "start": 184000,
+   "stream": 163027,
+   "name": "V-Bas-rest-Reference-163027-184000-186000",
+   "code": "066b9e023a095aaad15bf72e31bea5cd6ebdfc9f",
+   "origin": "5b87beba8f8d02009472e2f778588a3317436012f395748ad22b5d8f4f5fcb0a",
+   "whole": {
+    "main": 111.963,
+    "plants": 94.6775,
+    "zoo": 58.889,
+    "minnow": 1190.6445,
+    "scavenger": 93.9775,
+    "decomposer": 155.1285
+   },
+   "late": {
+    "main": 65.183,
+    "plants": 51.258,
+    "zoo": 0.679,
+    "minnow": 1529.633,
+    "scavenger": 90.231,
+    "decomposer": 153.58
+   },
+   "gone": [
+    "zoo"
+   ],
+   "blocked": 0
+  },
+  {
+   "arm": "full",
+   "sea": "Straits",
+   "start": 192000,
+   "stream": 163061,
+   "name": "V-Bas-full-Straits-163061-192000-194000",
+   "code": "066b9e023a095aaad15bf72e31bea5cd6ebdfc9f",
+   "origin": "dac809fbfe9a675bb1407e67b9811433dbb3b13a36c29ac2a3d6c17430c47717",
+   "whole": {
+    "main": 200.305,
+    "plants": 382.7565,
+    "zoo": 462.9025,
+    "minnow": 153.289,
+    "scavenger": 95.003,
+    "decomposer": 156.515
+   },
+   "late": {
+    "main": 199.614,
+    "plants": 388.254,
+    "zoo": 452.016,
+    "minnow": 151.909,
+    "scavenger": 95.534,
+    "decomposer": 157.928
+   },
+   "gone": [],
+   "blocked": 0
+  },
+  {
+   "arm": "soft2",
+   "sea": "Straits",
+   "start": 192000,
+   "stream": 163061,
+   "name": "V-Bas-soft2-Straits-163061-192000-194000",
+   "code": "066b9e023a095aaad15bf72e31bea5cd6ebdfc9f",
+   "origin": "dac809fbfe9a675bb1407e67b9811433dbb3b13a36c29ac2a3d6c17430c47717",
+   "whole": {
+    "main": 193.1265,
+    "plants": 343.5995,
+    "zoo": 534.07,
+    "minnow": 223.8165,
+    "scavenger": 105.288,
+    "decomposer": 163.137
+   },
+   "late": {
+    "main": 188.627,
+    "plants": 332.308,
+    "zoo": 473.98,
+    "minnow": 224.384,
+    "scavenger": 110.517,
+    "decomposer": 170.453
+   },
+   "gone": [],
+   "blocked": 0
+  },
+  {
+   "arm": "rest",
+   "sea": "Straits",
+   "start": 192000,
+   "stream": 163061,
+   "name": "V-Bas-rest-Straits-163061-192000-194000",
+   "code": "066b9e023a095aaad15bf72e31bea5cd6ebdfc9f",
+   "origin": "dac809fbfe9a675bb1407e67b9811433dbb3b13a36c29ac2a3d6c17430c47717",
+   "whole": {
+    "main": 65.075,
+    "plants": 92.235,
+    "zoo": 37.116,
+    "minnow": 1684.307,
+    "scavenger": 92.48,
+    "decomposer": 156.9825
+   },
+   "late": {
+    "main": 35.919,
+    "plants": 63.845,
+    "zoo": 0.0,
+    "minnow": 1865.541,
+    "scavenger": 90.389,
+    "decomposer": 155.476
+   },
+   "gone": [
+    "zoo"
+   ],
+   "blocked": 0
+  },
+  {
+   "arm": "full",
+   "sea": "Reference",
+   "start": 192000,
+   "stream": 163061,
+   "name": "V-Bas-full-Reference-163061-192000-194000",
+   "code": "066b9e023a095aaad15bf72e31bea5cd6ebdfc9f",
+   "origin": "058cf3078e9e21a630808d78524d48064d31d0cb7c53021c52fa46efd255b928",
+   "whole": {
+    "main": 186.944,
+    "plants": 409.514,
+    "zoo": 459.447,
+    "minnow": 151.4175,
+    "scavenger": 95.609,
+    "decomposer": 159.0005
+   },
+   "late": {
+    "main": 190.07,
+    "plants": 475.163,
+    "zoo": 452.835,
+    "minnow": 151.594,
+    "scavenger": 95.209,
+    "decomposer": 159.275
+   },
+   "gone": [],
+   "blocked": 0
+  },
+  {
+   "arm": "soft2",
+   "sea": "Reference",
+   "start": 192000,
+   "stream": 163061,
+   "name": "V-Bas-soft2-Reference-163061-192000-194000",
+   "code": "066b9e023a095aaad15bf72e31bea5cd6ebdfc9f",
+   "origin": "058cf3078e9e21a630808d78524d48064d31d0cb7c53021c52fa46efd255b928",
+   "whole": {
+    "main": 169.898,
+    "plants": 340.6185,
+    "zoo": 563.863,
+    "minnow": 218.0515,
+    "scavenger": 100.8765,
+    "decomposer": 160.734
+   },
+   "late": {
+    "main": 166.717,
+    "plants": 359.159,
+    "zoo": 562.651,
+    "minnow": 217.273,
+    "scavenger": 104.925,
+    "decomposer": 162.022
+   },
+   "gone": [],
+   "blocked": 0
+  },
+  {
+   "arm": "rest",
+   "sea": "Reference",
+   "start": 192000,
+   "stream": 163061,
+   "name": "V-Bas-rest-Reference-163061-192000-194000",
+   "code": "066b9e023a095aaad15bf72e31bea5cd6ebdfc9f",
+   "origin": "058cf3078e9e21a630808d78524d48064d31d0cb7c53021c52fa46efd255b928",
+   "whole": {
+    "main": 67.432,
+    "plants": 109.553,
+    "zoo": 50.8715,
+    "minnow": 1593.684,
+    "scavenger": 92.6265,
+    "decomposer": 155.6535
+   },
+   "late": {
+    "main": 22.36,
+    "plants": 58.631,
+    "zoo": 0.192,
+    "minnow": 1911.011,
+    "scavenger": 91.134,
+    "decomposer": 154.51
+   },
+   "gone": [
+    "zoo"
+   ],
+   "blocked": 0
+  },
+  {
+   "arm": "full",
+   "sea": "Straits",
+   "start": 200000,
+   "stream": 163063,
+   "name": "V-Bas-full-Straits-163063-200000-202000",
+   "code": "066b9e023a095aaad15bf72e31bea5cd6ebdfc9f",
+   "origin": "015ca28004fd0c23a6f49798fca35bdef09966c1688eb9d89356f1ccf2866c13",
+   "whole": {
+    "main": 167.9975,
+    "plants": 510.5945,
+    "zoo": 440.779,
+    "minnow": 152.7965,
+    "scavenger": 94.791,
+    "decomposer": 157.148
+   },
+   "late": {
+    "main": 150.617,
+    "plants": 652.072,
+    "zoo": 438.119,
+    "minnow": 155.18,
+    "scavenger": 94.046,
+    "decomposer": 157.735
+   },
+   "gone": [],
+   "blocked": 0
+  },
+  {
+   "arm": "soft2",
+   "sea": "Straits",
+   "start": 200000,
+   "stream": 163063,
+   "name": "V-Bas-soft2-Straits-163063-200000-202000",
+   "code": "066b9e023a095aaad15bf72e31bea5cd6ebdfc9f",
+   "origin": "015ca28004fd0c23a6f49798fca35bdef09966c1688eb9d89356f1ccf2866c13",
+   "whole": {
+    "main": 170.6005,
+    "plants": 383.7585,
+    "zoo": 488.6765,
+    "minnow": 198.867,
+    "scavenger": 105.6525,
+    "decomposer": 157.8155
+   },
+   "late": {
+    "main": 159.201,
+    "plants": 414.117,
+    "zoo": 486.243,
+    "minnow": 201.747,
+    "scavenger": 103.578,
+    "decomposer": 158.863
+   },
+   "gone": [],
+   "blocked": 0
+  },
+  {
+   "arm": "rest",
+   "sea": "Straits",
+   "start": 200000,
+   "stream": 163063,
+   "name": "V-Bas-rest-Straits-163063-200000-202000",
+   "code": "066b9e023a095aaad15bf72e31bea5cd6ebdfc9f",
+   "origin": "015ca28004fd0c23a6f49798fca35bdef09966c1688eb9d89356f1ccf2866c13",
+   "whole": {
+    "main": 70.0055,
+    "plants": 68.51,
+    "zoo": 59.825,
+    "minnow": 1433.1585,
+    "scavenger": 94.358,
+    "decomposer": 157.443
+   },
+   "late": {
+    "main": 36.897,
+    "plants": 64.445,
+    "zoo": 0.0,
+    "minnow": 1748.776,
+    "scavenger": 92.011,
+    "decomposer": 157.065
+   },
+   "gone": [
+    "zoo"
+   ],
+   "blocked": 0
+  },
+  {
+   "arm": "full",
+   "sea": "Reference",
+   "start": 200000,
+   "stream": 163063,
+   "name": "V-Bas-full-Reference-163063-200000-202000",
+   "code": "066b9e023a095aaad15bf72e31bea5cd6ebdfc9f",
+   "origin": "787841b6174172c6238982e61ba99c1266e4fba2dc440f253f0d63f600a7e913",
+   "whole": {
+    "main": 156.4405,
+    "plants": 366.087,
+    "zoo": 449.2585,
+    "minnow": 151.5865,
+    "scavenger": 92.6865,
+    "decomposer": 157.3605
+   },
+   "late": {
+    "main": 149.356,
+    "plants": 369.511,
+    "zoo": 447.645,
+    "minnow": 151.307,
+    "scavenger": 91.609,
+    "decomposer": 158.294
+   },
+   "gone": [],
+   "blocked": 0
+  },
+  {
+   "arm": "soft2",
+   "sea": "Reference",
+   "start": 200000,
+   "stream": 163063,
+   "name": "V-Bas-soft2-Reference-163063-200000-202000",
+   "code": "066b9e023a095aaad15bf72e31bea5cd6ebdfc9f",
+   "origin": "787841b6174172c6238982e61ba99c1266e4fba2dc440f253f0d63f600a7e913",
+   "whole": {
+    "main": 146.87,
+    "plants": 344.3805,
+    "zoo": 534.9005,
+    "minnow": 217.8775,
+    "scavenger": 96.548,
+    "decomposer": 157.2315
+   },
+   "late": {
+    "main": 137.149,
+    "plants": 353.93,
+    "zoo": 534.28,
+    "minnow": 229.877,
+    "scavenger": 99.451,
+    "decomposer": 154.343
+   },
+   "gone": [],
+   "blocked": 0
+  },
+  {
+   "arm": "rest",
+   "sea": "Reference",
+   "start": 200000,
+   "stream": 163063,
+   "name": "V-Bas-rest-Reference-163063-200000-202000",
+   "code": "066b9e023a095aaad15bf72e31bea5cd6ebdfc9f",
+   "origin": "787841b6174172c6238982e61ba99c1266e4fba2dc440f253f0d63f600a7e913",
+   "whole": {
+    "main": 77.7525,
+    "plants": 112.8515,
+    "zoo": 66.562,
+    "minnow": 1404.427,
+    "scavenger": 94.035,
+    "decomposer": 154.966
+   },
+   "late": {
+    "main": 41.528,
+    "plants": 66.105,
+    "zoo": 0.0,
+    "minnow": 1650.931,
+    "scavenger": 91.464,
+    "decomposer": 154.772
+   },
+   "gone": [
+    "zoo"
+   ],
+   "blocked": 0
+  }
+ ]
+}
