@@ -48,7 +48,7 @@ def measure():
             '--force_high_performance_gpu','--disable-background-timer-throttling'])
         for variant,filename in [('old','Dallar-3D.html'),('wide','Ufuk-3D.html')]:
             p=b.new_page(viewport=dict(width=1440,height=900),device_scale_factor=1)
-            p.goto((ROOT.parent/filename).as_uri())
+            p.goto((ROOT.parent/'raporlar'/filename).as_uri())
             p.click('button[data-arm=A]')
             p.wait_for_function("arm==='A' && !busy")
             cases=[('small',54000,'normal')] if variant=='old' else [

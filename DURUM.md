@@ -2,7 +2,7 @@
 
 26 Aralık 2026 · Dal `codex/fizik-belgesel` · Son deney verisi `6e0f059`
 
-Yeni bir sohbete buradan başla. Çalışma kuralları [AGENTS.md](AGENTS.md), kodun haritası [MIMARI.md](MIMARI.md), bütün deneyler [GECMIS.md](GECMIS.md), sıradaki fikirler [FIKIRLER.md](FIKIRLER.md), eklentilerin ölçülen etkisi [Etkiler.html](Etkiler.html) içinde.
+Yeni bir sohbete buradan başla. Çalışma kuralları [AGENTS.md](AGENTS.md), kodun haritası [MIMARI.md](belgeler/MIMARI.md), bütün deneyler [GECMIS.md](GECMIS.md), sıradaki fikirler [FIKIRLER.md](belgeler/FIKIRLER.md), eklentilerin ölçülen etkisi [Etkiler.html](raporlar/Etkiler.html) içinde.
 
 ## Son yapılanlar
 
@@ -46,14 +46,15 @@ Süren koşu yok. 22 Aralık'ta onaylanan sıradan kalan: tepe avcıyla uzun ko�
 
 ## Bekleyen kararlar
 
-1. Sıradaki adım. Öneri: öğrenme hızını evrime açmak. Üç aday [FIKIRLER.md](FIKIRLER.md#sırada) içinde.
+1. Sıradaki adım. Öneri: öğrenme hızını evrime açmak. Üç aday [FIKIRLER.md](belgeler/FIKIRLER.md#sırada) içinde.
 2. Yumuşak kotanın yeni varsayılan olup olmayacağı. Ana canlıdaki azalma açıklanmadan önerilmez.
 3. `ufuk/journal` içindeki eski 179 fazla yerel kopyanın silinmesi, yaklaşık 7 GB. 25–26 Aralık koşularının kopyaları da orada, onların doğrulanmış arşivi `history/runs` içinde. Dört `Lag-*` canlı oturumu kalır.
 
 ## Dikkat edilecekler
 
+- **Klasör düzeni.** 26 Aralık 2026'da kök dizindeki dosyalar türlerine göre klasörlere taşındı, tablo [README](README.md#klasörler) içinde. Taşımadan önceki commitlerde dosyalar köktedir. Yeni rapor `raporlar/`, görsel `medya/`, belge `belgeler/` içine konur.
 - **Hızlı yol.** `ufuk.experiment --fast`, `ufuk.nursery_parts` ve `ufuk.brain_lab` Rust çekirdeğini kullanır, `rustc` ister. Sonuç Python ile birebir aynıdır. Kayıt dahil bir adım dört paralel koşuda 144 ms yerine 78 ms sürer. Koşu başına bir çekirdek ve 250 MB bellek, açılışta kısa süre 630 MB. Elektrik kesilirse son 50 adıma kadar kayıt kaybolur. Derlenen dosya `ufuk/journal/native` içindedir, silinirse yeniden derlenir.
-- **Gecmis.html** artık 0,3 MB. Koşuların verisi `Gecmis-veri` klasöründe, ikisi yan yana durmalı.
+- **Gecmis.html** artık 0,3 MB. `raporlar/` içinde, koşuların verisi `raporlar/Gecmis-veri` klasöründe, ikisi yan yana durmalı.
 - **Disk.** C: sürücüsünde yaklaşık 105 GB boş yer var (26 Aralık). Bir 2.000 adımlık koşu arşivde yaklaşık 36 MB tutar. `.git` her arşivlenen koşunun bir kopyasını saklar.
 - **Geçmiş sayfası.** `python -m ufuk.timeline` seçenek almaz, hemen çalışır ve `history/runs` içindeki her kaydı sayfaya ekler. Yarım bir seri arşivdeyken çalıştırma.
 - **Bellek.** `python -m ufuk.timeline` en çok 3 işçiyle çalışır. 6 işçi belleği aştı. Deney koşuları 9–10 paralel işle, `OMP_NUM_THREADS=1` ile çalıştı.

@@ -65,7 +65,7 @@ a:hover{text-decoration:underline}
 <aside><h2>Yakın çekimler<span>19 sahne</span></h2><nav aria-label="Yakın çekimler"></nav></aside>
 </div>
 <footer><span>İlk sahne ata dünyasında geçiyor. İki deneyde de adımlar sıfırdan başlıyor.</span>
-<a href="Filmler/Iki-yuz-bin-adim.mp4">Sesli belgesel · 1 dakika</a>
+<a href="../Filmler/Iki-yuz-bin-adim.mp4">Sesli belgesel · 1 dakika</a>
 <a href="Belgesel.html">İlk belgesel</a><a id="mp4">MP4 dosyasını aç</a></footer>
 </main>
 <script>
@@ -120,7 +120,7 @@ function select(m,initial=false){
  })
  rows.forEach((b,j)=>b.querySelector('small').textContent=clock(start(chapters[j]))+'   ·   '+mark(chapters[j]))
  $('#error').hidden=true
- const url='Filmler/'+files[mode]
+ const url='../Filmler/'+files[mode]
  $('#mp4').href=url
  v.src=url
  if(!initial)v.currentTime=(start(chapters[i])+offset)/fps

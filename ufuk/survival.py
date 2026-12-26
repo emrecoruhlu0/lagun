@@ -203,11 +203,12 @@ def collect(until=END,folder=ARCHIVES):
 
 def export(data,folder=BASE):
     history=folder/'history'
+    (folder/'raporlar').mkdir(exist_ok=True,parents=True)
     history.mkdir(exist_ok=True,parents=True)
     payload=json.dumps(data,ensure_ascii=False,allow_nan=False,separators=(',',':'))
     (history/'siginaklar.json').write_bytes((payload+'\n').encode())
     page=(ROOT/'survival.html').read_text('utf8').replace('/*DATA*/null',payload.replace('<','\\u003c'))
-    (folder/'Siginaklar.html').write_bytes(page.encode())
+    (folder/'raporlar/Siginaklar.html').write_bytes(page.encode())
     def dec(n):
         return '' if n is None else str(round(n,4)).replace('.',',')
     def pct(share):

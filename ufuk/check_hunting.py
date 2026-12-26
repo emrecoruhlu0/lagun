@@ -15,7 +15,7 @@ def check(folder=BASE):
         p=b.new_page(viewport=dict(width=1400,height=945),offline=True)
         errors=[]
         p.on('pageerror',lambda exc:errors.append(str(exc)))
-        p.goto((folder/'Avcilik-155000.html').as_uri())
+        p.goto((folder/'raporlar/Avcilik-155000.html').as_uri())
         expect(p.locator('#table0 tr')).to_have_count(11)
         expect(p.locator('#groups tr')).to_have_count(7)
         assert p.evaluate('data.length===4&&data.every(a=>a.samples[0].t===150000)')

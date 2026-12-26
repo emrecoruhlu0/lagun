@@ -71,7 +71,7 @@ def build(data):
     payload=json.dumps(data,allow_nan=False,separators=(',',':')).replace('<','\\u003c')
     code=chr(10).join([three(),(ROOT/'shelf.js').read_text('utf8'),(ROOT/'scene.js').read_text('utf8')])
     page=(ROOT/'moments.html').read_text('utf8').replace('/*LIB*/',code).replace('/*RECORD*/null',payload)
-    (BASE/'Av-Anlari.html').write_bytes(page.encode('utf8'))
+    (BASE/'raporlar/Av-Anlari.html').write_bytes(page.encode('utf8'))
 
 
 if __name__=='__main__':

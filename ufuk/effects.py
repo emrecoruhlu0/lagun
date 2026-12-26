@@ -190,7 +190,7 @@ def main():
     text = json.dumps(data, ensure_ascii=False, allow_nan=False, separators=(',', ':'))
     (BASE / 'history' / 'etkiler.json').write_text(text + '\n', encoding='utf8')
     html = (ROOT / 'effects.html').read_text(encoding='utf8').replace('/*DATA*/null', text.replace('<', '\\u003c'))
-    (BASE / 'Etkiler.html').write_text(html, encoding='utf8')
+    (BASE / 'raporlar/Etkiler.html').write_text(html, encoding='utf8')
     for a in data['additions']:
         print(a['title'], len(a['pairs']))
         for m in data['measures']:

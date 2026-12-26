@@ -8,8 +8,10 @@ from pathlib import Path
 from reef.long_sea import checkpoint
 from .branch import ROOT, OUT, ARMS, MAPS, START
 
+from duzen import yer
+
 BASE = ROOT.parent
-TOP = """config.py agents.py brain.py world.py habitat.py arena.py arena_eval.py arena_free.py
+TOP = """duzen.py config.py agents.py brain.py world.py habitat.py arena.py arena_eval.py arena_free.py
 arena-500.pkl open-base.json ecosystem.py lagoon.py lagoon_genome.py tide.py
 OKYANUS-3D.md Lagun-3D.cmd Okyanus-3D.html Okyanus-3D.csv Okyanus-gruplar.csv
 Okyanus-3D.png Okyanus-yakin.png Okyanus-gruplar.png Okyanus-turlesme.png Okyanus-3D.mp4
@@ -19,7 +21,7 @@ atlas_trials niches long_sea""".split()
 
 
 def build():
-    files={BASE/name for name in TOP}
+    files={yer(name) for name in TOP}
     files.update(BASE/'reef'/(mod+'.py') for mod in MODULES)
     files.update((BASE/'reef/static').glob('*.js'))
     files.update((BASE/'reef/static').glob('*.css'))
@@ -41,7 +43,7 @@ def build():
         name = 'delta-niche-repeat'+str(placement)
         files.add(OUT/(name+'.json'))
         files.add(OUT/(name+'-30000.ocean.gz'))
-    dest=BASE/'Lagun-3D.zip'
+    dest=BASE/'paketler/Lagun-3D.zip'
     temp=dest.with_suffix('.partial')
     hashes={}
     with zipfile.ZipFile(temp,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=3) as z:

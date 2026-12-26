@@ -29,19 +29,19 @@ def verify_brain(p):
 
 
 def static(p):
-    p.goto((BASE/'Ufuk-3D.html').as_uri())
+    p.goto((BASE/'raporlar/Ufuk-3D.html').as_uri())
     ready(p)
     assert p.evaluate('arm==="V" && last().m.t===69000 && ocean.morphs.every(x=>x.count)')
-    p.screenshot(path=str(BASE/'Ufuk-3D.png'))
+    p.screenshot(path=str(BASE/'medya/Ufuk-3D.png'))
     for j in (0,2,3,1):
         p.locator('#forms button').nth(j).click()
         assert p.evaluate('ocean.follow && data.meta[ocean.id][12]')==j
         p.evaluate("document.getElementById('note').hidden=true")
         p.screenshot(path=str(ROOT/f'body{j}.png'))
-    p.screenshot(path=str(BASE/'Ufuk-Vatoz.png'))
+    p.screenshot(path=str(BASE/'medya/Ufuk-Vatoz.png'))
     p.click('#seeBrain')
     verify_brain(p)
-    p.screenshot(path=str(BASE/'Ufuk-Noron.png'))
+    p.screenshot(path=str(BASE/'medya/Ufuk-Noron.png'))
     p.click('#outputs button:nth-child(2)')
     assert p.evaluate('unit===activeNet.g[0]+1')
     p.click('[data-pass="1"]')
@@ -82,7 +82,7 @@ def static(p):
         assert p.evaluate('current().m.flags.contact')
         if k=='F2':
             p.evaluate("document.getElementById('note').hidden=true")
-            p.screenshot(path=str(BASE/'Ufuk-F2.png'))
+            p.screenshot(path=str(BASE/'medya/Ufuk-F2.png'))
         for metric in ('gen','z','observed','pop','outside','occupied','seedbank','association'):
             p.select_option('#metric',metric)
     p.click('#food')

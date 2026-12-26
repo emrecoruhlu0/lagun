@@ -7,8 +7,10 @@ from tempfile import TemporaryDirectory
 from zipfile import ZipFile, ZIP_DEFLATED
 from .engine import ROOT,OUT,ARMS,SOURCE,START,END,save_path,video_path
 
+from duzen import yer
+
 BASE=ROOT.parent
-TOP="""config.py agents.py brain.py world.py habitat.py arena.py arena_eval.py arena_free.py
+TOP="""duzen.py config.py agents.py brain.py world.py habitat.py arena.py arena_eval.py arena_free.py
 arena-500.pkl open-base.json ecosystem.py lagoon.py lagoon_genome.py tide.py
 DALLAR.md Lagun-AFG.cmd Dallar-3D.html Dallar-3D.csv Dallar-G.png Dallar-F.png Dallar-yakin.png"""
 REEF="""__init__ model ocean inheritance isolation genome checkpoint playback viewer trials branches
@@ -18,7 +20,7 @@ vendor/three.js vendor/THREE-LICENSE.txt"""
 
 
 def build():
-    files={BASE/s for s in TOP.split()}
+    files={yer(s) for s in TOP.split()}
     files.update(BASE/'reef'/(mod+'.py') for mod in REEF.split())
     files.update(BASE/'pelagic'/s for s in SEA.split())
     files.add(BASE/'reef/static/shelf.js')
@@ -29,7 +31,7 @@ def build():
         files.update((OUT/(arm+'.json'),video_path(arm)))
         files.update(save_path(arm,t) for t in range(START,END+1,3000) if save_path(arm,t).exists())
     files.add(save_path('F',47624))
-    dest=BASE/'Lagun-AFG.zip'
+    dest=BASE/'paketler/Lagun-AFG.zip'
     temp=dest.with_suffix('.partial')
     checks={}
     with ZipFile(temp,'w',compression=ZIP_DEFLATED,compresslevel=3) as z:

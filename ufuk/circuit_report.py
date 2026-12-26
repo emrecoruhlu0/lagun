@@ -11,7 +11,7 @@ def build():
         if sha((ARCHIVES / (run['file'] + '.sqlite')).read_bytes()) != run['sha']:
             raise ValueError('Invalid archive')
     page = (ROOT / 'circuit.html').read_text(encoding='utf8')
-    report = BASE / 'Devre-80000.html'
+    report = BASE / 'raporlar/Devre-80000.html'
     report.write_bytes(page.replace('/*DATA*/null', data.replace('<', r'\u003c')).encode())
     return report
 

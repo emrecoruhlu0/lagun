@@ -24,7 +24,7 @@ def main():
     with sync_playwright() as pp:
         browser = pp.chromium.launch(headless=True)
         page = browser.new_page(viewport={'width':1440,'height':900}, reduced_motion='reduce')
-        page.goto((ROOT.parent/'Bogaz.html').as_uri())
+        page.goto((ROOT.parent/'raporlar/Bogaz.html').as_uri())
         page.wait_for_load_state('networkidle')
         page.wait_for_selector('#loading',state='hidden')
         page.add_style_tag(content=CSS)
@@ -42,7 +42,7 @@ def main():
             seekIndex(previousOrEqual(sim.frames,t,'t'))
           }
         }""")
-        movie = ROOT.parent/'Bogaz.mp4'
+        movie = ROOT.parent/'medya/Bogaz.mp4'
         cmd = ['ffmpeg','-hide_banner','-loglevel','error','-y','-f','image2pipe','-framerate',str(FPS),
                '-vcodec','mjpeg','-i','-','-c:v','libx264','-threads','3','-preset','fast','-crf','17',
                '-pix_fmt','yuv420p','-movflags','+faststart',str(movie)]
@@ -59,7 +59,7 @@ def main():
                 proc.stdin.write(data)
                 total += 1
             if still:
-                page.screenshot(path=ROOT.parent/(still+'.png'))
+                page.screenshot(path=ROOT.parent/'medya'/(still+'.png'))
             print(label,stop,round(total/FPS,1),'s',flush=True)
         try:
             scene('01   /   BAŞLANGIÇ','İki koy, ortak bir genom',

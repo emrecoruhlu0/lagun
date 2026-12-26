@@ -15,7 +15,7 @@ def build():
             raise ValueError(file)
     raw=json.dumps(data,ensure_ascii=False,allow_nan=False,separators=(',',':')).replace('<','\\u003c')
     html=(ROOT/'evolution.html').read_text(encoding='utf8').replace('/*DATA*/null',raw)
-    dest=BASE/'Evrim-75000.html'
+    dest=BASE/'raporlar/Evrim-75000.html'
     tmp=dest.with_suffix('.partial')
     tmp.write_bytes(html.encode())
     tmp.replace(dest)

@@ -118,5 +118,5 @@ if __name__=='__main__':
     target.write_bytes((json.dumps(result,ensure_ascii=False,indent=2,allow_nan=False)+'\n').encode())
     report=(BASE/'ufuk'/'food.html').read_text(encoding='utf8')
     payload=json.dumps(result,ensure_ascii=False,allow_nan=False,separators=(',',':')).replace('<','\\u003c')
-    (BASE/'Besin-Agi.html').write_bytes(report.replace('/*RESULT*/null',payload).encode())
+    (BASE/'raporlar/Besin-Agi.html').write_bytes(report.replace('/*RESULT*/null',payload).encode())
     print(target, result['hunters'], len(result['kills']), result['deepest_new_line'])

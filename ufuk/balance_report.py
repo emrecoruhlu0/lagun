@@ -172,12 +172,13 @@ def collect(folder=ARCHIVES,until=STOP):
 
 def export(data,folder=BASE):
     history=folder/'history'
+    (folder/'raporlar').mkdir(exist_ok=True,parents=True)
     history.mkdir(exist_ok=True,parents=True)
     payload=json.dumps(data,ensure_ascii=False,allow_nan=False,separators=(',',':'))
     slug='denge_'+str(data['end'])
     (history/(slug+'.json')).write_bytes((payload+'\n').encode())
     page=(ROOT/'balance.html').read_text('utf8').replace('/*DATA*/null',payload.replace('<','\\u003c'))
-    (folder/f"Denge-{data['end']}.html").write_bytes(page.encode())
+    (folder/'raporlar'/f"Denge-{data['end']}.html").write_bytes(page.encode())
     def table(suffix,names,source):
         with (history/(slug+'_'+suffix+'.csv')).open('w',encoding='utf-8-sig',newline='') as file:
             writer=csv.writer(file,delimiter=';',lineterminator='\n')

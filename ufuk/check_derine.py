@@ -95,7 +95,7 @@ def check_player():
             WORK.mkdir(exist_ok=True,parents=True)
             # Diskten açılan sayfa yalnızca yerel filmleri oynatır, Lagün Dell'dekileri de.
             local=all((OUTPUT/name).is_file() for name in FILMS)
-            for src in [(BASE/'Derine.html').as_uri()]*local+[url+'Derine.html']:
+            for src in [(BASE/'raporlar/Derine.html').as_uri()]*local+[url+'Derine.html']:
                 page.goto(src)
                 wait('v.readyState>=1 && v.duration>2200')
                 assert page.locator('nav button').count()==19

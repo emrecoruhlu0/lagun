@@ -35,4 +35,4 @@ if __name__ == '__main__':
     r = Run.load((folder/'reference.json.gz').read_bytes())
     switch(r.w, 'linked')
     fill(folder, 'linked', r, 38800, 39500)
-    render(folder, ROOT.parent/'Bogaz.html')
+    render(folder, ROOT.parent/'raporlar/Bogaz.html')

@@ -67,7 +67,7 @@ def gather(key,arm,end):
 
 
 def build(end=END,preview=False):
-    dest=OUT if preview else ROOT.parent
+    dest,tables=(OUT,OUT) if preview else (ROOT.parent/'raporlar',ROOT.parent/'veri')
     bundle={}
     csvrows=[]
     for key,label in MAPS.items():
@@ -88,7 +88,7 @@ def build(end=END,preview=False):
                                 *m.get('diet',[None]*3),m.get('jaw'),m.get('jawSpread'),
                                 m.get('fidelity'),m.get('plasticity'),m.get('selectivity')])
         bundle[key]=compress(item)
-    with (dest/'Nisler.csv').open('w',newline='',encoding='utf-8-sig') as out:
+    with (tables/'Nisler.csv').open('w',newline='',encoding='utf-8-sig') as out:
         wr=csv.writer(out,delimiter=';')
         wr.writerow(['Harita','Kol','Adım','Canlı','Yumurta','Doğum','Nesil','Fark','Merkez boşluğu',
                      'Beklenen yalıtım','Gözlenen yalıtım','Farklı karşı çift','Çapraz girişim',

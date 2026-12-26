@@ -3,7 +3,7 @@ from .journal import BASE
 
 
 def check(p):
-    p.goto((BASE/'Evrim-75000.html').as_uri())
+    p.goto((BASE/'raporlar/Evrim-75000.html').as_uri())
     expect(p.locator('#cursor')).to_have_text('75.000')
     assert p.locator('#life tr').count()==3
     assert p.locator('#life tr').last.locator('td').nth(2).inner_text()=='1.122'

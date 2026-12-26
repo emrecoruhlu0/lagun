@@ -41,8 +41,8 @@ def cohorts(name,t,r):
 
 def export():
     names = [k+'-'+a for k in MAPS for a in ARMS]+['delta-niche-repeat1','delta-niche-repeat2']
-    with (BASE/'Okyanus-3D.csv').open('w',newline='',encoding='utf-8-sig') as stream, \
-         (BASE/'Okyanus-gruplar.csv').open('w',newline='',encoding='utf-8-sig') as group:
+    with (BASE/'veri/Okyanus-3D.csv').open('w',newline='',encoding='utf-8-sig') as stream, \
+         (BASE/'veri/Okyanus-gruplar.csv').open('w',newline='',encoding='utf-8-sig') as group:
         w = csv.writer(stream,delimiter=';')
         gw = csv.writer(group,delimiter=';')
         w.writerow(['Deney',*LABELS,'Kesintisiz adım','Dönem sayısı','Grup çekirdek farkı',

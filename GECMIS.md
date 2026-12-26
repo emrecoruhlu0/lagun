@@ -1,22 +1,22 @@
 # Lagün · Deneyleri izleme ve tekrarlama
 
-[Çevrimdışı geçmiş](Gecmis.html) · [Canlı geçmiş](Lagun-Gecmis.cmd) · [3B laboratuvar](Lagun-Ufuk.cmd) · [Önceki Ufuk sonuçları](UFUK.md)
+[Çevrimdışı geçmiş](raporlar/Gecmis.html) · [Canlı geçmiş](baslat/Lagun-Gecmis.cmd) · [3B laboratuvar](baslat/Lagun-Ufuk.cmd) · [Önceki Ufuk sonuçları](belgeler/UFUK.md)
 
-[İki başlangıç · 3B belgesel](Belgesel.html) · [Fizik, algı ve deney düzeni](FIZIK-VE-CEKIM.md) · [Kurucu deneyleri](#kurucu-deneyleri)
+[İki başlangıç · 3B belgesel](raporlar/Belgesel.html) · [Fizik, algı ve deney düzeni](belgeler/FIZIK-VE-CEKIM.md) · [Kurucu deneyleri](#kurucu-deneyleri)
 
-[Denge · 200.000](Denge-200000.html) · [Düzen ve bulgular](#denge-deneyi) · [Gözlem defteri](#gözlem-defteri)
+[Denge · 200.000](raporlar/Denge-200000.html) · [Düzen ve bulgular](#denge-deneyi) · [Gözlem defteri](#gözlem-defteri)
 
-[Av ve savunma · 162.000](Av-Savunma.html) · [Deney düzeni ve bulgular](#av-ve-savunma)
+[Av ve savunma · 162.000](raporlar/Av-Savunma.html) · [Deney düzeni ve bulgular](#av-ve-savunma)
 
-[3, 6 ve 12 turu karşılaştır](Beyin-Deneyi.html) · [İletim turu deneyi](#iletim-turu-deneyi)
+[3, 6 ve 12 turu karşılaştır](raporlar/Beyin-Deneyi.html) · [İletim turu deneyi](#iletim-turu-deneyi)
 
-[75.000. adım ve hafıza deneyleri](Evrim-75000.html) · [Yeni bulgular](#sinirsel-hafıza-ve-kalıtım)
+[75.000. adım ve hafıza deneyleri](raporlar/Evrim-75000.html) · [Yeni bulgular](#sinirsel-hafıza-ve-kalıtım)
 
-[75.500. adım ve ateşleme dizileri](Atim-75500.html) · [Yöntem](#ateşleme-ve-öğrenme)
+[75.500. adım ve ateşleme dizileri](raporlar/Atim-75500.html) · [Yöntem](#ateşleme-ve-öğrenme)
 
-[80.000. adım ve sekiz mekanizma](Devre-80000.html) · [Yöntem ve bulgular](#snn-dünyalarında-nesiller)
+[80.000. adım ve sekiz mekanizma](raporlar/Devre-80000.html) · [Yöntem ve bulgular](#snn-dünyalarında-nesiller)
 
-[Kim kimi yedi?](Besin-Agi.html) · [Besin ağı deneyi](#besin-ağı-deneyi)
+[Kim kimi yedi?](raporlar/Besin-Agi.html) · [Besin ağı deneyi](#besin-ağı-deneyi)
 
 ## İlk bakış
 
@@ -139,7 +139,7 @@ git diff donum/tasinan-proje HEAD -- ufuk/world.py pelagic/volume.py reef/isolat
 
 ## İletim turu deneyi
 
-[Deney ekranı](Beyin-Deneyi.html) · [Bireylerin ham sonuçları](history/decisions.json) · [İmzalar](history/rounds.sha256) · [Karşılaştırma kodu](ufuk/decisions.py)
+[Deney ekranı](raporlar/Beyin-Deneyi.html) · [Bireylerin ham sonuçları](history/decisions.json) · [İmzalar](history/rounds.sha256) · [Karşılaştırma kodu](ufuk/decisions.py)
 
 ### Aynı girdide tek karar
 
@@ -196,7 +196,7 @@ Karar analizini yeniden çalıştırırken çıktı için yeni bir dosya adı ku
 
 ## Sinirsel hafıza ve kalıtım
 
-[75.000. adım ve sekiz kısa deney](Evrim-75000.html) · [Sayısal sonuçlar](history/adaptation.json) · [11 günlüğün SHA-256 değerleri](history/continuations.sha256) · [Test kaydı](history/tests.log)
+[75.000. adım ve sekiz kısa deney](raporlar/Evrim-75000.html) · [Sayısal sonuçlar](history/adaptation.json) · [11 günlüğün SHA-256 değerleri](history/continuations.sha256) · [Test kaydı](history/tests.log)
 
 ### 70.000 – 75.000 arasında ne değişti?
 
@@ -246,7 +246,7 @@ Bu sayılara hem mutasyon hem de yavrulara aktarım katkıda bulunabilir. Farkl�
 
 ### Canlı izleme ve tekrar
 
-[Lagün Ufuk](Lagun-Ufuk.cmd) içinde **Beyin iletimi** ve **Sinirsel hafıza** ayarlarını seçip **Yeni kol aç** düğmesine bas. En az iki adım ilerletip duraklat. Bir canlı seçip **Sinir ağı** panelinde **İzi yok say** ve **İzi geri getir** ile aynı duyusal girdiler altında kararın ne kadar değiştiğine bak. Bu önizleme dünyayı ilerletmez ve canlının izini silmez.
+[Lagün Ufuk](baslat/Lagun-Ufuk.cmd) içinde **Beyin iletimi** ve **Sinirsel hafıza** ayarlarını seçip **Yeni kol aç** düğmesine bas. En az iki adım ilerletip duraklat. Bir canlı seçip **Sinir ağı** panelinde **İzi yok say** ve **İzi geri getir** ile aynı duyusal girdiler altında kararın ne kadar değiştiğine bak. Bu önizleme dünyayı ilerletmez ve canlının izini silmez.
 
 `--brain-mode` seçenekleri `plain` (kapalı), `soft` (0,025), `trace` (0,25), `cost` (hafif ve maliyetli) ve `inherit` (hafif, maliyetli ve kalıtsal). İlk iki komut yeni yerel günlük açar. Sonraki komutlar kalıcı arşivlerden analiz ve görünümleri yeniden üretir.
 
@@ -262,7 +262,7 @@ Her yeni kolun başlangıç kaydı, kod sürümü, parametreleri ve adım günl�
 
 ## Ateşleme ve öğrenme
 
-[Bir kararın altı turu](Atim-75500.html) · [Ham ölçümler ve dosya imzaları](history/pulse.json) · [Nöron modeli](ufuk/spikes.py) · [Ölçüm kodu](ufuk/pulse_study.py)
+[Bir kararın altı turu](raporlar/Atim-75500.html) · [Ham ölçümler ve dosya imzaları](history/pulse.json) · [Nöron modeli](ufuk/spikes.py) · [Ölçüm kodu](ufuk/pulse_study.py)
 
 ### NEAT ve SNN arasındaki ilişki
 
@@ -301,7 +301,7 @@ Gerçek motor komutu son turdan okunur. Ortalama yalnızca alternatif bir okuma 
 
 ### Ekran ve tekrar
 
-[Lagün Ufuk](Lagun-Ufuk.cmd) içinde **Sinirsel hafıza** menüsünden SNN seçeneklerinden birini seç. **Yeni kol aç** ile başla ve birkaç adım ilerlet. **Sinir ağı** içinde sütunlara basarak tur seç. Sarı halkalar o turdaki gerçek atımları gösterir. Bir ara nörona basarak son zar değerini, sonraki eşiği ve öğrenilmiş ağırlıkları incele. Gösterilen ağırlıklar o kararda kullanılan değerlerdir. Ödül kararın sonunda hesaplanır.
+[Lagün Ufuk](baslat/Lagun-Ufuk.cmd) içinde **Sinirsel hafıza** menüsünden SNN seçeneklerinden birini seç. **Yeni kol aç** ile başla ve birkaç adım ilerlet. **Sinir ağı** içinde sütunlara basarak tur seç. Sarı halkalar o turdaki gerçek atımları gösterir. Bir ara nörona basarak son zar değerini, sonraki eşiği ve öğrenilmiş ağırlıkları incele. Gösterilen ağırlıklar o kararda kullanılan değerlerdir. Ödül kararın sonunda hesaplanır.
 
 ```powershell
 python -X utf8 -m ufuk.experiment --journal history/runs/V-R6-70000-75000.sqlite --at 75000 --brain-mode reward --steps 500
@@ -313,7 +313,7 @@ python -X utf8 -m ufuk.pulse_report --check --history
 
 ## SNN dünyalarında nesiller
 
-[80.000. adıma kadar karşılaştır](Devre-80000.html) · [Sayısal sonuçlar ve SHA-256 değerleri](history/circuits.json) · [Devreler](ufuk/circuits.py) · [Soy ve deney analizi](ufuk/circuit_study.py)
+[80.000. adıma kadar karşılaştır](raporlar/Devre-80000.html) · [Sayısal sonuçlar ve SHA-256 değerleri](history/circuits.json) · [Devreler](ufuk/circuits.py) · [Soy ve deney analizi](ufuk/circuit_study.py)
 
 ### Eski kurallarla 4.500 adım daha
 
@@ -385,7 +385,7 @@ Windows'ta proje klasöründen `powershell.exe -NoProfile -ExecutionPolicy Bypas
 
 ### Kayıtlar
 
-**Kaldığın yerden sürdür**, son masaüstü kaydının son adımından yeni bir günlük başlatır. Hız ve ek adım sayısı geçerli ayarlardan gelir. Son kaydın adına tıklayınca o günlüğün zaman çizgisi açılır. **Deney geçmişi** önceki kayıtları da gösterir. Yeni adımları almak için geçmiş sekmesini yenile. Ara adımdan ayrı bir kol açmak ve nöronları incelemek için [tam laboratuvarı](Lagun-Gecmis.cmd) kullan.
+**Kaldığın yerden sürdür**, son masaüstü kaydının son adımından yeni bir günlük başlatır. Hız ve ek adım sayısı geçerli ayarlardan gelir. Son kaydın adına tıklayınca o günlüğün zaman çizgisi açılır. **Deney geçmişi** önceki kayıtları da gösterir. Yeni adımları almak için geçmiş sekmesini yenile. Ara adımdan ayrı bir kol açmak ve nöronları incelemek için [tam laboratuvarı](baslat/Lagun-Gecmis.cmd) kullan.
 
 Her oturumun `ufuk/journal/Lag-*.sqlite` günlüğünde ilk durum, her adımın gözlemleri, her 250 adımda ve bitişte tam kontrol noktası saklanır. Masaüstü oturumları yerel kalır. Eski arşivler ve 2B / 3B başlatıcılar korunur. Masaüstü uygulamasının ilk sürümü `donum/lagun-masaustu` etiketinde saklanır. Arayüzü sınamak için açılan kısa oturumlar geçici klasörlerde çalıştırıldı ve deney sonuçlarına eklenmedi.
 
@@ -395,7 +395,7 @@ Her oturumun `ufuk/journal/Lag-*.sqlite` günlüğünde ilk durum, her adımın 
 
 ## Besin ağı deneyi
 
-[Av kayıtlarını ve enerji paylarını incele](Besin-Agi.html) · [Yeni dünya](Gecmis.html#run=V-Web-77000-77600) · [Kontrol](Gecmis.html#run=V-Base-77000-77600) · [Sayısal sonuçlar](history/food_web.json)
+[Av kayıtlarını ve enerji paylarını incele](raporlar/Besin-Agi.html) · [Yeni dünya](raporlar/Gecmis.html#run=V-Web-77000-77600) · [Kontrol](raporlar/Gecmis.html#run=V-Base-77000-77600) · [Sayısal sonuçlar](history/food_web.json)
 
 ### Başlangıç ve yöntem
 
@@ -442,7 +442,7 @@ python -X utf8 -m ufuk.food_study
 
 ## Gece koşusundan dört av
 
-[3B av anları](Av-Anlari.html) · [Video](Av-Anlari.mp4) · [Ortak avın temas karesi](history/Ortak-av-77618.png)
+[3B av anları](raporlar/Av-Anlari.html) · [Video](medya/Av-Anlari.mp4) · [Ortak avın temas karesi](history/Ortak-av-77618.png)
 
 18 Aralık 2026 gecesi ilerleyen `V-Web-77600-80000` koşusunun başından dört örnek seçildi. Turuncu avcıları, turkuaz avı gösteriyor. Sarı küre yumurta. Tablodaki enerji, öğün kaydında her avcıya ayrılan paydır.
 
@@ -465,7 +465,7 @@ Her sahne temastan yedi adım önce başlar ve iki adım sonrasına kadar gider.
 
 ## Besin ağı dünyasında 100.000 adım
 
-**18 Aralık 2026 · V kolu** — [100.000. adıma git](Gecmis.html#run=V-Web-98000-100000) · [Ölçümler ve bireyler](history/food_web_100000.json) · [Dört avın 3B tekrarı](Av-Anlari.html)
+**18 Aralık 2026 · V kolu** — [100.000. adıma git](raporlar/Gecmis.html#run=V-Web-98000-100000) · [Ölçümler ve bireyler](history/food_web_100000.json) · [Dört avın 3B tekrarı](raporlar/Av-Anlari.html)
 
 Koşu İstanbul saatiyle 08.29'da 100.000. adıma ulaştı. **Avcılar kısa süreli uzmanlaştı, 23 ortak av gerçekleşti ve yeni bir türleşme saptanmadı.** Bu sonuçlar aynı dünyanın tek devamına ait. Kalıtsal bir avcı soyunun oluştuğunu ya da grupların önceden iş bölümü yaptığını göstermek için yeterli kanıt yok.
 
@@ -542,7 +542,7 @@ Gece 01.00'de açılan süreçte ilk dosyanın sürümü `2ac92b2`. Daha sonra a
 
 ## Boğazlar Denizi ve tür takibi
 
-[İki haritayı ve grupları karşılaştır](Turler.html) · [Boğazlar adım günlüğü](Gecmis.html#run=V-Straits-100000-102400) · [Ufuk kontrolü](Gecmis.html#run=V-Reference-100000-102400) · [3B görüntü](history/Bogazlar-100545.png) · [Ölçümler](history/straits.json)
+[İki haritayı ve grupları karşılaştır](raporlar/Turler.html) · [Boğazlar adım günlüğü](raporlar/Gecmis.html#run=V-Straits-100000-102400) · [Ufuk kontrolü](raporlar/Gecmis.html#run=V-Reference-100000-102400) · [3B görüntü](history/Bogazlar-100545.png) · [Ölçümler](history/straits.json)
 
 18 Aralık 2026'da iki kol da aynı 100.000. adımdan 102.400. adıma ilerledi. **Yeni türleşme saptanmadı.** Son ölçümde gözlenen üreme yalıtımı Boğazlar'da %36,51, Ufuk'ta %29,70 oldu. Bu iki tekil koşu arasındaki 6,80 yüzde puanlık fark, coğrafyanın etkisini tek başına kanıtlamaz. Ortanca nesil başlangıçta 153, deney sonunda sırasıyla 156 ve 157 idi.
 
@@ -598,7 +598,7 @@ Lagün girişindeki **Türler ve haritalar** iki dünyanın 100 adımlık örnek
 
 ## İki denizde türleşme takibi
 
-18 Aralık 2026 · [Etkileşimli karşılaştırma](Turler-150000.html) · [Grup tablosu](history/turler_150000.csv) · [Ölçümler ve kayıt zinciri](history/straits_150000.json) · [İlk dönem](Turler.html)
+18 Aralık 2026 · [Etkileşimli karşılaştırma](raporlar/Turler-150000.html) · [Grup tablosu](history/turler_150000.csv) · [Ölçümler ve kayıt zinciri](history/straits_150000.json) · [İlk dönem](raporlar/Turler.html)
 
 **102.400–150.000 arasında iki denizde de yeni türleşme doğrulanmadı.** A ve B, her dünyada aynı popülasyonun iki ekotipi olarak kaldı. Test yalnızca bu iki ekolojik grubu sınar. İki deniz birbirinden bağımsız çalıştığı için farklı denizlerden gelen bireylerin birbirleriyle üreyip üreyemeyeceği ölçülmedi.
 
@@ -659,12 +659,12 @@ Ortak başlangıç `V-Web-98000-100000.sqlite`. Yeni koşular `history/runs/V-St
 
 - Simülasyon sürümü `fc1e4de`, koruma etiketi `donum/sabit-cografya-102400`. Yeni gözlemler `0e9fb8d` içinde. Dünya başına 47.600 yeni adımın ilk 2.600'ü bir dosyada, kalanı 3.000'er adımlık 15 dosyada. Her dosya `ufuk.experiment --journal` ile önceki dosyanın bitişinden sürdürüldü.
 - Toplam 32 dosya `ufuk.freeze_run --until` ile bağımsız yeniden oynatıldı. Kayıtlar, kontrol noktaları ve önceki kaydın bitiş özeti doğrulandı. İki son durum tekrar açılıp paketlendi ve SHA-256 eşleşti. Yeni serilerin her birinde başlangıç dahil 47.601 benzersiz adım var. Birleşimlerde tekrarlanan ilk satır atlanır.
-- [Boğazlar günlüğü](Gecmis.html#run=V-Straits-102400-150000&at=150000) ve [Ufuk günlüğü](Gecmis.html#run=V-Reference-102400-150000&at=150000) her adımı gösterir. **Lagün → Türler ve haritalar** iki denizi 100 adım aralıkla karşılaştırır. **İlk dönem** önceki raporu açar.
+- [Boğazlar günlüğü](raporlar/Gecmis.html#run=V-Straits-102400-150000&at=150000) ve [Ufuk günlüğü](raporlar/Gecmis.html#run=V-Reference-102400-150000&at=150000) her adımı gösterir. **Lagün → Türler ve haritalar** iki denizi 100 adım aralıkla karşılaştırır. **İlk dönem** önceki raporu açar.
 - Rapor, CSV ve JSON için `python -X utf8 -m ufuk.paired`, grafik için Matplotlib ile `python -X utf8 -m ufuk.paired_plot`, çevrimdışı günlük için `python -X utf8 -m ufuk.timeline` çalıştırılır.
 
 ## Avcılık deneyi
 
-18 Aralık 2026 · [Etkileşimli rapor](Avcilik-155000.html) · [Grup tablosu](history/avcilik_155000.csv) · [Ölçümler](history/avcilik_155000.json) · [150.000. adımdaki iki dünya](Turler-150000.html)
+18 Aralık 2026 · [Etkileşimli rapor](raporlar/Avcilik-155000.html) · [Grup tablosu](history/avcilik_155000.csv) · [Ölçümler](history/avcilik_155000.json) · [150.000. adımdaki iki dünya](raporlar/Turler-150000.html)
 
 ### Başlangıç ve yöntem
 
@@ -711,7 +711,7 @@ Denemeler, vurma mesafesine gelmiş avcıların saldırılarını sayar. Her ad�
 | Boğazlar | 77 | 93 | 98 | 49 | 104 |
 | Ufuk | 53 | 50 | 64 | 43 | 51 |
 
-İki denizde de son 1.000 adım boyunca küçük canlı kalmamışken ana popülasyondaki avlanma sürdü. Boğazlar'da [150.603](Gecmis.html#run=V-Web2-Straits-150000-155000&at=150603) ve [150.648](Gecmis.html#run=V-Web2-Straits-150000-155000&at=150648) adımlarındaki ortak avların ikisine de 37664 numaralı canlı farklı eşlikçilerle katıldı. Ufuk'taki [154.528. adımda](Gecmis.html#run=V-Web2-Reference-150000-155000&at=154528) 37438 ve 37058 numaralı bireyler aynı hedefi yakaladı.
+İki denizde de son 1.000 adım boyunca küçük canlı kalmamışken ana popülasyondaki avlanma sürdü. Boğazlar'da [150.603](raporlar/Gecmis.html#run=V-Web2-Straits-150000-155000&at=150603) ve [150.648](raporlar/Gecmis.html#run=V-Web2-Straits-150000-155000&at=150648) adımlarındaki ortak avların ikisine de 37664 numaralı canlı farklı eşlikçilerle katıldı. Ufuk'taki [154.528. adımda](raporlar/Gecmis.html#run=V-Web2-Reference-150000-155000&at=154528) 37438 ve 37058 numaralı bireyler aynı hedefi yakaladı.
 
 ### Yeni kuşaklar ve uzmanlaşma
 
@@ -738,18 +738,18 @@ Dolayısıyla küçük canlılar iki haritada da kalıcı bir besin kaynağı ol
 
 Dört kol da `python -X utf8 -m ufuk.experiment --journal <başlangıç> --at 150000 --steps 5000 --name <yeni-ad>` ile kaydedildi. Yeni kolların ilk açılışında ayrıca `--web2` kullanıldı. Sürüm 8, hareketli küçük canlıları, depoları ve rastgele sayı dizisini saklar. Önceki dosyalar kendi kurallarıyla açılır. Her kol `python -X utf8 -m ufuk.freeze_run <yeni-ad> --until 155000` ile bağımsız olarak tekrarlandı. Başlangıç dahil 5.001 satır ve altı tam kayıt noktası vardır. Her adım karşılaştırıldı. Dört kolda toplam 20.000 yeni adım var.
 
-- [Boğazlar kontrolü](Gecmis.html#run=V-Web1-Straits-150000-155000&at=155000) · [Boğazlar yeni ağ](Gecmis.html#run=V-Web2-Straits-150000-155000&at=155000)
-- [Ufuk kontrolü](Gecmis.html#run=V-Web1-Reference-150000-155000&at=155000) · [Ufuk yeni ağ](Gecmis.html#run=V-Web2-Reference-150000-155000&at=155000)
+- [Boğazlar kontrolü](raporlar/Gecmis.html#run=V-Web1-Straits-150000-155000&at=155000) · [Boğazlar yeni ağ](raporlar/Gecmis.html#run=V-Web2-Straits-150000-155000&at=155000)
+- [Ufuk kontrolü](raporlar/Gecmis.html#run=V-Web1-Reference-150000-155000&at=155000) · [Ufuk yeni ağ](raporlar/Gecmis.html#run=V-Web2-Reference-150000-155000&at=155000)
 - Raporu ve tabloları yeniden oluşturmak için `python -X utf8 -m ufuk.hunting` çalıştırılır. `python -X utf8 -m ufuk.check_hunting` etkileşimleri sınar ve grafik görüntüsünü üretir. `python -X utf8 -m ufuk.timeline` çevrimdışı günlüğü yeniler.
 - Lagün'de **Başlangıç ayarları → Yeni besin ağı** ile 150.000 veya 155.000 seçilebilir. İlk kaydı açınca dört küçük grup yeniden deney başlangıcından gelir. Son kayıt açılınca tükenmiş gruplar eklenmez. **Besin ağı → Kaynaklar** küçük canlıları ve besin depolarını gösterir. Büyük canlı panelindeki ana av sayaçları 77.000'den, küçük av sayaçları 150.000'den itibaren birikir. Karşılaştırmada yalnız 150.000 sonrası olaylar vardır.
 
 ## Sığınaklar ve küçük canlıların devamlılığı
 
-19 Aralık 2026 · [İki denizi karşılaştır](Siginaklar.html) · [Sayım ve kayıplar](history/siginaklar_kucuk.csv) · [Avcılık ve ekotipler](history/siginaklar_av.csv) · [Veri](history/siginaklar.json)
+19 Aralık 2026 · [İki denizi karşılaştır](raporlar/Siginaklar.html) · [Sayım ve kayıplar](history/siginaklar_kucuk.csv) · [Avcılık ve ekotipler](history/siginaklar_av.csv) · [Veri](history/siginaklar.json)
 
 ### Kayıtların kökeni
 
-- Korunan sürüm `6806bb6`, etiket `donum/avcilik-155000`. [İlk küçük canlı deneyinde](Avcilik-155000.html) iki denizdeki dört grup da 155.000'den önce tükenmişti. Bu deney o son durumdan başlatılmadı.
+- Korunan sürüm `6806bb6`, etiket `donum/avcilik-155000`. [İlk küçük canlı deneyinde](raporlar/Avcilik-155000.html) iki denizdeki dört grup da 155.000'den önce tükenmişti. Bu deney o son durumdan başlatılmadı.
 - Boğazlar için `V-Straits-147000-150000` (222 ana canlı, 3 yumurta, 363 üretici), Ufuk için `V-Reference-147000-150000` (250 ana canlı, 8 yumurta, 481 üretici) kullanıldı. Her denizin kendi haritası korundu. V kolu, altı iletim turu, bölgesel sinir ağı, 300 × 180 × 30 hacim, 0,8 kontrast, ana canlı + yumurta sınırı 506, üretici sınırı 3.752. Dünya tohumu 53.127, besin ağı tohumu 771.205 ve küçük canlı tohumu 155.027.
 - Bütün kollar 150.000'de 160 zooplankton, 48 küçük yüzücü, 32 leşçil, 56 ayrıştırıcı aldı. Birey başına 18 enerji, grup sınırları 360 / 120 / 72 / 112. Aynı denizin koşullarında ilk tam kayıtlar biçim numarası ve kural etiketi çıkarıldığında eşleşir. Genomlar, yumurtalar, besin stokları, konumlar ve rastgele sayı üreteçlerinin durumları dahildir. Sonraki adımlarda kararlar ve rastgele çekimler ayrılabilir. Tükenen gruba canlı ekleyen bir kural yoktur.
 - Önceki ağ karşılaştırması doğrulanmış `V-Web2-*-150000-155000` dosyalarını yeniden kullanır. `V-Web3S1`, `S2`, `S3` ara koşulları 151.000'e kadar bağımsız koşuldu. `V-Web3` dört değişikliği birlikte kullanır. Sürüm 9, kuralları kaydeder. Sürümler 7 ve 8 önceki davranışlarını korur.
@@ -813,7 +813,7 @@ Yeni kollar 155.000'deki son kayıtlarından aynı kurallarla 5.000 adım daha s
 
 Boğazlar'da 100.000 canlı-adıma düşen ana av ilk ve ikinci yarıda 33,15 ve 32,99 oldu. Ufuk'ta 19,10 ve 19,37 oldu. Ufuk'ta pusu payı 143 / 214'ten 193 / 237'ye çıktı. İki haritada da bu dönemde ana avı temel besin haline getiren kalıcı bir soy gösterilemedi. Ardışık kuşak sayısı, ebeveynin yumurta bırakılmadan önce ve yavrunun çıkıştan sonra ilgili ava katıldığını gösterir. Bu davranışın genetik aktarımına yönelik bir sınama yapılmadı. Boğazlar son ölçümde `single`, Ufuk `diverged` durumunda. Hiçbirinde yeni `split` kaydı yok.
 
-Ortak hedefler Boğazlar'da [151.818](Gecmis.html#run=V-Web3-Straits-150000-155000&at=151818), [154.077](Gecmis.html#run=V-Web3-Straits-150000-155000&at=154077), [155.322](Gecmis.html#run=V-Web3-Straits-155000-160000&at=155322), [156.469](Gecmis.html#run=V-Web3-Straits-155000-160000&at=156469) ve Ufuk'ta [159.790](Gecmis.html#run=V-Web3-Reference-155000-160000&at=159790) adımlarında kaydedildi. Ortak hedef planlı iş birliğini kanıtlamaz.
+Ortak hedefler Boğazlar'da [151.818](raporlar/Gecmis.html#run=V-Web3-Straits-150000-155000&at=151818), [154.077](raporlar/Gecmis.html#run=V-Web3-Straits-150000-155000&at=154077), [155.322](raporlar/Gecmis.html#run=V-Web3-Straits-155000-160000&at=155322), [156.469](raporlar/Gecmis.html#run=V-Web3-Straits-155000-160000&at=156469) ve Ufuk'ta [159.790](raporlar/Gecmis.html#run=V-Web3-Reference-155000-160000&at=159790) adımlarında kaydedildi. Ortak hedef planlı iş birliğini kanıtlamaz.
 
 | Küçük grup | İki denizde de son sayı | Boğazlar en düşük | Ufuk en düşük | Boğazlar kalan kurucu soy | Ufuk kalan kurucu soy |
 |---|---:|---:|---:|---:|---:|
@@ -832,11 +832,11 @@ Küçük leşçiller ve ayrıştırıcılar iki denizde adımların %92,4–98,4
 - `V-Web3-{deniz}-150000-155000` kaydından `--at 155000 --steps 5000` ile `V-Web3-{deniz}-155000-160000` başlatıldı. Kayıt kodu `f7a5890`. İkinci başlangıçta tekrar `--web3` uygulanmadı. İlk sonucun ve devam kaydının başlangıcının SHA-256 özetleri eşleşti. Birleşimde sınır adımı yalnız bir kez sayıldı.
 - On yeni dosya, altı kısa deney ve dört uzun bölüm toplam 26.000 yeni adım içeriyor. Tümü `python -X utf8 -m ufuk.freeze_run {kayıt} --until {son}` ile bağımsız olarak yeniden oynatıldı. Her adım ve her tam kontrol noktası karşılaştırıldı. 160.000 kayıtları tekrar açılıp aynı SHA-256 özetiyle paketlendi.
 - `python -X utf8 -m ufuk.survival --end 160000` raporu ve CSV dosyalarını üretir. `python -X utf8 -m ufuk.check_survival` sayım eşitliklerini, dönemleri, soyları ve etkileşimleri doğrular, grafikleri kaydeder. CSV dosyalarındaki dönemler örtüşebilir. Toplam ve alt dönemler birlikte toplanmamalıdır. Haritalar 1.000 adım aralıklı tam kayıtlardan, grafikler 100 adımlık örneklerden, en düşük ve en yüksek nüfuslar ise bütün adımlardan gelir.
-- [Boğazlar son kayıt](Gecmis.html#run=V-Web3-Straits-155000-160000&at=160000) · [Ufuk son kayıt](Gecmis.html#run=V-Web3-Reference-155000-160000&at=160000) · [Grafik](history/Siginaklar.png) · [Soy haritaları](history/Soylar.png)
+- [Boğazlar son kayıt](raporlar/Gecmis.html#run=V-Web3-Straits-155000-160000&at=160000) · [Ufuk son kayıt](raporlar/Gecmis.html#run=V-Web3-Reference-155000-160000&at=160000) · [Grafik](history/Siginaklar.png) · [Soy haritaları](history/Soylar.png)
 
 ## Av ve savunma
 
-19 Aralık 2026 · [Etkileşimli karşılaştırma](Av-Savunma.html) · [Grafik](history/Av-Savunma.png) · [Ham ölçüm özeti](history/av_savunma.json) · [Av kayıtları](history/av_savunma.csv) · [Ekotipler ve gövde biçimleri](history/av_gruplari.csv) · [Küçük canlılar](history/av_soylari.csv) · [Soy ve özellik değişimi](history/av_secim.csv)
+19 Aralık 2026 · [Etkileşimli karşılaştırma](raporlar/Av-Savunma.html) · [Grafik](history/Av-Savunma.png) · [Ham ölçüm özeti](history/av_savunma.json) · [Av kayıtları](history/av_savunma.csv) · [Ekotipler ve gövde biçimleri](history/av_gruplari.csv) · [Küçük canlılar](history/av_soylari.csv) · [Soy ve özellik değişimi](history/av_secim.csv)
 
 ### Başlangıç ve deney düzeni
 
@@ -861,7 +861,7 @@ Her satır üç akışın sütun bazında ortancasını gösterir. Ana av ana ca
 
 **Avcılık.** Aynı akıştaki altı karşılaştırmanın altısında küçük av sıklığı geniş sınırlarla yükseldi. Savunma eklenince altısında da düştü ve eski düzeyin üzerinde kaldı. Geniş sınır kullanan 12 koşunun tamamında son 1.000 adımın küçük av sıklığı ilk 1.000 adımı geçti. Yalnız sınırlar genişlediğinde iki dönemin ortancaları Boğazlar’da 714 → 2.310, Ufuk’ta 600 → 1.479 oldu. Bu artış tek başına kalıtsal bir avcılık stratejisi kanıtlamaz. Küçük avlar çoğaldı ve ana nüfus azaldı.
 
-Uzman sayımı, yumurtası bu dönemde bırakılmış, yumurtadan çıkmış, ömrü tamamlanmış ve aynı sınıftan en az iki avla enerjisinin en az %60’ını edinmiş bireylerle sınırlı. Ana canlı avında bu ölçütü karşılayan birey çıkmadı. Pusu her koşuda takipten daha fazla ana av sağladı. Kontrollerde üç, geniş sınırlarda iki, savunmalı koşulda sıfır ortak av gözlendi. İki avcının hedefi paylaşması tek başına planlı iş birliği kanıtı sağlamaz. Örnekler [Boğazlar 160.190, #43530 ve #43572](Gecmis.html#run=V-Eco-room-Straits-160073-160000-162000&at=160190) ve [Ufuk 160.181, #40048 ve #39436](Gecmis.html#run=V-Eco-room-Reference-160073-160000-162000&at=160181).
+Uzman sayımı, yumurtası bu dönemde bırakılmış, yumurtadan çıkmış, ömrü tamamlanmış ve aynı sınıftan en az iki avla enerjisinin en az %60’ını edinmiş bireylerle sınırlı. Ana canlı avında bu ölçütü karşılayan birey çıkmadı. Pusu her koşuda takipten daha fazla ana av sağladı. Kontrollerde üç, geniş sınırlarda iki, savunmalı koşulda sıfır ortak av gözlendi. İki avcının hedefi paylaşması tek başına planlı iş birliği kanıtı sağlamaz. Örnekler [Boğazlar 160.190, #43530 ve #43572](raporlar/Gecmis.html#run=V-Eco-room-Straits-160073-160000-162000&at=160190) ve [Ufuk 160.181, #40048 ve #39436](raporlar/Gecmis.html#run=V-Eco-room-Reference-160073-160000-162000&at=160181).
 
 **Besin ağı.** Altı kontrolde de dört küçük grup sürdü. Geniş sınır kullanan 12 koşunun tamamında zooplankton 160.876–161.348 arasında tükendi. Diğer üç grup son adıma ulaştı. Bu 12 ayrı koşudaki toplam 14.347 zooplankton kaybının 12.437’si küçük yüzücülerden (%86,7), 1.483’ü ana avcılardan, 348’i yaş ve 79’u açlıktan geldi. Ortak sınıra 12 koşunun yedisinde ulaşıldı. Bu nedenle bütün kayıpları ortak sınıra bağlayamayız. Ana canlı ve yumurta toplamı en fazla kontrollerde 406, geniş sınırlarda 390 oldu. Ana nüfus hiçbir koşuda tavana dayanmadı.
 
@@ -876,7 +876,7 @@ Boğazlar’da küçük yüzücülerin 120’si de 150.000’deki #−167 kurucu
 1. `python -X utf8 -m ufuk.experiment --journal history/runs/V-Web3-{deniz}-155000-160000.sqlite --at 160000 --steps 2000 --ecology {kol} --future {akış} --name {yeni_ad}` komutunda deniz `Straits` veya `Reference`, kol `control`, `room` veya `race`, akış `0`, `160019` veya `160073`. Sıfır kayıt akışını sürdürür. Eski kodla alınan ilk kontrol çiftinde `--ecology` ve `--future` kullanılmadı. Yeni kayıt için benzersiz ad gerekir.
 2. Arşiv adları `V-Eco-{kol}-{deniz}-{akış}-160000-162000`. Her kayıt `python -X utf8 -m ufuk.freeze_run {ad} --until 162000` ile bağımsız olarak yeniden oynatıldı. Tüm adım satırları ve 160.000, 161.000, 162.000 kontrol noktaları karşılaştırıldı. 18 koşuda 36.000 yeni adım var. Ortak başlangıç satırları başlangıç nüfusuna dahildir, av ve doğum sayaçlarına ikinci kez girmez.
 3. `python -X utf8 -m ufuk.contest_report` arşivlerden JSON, CSV ve HTML üretir. `python -X utf8 -m ufuk.check_contest` nüfus dengesini, alt dönemleri, soy katkılarını ve etkileşimli raporu denetler. CSV dosyalarındaki toplam ve iki alt dönem üst üste eklenmemelidir. Ekotip ve gövde sınıfları aynı ana nüfusun iki ayrı dağılımıdır. Karışık ortak avda her katılımcı grubun sayısı artar, toplamda tek hedef sayılır.
-4. [Geçmiş](Gecmis.html) her adımdaki sayı ve olayları gösterir. Çevrimdışı HTML yalnızca görünümde kullanılan verileri taşır. Tam olaylar, genler ve ham konumlar [SQLite arşivlerinde](history/runs/) saklıdır. Arşiv kodu ve başlangıç özeti her koşunun günlüğünde ve JSON’da yer alır. Yeni kontrol noktası şeması 10, önceki kayıtların okuyucuları korunur.
+4. [Geçmiş](raporlar/Gecmis.html) her adımdaki sayı ve olayları gösterir. Çevrimdışı HTML yalnızca görünümde kullanılan verileri taşır. Tam olaylar, genler ve ham konumlar [SQLite arşivlerinde](history/runs/) saklıdır. Arşiv kodu ve başlangıç özeti her koşunun günlüğünde ve JSON’da yer alır. Yeni kontrol noktası şeması 10, önceki kayıtların okuyucuları korunur.
 
 ### Yedi akışla tekrar
 
@@ -934,7 +934,7 @@ Kamuflaj, yüzme ve kaçış iki denizde de çoğunlukla arttı, sürü desteği
 
 ### Kamuflajın kontrol deneyi
 
-21 Aralık 2026 · [Eşleştirilmiş sonuçlar](history/kamuflaj_kontrol.csv) · [Koşu başına ölçümler](history/kamuflaj_kontrol.json) · [Çözümleme kodu](ufuk/camouflage_control.py) · [Etki sayfası](Etkiler.html)
+21 Aralık 2026 · [Eşleştirilmiş sonuçlar](history/kamuflaj_kontrol.csv) · [Koşu başına ölçümler](history/kamuflaj_kontrol.json) · [Çözümleme kodu](ufuk/camouflage_control.py) · [Etki sayfası](raporlar/Etkiler.html)
 
 Yukarıdaki yedi akışta kamuflaj 14 koşunun 13'ünde yükselmişti. Bütün akışlarda aynı bireyler aynı kamuflaj değerleriyle başladığı için bunun nedeni ayırt edilemiyordu. Bu deney iki açıklamayı ayırır.
 
@@ -958,13 +958,13 @@ Yukarıdaki yedi akışta kamuflaj 14 koşunun 13'ünde yükselmişti. Bütün a
 
 ### Tepe avcı ve denge kurallarının çıkarma deneyi
 
-22 Aralık 2026 · [Etki sayfası](Etkiler.html) · [Önceden yazılan plan](FIKIRLER.md) · [Tepe avcı kodu](ufuk/apex.py)
+22 Aralık 2026 · [Etki sayfası](raporlar/Etkiler.html) · [Önceden yazılan plan](belgeler/FIKIRLER.md) · [Tepe avcı kodu](ufuk/apex.py)
 
 Önceki denge deneyi dört kuralı sırayla ekledi. Bu yüzden bir kuralın etkisi, kendisinden önce eklenenlerden ayrılamıyordu. Bu deney her kuralı tam modelden tek başına çıkarır. Aynı deneyde beşinci kural olarak tepe avcı da denendi.
 
 - **Düzen.** Başlangıç `V-Web3-{deniz}-155000-160000` kaydının 160.000. adımı, adım aralığı 160.000–162.000. Akışlar `162011`, `162029`, `162043`, `162061`, `162079`, `162097`, `162113`. Her akışta ve denizde altı kol: tam denge, tam denge ve tepe avcı, dört kuraldan biri çıkarılmış dört kol. Toplam 84 koşu, 168.000 yeni adım. Hepsi `1106568` sürümüyle açıldı ve `ufuk.freeze_run` ile yeniden oynatılarak doğrulandı.
 - **Tepe avcı.** 12 bireyle başlar ve yalnızca küçük yüzücüleri avlar. Kamuflaj ve örtü onu da etkiler. Bölünerek çoğalır, kendi rastgelelik akışını kullanır. Kod kapalıyken eski denge kayıtları adım adım aynı sonucu verir. İlk 1.000 adımlık denemede tutunamadı. Görüş mesafesi ve temel harcama, asıl koşulardan önce ve ayrı bir akışla ayarlandı.
-- **Ana ölçüler** koşulardan önce [FIKIRLER.md](FIKIRLER.md) içine yazıldı.
+- **Ana ölçüler** koşulardan önce [FIKIRLER.md](belgeler/FIKIRLER.md) içine yazıldı.
 
 | Kol, 14 çift | Ana ölçü | Kural yokken | Kural varken | Artan / azalan çift | p | Tahmin |
 |---|---|---:|---:|---:|---:|---|
@@ -988,7 +988,7 @@ Yukarıdaki yedi akışta kamuflaj 14 koşunun 13'ünde yükselmişti. Bütün a
 
 ### Yavru alanlarının üç parçası
 
-25 Aralık 2026 · [Ön kayıt](FIKIRLER.md#2-dengeyi-üç-parçaya-ayırma) · [Ölçümler](history/denge_parcalari.json) · [Kod](ufuk/nursery_parts.py)
+25 Aralık 2026 · [Ön kayıt](belgeler/FIKIRLER.md#2-dengeyi-üç-parçaya-ayırma) · [Ölçümler](history/denge_parcalari.json) · [Kod](ufuk/nursery_parts.py)
 
 Önceki deney yavru alanları kuralının dengeyi taşıdığını gösterdi, ama kural üç parçayı birlikte açıyordu. Bu deney parçaları tek tek çıkarır.
 
@@ -1017,7 +1017,7 @@ Oran, 160.001–162.000 ortalamasının aynı deniz ve akıştaki tam kurala ora
 
 ### Beyin laboratuvarı
 
-25 Aralık 2026 · [Ön kayıt](FIKIRLER.md#1-beyin-laboratuvarı) · [Ölçümler](history/beyin_laboratuvari.json) · [Kod](ufuk/brain_lab.py)
+25 Aralık 2026 · [Ön kayıt](belgeler/FIKIRLER.md#1-beyin-laboratuvarı) · [Ölçümler](history/beyin_laboratuvari.json) · [Kod](ufuk/brain_lab.py)
 
 Soru: bir canlı, anlamı yaşamı içinde değişen bir ipucunu öğrenebilir mi? `V-Bal4-{deniz}-198000-200000` kayıtlarının 200.000. adımındaki 172 Boğazlar ve 124 Ufuk canlısının kopyaları sınandı. Dünya ilerletilmedi. Beş kol, canlı başına 10 ipucu dizisi, 14,8 milyon karar, sürüm `7c29b52`.
 
@@ -1046,7 +1046,7 @@ Ağırlıklar değişiyor, ama değişim dönüşe ulaşmıyor. Dönüşü besle
 
 ### Beyinde yol
 
-26 Aralık 2026 · [Ön kayıt](FIKIRLER.md#beyinde-yol) · [Ölçümler](history/beyin_yolu.json) · [Kod](ufuk/brain_path.py)
+26 Aralık 2026 · [Ön kayıt](belgeler/FIKIRLER.md#beyinde-yol) · [Ölçümler](history/beyin_yolu.json) · [Kod](ufuk/brain_path.py)
 
 Önceki laboratuvarda dönüşü besleyen hücreler susuyordu. Aynı 296 canlının kopyalarına, ışınlardan dönüşe giden dört ara hücre eklendi. Görev ve ölçü değişmedi. Sürüm `6b1b8e1`.
 
@@ -1065,7 +1065,7 @@ Ağırlıklar değişiyor, ama değişim dönüşe ulaşmıyor. Dönüşü besle
 
 ### Kota nasıl ve kimi sınırlıyor?
 
-26 Aralık 2026 · [Ön kayıt](FIKIRLER.md#kota-nasıl-ve-kimi-sınırlamalı) · [Ölçümler](history/seri_kota.json) · [Kod](ufuk/series.py)
+26 Aralık 2026 · [Ön kayıt](belgeler/FIKIRLER.md#kota-nasıl-ve-kimi-sınırlamalı) · [Ölçümler](history/seri_kota.json) · [Kod](ufuk/series.py)
 
 Bu bölümdeki kota, süzücü, parazit ve zehir deneylerinin ortak düzeni: başlangıç `V-Web3-{deniz}-155000-160000` kaydının 160.000. adımı, adım aralığı 160.000–162.000, yedi eski akış, iki deniz, kol başına 14 koşu. Besin, başlangıç nüfusu ve nüfus sınırı kollarda aynıdır. Karşılaştırma `V-Abl-full` kayıtlarıyladır. Kota koşuları `6b1b8e1` sürümüyle yapıldı. Her kolun `162011` akışı Python ile, kalanı Rust ile yeniden oynatılarak doğrulandı.
 
@@ -1086,7 +1086,7 @@ Beş farkın da p değeri 0,0001, sınama sınırı 0,01.
 
 ### Yumuşak kota uzun sürede ve başka başlangıçlarda
 
-26 Aralık 2026 · [Uzun koşunun ön kaydı](FIKIRLER.md#yumuşak-kotayla-uzun-koşu), [ölçümleri](history/uzun_kota.json), [kodu](ufuk/long_run.py) · [Başka başlangıçların ön kaydı](FIKIRLER.md#kota-başka-başlangıçlarda), [ölçümleri](history/baska_baslangiclar.json), [kodu](ufuk/other_starts.py)
+26 Aralık 2026 · [Uzun koşunun ön kaydı](belgeler/FIKIRLER.md#yumuşak-kotayla-uzun-koşu), [ölçümleri](history/uzun_kota.json), [kodu](ufuk/long_run.py) · [Başka başlangıçların ön kaydı](belgeler/FIKIRLER.md#kota-başka-başlangıçlarda), [ölçümleri](history/baska_baslangiclar.json), [kodu](ufuk/other_starts.py)
 
 **Uzun koşu.** `V-Kota-soft2` ve `V-Abl-full` kayıtları 162.000'den 168.000'e sürdürüldü. Akışlar `162011`, `162029`, `162043`, 6 çift, 12 koşu, 72.000 yeni adım, sürüm `c3e91ea`.
 
@@ -1104,7 +1104,7 @@ Kota bulguları 160.000. adıma özgü değil, 10 başlangıcın 10'unda aynı y
 
 ### Zehirli bitki ve tat öğrenme
 
-26 Aralık 2026 · [Ön kayıt](FIKIRLER.md#zehirli-bitki-ve-tat-öğrenme) · [Ölçümler](history/seri_zehir.json) · [Kod](ufuk/toxin.py)
+26 Aralık 2026 · [Ön kayıt](belgeler/FIKIRLER.md#zehirli-bitki-ve-tat-öğrenme) · [Ölçümler](history/seri_zehir.json) · [Kod](ufuk/toxin.py)
 
 Üç bitki türünden biri zehirlidir ve taşıyıcı 400 adımda bir değişir. Öğrenen kolda hastalanan canlı o türden bir süre kaçınır. 28 koşu, ortak düzen, sürüm `c3e91ea`.
 
@@ -1120,7 +1120,7 @@ Kota bulguları 160.000. adıma özgü değil, 10 başlangıcın 10'unda aynı y
 
 ### Zehri beyinle öğrenmek
 
-26 Aralık 2026 · [Ön kayıt](FIKIRLER.md#zehri-beyinle-öğrenmek) · [Ölçümler](history/seri_beyin.json) · [Kod](ufuk/palate.py)
+26 Aralık 2026 · [Ön kayıt](belgeler/FIKIRLER.md#zehri-beyinle-öğrenmek) · [Ölçümler](history/seri_beyin.json) · [Kod](ufuk/palate.py)
 
 Her ana canlının beyninin yanına, laboratuvardaki hücreler ve öğrenme kuralıyla çalışan küçük bir devre eklendi. Devre "bu bitkiyi yer miyim?" kararını verir. Hangi türün zehirli olduğu canlıya söylenmez, canlı öğünün net enerjisini kendi beklentisiyle kıyaslar. 42 yeni koşu, ortak düzen, sürüm `abff347`. Her kolun `162011` akışı Python ile, kalanı Rust ile doğrulandı.
 
@@ -1148,7 +1148,7 @@ Sınama sınırı 0,0167. Son iki sütun deniz başına yedi çiftin ortancasıd
 
 ### Büyük süzücü ve parazit
 
-26 Aralık 2026 · [Süzücünün ön kaydı](FIKIRLER.md#büyük-süzücü), [ölçümleri](history/seri_suzucu.json), [kodu](ufuk/filterer.py) · [Parazitin ölçümleri](history/seri_parazit.json), [kodu](ufuk/parasite.py)
+26 Aralık 2026 · [Süzücünün ön kaydı](belgeler/FIKIRLER.md#büyük-süzücü), [ölçümleri](history/seri_suzucu.json), [kodu](ufuk/filterer.py) · [Parazitin ölçümleri](history/seri_parazit.json), [kodu](ufuk/parasite.py)
 
 Ortak düzen, her birinde 14 koşu. Süzücü `6b1b8e1` sürümüyle, parazitin 10 koşusu 22 Aralık'ta `5010a7e`, kalan 4'ü `6b1b8e1` ile yapıldı.
 
@@ -1185,7 +1185,7 @@ Harita 300 × 180 × 30 birimdir. Ana canlı ve yumurta toplamı en çok 1.024, 
 
 ### 160.000–200.000 sonuçları
 
-[Karşılaştırmayı aç](Denge-200000.html) · [Özet](history/denge_200000_ozet.csv) · [Ekotipler ve biçimler](history/denge_200000_gruplar.csv) · [Küçük gruplar](history/denge_200000_kucuk.csv) · [Yalıtım](history/denge_200000_yalitim.csv) · [Ayrıntılı veri](history/denge_200000.json)
+[Karşılaştırmayı aç](raporlar/Denge-200000.html) · [Özet](history/denge_200000_ozet.csv) · [Ekotipler ve biçimler](history/denge_200000_gruplar.csv) · [Küçük gruplar](history/denge_200000_kucuk.csv) · [Yalıtım](history/denge_200000_yalitim.csv) · [Ayrıntılı veri](history/denge_200000.json)
 
 **İki denizde de yeni türleşme doğrulanmadı.** Her birinde 400 ölçümün 400'ünde yeterli temas ve iki grupta da devam eden soy vardı. Yetişkinler hiçbir ölçümde ayrı küme koşullarını sağlayamadı. Beklenen ve gözlenen yalıtım da %85'e ulaşmadı. İki başlangıç kaydında da önceki tarihlerden bir yalıtım olayı vardı. Yeni olay sayısına bu kayıt eklenmedi.
 
@@ -1243,11 +1243,11 @@ Her denizde 20 ana kayıt parçası, iki deniz için toplam 80.000 yeni ana adı
 
 ## Kurucu deneyleri
 
-20 Aralık 2026. Eski sürüm `donum/denge-200000`, deney başlangıç kodu `28ca89a`. [Denge 4 Boğazlar](history/runs/V-Bal4-Straits-198000-200000.sqlite) kaydının 200.000. adımından iki ayrı başlangıç oluşturuldu. Her iki kolda yeni saat ve nesil sıfırdan başlar. Yerleşim tohumu 260211. [Yöntem, koşullar ve fizik kontrolleri](FIZIK-VE-CEKIM.md).
+20 Aralık 2026. Eski sürüm `donum/denge-200000`, deney başlangıç kodu `28ca89a`. [Denge 4 Boğazlar](history/runs/V-Bal4-Straits-198000-200000.sqlite) kaydının 200.000. adımından iki ayrı başlangıç oluşturuldu. Her iki kolda yeni saat ve nesil sıfırdan başlar. Yerleşim tohumu 260211. [Yöntem, koşullar ve fizik kontrolleri](belgeler/FIZIK-VE-CEKIM.md).
 
 **Yeni genler.** 20 yetişkin, 5 doğum, 25 ölüm ve 2 başarılı büyük av. En yüksek yeni nesil 1. Ana soy 2.955. adımda tükendi. Son canlı 5 numaraydı. 2.954. adımda 2.999 yaşında ve 273,99 enerjiliydi. [0–2.000](history/runs/V-Wild-Straits-fresh-20-near-260211-0-2000.sqlite) ve [2.000–2.955](history/runs/V-Wild-Straits-fresh-20-near-260211-2000-4000.sqlite) bağımsız olarak tekrar edildi. İkinci dosyanın adındaki 4.000 planlanan bölüm sonudur. [Kuşbakışı film](Filmler/Yeni-genler.mp4) başlangıç dahil 2.956 kare içerir.
 
-[3B çekim](Belgesel.html) ve [MP4](Filmler/Bogazlar.mp4) gerçek günlüklerden seçildi. İlk pusuda 4 numara 18. adımda 2 numarayı avladı. 49. adımda 7 numara 19 numarayı yaraladı. 200.000 soyunda 66908 numaralı yavru 69. adımda çıktı. 290. adımda 66359 numara 66911 numarayı avladı. Bu son iki sahne için açık kaydın kopyası 0–310 arasında bağımsız olarak doğrulandı.
+[3B çekim](raporlar/Belgesel.html) ve [MP4](Filmler/Bogazlar.mp4) gerçek günlüklerden seçildi. İlk pusuda 4 numara 18. adımda 2 numarayı avladı. 49. adımda 7 numara 19 numarayı yaraladı. 200.000 soyunda 66908 numaralı yavru 69. adımda çıktı. 290. adımda 66359 numara 66911 numarayı avladı. Bu son iki sahne için açık kaydın kopyası 0–310 arasında bağımsız olarak doğrulandı.
 
 **Devralınan soy.** 0–50.000 arasında 25 bölümün her biri bağımsız simülasyonla adım adım karşılaştırıldı. Başlangıçta 20 vatoz vardı. İlk kolda her biçimden 5 kurucu bulunduğu için farkı yalnızca öğrenmeye bağlayamayız. [İlk kayıt](history/runs/V-Wild-Straits-evolved-20-near-260211-0-2000.sqlite) · [Son kayıt](history/runs/V-Wild-Straits-evolved-20-near-260211-48000-50000.sqlite) · [Tüm film](Filmler/Devralinan-soy.mp4).
 
@@ -1271,19 +1271,19 @@ Her denizde 20 ana kayıt parçası, iki deniz için toplam 80.000 yeni ana adı
 * **Avlanma.** 12.988 pusu, 281 takip ve 33 ortak av başarıya ulaştı. Ortak avlar iki katılımcılıydı. Bunları birer kez sayınca toplam 13.302 büyük av çıkar. İlk ortak av 1.305. adımda görüldü. 49.005. adımda 100436 numaralı vatoz ve 101415 numaralı şerit aynı avdan sırasıyla 28,52 ve 26,81 birim kazandı. Aynı hedefe yapılan saldırı ile besin paylaşımı doğrulanabiliyor. Planlı koordinasyon ölçülmedi.
 * **Ayrışma.** Her yüz adımda yapılan 500 ölçümün 65’inde durum `diverged`, 435’inde `single` idi. Üreme yalıtımı, ayrışma ve temas ölçütlerinin birlikte 1.200 adım sürdüğü bir dönem görülmedi. Son gözlenen yalıtım göstergesi 0,198. Tek tohumlu bu deneyde türleşme doğrulanmadı.
 
-[Çekim rehberi](FIZIK-VE-CEKIM.md) anlatımın hangi sahnede hangi olaya dayandığını gösterir. Günlükler tam veri kaynağıdır. Filmlerdeki ara kareler ölçüm sayılmaz.
+[Çekim rehberi](belgeler/FIZIK-VE-CEKIM.md) anlatımın hangi sahnede hangi olaya dayandığını gösterir. Günlükler tam veri kaynağıdır. Filmlerdeki ara kareler ölçüm sayılmaz.
 
 ## Derine • Boğazlar belgeseli
 
-[19 sahneyi aç](Derine.html) · [Önemli anlar, 7 dk 53 sn](Filmler/Derine.mp4) · [Uzun çekim, 36 dk 42 sn](Filmler/Derine-uzun.mp4) · [Sahne çizelgesi](FIZIK-VE-CEKIM.md)
+[19 sahneyi aç](raporlar/Derine.html) · [Önemli anlar, 7 dk 53 sn](Filmler/Derine.mp4) · [Uzun çekim, 36 dk 42 sn](Filmler/Derine-uzun.mp4) · [Sahne çizelgesi](belgeler/FIZIK-VE-CEKIM.md)
 
 Açılış, [ata kaydının](history/runs/V-Bal4-Straits-198000-200000.sqlite) son 61 adımını gösterir. 199.000. adımdan yeniden hesaplanan 1.000 adımın tamamı arşivdeki doğrulama özetleriyle eşleşti. 66359 numaralı vatozu 329. nesilde, ardından devralınan deneyin 290. adımında tekrar izliyoruz. Yeni genler kolu 2.955. adımda tükeniyor. Devralınan soy 50.000. adıma ulaşıyor.
 
-Haritadan olay konumuna inen 3B kamera arşivdeki hareketleri izler. 10.953. adımda bırakılan 74494 numaralı yumurtayı 10.958. adımda 73484 yedi. 43.001. adımda 97946 numarayı avlayan 95835, 43.004. adımda 97730 numaranın avı oldu. Bu sahnede çevredeki sürü yarı saydamdır. Bulgular önceki kayıtların incelemesinden gelir. Yeni bir deney yapılmadı. [İlk belgesel](Belgesel.html) ve sabit kamera filmleri korunuyor.
+Haritadan olay konumuna inen 3B kamera arşivdeki hareketleri izler. 10.953. adımda bırakılan 74494 numaralı yumurtayı 10.958. adımda 73484 yedi. 43.001. adımda 97946 numarayı avlayan 95835, 43.004. adımda 97730 numaranın avı oldu. Bu sahnede çevredeki sürü yarı saydamdır. Bulgular önceki kayıtların incelemesinden gelir. Yeni bir deney yapılmadı. [İlk belgesel](raporlar/Belgesel.html) ve sabit kamera filmleri korunuyor.
 
 ## İki yüz bin adım • Bir dakika
 
-[Sesli filmi izle](Filmler/Iki-yuz-bin-adim.mp4) · [Türkçe altyazı](Filmler/Iki-yuz-bin-adim.srt) · [Anlatıcı kaydı](Filmler/Iki-yuz-bin-adim-anlatici.flac) · [Uzun çekimler](Derine.html)
+[Sesli filmi izle](Filmler/Iki-yuz-bin-adim.mp4) · [Türkçe altyazı](Filmler/Iki-yuz-bin-adim.srt) · [Anlatıcı kaydı](Filmler/Iki-yuz-bin-adim-anlatici.flac) · [Uzun çekimler](raporlar/Derine.html)
 
 Bu film Sırtlar Denizi’nden başlayıp Boğazlar Denizi’nin 200.000. adımına ulaşan deney kolunu izliyor. Sonraki 20 kuruculu deneyler bu döneme dahil edilmedi. Arşivdeki seçili anlar hızlandırıldı. Özellikle ilk 54.000 adımın tamamı tek tek kaydedilmedi. Zaman atlamalarında arşiv örnekleri gösterilir. Birbirini izleyen adımların 3B görüntüleri arasında yumuşak geçiş vardır. Dünya boyutu, gövde modeli, sinir ağı, besin kuralları ve arazi deney boyunca farklı sürümlerde değişti. Sonuçlar yalnızca doğal seçilime bağlanamaz.
 

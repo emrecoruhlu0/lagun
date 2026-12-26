@@ -64,7 +64,7 @@ def collect():
 if __name__=='__main__':
     template=(ROOT/'study.html').read_text(encoding='utf8')
     data=json.dumps(collect(),separators=(',',':'),allow_nan=False).replace('<','\\u003c')
-    dest=BASE/'Beyin-Deneyi.html'
+    dest=BASE/'raporlar/Beyin-Deneyi.html'
     tmp=dest.with_suffix('.partial')
     tmp.write_bytes(template.replace('/*SOURCE*/null',data).encode())
     tmp.replace(dest)

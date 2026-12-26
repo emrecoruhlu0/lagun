@@ -7,17 +7,19 @@ import tempfile
 import zipfile
 from .playback import ROOT
 
+from duzen import yer
+
 BASE = ROOT.parent
 FILES = """BOGAZ.md Lagun-Bogaz.cmd Lagun-Gecit.cmd Bogaz.html Bogaz-Gecit.html
 Bogaz.mp4 Bogaz-Gecit.mp4 Bogaz-sonuclar.html Bogaz-sonuclar.csv Bogaz-uzun.csv
 Bogaz-karsilastirma.png Bogaz-yeniden.png Bogaz-yumurta.png Bogaz-turlesme.png
-config.py agents.py brain.py world.py habitat.py arena.py arena_eval.py
+duzen.py config.py agents.py brain.py world.py habitat.py arena.py arena_eval.py
 arena_free.py arena-500.pkl open-base.json ecosystem.py lagoon.py lagoon_genome.py tide.py
 reef/reference.json.gz reef/channel.json.gz reef/mature.json.gz""".split()
 
 
 def build():
-    manifest = {BASE / f for f in FILES}
+    manifest = {BASE/f if '/' in f else yer(f) for f in FILES}
     for pat in ('*.py','*.md','static/*.js','static/*.html','static/*.css','tests/*.py'):
         manifest.update(ROOT.glob(pat))
     for label,count in [('ana',48),('gecit',48),('enerji',36),('kontrol',24),('uzun',12),('av',12)]:
@@ -25,8 +27,8 @@ def build():
         if len(rows)!=count:
             raise ValueError(f'{label}: {len(rows)} files, expected {count}')
         manifest.update(rows)
-    path = BASE/'Lagun-Bogaz.zip'
-    temporary = BASE/'Lagun-Bogaz.partial'
+    path = BASE/'paketler/Lagun-Bogaz.zip'
+    temporary = BASE/'paketler/Lagun-Bogaz.partial'
     checksums = []
     with zipfile.ZipFile(temporary, 'w', compression=zipfile.ZIP_DEFLATED,compresslevel=6) as z:
         for f in sorted(manifest):

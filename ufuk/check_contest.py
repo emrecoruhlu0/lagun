@@ -67,7 +67,7 @@ def check(folder=BASE,expected=FUTURES):
         page=browser.new_page(viewport=dict(width=1440,height=1070))
         errors=[]
         page.on('pageerror',lambda exc:errors.append(str(exc)))
-        page.goto((folder/'Av-Savunma.html').as_uri())
+        page.goto((folder/'raporlar/Av-Savunma.html').as_uri())
         assert not errors,errors
         assert page.locator('#all tbody tr').count()==3*len(expected)
         page.screenshot(path=folder/'history/Av-Savunma.png')

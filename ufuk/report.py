@@ -58,7 +58,7 @@ def report():
                          *[int(m['flags'][k]) for k in CHECKS],*m['sites'],*m.get('forms',[None]*4),
                          *map(cell,m.get('formDepth',[None]*4))])
         del v,r
-    with (ROOT.parent/'Ufuk-3D.csv').open('w',encoding='utf-8-sig',newline='') as stream:
+    with (ROOT.parent/'veri/Ufuk-3D.csv').open('w',encoding='utf-8-sig',newline='') as stream:
         writer=csv.writer(stream,delimiter=';')
         writer.writerow(['Kol',*COLUMNS.values(),*[f'{i}–{i+5}' for i in range(0,30,5)],
             'Düşük uyumlu yetişkin','Yüksek uyumlu yetişkin','Gruplar yeterli','Beklenen yeterli',

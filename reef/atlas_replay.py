@@ -49,7 +49,7 @@ def build():
     trials = trial_results() if complete else None
     runs = [json.loads(path_for(k, seed).read_text(encoding='utf8')) for k in MAPS
             for seed in (SEEDS if complete else (73,))]
-    with (ROOT.parent/'Takimada.csv').open('w', encoding='utf-8-sig', newline='') as out:
+    with (ROOT.parent/'veri/Takimada.csv').open('w', encoding='utf-8-sig', newline='') as out:
         writer = csv.writer(out, delimiter=';')
         writer.writerow(['Harita','Başlangıç tohumu','Adım','En ileri nesil','Habitat','Alan','Canlı','Yumurta','Bitki',
                          'Toplam doğum','Toplam giriş','Ortalama uyum'])
@@ -64,7 +64,7 @@ def build():
     if recovery.exists():
         maps['recovery'] = recovery.read_text(encoding='ascii')
     html = page(payload=dict(maps=maps, summary=summary, trials=trials))
-    (ROOT.parent/'Takimada.html').write_text(html, encoding='utf8')
+    (ROOT.parent/'raporlar/Takimada.html').write_text(html, encoding='utf8')
 
 
 if __name__ == '__main__':

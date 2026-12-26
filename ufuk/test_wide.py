@@ -4,6 +4,7 @@ from types import SimpleNamespace
 from zipfile import ZipFile
 import unittest
 import numpy as np
+from duzen import yer
 from pelagic.volume import squared,offset
 from .world import ROOT,ARMS,fork,load,pack,frame,source,engine
 from .geography import Basin,basin,LANDMARKS
@@ -15,11 +16,13 @@ class Wide(unittest.TestCase):
     def test_originals(self):
         with ZipFile(ROOT/'onceki-kaynaklar.zip') as backup:
             for key,digest in json.loads((ROOT/'originals.json').read_bytes()).items():
-                f=ROOT.parent/key
+                f=ROOT.parent/key if '/' in key else yer(key)
                 if key in backup.namelist():
                     data=backup.read(key)
                 elif f.is_file() or key.endswith('.gz'):
                     data=f.read_bytes()
+                    if f.suffix=='.cmd': # baslat/ klasörüne taşınınca yalnız bu satır değişti
+                        data=data.replace(b'"%~dp0.."',b'"%~dp0"')
                 else:
                     continue # stand-alone package does not include the legacy viewers
                 self.assertEqual(hashlib.sha256(data).hexdigest(),digest,key)

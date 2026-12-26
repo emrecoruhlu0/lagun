@@ -82,5 +82,5 @@ def check(path,full=True,continued=False):
 
 
 if __name__=='__main__':
-    check(BASE/'Turler.html')
-    check(BASE/'Turler-150000.html',continued=True)
+    check(BASE/'raporlar/Turler.html')
+    check(BASE/'raporlar/Turler-150000.html',continued=True)

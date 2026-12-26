@@ -224,11 +224,12 @@ def collect(folder=ARCHIVES,until=END):
 
 def export(arms,folder=BASE):
     history=folder/'history'
+    (folder/'raporlar').mkdir(exist_ok=True,parents=True)
     history.mkdir(exist_ok=True)
     payload=json.dumps(arms,ensure_ascii=False,allow_nan=False,separators=(',',':'))
     (history/'avcilik_155000.json').write_bytes((payload+'\n').encode())
     html=(ROOT/'hunting.html').read_text('utf8').replace('/*DATA*/null',payload.replace('<','\\u003c'))
-    (folder/'Avcilik-155000.html').write_bytes(html.encode())
+    (folder/'raporlar/Avcilik-155000.html').write_bytes(html.encode())
     with (history/'avcilik_155000.csv').open('w',encoding='utf-8-sig',newline='') as file:
         writer=csv.writer(file,delimiter=';',lineterminator='\n')
         writer.writerow(['Deniz','Besin ağı','Başlangıç hariç','Bitiş dahil','Grup','Başlangıç nüfusu',

@@ -50,7 +50,7 @@ def page(token=None):
 
 
 def build():
-    (BASE/'Ufuk-3D.html').write_text(page(),encoding='utf8')
+    (BASE/'raporlar/Ufuk-3D.html').write_text(page(),encoding='utf8')
 
 
 class Lab:
@@ -211,8 +211,8 @@ class Local(Handler):
 
     def do_GET(self):
         reports={'/circuit':'Devre-80000.html','/pulse':'Atim-75500.html','/study':'Beyin-Deneyi.html','/evolution':'Evrim-75000.html'}
-        if self.local() and self.path in reports and (BASE/reports[self.path]).is_file():
-            html=(BASE/reports[self.path]).read_text(encoding='utf8')
+        if self.local() and self.path in reports and (BASE/'raporlar'/reports[self.path]).is_file():
+            html=(BASE/'raporlar'/reports[self.path]).read_text(encoding='utf8')
             self.reply(html.replace('Gecmis.html','/history').replace('Beyin-Deneyi.html','/study').replace('Atim-75500.html','/pulse'),'text/html')
             return
         if self.local() and self.path=='/history':

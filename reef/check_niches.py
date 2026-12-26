@@ -63,7 +63,7 @@ def laboratory(browser,url,final):
         ready("at().t===18000 && sim.config.terrain==='ridge'")
         p.click('[data-trait="3"]')
         p.mouse.move(0,0)
-        p.screenshot(path=ROOT.parent/'Nisler-canli.png',full_page=True)
+        p.screenshot(path=ROOT.parent/'medya/Nisler-canli.png',full_page=True)
         p.click('#next')
         ready('at().t===18001')
     for width in (1366,390,360):
@@ -76,7 +76,7 @@ def laboratory(browser,url,final):
 
 
 def replay(browser):
-    p,errors=load(browser,(ROOT.parent/'Nisler.html').as_uri())
+    p,errors=load(browser,(ROOT.parent/'raporlar/Nisler.html').as_uri())
     p.wait_for_selector('#loading',state='hidden')
     assert p.inner_text('#time')=='18.000'
     for key in ('atoll','delta','ridge'):
@@ -100,7 +100,7 @@ def replay(browser):
     p.click('[data-jump="atoll"]')
     p.mouse.move(0,0)
     assert p.inner_text('#time')=='18.000'
-    p.screenshot(path=ROOT.parent/'Nisler.png',full_page=True)
+    p.screenshot(path=ROOT.parent/'medya/Nisler.png',full_page=True)
     for width in [1366,820,390,360]:
         p.set_viewport_size({'width':width,'height':820})
         p.wait_for_timeout(120)

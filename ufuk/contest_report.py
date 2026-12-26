@@ -303,13 +303,14 @@ def tables(data):
 def export(data,folder=BASE):
     from contextlib import ExitStack
     history=folder/'history'
+    (folder/'raporlar').mkdir(exist_ok=True,parents=True)
     history.mkdir(parents=True,exist_ok=True)
     for w in data['worlds']:
         w['comparison']=comparisons(w)
     payload=json.dumps(data,ensure_ascii=False,separators=(',',':'),allow_nan=False)
     (history/'av_savunma.json').write_bytes((payload+'\n').encode())
     html=(ROOT/'contest.html').read_text('utf8').replace('/*DATA*/null',payload.replace('<','\\u003c'))
-    (folder/'Av-Savunma.html').write_bytes(html.encode())
+    (folder/'raporlar/Av-Savunma.html').write_bytes(html.encode())
     with ExitStack() as stack:
         writers={}
         for name,row in tables(data):

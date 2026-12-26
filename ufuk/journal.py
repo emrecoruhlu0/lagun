@@ -47,7 +47,7 @@ def revision():
 
 def source_hash():
     h=hashlib.sha256()
-    for directory in (BASE,BASE/'reef',BASE/'pelagic',BASE/'dallar',ROOT):
+    for directory in (BASE,BASE/'cekirdek',BASE/'reef',BASE/'pelagic',BASE/'dallar',ROOT):
         for src in sorted(directory.glob('*.py')):
             h.update(src.relative_to(BASE).as_posix().encode())
             h.update(src.read_bytes())

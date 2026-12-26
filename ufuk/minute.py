@@ -18,7 +18,7 @@ SILENT = WORK / 'picture.mp4'
 
 
 def payload(name, tag):
-    text = (BASE/(name+'.html')).read_text('utf8')
+    text = (BASE/'raporlar'/(name+'.html')).read_text('utf8')
     return json.JSONDecoder().raw_decode(text,text.index(tag)+len(tag))[0]
 
 

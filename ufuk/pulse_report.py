@@ -6,7 +6,7 @@ from .journal import BASE, ROOT
 def build():
     page = (ROOT / 'pulse.html').read_text(encoding='utf8')
     results = (BASE / 'history' / 'pulse.json').read_text(encoding='utf8')
-    target = BASE / 'Atim-75500.html'
+    target = BASE / 'raporlar/Atim-75500.html'
     target.write_bytes(page.replace('/*RESULTS*/null', results.replace('<', r'\u003c')).encode())
     return target
 

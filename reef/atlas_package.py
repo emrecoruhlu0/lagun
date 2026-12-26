@@ -10,16 +10,18 @@ from .playback import ROOT
 from .ocean import MAPS
 from .atlas_trials import results
 
+from duzen import yer
+
 BASE = ROOT.parent
 FILES = """TAKIMADA.md Lagun-Takimada.cmd Takimada.html Takimada.mp4 Takimada.csv Takimada.png
-Takimada-haritalar.png Takimada-atalar.png Takimada-yogunluk.png Takimada-deneyler.png config.py agents.py brain.py world.py habitat.py arena.py arena_eval.py
+Takimada-haritalar.png Takimada-atalar.png Takimada-yogunluk.png Takimada-deneyler.png duzen.py config.py agents.py brain.py world.py habitat.py arena.py arena_eval.py
 arena_free.py arena-500.pkl open-base.json ecosystem.py lagoon.py lagoon_genome.py tide.py""".split()
 MODULES = """__init__ model ocean inheritance isolation genome checkpoint playback viewer trials
 branches atlas_replay atlas_trials atlas_film check_atlas atlas_package long_sea niches""".split()
 
 
 def build():
-    files = {BASE / f for f in FILES}
+    files = {yer(f) for f in FILES}
     files.update(ROOT / (mod+'.py') for mod in MODULES)
     for pat in ('static/*.js','static/*.html','static/*.css','tests/*.py'):
         files.update(ROOT.glob(pat))
@@ -27,7 +29,7 @@ def build():
         files.update(ROOT/'experiments'/name/(k+'.json') for k in MAPS)
     for seed in [74,75]:
         files.update(ROOT/'experiments'/'takimada'/f'{key}-{seed}.json' for key in MAPS)
-    target=BASE/'Lagun-Takimada.zip'
+    target=BASE/'paketler/Lagun-Takimada.zip'
     temp=target.with_suffix('.partial')
     hashes={}
     with zipfile.ZipFile(temp,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=6) as out:

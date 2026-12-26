@@ -66,12 +66,12 @@ def visit(browser, url, live):
         click('compare')
         page.wait_for_selector('#mapGrid[data-ready]')
         page.mouse.move(0,0)
-        page.locator('#modal').screenshot(path=ROOT.parent/'Takimada-haritalar.png')
+        page.locator('#modal').screenshot(path=ROOT.parent/'medya/Takimada-haritalar.png')
         if page.locator('#trialsBtn').count():
             click('trialsBtn')
             assert page.locator('#trialGrid tbody tr').count()==9
             page.mouse.move(0,0)
-            page.locator('#modal').screenshot(path=ROOT.parent/'Takimada-deneyler.png')
+            page.locator('#modal').screenshot(path=ROOT.parent/'medya/Takimada-deneyler.png')
             if page.locator('#recoverBtn').count():
                 click('recoverBtn')
                 wait("sim.record==='recovery' && at().t===1900")
@@ -83,7 +83,7 @@ def visit(browser, url, live):
                 assert page.locator('.cohortPerson.shared').count()==8
                 assert page.locator('.cohortPerson.lost').count()==4
                 page.mouse.move(0,0)
-                page.locator('#modal').screenshot(path=ROOT.parent/'Takimada-atalar.png')
+                page.locator('#modal').screenshot(path=ROOT.parent/'medya/Takimada-atalar.png')
                 page.locator('.cohortPerson.shared').first.click()
                 assert page.input_value('#seek')=='1900' and page.is_visible('#family')
                 click('bioTab')
@@ -152,13 +152,13 @@ def visit(browser, url, live):
     page.mouse.move(0,0)
     if not live:
         page.evaluate('()=>go(6000)')
-        page.screenshot(path=ROOT.parent/'Takimada.png',full_page=True)
+        page.screenshot(path=ROOT.parent/'medya/Takimada.png',full_page=True)
         page.evaluate("()=>loadMap('delta',6000)")
         click('plantsOn')
         click('lifeOn')
         click('heatOn')
         page.mouse.move(0,0)
-        page.screenshot(path=ROOT.parent/'Takimada-yogunluk.png',full_page=True)
+        page.screenshot(path=ROOT.parent/'medya/Takimada-yogunluk.png',full_page=True)
         click('heatOn')
     for w,h in [(1366,768),(1200,800),(768,1024),(390,844),(360,750)]:
         page.set_viewport_size({'width':w,'height':h})
@@ -172,7 +172,7 @@ def visit(browser, url, live):
 def main():
     with sync_playwright() as pp, TemporaryDirectory() as folder:
         browser=pp.chromium.launch(headless=True)
-        visit(browser,(ROOT.parent/'Takimada.html').as_uri(), False)
+        visit(browser,(ROOT.parent/'raporlar/Takimada.html').as_uri(), False)
         print('Offline replay and all census rows verified', flush=True)
         with server_for(Session(experiment(),folder=Path(folder))) as srv:
             thread=Thread(target=srv.serve_forever,daemon=True)

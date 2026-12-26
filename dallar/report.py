@@ -82,7 +82,7 @@ def report():
         for m in rows:
             assert set(m)==(set(m)&set(LABELS))|{'bins'}
             all_rows.append([arm,*[cell(m.get(k)) for k in LABELS],*m['bins']])
-    with (BASE/'Dallar-3D.csv').open('w',encoding='utf-8-sig',newline='') as stream:
+    with (BASE/'veri/Dallar-3D.csv').open('w',encoding='utf-8-sig',newline='') as stream:
         writer=csv.writer(stream,delimiter=';')
         writer.writerow(['Kol',*LABELS.values(),*[f'{i}–{i+5}' for i in range(0,30,5)]])
         writer.writerows(all_rows)

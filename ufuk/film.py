@@ -61,13 +61,13 @@ def film(preview=False):
     with sync_playwright() as pw:
         b=pw.chromium.launch(channel='chrome',args=['--enable-gpu','--use-angle=d3d11','--force_high_performance_gpu'])
         p=b.new_page(viewport=dict(width=1600,height=900))
-        p.goto((BASE/'Ufuk-3D.html').as_uri())
+        p.goto((BASE/'raporlar/Ufuk-3D.html').as_uri())
         p.locator('#wait').wait_for(state='hidden')
         p.add_style_tag(content=STYLE)
         p.evaluate(INIT)
         if preview:
             p.evaluate(FRAME,dict(n=70,sub=0))
-            p.screenshot(path=str(BASE/'Ufuk-Beyin.png'))
+            p.screenshot(path=str(BASE/'medya/Ufuk-Beyin.png'))
             b.close()
             return
         temp=ROOT/'film.partial.mp4'
@@ -82,7 +82,7 @@ def film(preview=False):
                     print(t,flush=True)
             ff.stdin.close()
             assert ff.wait()==0
-        temp.replace(BASE/'Ufuk-Beyin.mp4')
+        temp.replace(BASE/'medya/Ufuk-Beyin.mp4')
         b.close()
 
 

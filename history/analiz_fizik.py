@@ -162,7 +162,7 @@ def export(path):
             return dict(means=means.round(3).tolist(), lag=round(float(np.corrcoef(v[:-1200],v[1200:])[0,1]),4))
         curves.append(dict(correlation=round(float(np.corrcoef(x,y)[0,1]),4), series=[summary(x),summary(y)]))
     payload = json.dumps(dict(curves=curves,observed=[records[s] for s in SEAS]),allow_nan=False,separators=(',',':'))
-    report = Path(__file__).resolve().parents[1] / 'Fizik-Analizi.html'
+    report = Path(__file__).resolve().parents[1] / 'raporlar/Fizik-Analizi.html'
     start = '<script type="application/json" id="measurements">'
     template = report.read_text('utf8')
     if template.count(start) != 1:

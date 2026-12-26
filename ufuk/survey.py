@@ -178,7 +178,7 @@ def build(data,target):
 
 if __name__=='__main__':
     data=collect()
-    build(data,BASE/'Turler.html')
+    build(data,BASE/'raporlar/Turler.html')
     for arm in data:
         del arm['atlas']
         for s in arm['series']:

@@ -6,13 +6,13 @@
 *.pkl binary
 *.png binary
 *.b64 binary
-/*-3D.html binary
+/raporlar/*-3D.html binary
 
 *.sqlite binary
-/Gecmis.html binary
-/Beyin-Deneyi.html binary
-/Evrim-75000.html binary
-/Av-Anlari.html binary
-/Turler.html binary
-/Turler-150000.html binary
-/Gecmis-veri/*.js binary
+/raporlar/Gecmis.html binary
+/raporlar/Beyin-Deneyi.html binary
+/raporlar/Evrim-75000.html binary
+/raporlar/Av-Anlari.html binary
+/raporlar/Turler.html binary
+/raporlar/Turler-150000.html binary
+/raporlar/Gecmis-veri/*.js binary

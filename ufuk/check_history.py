@@ -149,7 +149,7 @@ if __name__=='__main__':
                     http.session.close()
                     thr.join(3)
         else:
-            browse(p,(BASE/'Gecmis.html').as_uri(),False)
+            browse(p,(BASE/'raporlar/Gecmis.html').as_uri(),False)
             print('Portable timeline, heatmap, step controls, all branches and mobile passed')
         assert not errors,errors
         b.close()

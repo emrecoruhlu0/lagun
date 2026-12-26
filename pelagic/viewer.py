@@ -42,7 +42,7 @@ def page(token=None):
 
 
 def build():
-    (BASE/'Okyanus-3D.html').write_text(page(),encoding='utf8')
+    (BASE/'raporlar/Okyanus-3D.html').write_text(page(),encoding='utf8')
 
 
 class Lab:

@@ -109,7 +109,7 @@ def collect(folder=ARCHIVES):
 
 
 def export(data):
-    build(data,BASE/'Turler-150000.html')
+    build(data,BASE/'raporlar/Turler-150000.html')
     target=BASE/'history'
     with (target/'turler_150000.csv').open('w',encoding='utf-8-sig',newline='') as out:
         writer=csv.writer(out,delimiter=';',lineterminator='\n')

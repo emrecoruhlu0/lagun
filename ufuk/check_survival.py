@@ -65,7 +65,7 @@ def check(folder=BASE):
         p.set_default_timeout(60000)
         errors=[]
         p.on('pageerror',lambda exc:errors.append(str(exc)))
-        p.goto((folder/'Siginaklar.html').resolve().as_uri())
+        p.goto((folder/'raporlar/Siginaklar.html').resolve().as_uri())
         verify(p.evaluate('data'))
         expect(p.locator('#charts svg')).to_have_count(2)
         expect(p.locator('#sea0 tbody tr')).to_have_count(5)

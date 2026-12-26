@@ -207,9 +207,9 @@ def export(key_group,folder,local):
 def page(token=None,local=LOCAL,*,desktop=False,workers=1,folder=None):
     """The live page, or with token None the offline page and its data folder."""
     groups=list_runs(local)
-    catalog=dict(groups=groups,log=history(),token=token,trials=comparison(),study=(BASE/'Beyin-Deneyi.html').is_file(),
-                 circuit=(BASE/'Devre-80000.html').is_file(),
-                 pulse=(BASE/'Atim-75500.html').is_file(),evolution=(BASE/'Evrim-75000.html').is_file())
+    catalog=dict(groups=groups,log=history(),token=token,trials=comparison(),study=(BASE/'raporlar/Beyin-Deneyi.html').is_file(),
+                 circuit=(BASE/'raporlar/Devre-80000.html').is_file(),
+                 pulse=(BASE/'raporlar/Atim-75500.html').is_file(),evolution=(BASE/'raporlar/Evrim-75000.html').is_file())
     if desktop:
         catalog['desktop']=True
     if token is None:
@@ -236,8 +236,8 @@ if __name__=='__main__':
     from tempfile import TemporaryDirectory
     with TemporaryDirectory() as temp:
         from pathlib import Path
-        result=page(local=Path(temp),workers=3,folder=BASE/'Gecmis-veri')
-    target=BASE/'Gecmis.html'
+        result=page(local=Path(temp),workers=3,folder=BASE/'raporlar/Gecmis-veri')
+    target=BASE/'raporlar/Gecmis.html'
     out=target.with_suffix('.partial')
     out.write_text(result,encoding='utf8')
     out.replace(target)

@@ -155,7 +155,7 @@ def check_channel(browser, folder):
     page=browser.new_page(viewport={'width':1440, 'height':900},reduced_motion='reduce')
     errors=[]
     page.on('pageerror',lambda err:errors.append(str(err)))
-    page.goto((ROOT.parent/'Bogaz-Gecit.html').as_uri())
+    page.goto((ROOT.parent/'raporlar/Bogaz-Gecit.html').as_uri())
     page.wait_for_load_state('networkidle')
     page.locator('#loading').wait_for(state='hidden')
     assert page.locator('#arm').input_value()=='channel'
@@ -188,8 +188,8 @@ def main():
         try:
             check(browser,f'http://127.0.0.1:{srv.server_port}/',True,folder)
             if not args.live_only:
-                check(browser,(ROOT.parent/'Bogaz.html').as_uri(),False,folder)
-                if (ROOT.parent/'Bogaz-Gecit.html').exists():
+                check(browser,(ROOT.parent/'raporlar/Bogaz.html').as_uri(),False,folder)
+                if (ROOT.parent/'raporlar/Bogaz-Gecit.html').exists():
                     check_channel(browser, folder)
         finally:
             browser.close()

@@ -11,6 +11,7 @@ rastgele sayı durumu veya yüklediği dünya ötekini etkilemez. -j verildiğin
 yavaş dosyalar test sınıflarına bölünür ve sınıflar ayrı süreçlerde koşar.
 """
 import argparse
+import os
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import subprocess
@@ -18,6 +19,7 @@ import sys
 import time
 
 ROOT = Path(__file__).resolve().parent
+ENV = {**os.environ, 'PYTHONPATH': os.pathsep.join(filter(None, [str(ROOT / 'cekirdek'), os.environ.get('PYTHONPATH')]))}
 
 # 21 Aralık 2026 ölçümü: dört paralel süreçte 30 saniyeyi aşan dosyalar.
 SLOW = {
@@ -29,7 +31,7 @@ SLOW = {
 
 
 def discover():
-    found = [p.stem for p in ROOT.glob('test_*.py')]
+    found = [p.stem for p in (ROOT / 'cekirdek').glob('test_*.py')]
     for package in ('ufuk', 'pelagic', 'dallar'):
         found += [f'{package}.{p.stem}' for p in (ROOT / package).glob('test_*.py')]
     found += [f'reef.tests.{p.stem}' for p in (ROOT / 'reef' / 'tests').glob('test_*.py')]
@@ -52,7 +54,7 @@ for test in walk(unittest.defaultTestLoader.loadTestsFromName(sys.argv[1])):
 
 def split(module):
     """Test classes of one module, so a slow module can use several processes."""
-    found = subprocess.run([sys.executable, '-c', LIST_CLASSES, module], cwd=ROOT,
+    found = subprocess.run([sys.executable, '-c', LIST_CLASSES, module], cwd=ROOT, env=ENV,
                            capture_output=True, text=True)
     names = found.stdout.split()
     if found.returncode or not names or not all(n.startswith(module + '.') for n in names):
@@ -62,7 +64,7 @@ def split(module):
 
 def run(module):
     start = time.perf_counter()
-    done = subprocess.run([sys.executable, '-X', 'utf8', '-m', 'unittest', module], cwd=ROOT,
+    done = subprocess.run([sys.executable, '-X', 'utf8', '-m', 'unittest', module], cwd=ROOT, env=ENV,
                           capture_output=True, text=True, encoding='utf-8', errors='replace')
     return module, done.returncode, time.perf_counter() - start, done.stdout + done.stderr
 

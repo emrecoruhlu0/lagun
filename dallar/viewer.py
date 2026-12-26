@@ -30,7 +30,7 @@ def page(token=None):
 
 
 def build():
-    (BASE/'Dallar-3D.html').write_text(page(),encoding='utf8')
+    (BASE/'raporlar/Dallar-3D.html').write_text(page(),encoding='utf8')
 
 
 class Lab:

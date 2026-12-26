@@ -6,7 +6,7 @@ from .journal import BASE,ROOT,restore
 from .overhead import OUTPUT,TEMP,ORIGIN,catalog,scan,unpack,encoder,frames,FPS
 from .viewer import three
 
-PAGE=BASE/'Belgesel.html'
+PAGE=BASE/'raporlar/Belgesel.html'
 MOVIE=OUTPUT/'Bogazlar.mp4'
 
 
@@ -170,7 +170,7 @@ def build(scenes):
     page=page.replace('/*DATA*/null',json.dumps(data,separators=(',',':'),ensure_ascii=False))
     from .remote_film import available
     if available('Devralinan-soy.mp4'):
-        page=page.replace('<!--EVOLVED-->','<a href="Filmler/Devralinan-soy.mp4" target="_blank" rel="noopener">200.000 soyu · Tüm adımlar ↗</a>')
+        page=page.replace('<!--EVOLVED-->','<a href="../Filmler/Devralinan-soy.mp4" target="_blank" rel="noopener">200.000 soyu · Tüm adımlar ↗</a>')
     PAGE.write_bytes(('\n'.join(line.rstrip() for line in page.splitlines())+'\n').encode())
 
 

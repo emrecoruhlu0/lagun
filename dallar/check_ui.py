@@ -14,13 +14,13 @@ def ready(p):
 
 
 def static(p):
-    p.goto((BASE/'Dallar-3D.html').as_uri())
+    p.goto((BASE/'raporlar/Dallar-3D.html').as_uri())
     ready(p)
     assert p.evaluate('arm==="G" && last().m.t===54000 && ocean.network.visible')
-    p.screenshot(path=str(BASE/'Dallar-G.png'))
+    p.screenshot(path=str(BASE/'medya/Dallar-G.png'))
     p.click('#focus')
     assert p.evaluate('!!ocean.follow && !document.getElementById("inspect").hidden')
-    p.screenshot(path=str(BASE/'Dallar-yakin.png'))
+    p.screenshot(path=str(BASE/'medya/Dallar-yakin.png'))
     p.click('#clear')
     p.click('#topview')
     p.click('#side')
@@ -46,7 +46,7 @@ def static(p):
     assert p.evaluate('arm==="F2" && last().m.t===54000 && document.getElementById("note").hidden')
     p.evaluate('show(nearest(data.frames,48000))')
     p.wait_for_timeout(180)
-    p.screenshot(path=str(BASE/'Dallar-F.png'))
+    p.screenshot(path=str(BASE/'medya/Dallar-F.png'))
     p.evaluate('''()=>{
         const pt=current().b[0]
         const q=new V(pt[0]/10-75,-pt[2]/10,pt[1]/10-45).project(ocean.camera)

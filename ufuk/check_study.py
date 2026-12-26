@@ -4,7 +4,7 @@ from .journal import BASE
 
 
 def check(p):
-    p.goto((BASE/'Beyin-Deneyi.html').as_uri())
+    p.goto((BASE/'raporlar/Beyin-Deneyi.html').as_uri())
     expect(p.locator('#pick')).to_have_value('12302')
     assert p.locator('#values tr').count()==3
     assert p.locator('#values .on').count()==1

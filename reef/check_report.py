@@ -8,7 +8,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--partial', action='store_true')
     args = parser.parse_args()
-    path = (EXP/'preview' if args.partial else ROOT.parent)/'Bogaz-sonuclar.html'
+    path = (EXP/'preview' if args.partial else ROOT.parent/'raporlar')/'Bogaz-sonuclar.html'
     with sync_playwright() as pp:
         browser=pp.chromium.launch()
         page=browser.new_page(viewport={'width':1400,'height':980},reduced_motion='reduce')
@@ -41,7 +41,7 @@ def main():
             assert page.locator('#cooldownTable tbody tr').count()==3
             assert page.locator('#which option').count()==3
             assert '59.300' in page.inner_text('#shoreReadout')
-            page.locator('#return').screenshot(path=ROOT.parent/'Bogaz-yeniden.png')
+            page.locator('#return').screenshot(path=ROOT.parent/'medya/Bogaz-yeniden.png')
             page.locator('#timePick').fill('360')
             assert '36.000' in page.inner_text('#shoreReadout')
             page.select_option('#which','128')

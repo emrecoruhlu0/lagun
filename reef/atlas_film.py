@@ -31,7 +31,7 @@ def main():
     with sync_playwright() as pp:
         browser = pp.chromium.launch(headless=True)
         page = browser.new_page(viewport={'width':1600,'height':1000},reduced_motion='reduce')
-        page.goto((ROOT.parent/'Takimada.html').as_uri())
+        page.goto((ROOT.parent/'raporlar/Takimada.html').as_uri())
         page.wait_for_selector('#loading',state='hidden')
         page.add_style_tag(content=CSS)
         page.evaluate("""()=>{
@@ -47,7 +47,7 @@ def main():
             drawOcean()
           }
         }""")
-        path=ROOT.parent/'Takimada.mp4'
+        path=ROOT.parent/'medya/Takimada.mp4'
         cmd=['ffmpeg','-hide_banner','-loglevel','error','-y','-f','image2pipe','-framerate','20',
              '-vcodec','mjpeg','-i','-','-c:v','libx264','-threads','3','-preset','fast','-crf','17',
              '-pix_fmt','yuv420p','-movflags','+faststart',str(path)]

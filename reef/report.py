@@ -303,11 +303,11 @@ def main():
     p.add_argument('--partial',action='store_true')
     args = p.parse_args()
     data = generate(args.partial)
-    dest = EXP/'preview' if args.partial else ROOT.parent
+    dest, tables = (EXP/'preview',)*2 if args.partial else (ROOT.parent/'raporlar', ROOT.parent/'veri')
     dest.mkdir(parents=True,exist_ok=True)
-    save_csv(dest/'Bogaz-sonuclar.csv',data)
+    save_csv(tables/'Bogaz-sonuclar.csv',data)
     if data['long']:
-        with (dest/'Bogaz-uzun.csv').open('w',encoding='utf-8-sig',newline='') as f:
+        with (tables/'Bogaz-uzun.csv').open('w',encoding='utf-8-sig',newline='') as f:
             writer = csv.DictWriter(f, fieldnames=[k for k in data['long'][0] if k!='intervals'],extrasaction='ignore')
             writer.writeheader()
             writer.writerows(data['long'])

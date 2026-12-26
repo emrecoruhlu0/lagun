@@ -30,7 +30,7 @@ def main():
     with sync_playwright() as pp:
         browser=pp.chromium.launch()
         page=browser.new_page(viewport={'width':1600,'height':914},reduced_motion='reduce')
-        page.goto((BASE/'Bogaz-Gecit.html').as_uri())
+        page.goto((BASE/'raporlar/Bogaz-Gecit.html').as_uri())
         page.wait_for_load_state('networkidle')
         page.wait_for_selector('#loading',state='hidden')
         page.add_script_tag(path=str(ROOT/'static/comparison.js'))
@@ -41,11 +41,11 @@ def main():
         assert page.inner_text('#ok0')=='0 / 60'
         assert page.inner_text('#ok1')=='20 / 20'
         assert page.evaluate('document.querySelector(".filmFoot").getBoundingClientRect().bottom<=innerHeight')
-        page.screenshot(path=BASE/'Bogaz-karsilastirma.png')
+        page.screenshot(path=BASE/'medya/Bogaz-karsilastirma.png')
         if args.preview:
             browser.close()
             return
-        movie=BASE/'Bogaz-Gecit.mp4'
+        movie=BASE/'medya/Bogaz-Gecit.mp4'
         proc=subprocess.Popen(['ffmpeg','-hide_banner','-loglevel','error','-y','-f','image2pipe',
             '-framerate',str(FPS),'-vcodec','mjpeg','-i','-','-c:v','libx264','-threads','3',
             '-preset','fast','-crf','17','-pix_fmt','yuv420p','-movflags','+faststart',str(movie)],

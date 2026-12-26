@@ -9,6 +9,8 @@ from dallar.package import TOP, REEF, SEA
 from .world import ROOT,OUT,ARMS,source,path,views,START,END
 from .fauna import FINISH
 
+from duzen import yer
+
 BASE=ROOT.parent
 ASSETS="""Lagun-Gecmis.cmd UFUK.md Lagun-Ufuk.cmd Lagun-Ufuk-CUDA.cmd Ufuk-3D.html Ufuk-3D.csv Ufuk-3D.png
 Ufuk-Vatoz.png Ufuk-F2.png Ufuk-Noron.png Ufuk-Beyin.png Ufuk-Beyin.mp4 Dallar-3D.html"""
@@ -17,7 +19,7 @@ onceki-kaynaklar.zip originals.json timing.json vision.json compute.json graphic
 
 
 def build(output=ROOT/'experiments'):
-    files={BASE/f for f in (TOP.split('DALLAR.md')[0]+ASSETS).split()}
+    files={yer(f) for f in (TOP.split('DALLAR.md')[0]+ASSETS).split()}
     files.update(BASE/'reef'/(mod+'.py') for mod in REEF.split())
     files.update(BASE/'pelagic'/s for s in SEA.split())
     files.update(BASE/'dallar'/(name+'.py') for name in ('__init__','engine','flora','social','report','package'))

@@ -27,29 +27,29 @@ def page(token):
     html = (ROOT/'station.html').read_text(encoding='utf8')
     replay = ('<a href="/Av-Anlari.html" target="_blank" rel="noopener">'
               '<svg><use href="#go"/></svg>3B av anları</a>')
-    if (BASE/'Belgesel.html').is_file():
+    if (BASE/'raporlar/Belgesel.html').is_file():
         replay=('<a href="/Belgesel.html" target="_blank" rel="noopener">'
                 '<svg><use href="#eye"/></svg>Belgesel · İki başlangıç</a>')+replay
-    if (BASE/'Derine.html').is_file() and all(remote_film.available(Path(path).name) for path in MOVIES[-2:]):
+    if (BASE/'raporlar/Derine.html').is_file() and all(remote_film.available(Path(path).name) for path in MOVIES[-2:]):
         replay=('<a href="/Derine.html" target="_blank" rel="noopener">'
                 '<svg><use href="#eye"/></svg>Derine · Uzun çekim</a>')+replay
     experiment = ('<a href="/Avcilik-155000.html" target="_blank" rel="noopener">'
                   '<svg><use href="#plot"/></svg>Avcılık deneyi</a>')
-    if (BASE/'Siginaklar.html').is_file():
+    if (BASE/'raporlar/Siginaklar.html').is_file():
         experiment = ('<a href="/Siginaklar.html" target="_blank" rel="noopener">'
                       '<svg><use href="#plot"/></svg>Sığınaklar</a>') + experiment
-    if (BASE/'Av-Savunma.html').is_file():
+    if (BASE/'raporlar/Av-Savunma.html').is_file():
         experiment = ('<a href="/Av-Savunma.html" target="_blank" rel="noopener">'
                       '<svg><use href="#plot"/></svg>Av ve savunma</a>') + experiment
     balance = ('<a href="/Denge-200000.html" target="_blank" rel="noopener">Denge · 200.000 ↗</a>'
-               if (BASE/'Denge-200000.html').is_file() else '')
-    report = 'Turler-150000.html' if (BASE/'Turler-150000.html').is_file() else 'Turler.html'
+               if (BASE/'raporlar/Denge-200000.html').is_file() else '')
+    report = 'Turler-150000.html' if (BASE/'raporlar/Turler-150000.html').is_file() else 'Turler.html'
     survey = (f'<a href="/{report}" target="_blank" rel="noopener">'
               '<svg><use href="#eye"/></svg>Türler ve haritalar</a>')
     return (html.replace('/*TOKEN*/null', json.dumps(token))
-            .replace('<!--SURVEY-->', survey if (BASE/report).is_file() else '')
-            .replace('<!--HUNTING-->', experiment if (BASE/'Avcilik-155000.html').is_file() else '')
-            .replace('<!--REPLAY-->', replay if (BASE/'Av-Anlari.html').is_file() else '')
+            .replace('<!--SURVEY-->', survey if (BASE/'raporlar'/report).is_file() else '')
+            .replace('<!--HUNTING-->', experiment if (BASE/'raporlar/Avcilik-155000.html').is_file() else '')
+            .replace('<!--REPLAY-->', replay if (BASE/'raporlar/Av-Anlari.html').is_file() else '')
             .replace('/*STYLE*/', (ROOT/'station.css').read_text('utf8')+(ROOT/'scope.css').read_text('utf8'))
             .replace('<!--ART-->', (ROOT/'lagoon.svg').read_text('utf8'))
             .replace('<!--SCOPE-->', (ROOT/'scope.html').read_text('utf8'))
@@ -144,7 +144,7 @@ class StationHandler(Local):
         elif path in MOVIES and remote_film.available(Path(path).name):
             self.movie(BASE/path[1:])
         elif path[1:] in REPORTS or path in ALIASES:
-            self.reply((BASE/ALIASES.get(path, path[1:])).read_text(encoding='utf8'), 'text/html')
+            self.reply((BASE/'raporlar'/ALIASES.get(path, path[1:])).read_text(encoding='utf8'), 'text/html')
         elif path == '/favicon.ico':
             self.send_response(204)
             self.end_headers()

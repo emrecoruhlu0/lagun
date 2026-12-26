@@ -42,7 +42,7 @@ def validate(folder, trials, seed=122, arms=ARMS, reference=None):
 
 
 def packed(name):
-    html = (ROOT.parent/name).read_text(encoding='utf8')
+    html = (ROOT.parent/'raporlar'/name).read_text(encoding='utf8')
     return json.loads(html.split('const KEY=null, DATA=', 1)[1].split(';',1)[0])
 
 

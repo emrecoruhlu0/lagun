@@ -37,7 +37,7 @@ def check(film=False):
         p=browser.new_page(viewport={'width':1280,'height':720},offline=True)
         errors=[]
         p.on('pageerror',lambda err:errors.append(str(err)))
-        p.goto((BASE/'Av-Anlari.html').as_uri())
+        p.goto((BASE/'raporlar/Av-Anlari.html').as_uri())
         expect(p.locator('#problem')).to_be_empty()
         events=[('77.618',[14145,14316,14522]),('77.625',[14367,13986]),
                 ('77.636',[14464,14325]),('77.654',[14353,14615])]

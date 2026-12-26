@@ -8,7 +8,7 @@ from tempfile import TemporaryDirectory
 from playwright.sync_api import sync_playwright
 from .viewer import BASE, Lab, server_for
 
-HTML = BASE/'Okyanus-3D.html'
+HTML = BASE/'raporlar/Okyanus-3D.html'
 
 
 def ready(p):
@@ -58,18 +58,18 @@ def check(p):
     p.goto(HTML.as_uri())
     ready(p)
     assert p.evaluate('sea.fish.count===465 && sea.eggs.count===1')
-    p.screenshot(path=str(BASE/'Okyanus-3D.png'))
+    p.screenshot(path=str(BASE/'medya/Okyanus-3D.png'))
     p.click('#dive')
     assert p.evaluate('sea.follow && sea.id && !document.getElementById("detail").hidden')
-    p.screenshot(path=str(BASE/'Okyanus-yakin.png'))
+    p.screenshot(path=str(BASE/'medya/Okyanus-yakin.png'))
     p.click('#close')
     p.click('#groups')
     p.click('#fork')
     assert p.evaluate('now().m.t===30000 && now().m.pop===505 && sea.groups')
-    p.screenshot(path=str(BASE/'Okyanus-gruplar.png'))
+    p.screenshot(path=str(BASE/'medya/Okyanus-gruplar.png'))
     p.click('#jump')
     assert p.evaluate("now().m.t===36400 && now().m.duration===1200 && now().m.state==='split'")
-    p.screenshot(path=str(BASE/'Okyanus-turlesme.png'))
+    p.screenshot(path=str(BASE/'medya/Okyanus-turlesme.png'))
     p.click('#topview')
     p.mouse.move(420,360)
     p.mouse.down()
@@ -111,7 +111,7 @@ def video(p):
     ready(p)
     p.click('#groups')
     p.click('#plants')
-    path = BASE/'Okyanus-3D.mp4'
+    path = BASE/'medya/Okyanus-3D.mp4'
     with subprocess.Popen(['ffmpeg','-hide_banner','-loglevel','error','-y','-f','image2pipe',
                            '-vcodec','mjpeg','-framerate','12','-i','-','-an','-vcodec','libx264',
                            '-preset','veryfast','-threads','3','-crf','17','-pix_fmt','yuv420p',
