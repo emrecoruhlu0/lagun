@@ -1,0 +1,1883 @@
+{
+ "series": "zehir",
+ "code": "c3e91eaa6ffcb677b0b0d0f583ec52a0cbc8652d",
+ "start": 160000,
+ "end": 162000,
+ "primary": "main",
+ "collapse": 0.5,
+ "results": [
+  {
+   "arm": "toxin",
+   "base": "full",
+   "title": "Zehirli bitki",
+   "n": 14,
+   "toxic": [
+    0.2887397416875953,
+    null
+   ],
+   "d": [
+    -0.3456059965027894,
+    -0.4498372156643583,
+    -0.47857880168191397,
+    -0.3725862296178186,
+    -0.5819878311997194,
+    -0.4764610492028746,
+    -0.26159049585860844,
+    -0.05043260246133016,
+    -0.06920232262473382,
+    0.0525386581855029,
+    0.11820145899296633,
+    -0.11099310580661725,
+    0.026073352070305457,
+    -0.006480921262969174
+   ],
+   "p": 0.0107421875,
+   "alpha": 0.025,
+   "clear": true,
+   "centre": -0.21302007174820553,
+   "low": -0.411033522852832,
+   "high": -0.028456761862149668,
+   "up": 3,
+   "down": 11,
+   "zoo_gone": 0,
+   "any_gone": 0,
+   "collapsed": false,
+   "blocked": 0,
+   "signs": {
+    "main": [
+     3,
+     11
+    ],
+    "plants": [
+     14,
+     0
+    ],
+    "zoo": [
+     14,
+     0
+    ],
+    "minnow": [
+     14,
+     0
+    ],
+    "scavenger": [
+     12,
+     2
+    ],
+    "decomposer": [
+     10,
+     4
+    ]
+   },
+   "whole": {
+    "main": 0.8323855625097958,
+    "plants": 5.950901237315533,
+    "zoo": 1.116233452041086,
+    "minnow": 1.0903958911436498,
+    "scavenger": 1.0332531940022245,
+    "decomposer": 1.0165095109004478
+   },
+   "late": {
+    "main": 0.8924596648288561,
+    "plants": 13.09000247590855,
+    "zoo": 1.2096470489353395,
+    "minnow": 1.1364032225702894,
+    "scavenger": 1.0394363315204016,
+    "decomposer": 1.0225959249805452
+   },
+   "swing": {
+    "main": 1.1396138623861294,
+    "plants": 0.17349168103019738,
+    "zoo": 0.37297118297843657,
+    "minnow": 0.5586737441304255,
+    "scavenger": 1.6840174229965355,
+    "decomposer": 1.4152872245493482
+   }
+  },
+  {
+   "arm": "taste",
+   "base": "toxin",
+   "title": "Tat öğrenme",
+   "n": 14,
+   "toxic": [
+    0.18222211839731256,
+    0.2887397416875953
+   ],
+   "d": [
+    0.5313936160953474,
+    0.4102093978921428,
+    0.5713390067394953,
+    0.5069874159432964,
+    0.6176440008023126,
+    0.6025655190156918,
+    0.24448899740122274,
+    0.08107682226670505,
+    0.02122328783611603,
+    -0.034806322681017424,
+    -0.0561528975213805,
+    0.04376301024385695,
+    0.005041577482691006,
+    0.18769107248826294
+   ],
+   "p": 0.0030517578125,
+   "alpha": 0.025,
+   "clear": true,
+   "centre": 0.2753752130935767,
+   "low": 0.04376301024385695,
+   "high": 0.49077420231581903,
+   "up": 12,
+   "down": 2,
+   "zoo_gone": 0,
+   "any_gone": 0,
+   "collapsed": false,
+   "blocked": 0,
+   "signs": {
+    "main": [
+     12,
+     2
+    ],
+    "plants": [
+     0,
+     14
+    ],
+    "zoo": [
+     0,
+     14
+    ],
+    "minnow": [
+     1,
+     13
+    ],
+    "scavenger": [
+     10,
+     4
+    ],
+    "decomposer": [
+     9,
+     5
+    ]
+   },
+   "whole": {
+    "main": 1.2417146805151273,
+    "plants": 0.6783274943921189,
+    "zoo": 0.9739317913266239,
+    "minnow": 0.9671679176927439,
+    "scavenger": 1.0028539464193635,
+    "decomposer": 1.0030584554830595
+   },
+   "late": {
+    "main": 1.4203785649469847,
+    "plants": 0.5888905219766014,
+    "zoo": 0.954674661995411,
+    "minnow": 0.948926770548025,
+    "scavenger": 1.0035261868005811,
+    "decomposer": 0.9982595653730036
+   },
+   "swing": {
+    "main": 0.7969873762749002,
+    "plants": 2.494050621097924,
+    "zoo": 1.587645335183792,
+    "minnow": 1.3126777656682784,
+    "scavenger": 0.9429810634971759,
+    "decomposer": 0.894988384910175
+   }
+  }
+ ],
+ "conclusion": "Zehir ana canlı sayısını azalttı. Zehirli dünyada öğrenme ana canlı sayısını artırdı.",
+ "runs": [
+  {
+   "series": "zehir",
+   "arm": "toxin",
+   "sea": "Straits",
+   "stream": 162011,
+   "name": "V-Zehir-yalniz-Straits-162011-160000-162000",
+   "code": "c3e91eaa6ffcb677b0b0d0f583ec52a0cbc8652d",
+   "origin": "ef2852543b4316a2db3179c52829f0a54c07c3f8211ef7caa406572f2c68c74a",
+   "whole": {
+    "main": 160.262,
+    "plants": 2123.123,
+    "zoo": 469.366,
+    "minnow": 152.6965,
+    "scavenger": 96.863,
+    "decomposer": 158.7285
+   },
+   "late": {
+    "main": 158.3,
+    "plants": 3536.127,
+    "zoo": 515.808,
+    "minnow": 161.718,
+    "scavenger": 97.736,
+    "decomposer": 158.397
+   },
+   "swing": {
+    "main": 0.4821385929623105,
+    "plants": 0.10756697474414478,
+    "zoo": 0.05976754259969953,
+    "minnow": 0.04716856522101361,
+    "scavenger": 0.061051549287768105,
+    "decomposer": 0.05960905521846298
+   },
+   "gone": [],
+   "blocked": 0,
+   "highest": 969,
+   "meals": {
+    "meals": 12190,
+    "toxic": 3717
+   },
+   "extra": {}
+  },
+  {
+   "series": "zehir",
+   "arm": "taste",
+   "sea": "Straits",
+   "stream": 162011,
+   "name": "V-Zehir-tat-Straits-162011-160000-162000",
+   "code": "c3e91eaa6ffcb677b0b0d0f583ec52a0cbc8652d",
+   "origin": "ef2852543b4316a2db3179c52829f0a54c07c3f8211ef7caa406572f2c68c74a",
+   "whole": {
+    "main": 272.654,
+    "plants": 1493.7445,
+    "zoo": 455.8485,
+    "minnow": 147.211,
+    "scavenger": 99.028,
+    "decomposer": 159.201
+   },
+   "late": {
+    "main": 367.944,
+    "plants": 2223.06,
+    "zoo": 499.4,
+    "minnow": 153.47,
+    "scavenger": 99.639,
+    "decomposer": 159.504
+   },
+   "swing": {
+    "main": 0.4107207928002306,
+    "plants": 0.6342066012131513,
+    "zoo": 0.11567952687198091,
+    "minnow": 0.10815839741327458,
+    "scavenger": 0.04632639664643906,
+    "decomposer": 0.06072231532474796
+   },
+   "gone": [],
+   "blocked": 0,
+   "highest": 985,
+   "meals": {
+    "meals": 17424,
+    "refused": 25248,
+    "toxic": 3162
+   },
+   "extra": {}
+  },
+  {
+   "series": "zehir",
+   "arm": "toxin",
+   "sea": "Reference",
+   "stream": 162011,
+   "name": "V-Zehir-yalniz-Reference-162011-160000-162000",
+   "code": "c3e91eaa6ffcb677b0b0d0f583ec52a0cbc8652d",
+   "origin": "a17e57bf1ceaf9d3422f7bc714960a045a9984b840b698b080cdb48d26867908",
+   "whole": {
+    "main": 224.974,
+    "plants": 1645.3715,
+    "zoo": 458.2965,
+    "minnow": 149.4555,
+    "scavenger": 97.834,
+    "decomposer": 162.599
+   },
+   "late": {
+    "main": 281.069,
+    "plants": 2744.277,
+    "zoo": 498.453,
+    "minnow": 159.034,
+    "scavenger": 100.906,
+    "decomposer": 162.169
+   },
+   "swing": {
+    "main": 0.35853647952258405,
+    "plants": 0.38188398828911413,
+    "zoo": 0.05402138213797423,
+    "minnow": 0.059215407298800045,
+    "scavenger": 0.04599146745117592,
+    "decomposer": 0.04326358947522051
+   },
+   "gone": [],
+   "blocked": 0,
+   "highest": 951,
+   "meals": {
+    "meals": 17222,
+    "toxic": 4482
+   },
+   "extra": {}
+  },
+  {
+   "series": "zehir",
+   "arm": "taste",
+   "sea": "Reference",
+   "stream": 162011,
+   "name": "V-Zehir-tat-Reference-162011-160000-162000",
+   "code": "c3e91eaa6ffcb677b0b0d0f583ec52a0cbc8652d",
+   "origin": "a17e57bf1ceaf9d3422f7bc714960a045a9984b840b698b080cdb48d26867908",
+   "whole": {
+    "main": 243.974,
+    "plants": 794.886,
+    "zoo": 444.6605,
+    "minnow": 144.4525,
+    "scavenger": 99.8255,
+    "decomposer": 158.9445
+   },
+   "late": {
+    "main": 308.377,
+    "plants": 1015.956,
+    "zoo": 463.596,
+    "minnow": 146.101,
+    "scavenger": 101.068,
+    "decomposer": 160.401
+   },
+   "swing": {
+    "main": 0.18448758945237378,
+    "plants": 0.7390810681156795,
+    "zoo": 0.08333623932381444,
+    "minnow": 0.08988599048058292,
+    "scavenger": 0.06341282514196739,
+    "decomposer": 0.038947732977583464
+   },
+   "gone": [],
+   "blocked": 0,
+   "highest": 943,
+   "meals": {
+    "meals": 13543,
+    "refused": 19012,
+    "toxic": 2399
+   },
+   "extra": {}
+  },
+  {
+   "series": "zehir",
+   "arm": "toxin",
+   "sea": "Straits",
+   "stream": 162029,
+   "name": "V-Zehir-yalniz-Straits-162029-160000-162000",
+   "code": "c3e91eaa6ffcb677b0b0d0f583ec52a0cbc8652d",
+   "origin": "f2fd76187a34ddca428af3c5e35b116b0cda4e03d28a01b3b87f42b79c63ca0c",
+   "whole": {
+    "main": 140.0115,
+    "plants": 2150.4675,
+    "zoo": 461.3055,
+    "minnow": 150.183,
+    "scavenger": 97.423,
+    "decomposer": 157.2875
+   },
+   "late": {
+    "main": 111.436,
+    "plants": 3649.804,
+    "zoo": 522.748,
+    "minnow": 161.734,
+    "scavenger": 98.829,
+    "decomposer": 154.518
+   },
+   "swing": {
+    "main": 0.45360420131459595,
+    "plants": 0.05001146960148353,
+    "zoo": 0.06235771244351295,
+    "minnow": 0.05132674428623366,
+    "scavenger": 0.06110574532998477,
+    "decomposer": 0.0571874915361199
+   },
+   "gone": [],
+   "blocked": 0,
+   "highest": 965,
+   "meals": {
+    "meals": 9456,
+    "toxic": 2996
+   },
+   "extra": {}
+  },
+  {
+   "series": "zehir",
+   "arm": "taste",
+   "sea": "Straits",
+   "stream": 162029,
+   "name": "V-Zehir-tat-Straits-162029-160000-162000",
+   "code": "c3e91eaa6ffcb677b0b0d0f583ec52a0cbc8652d",
+   "origin": "f2fd76187a34ddca428af3c5e35b116b0cda4e03d28a01b3b87f42b79c63ca0c",
+   "whole": {
+    "main": 211.016,
+    "plants": 1944.636,
+    "zoo": 460.7165,
+    "minnow": 151.892,
+    "scavenger": 96.9865,
+    "decomposer": 160.8445
+   },
+   "late": {
+    "main": 252.732,
+    "plants": 3182.402,
+    "zoo": 518.39,
+    "minnow": 161.084,
+    "scavenger": 96.148,
+    "decomposer": 163.337
+   },
+   "swing": {
+    "main": 0.5496320384168913,
+    "plants": 0.2679810725720645,
+    "zoo": 0.08866487397471448,
+    "minnow": 0.06485053918980814,
+    "scavenger": 0.06630033671440744,
+    "decomposer": 0.06116536425317499
+   },
+   "gone": [],
+   "blocked": 0,
+   "highest": 987,
+   "meals": {
+    "meals": 15235,
+    "refused": 41412,
+    "toxic": 2616
+   },
+   "extra": {}
+  },
+  {
+   "series": "zehir",
+   "arm": "toxin",
+   "sea": "Reference",
+   "stream": 162029,
+   "name": "V-Zehir-yalniz-Reference-162029-160000-162000",
+   "code": "c3e91eaa6ffcb677b0b0d0f583ec52a0cbc8652d",
+   "origin": "7dcf8c5c645e7572c51f970ae3e1555848009c55075aa8d3e2eca68ae619da8a",
+   "whole": {
+    "main": 219.4395,
+    "plants": 1718.186,
+    "zoo": 459.053,
+    "minnow": 149.946,
+    "scavenger": 99.6315,
+    "decomposer": 159.5005
+   },
+   "late": {
+    "main": 273.822,
+    "plants": 2897.615,
+    "zoo": 488.676,
+    "minnow": 156.499,
+    "scavenger": 101.553,
+    "decomposer": 160.012
+   },
+   "swing": {
+    "main": 0.44402879363073916,
+    "plants": 0.3124780630810301,
+    "zoo": 0.04743873321013161,
+    "minnow": 0.05878353952911349,
+    "scavenger": 0.036047814620278514,
+    "decomposer": 0.05097865520871049
+   },
+   "gone": [],
+   "blocked": 0,
+   "highest": 942,
+   "meals": {
+    "meals": 16577,
+    "toxic": 4490
+   },
+   "extra": {}
+  },
+  {
+   "series": "zehir",
+   "arm": "taste",
+   "sea": "Reference",
+   "stream": 162029,
+   "name": "V-Zehir-tat-Reference-162029-160000-162000",
+   "code": "c3e91eaa6ffcb677b0b0d0f583ec52a0cbc8652d",
+   "origin": "7dcf8c5c645e7572c51f970ae3e1555848009c55075aa8d3e2eca68ae619da8a",
+   "whole": {
+    "main": 224.1465,
+    "plants": 629.3285,
+    "zoo": 442.3465,
+    "minnow": 143.541,
+    "scavenger": 99.5265,
+    "decomposer": 160.5075
+   },
+   "late": {
+    "main": 257.297,
+    "plants": 788.641,
+    "zoo": 465.547,
+    "minnow": 148.495,
+    "scavenger": 101.941,
+    "decomposer": 160.574
+   },
+   "swing": {
+    "main": 0.1543524230966247,
+    "plants": 0.6633406408811932,
+    "zoo": 0.06707401727944164,
+    "minnow": 0.05309633491313068,
+    "scavenger": 0.05062123909015355,
+    "decomposer": 0.04577838201498773
+   },
+   "gone": [],
+   "blocked": 0,
+   "highest": 934,
+   "meals": {
+    "meals": 11899,
+    "refused": 11809,
+    "toxic": 2216
+   },
+   "extra": {}
+  },
+  {
+   "series": "zehir",
+   "arm": "toxin",
+   "sea": "Straits",
+   "stream": 162043,
+   "name": "V-Zehir-yalniz-Straits-162043-160000-162000",
+   "code": "c3e91eaa6ffcb677b0b0d0f583ec52a0cbc8652d",
+   "origin": "c653befdd4c171dc00b9d142cae3ad291819e92c540f7cb2dce71c015494eac1",
+   "whole": {
+    "main": 142.0975,
+    "plants": 2143.4635,
+    "zoo": 465.192,
+    "minnow": 152.3475,
+    "scavenger": 97.906,
+    "decomposer": 160.3055
+   },
+   "late": {
+    "main": 120.047,
+    "plants": 3622.198,
+    "zoo": 524.784,
+    "minnow": 164.941,
+    "scavenger": 99.503,
+    "decomposer": 161.382
+   },
+   "swing": {
+    "main": 0.4653324532779672,
+    "plants": 0.06080534200058307,
+    "zoo": 0.061051125614171795,
+    "minnow": 0.0633266880625294,
+    "scavenger": 0.0477197862629716,
+    "decomposer": 0.06742669939125336
+   },
+   "gone": [],
+   "blocked": 0,
+   "highest": 994,
+   "meals": {
+    "meals": 9968,
+    "toxic": 3146
+   },
+   "extra": {}
+  },
+  {
+   "series": "zehir",
+   "arm": "taste",
+   "sea": "Straits",
+   "stream": 162043,
+   "name": "V-Zehir-tat-Straits-162043-160000-162000",
+   "code": "c3e91eaa6ffcb677b0b0d0f583ec52a0cbc8652d",
+   "origin": "c653befdd4c171dc00b9d142cae3ad291819e92c540f7cb2dce71c015494eac1",
+   "whole": {
+    "main": 251.603,
+    "plants": 1771.11,
+    "zoo": 455.7715,
+    "minnow": 149.8265,
+    "scavenger": 98.026,
+    "decomposer": 159.3575
+   },
+   "late": {
+    "main": 334.714,
+    "plants": 2858.662,
+    "zoo": 507.361,
+    "minnow": 157.444,
+    "scavenger": 98.496,
+    "decomposer": 159.869
+   },
+   "swing": {
+    "main": 0.528570101402975,
+    "plants": 0.39257138943312603,
+    "zoo": 0.0978432795924897,
+    "minnow": 0.0829295209271066,
+    "scavenger": 0.06738514117794636,
+    "decomposer": 0.04897637773054403
+   },
+   "gone": [],
+   "blocked": 0,
+   "highest": 975,
+   "meals": {
+    "meals": 17446,
+    "refused": 43918,
+    "toxic": 3106
+   },
+   "extra": {}
+  },
+  {
+   "series": "zehir",
+   "arm": "toxin",
+   "sea": "Reference",
+   "stream": 162043,
+   "name": "V-Zehir-yalniz-Reference-162043-160000-162000",
+   "code": "c3e91eaa6ffcb677b0b0d0f583ec52a0cbc8652d",
+   "origin": "8288ed4fa84f090959cccb3482a0676460301a7ed84c2007692d428d3ceb54b9",
+   "whole": {
+    "main": 236.4975,
+    "plants": 1537.883,
+    "zoo": 459.3565,
+    "minnow": 148.9865,
+    "scavenger": 99.0255,
+    "decomposer": 162.2055
+   },
+   "late": {
+    "main": 306.158,
+    "plants": 2578.573,
+    "zoo": 491.628,
+    "minnow": 158.741,
+    "scavenger": 102.918,
+    "decomposer": 162.982
+   },
+   "swing": {
+    "main": 0.4597052574112278,
+    "plants": 0.40515834879820634,
+    "zoo": 0.05273484333123556,
+    "minnow": 0.0543379133291932,
+    "scavenger": 0.06004063203914768,
+    "decomposer": 0.06972850924404654
+   },
+   "gone": [],
+   "blocked": 0,
+   "highest": 957,
+   "meals": {
+    "meals": 17447,
+    "toxic": 4779
+   },
+   "extra": {}
+  },
+  {
+   "series": "zehir",
+   "arm": "taste",
+   "sea": "Reference",
+   "stream": 162043,
+   "name": "V-Zehir-tat-Reference-162043-160000-162000",
+   "code": "c3e91eaa6ffcb677b0b0d0f583ec52a0cbc8652d",
+   "origin": "8288ed4fa84f090959cccb3482a0676460301a7ed84c2007692d428d3ceb54b9",
+   "whole": {
+    "main": 228.4075,
+    "plants": 651.058,
+    "zoo": 447.8045,
+    "minnow": 141.937,
+    "scavenger": 97.3255,
+    "decomposer": 159.665
+   },
+   "late": {
+    "main": 270.414,
+    "plants": 791.356,
+    "zoo": 462.585,
+    "minnow": 145.987,
+    "scavenger": 98.603,
+    "decomposer": 159.936
+   },
+   "swing": {
+    "main": 0.24111485665476437,
+    "plants": 0.8102605865940253,
+    "zoo": 0.08909862194175686,
+    "minnow": 0.09247572042462233,
+    "scavenger": 0.03871331643474462,
+    "decomposer": 0.04644893063704863
+   },
+   "gone": [],
+   "blocked": 0,
+   "highest": 949,
+   "meals": {
+    "meals": 11959,
+    "refused": 12096,
+    "toxic": 2210
+   },
+   "extra": {}
+  },
+  {
+   "series": "zehir",
+   "arm": "toxin",
+   "sea": "Straits",
+   "stream": 162061,
+   "name": "V-Zehir-yalniz-Straits-162061-160000-162000",
+   "code": "c3e91eaa6ffcb677b0b0d0f583ec52a0cbc8652d",
+   "origin": "c7b18f0b9fff09a0e41ba663446520425241ac8231c8c841af05784899eb624a",
+   "whole": {
+    "main": 156.9625,
+    "plants": 2130.9055,
+    "zoo": 466.7635,
+    "minnow": 152.0185,
+    "scavenger": 96.551,
+    "decomposer": 159.378
+   },
+   "late": {
+    "main": 148.642,
+    "plants": 3592.761,
+    "zoo": 515.775,
+    "minnow": 163.976,
+    "scavenger": 96.288,
+    "decomposer": 160.815
+   },
+   "swing": {
+    "main": 0.44193122602255186,
+    "plants": 0.07521953041215118,
+    "zoo": 0.05781727264381756,
+    "minnow": 0.05659989842049629,
+    "scavenger": 0.061461740299418643,
+    "decomposer": 0.05540411908057702
+   },
+   "gone": [],
+   "blocked": 0,
+   "highest": 974,
+   "meals": {
+    "meals": 11469,
+    "toxic": 3434
+   },
+   "extra": {}
+  },
+  {
+   "series": "zehir",
+   "arm": "taste",
+   "sea": "Straits",
+   "stream": 162061,
+   "name": "V-Zehir-tat-Straits-162061-160000-162000",
+   "code": "c3e91eaa6ffcb677b0b0d0f583ec52a0cbc8652d",
+   "origin": "c7b18f0b9fff09a0e41ba663446520425241ac8231c8c841af05784899eb624a",
+   "whole": {
+    "main": 260.602,
+    "plants": 1726.976,
+    "zoo": 455.5685,
+    "minnow": 151.0085,
+    "scavenger": 98.607,
+    "decomposer": 159.532
+   },
+   "late": {
+    "main": 345.563,
+    "plants": 2767.437,
+    "zoo": 503.733,
+    "minnow": 157.843,
+    "scavenger": 98.874,
+    "decomposer": 160.599
+   },
+   "swing": {
+    "main": 0.4932469742289905,
+    "plants": 0.42815592754569626,
+    "zoo": 0.09618656062244207,
+    "minnow": 0.07990816056480059,
+    "scavenger": 0.053245651302719625,
+    "decomposer": 0.05109460103226909
+   },
+   "gone": [],
+   "blocked": 0,
+   "highest": 980,
+   "meals": {
+    "meals": 17910,
+    "refused": 40288,
+    "toxic": 3277
+   },
+   "extra": {}
+  },
+  {
+   "series": "zehir",
+   "arm": "toxin",
+   "sea": "Reference",
+   "stream": 162061,
+   "name": "V-Zehir-yalniz-Reference-162061-160000-162000",
+   "code": "c3e91eaa6ffcb677b0b0d0f583ec52a0cbc8652d",
+   "origin": "babf7120406f871d94d055ab4d914e568f0665e64edcec1abf8c058103d90299",
+   "whole": {
+    "main": 248.0065,
+    "plants": 1521.2385,
+    "zoo": 459.582,
+    "minnow": 146.3995,
+    "scavenger": 98.114,
+    "decomposer": 159.829
+   },
+   "late": {
+    "main": 324.847,
+    "plants": 2536.049,
+    "zoo": 499.227,
+    "minnow": 157.417,
+    "scavenger": 100.566,
+    "decomposer": 158.825
+   },
+   "swing": {
+    "main": 0.461367943607082,
+    "plants": 0.4505753734554511,
+    "zoo": 0.052725886036750665,
+    "minnow": 0.07692707175691643,
+    "scavenger": 0.03957755382871775,
+    "decomposer": 0.051303474624193546
+   },
+   "gone": [],
+   "blocked": 0,
+   "highest": 957,
+   "meals": {
+    "meals": 17951,
+    "toxic": 4925
+   },
+   "extra": {}
+  },
+  {
+   "series": "zehir",
+   "arm": "taste",
+   "sea": "Reference",
+   "stream": 162061,
+   "name": "V-Zehir-tat-Reference-162061-160000-162000",
+   "code": "c3e91eaa6ffcb677b0b0d0f583ec52a0cbc8652d",
+   "origin": "babf7120406f871d94d055ab4d914e568f0665e64edcec1abf8c058103d90299",
+   "whole": {
+    "main": 234.464,
+    "plants": 701.2295,
+    "zoo": 442.0135,
+    "minnow": 141.687,
+    "scavenger": 98.541,
+    "decomposer": 159.3895
+   },
+   "late": {
+    "main": 287.392,
+    "plants": 884.189,
+    "zoo": 459.674,
+    "minnow": 143.219,
+    "scavenger": 100.891,
+    "decomposer": 162.937
+   },
+   "swing": {
+    "main": 0.16410914298314105,
+    "plants": 0.714073519150398,
+    "zoo": 0.08636614992597434,
+    "minnow": 0.08043402417083226,
+    "scavenger": 0.029418045256762036,
+    "decomposer": 0.04111424718919311
+   },
+   "gone": [],
+   "blocked": 0,
+   "highest": 949,
+   "meals": {
+    "meals": 12704,
+    "refused": 16356,
+    "toxic": 2269
+   },
+   "extra": {}
+  },
+  {
+   "series": "zehir",
+   "arm": "toxin",
+   "sea": "Straits",
+   "stream": 162079,
+   "name": "V-Zehir-yalniz-Straits-162079-160000-162000",
+   "code": "c3e91eaa6ffcb677b0b0d0f583ec52a0cbc8652d",
+   "origin": "2bf833757cd9f35946856c5be46d2b9b09b8847ee1963af5274a5ecae70b69fe",
+   "whole": {
+    "main": 126.6755,
+    "plants": 2181.857,
+    "zoo": 466.561,
+    "minnow": 152.298,
+    "scavenger": 97.177,
+    "decomposer": 158.2955
+   },
+   "late": {
+    "main": 87.935,
+    "plants": 3698.47,
+    "zoo": 523.823,
+    "minnow": 165.577,
+    "scavenger": 95.871,
+    "decomposer": 156.833
+   },
+   "swing": {
+    "main": 0.4156815659134006,
+    "plants": 0.028531145566504785,
+    "zoo": 0.06102892429623408,
+    "minnow": 0.06655943157849016,
+    "scavenger": 0.05430406157717638,
+    "decomposer": 0.050344243449211526
+   },
+   "gone": [],
+   "blocked": 0,
+   "highest": 979,
+   "meals": {
+    "meals": 8164,
+    "toxic": 2740
+   },
+   "extra": {}
+  },
+  {
+   "series": "zehir",
+   "arm": "taste",
+   "sea": "Straits",
+   "stream": 162079,
+   "name": "V-Zehir-tat-Straits-162079-160000-162000",
+   "code": "c3e91eaa6ffcb677b0b0d0f583ec52a0cbc8652d",
+   "origin": "2bf833757cd9f35946856c5be46d2b9b09b8847ee1963af5274a5ecae70b69fe",
+   "whole": {
+    "main": 234.9265,
+    "plants": 1785.4175,
+    "zoo": 457.349,
+    "minnow": 148.9615,
+    "scavenger": 97.791,
+    "decomposer": 161.251
+   },
+   "late": {
+    "main": 299.514,
+    "plants": 2899.902,
+    "zoo": 506.213,
+    "minnow": 158.366,
+    "scavenger": 97.44,
+    "decomposer": 161.576
+   },
+   "swing": {
+    "main": 0.5807234688983683,
+    "plants": 0.3952130597143164,
+    "zoo": 0.09677178856253851,
+    "minnow": 0.07785484109627344,
+    "scavenger": 0.06170313986381419,
+    "decomposer": 0.0508693081523717
+   },
+   "gone": [],
+   "blocked": 0,
+   "highest": 973,
+   "meals": {
+    "meals": 16002,
+    "refused": 37250,
+    "toxic": 2935
+   },
+   "extra": {}
+  },
+  {
+   "series": "zehir",
+   "arm": "toxin",
+   "sea": "Reference",
+   "stream": 162079,
+   "name": "V-Zehir-yalniz-Reference-162079-160000-162000",
+   "code": "c3e91eaa6ffcb677b0b0d0f583ec52a0cbc8652d",
+   "origin": "dd45577befd3ee929f35ca3200666fd3153c29ff7215f923c03ca229e981a7f2",
+   "whole": {
+    "main": 210.977,
+    "plants": 1678.202,
+    "zoo": 457.2555,
+    "minnow": 148.261,
+    "scavenger": 96.444,
+    "decomposer": 159.221
+   },
+   "late": {
+    "main": 258.509,
+    "plants": 2816.301,
+    "zoo": 496.689,
+    "minnow": 159.396,
+    "scavenger": 98.72,
+    "decomposer": 160.371
+   },
+   "swing": {
+    "main": 0.49970820821919315,
+    "plants": 0.3570398128608376,
+    "zoo": 0.06561394874209717,
+    "minnow": 0.08324049529606935,
+    "scavenger": 0.07305135227776846,
+    "decomposer": 0.049758431754357554
+   },
+   "gone": [],
+   "blocked": 0,
+   "highest": 951,
+   "meals": {
+    "meals": 16712,
+    "toxic": 4647
+   },
+   "extra": {}
+  },
+  {
+   "series": "zehir",
+   "arm": "taste",
+   "sea": "Reference",
+   "stream": 162079,
+   "name": "V-Zehir-tat-Reference-162079-160000-162000",
+   "code": "c3e91eaa6ffcb677b0b0d0f583ec52a0cbc8652d",
+   "origin": "dd45577befd3ee929f35ca3200666fd3153c29ff7215f923c03ca229e981a7f2",
+   "whole": {
+    "main": 220.415,
+    "plants": 642.645,
+    "zoo": 444.915,
+    "minnow": 142.5005,
+    "scavenger": 99.5195,
+    "decomposer": 160.0235
+   },
+   "late": {
+    "main": 254.528,
+    "plants": 754.364,
+    "zoo": 463.719,
+    "minnow": 144.227,
+    "scavenger": 101.336,
+    "decomposer": 159.859
+   },
+   "swing": {
+    "main": 0.20352848749087435,
+    "plants": 0.7668808671321483,
+    "zoo": 0.0743170147316067,
+    "minnow": 0.056852058772485906,
+    "scavenger": 0.056544740280053185,
+    "decomposer": 0.04250395029165789
+   },
+   "gone": [],
+   "blocked": 0,
+   "highest": 945,
+   "meals": {
+    "meals": 11877,
+    "refused": 15151,
+    "toxic": 2268
+   },
+   "extra": {}
+  },
+  {
+   "series": "zehir",
+   "arm": "toxin",
+   "sea": "Straits",
+   "stream": 162097,
+   "name": "V-Zehir-yalniz-Straits-162097-160000-162000",
+   "code": "c3e91eaa6ffcb677b0b0d0f583ec52a0cbc8652d",
+   "origin": "077ab4d3cdfa435eacc9ca9c0f620c64dbe568c7d02305f089e7deef1b37b74d",
+   "whole": {
+    "main": 141.0475,
+    "plants": 2141.3215,
+    "zoo": 464.477,
+    "minnow": 152.068,
+    "scavenger": 96.512,
+    "decomposer": 159.866
+   },
+   "late": {
+    "main": 119.94,
+    "plants": 3621.169,
+    "zoo": 523.352,
+    "minnow": 164.663,
+    "scavenger": 96.44,
+    "decomposer": 159.327
+   },
+   "swing": {
+    "main": 0.4919159014426266,
+    "plants": 0.06465404303431599,
+    "zoo": 0.058444085050478066,
+    "minnow": 0.05455761251786136,
+    "scavenger": 0.0393049278294609,
+    "decomposer": 0.0684525014159796
+   },
+   "gone": [],
+   "blocked": 0,
+   "highest": 980,
+   "meals": {
+    "meals": 9977,
+    "toxic": 3213
+   },
+   "extra": {}
+  },
+  {
+   "series": "zehir",
+   "arm": "taste",
+   "sea": "Straits",
+   "stream": 162097,
+   "name": "V-Zehir-tat-Straits-162097-160000-162000",
+   "code": "c3e91eaa6ffcb677b0b0d0f583ec52a0cbc8652d",
+   "origin": "077ab4d3cdfa435eacc9ca9c0f620c64dbe568c7d02305f089e7deef1b37b74d",
+   "whole": {
+    "main": 257.6655,
+    "plants": 1770.8215,
+    "zoo": 455.976,
+    "minnow": 150.69,
+    "scavenger": 97.611,
+    "decomposer": 160.368
+   },
+   "late": {
+    "main": 341.219,
+    "plants": 2846.676,
+    "zoo": 500.68,
+    "minnow": 159.131,
+    "scavenger": 97.981,
+    "decomposer": 161.527
+   },
+   "swing": {
+    "main": 0.49523544098338435,
+    "plants": 0.39442635876202853,
+    "zoo": 0.09290387377772406,
+    "minnow": 0.07537862273599227,
+    "scavenger": 0.07025050053332754,
+    "decomposer": 0.06105864583136515
+   },
+   "gone": [],
+   "blocked": 0,
+   "highest": 962,
+   "meals": {
+    "meals": 17556,
+    "refused": 48547,
+    "toxic": 3245
+   },
+   "extra": {}
+  },
+  {
+   "series": "zehir",
+   "arm": "toxin",
+   "sea": "Reference",
+   "stream": 162097,
+   "name": "V-Zehir-yalniz-Reference-162097-160000-162000",
+   "code": "c3e91eaa6ffcb677b0b0d0f583ec52a0cbc8652d",
+   "origin": "4c8a87922d737a0c7899b2749271806616a5dcb9e1aaae8999e73c9382ef9145",
+   "whole": {
+    "main": 229.1115,
+    "plants": 1528.6925,
+    "zoo": 460.623,
+    "minnow": 149.5045,
+    "scavenger": 99.2025,
+    "decomposer": 160.4915
+   },
+   "late": {
+    "main": 292.971,
+    "plants": 2526.159,
+    "zoo": 500.992,
+    "minnow": 158.372,
+    "scavenger": 101.828,
+    "decomposer": 162.664
+   },
+   "swing": {
+    "main": 0.40843665162379367,
+    "plants": 0.46991730894129663,
+    "zoo": 0.06464870620750254,
+    "minnow": 0.06202173102986439,
+    "scavenger": 0.08055573865380061,
+    "decomposer": 0.058408777728818355
+   },
+   "gone": [],
+   "blocked": 0,
+   "highest": 972,
+   "meals": {
+    "meals": 17720,
+    "toxic": 4900
+   },
+   "extra": {}
+  },
+  {
+   "series": "zehir",
+   "arm": "taste",
+   "sea": "Reference",
+   "stream": 162097,
+   "name": "V-Zehir-tat-Reference-162097-160000-162000",
+   "code": "c3e91eaa6ffcb677b0b0d0f583ec52a0cbc8652d",
+   "origin": "4c8a87922d737a0c7899b2749271806616a5dcb9e1aaae8999e73c9382ef9145",
+   "whole": {
+    "main": 230.2695,
+    "plants": 690.214,
+    "zoo": 441.418,
+    "minnow": 141.7865,
+    "scavenger": 99.337,
+    "decomposer": 159.5705
+   },
+   "late": {
+    "main": 277.612,
+    "plants": 854.72,
+    "zoo": 465.766,
+    "minnow": 149.171,
+    "scavenger": 101.728,
+    "decomposer": 160.0
+   },
+   "swing": {
+    "main": 0.20771750479533807,
+    "plants": 0.7658614912672064,
+    "zoo": 0.08545471332149462,
+    "minnow": 0.0666619606047625,
+    "scavenger": 0.05123378985051808,
+    "decomposer": 0.04093344445560378
+   },
+   "gone": [],
+   "blocked": 0,
+   "highest": 931,
+   "meals": {
+    "meals": 12390,
+    "refused": 14504,
+    "toxic": 2319
+   },
+   "extra": {}
+  },
+  {
+   "series": "zehir",
+   "arm": "toxin",
+   "sea": "Straits",
+   "stream": 162113,
+   "name": "V-Zehir-yalniz-Straits-162113-160000-162000",
+   "code": "c3e91eaa6ffcb677b0b0d0f583ec52a0cbc8652d",
+   "origin": "2dcb29fec357d3aa8b649b8372f60baa4f2e4e6194a27741c2e0cbe35e66874b",
+   "whole": {
+    "main": 170.958,
+    "plants": 2065.7345,
+    "zoo": 466.5805,
+    "minnow": 152.3725,
+    "scavenger": 96.961,
+    "decomposer": 159.5645
+   },
+   "late": {
+    "main": 174.998,
+    "plants": 3476.858,
+    "zoo": 524.095,
+    "minnow": 163.589,
+    "scavenger": 96.705,
+    "decomposer": 160.452
+   },
+   "swing": {
+    "main": 0.43162002950818235,
+    "plants": 0.11792916902733702,
+    "zoo": 0.06597879241256087,
+    "minnow": 0.05229356788579273,
+    "scavenger": 0.06129877488691067,
+    "decomposer": 0.04911414585399012
+   },
+   "gone": [],
+   "blocked": 0,
+   "highest": 982,
+   "meals": {
+    "meals": 12988,
+    "toxic": 4067
+   },
+   "extra": {}
+  },
+  {
+   "series": "zehir",
+   "arm": "taste",
+   "sea": "Straits",
+   "stream": 162113,
+   "name": "V-Zehir-tat-Straits-162113-160000-162000",
+   "code": "c3e91eaa6ffcb677b0b0d0f583ec52a0cbc8652d",
+   "origin": "2dcb29fec357d3aa8b649b8372f60baa4f2e4e6194a27741c2e0cbe35e66874b",
+   "whole": {
+    "main": 218.308,
+    "plants": 1881.029,
+    "zoo": 453.7155,
+    "minnow": 150.8515,
+    "scavenger": 97.032,
+    "decomposer": 160.222
+   },
+   "late": {
+    "main": 268.339,
+    "plants": 3052.67,
+    "zoo": 502.335,
+    "minnow": 161.02,
+    "scavenger": 97.319,
+    "decomposer": 160.109
+   },
+   "swing": {
+    "main": 0.525496025024885,
+    "plants": 0.33494420631250316,
+    "zoo": 0.08483047542766052,
+    "minnow": 0.09287864938281927,
+    "scavenger": 0.06250269707006752,
+    "decomposer": 0.050725724924738154
+   },
+   "gone": [],
+   "blocked": 0,
+   "highest": 977,
+   "meals": {
+    "meals": 15290,
+    "refused": 34017,
+    "toxic": 2723
+   },
+   "extra": {}
+  },
+  {
+   "series": "zehir",
+   "arm": "toxin",
+   "sea": "Reference",
+   "stream": 162113,
+   "name": "V-Zehir-yalniz-Reference-162113-160000-162000",
+   "code": "c3e91eaa6ffcb677b0b0d0f583ec52a0cbc8652d",
+   "origin": "c569c05021be48e8cf69c1704469d6cde31106710bf8b778c5c30c3d604d87e7",
+   "whole": {
+    "main": 225.624,
+    "plants": 1611.7465,
+    "zoo": 461.124,
+    "minnow": 149.4115,
+    "scavenger": 99.4945,
+    "decomposer": 159.4905
+   },
+   "late": {
+    "main": 279.025,
+    "plants": 2726.97,
+    "zoo": 502.384,
+    "minnow": 155.576,
+    "scavenger": 100.54,
+    "decomposer": 160.816
+   },
+   "swing": {
+    "main": 0.39324630494706503,
+    "plants": 0.36449110863229356,
+    "zoo": 0.05697888081583977,
+    "minnow": 0.06018502019300938,
+    "scavenger": 0.05714955111359307,
+    "decomposer": 0.06656882712547191
+   },
+   "gone": [],
+   "blocked": 0,
+   "highest": 958,
+   "meals": {
+    "meals": 17191,
+    "toxic": 4549
+   },
+   "extra": {}
+  },
+  {
+   "series": "zehir",
+   "arm": "taste",
+   "sea": "Reference",
+   "stream": 162113,
+   "name": "V-Zehir-tat-Reference-162113-160000-162000",
+   "code": "c3e91eaa6ffcb677b0b0d0f583ec52a0cbc8652d",
+   "origin": "c569c05021be48e8cf69c1704469d6cde31106710bf8b778c5c30c3d604d87e7",
+   "whole": {
+    "main": 272.2065,
+    "plants": 1052.6235,
+    "zoo": 452.5115,
+    "minnow": 143.9905,
+    "scavenger": 98.8655,
+    "decomposer": 160.6555
+   },
+   "late": {
+    "main": 364.79,
+    "plants": 1497.407,
+    "zoo": 472.977,
+    "minnow": 145.938,
+    "scavenger": 99.064,
+    "decomposer": 160.466
+   },
+   "swing": {
+    "main": 0.2918288184146058,
+    "plants": 0.701119842577626,
+    "zoo": 0.09762575865380832,
+    "minnow": 0.07919172870544733,
+    "scavenger": 0.04740744735942206,
+    "decomposer": 0.050637314467063516
+   },
+   "gone": [],
+   "blocked": 0,
+   "highest": 943,
+   "meals": {
+    "meals": 16231,
+    "refused": 22304,
+    "toxic": 2518
+   },
+   "extra": {}
+  },
+  {
+   "series": "zehir",
+   "arm": "full",
+   "sea": "Straits",
+   "stream": 162011,
+   "name": "V-Abl-full-Straits-162011-160000-162000",
+   "code": "110656848c546e919d6b524c947b63a7814f0977",
+   "origin": "ef2852543b4316a2db3179c52829f0a54c07c3f8211ef7caa406572f2c68c74a",
+   "whole": {
+    "main": 226.4255,
+    "plants": 337.3765,
+    "zoo": 406.9585,
+    "minnow": 139.957,
+    "scavenger": 96.5825,
+    "decomposer": 159.6905
+   },
+   "late": {
+    "main": 234.241,
+    "plants": 234.363,
+    "zoo": 427.355,
+    "minnow": 146.233,
+    "scavenger": 96.701,
+    "decomposer": 160.453
+   },
+   "swing": {
+    "main": 0.3655036912566554,
+    "plants": 1.4142416121384904,
+    "zoo": 0.17575512804371227,
+    "minnow": 0.11906494230243664,
+    "scavenger": 0.024056466597296867,
+    "decomposer": 0.04521434386271653
+   },
+   "gone": [],
+   "blocked": 0,
+   "highest": 954,
+   "meals": null,
+   "extra": {}
+  },
+  {
+   "series": "zehir",
+   "arm": "full",
+   "sea": "Straits",
+   "stream": 162029,
+   "name": "V-Abl-full-Straits-162029-160000-162000",
+   "code": "110656848c546e919d6b524c947b63a7814f0977",
+   "origin": "f2fd76187a34ddca428af3c5e35b116b0cda4e03d28a01b3b87f42b79c63ca0c",
+   "whole": {
+    "main": 219.546,
+    "plants": 268.3495,
+    "zoo": 409.2325,
+    "minnow": 138.634,
+    "scavenger": 97.2195,
+    "decomposer": 157.816
+   },
+   "late": {
+    "main": 208.566,
+    "plants": 165.693,
+    "zoo": 427.196,
+    "minnow": 140.741,
+    "scavenger": 98.117,
+    "decomposer": 157.377
+   },
+   "swing": {
+    "main": 0.4311226513479865,
+    "plants": 1.1859290025916438,
+    "zoo": 0.13134610357643373,
+    "minnow": 0.08835455427209735,
+    "scavenger": 0.03348677455434298,
+    "decomposer": 0.04089679928199958
+   },
+   "gone": [],
+   "blocked": 0,
+   "highest": 944,
+   "meals": null,
+   "extra": {}
+  },
+  {
+   "series": "zehir",
+   "arm": "full",
+   "sea": "Straits",
+   "stream": 162043,
+   "name": "V-Abl-full-Straits-162043-160000-162000",
+   "code": "110656848c546e919d6b524c947b63a7814f0977",
+   "origin": "c653befdd4c171dc00b9d142cae3ad291819e92c540f7cb2dce71c015494eac1",
+   "whole": {
+    "main": 229.314,
+    "plants": 355.303,
+    "zoo": 400.0725,
+    "minnow": 134.766,
+    "scavenger": 95.9415,
+    "decomposer": 160.156
+   },
+   "late": {
+    "main": 239.907,
+    "plants": 250.909,
+    "zoo": 420.191,
+    "minnow": 138.416,
+    "scavenger": 95.224,
+    "decomposer": 160.201
+   },
+   "swing": {
+    "main": 0.405660788873871,
+    "plants": 1.4111562537321554,
+    "zoo": 0.20132132069891828,
+    "minnow": 0.1445304220008569,
+    "scavenger": 0.023626919398078396,
+    "decomposer": 0.04279981657632505
+   },
+   "gone": [],
+   "blocked": 0,
+   "highest": 939,
+   "meals": null,
+   "extra": {}
+  },
+  {
+   "series": "zehir",
+   "arm": "full",
+   "sea": "Straits",
+   "stream": 162061,
+   "name": "V-Abl-full-Straits-162061-160000-162000",
+   "code": "110656848c546e919d6b524c947b63a7814f0977",
+   "origin": "c7b18f0b9fff09a0e41ba663446520425241ac8231c8c841af05784899eb624a",
+   "whole": {
+    "main": 227.8285,
+    "plants": 363.0765,
+    "zoo": 405.3515,
+    "minnow": 137.0125,
+    "scavenger": 96.256,
+    "decomposer": 157.3885
+   },
+   "late": {
+    "main": 242.365,
+    "plants": 284.808,
+    "zoo": 419.666,
+    "minnow": 138.078,
+    "scavenger": 96.31,
+    "decomposer": 157.053
+   },
+   "swing": {
+    "main": 0.4056288757555387,
+    "plants": 1.4072574683498738,
+    "zoo": 0.21007356025157145,
+    "minnow": 0.1415935696311329,
+    "scavenger": 0.042777897621653994,
+    "decomposer": 0.03868360229251394
+   },
+   "gone": [],
+   "blocked": 0,
+   "highest": 954,
+   "meals": null,
+   "extra": {}
+  },
+  {
+   "series": "zehir",
+   "arm": "full",
+   "sea": "Straits",
+   "stream": 162079,
+   "name": "V-Abl-full-Straits-162079-160000-162000",
+   "code": "110656848c546e919d6b524c947b63a7814f0977",
+   "origin": "2bf833757cd9f35946856c5be46d2b9b09b8847ee1963af5274a5ecae70b69fe",
+   "whole": {
+    "main": 226.6975,
+    "plants": 337.4115,
+    "zoo": 405.951,
+    "minnow": 137.4575,
+    "scavenger": 98.151,
+    "decomposer": 158.6825
+   },
+   "late": {
+    "main": 228.075,
+    "plants": 241.198,
+    "zoo": 413.24,
+    "minnow": 138.665,
+    "scavenger": 99.049,
+    "decomposer": 159.3
+   },
+   "swing": {
+    "main": 0.4017780797855053,
+    "plants": 1.3684384074616376,
+    "zoo": 0.19971177604792667,
+    "minnow": 0.13218316259519922,
+    "scavenger": 0.030822780718688356,
+    "decomposer": 0.036298725990867614
+   },
+   "gone": [],
+   "blocked": 0,
+   "highest": 940,
+   "meals": null,
+   "extra": {}
+  },
+  {
+   "series": "zehir",
+   "arm": "full",
+   "sea": "Straits",
+   "stream": 162097,
+   "name": "V-Abl-full-Straits-162097-160000-162000",
+   "code": "110656848c546e919d6b524c947b63a7814f0977",
+   "origin": "077ab4d3cdfa435eacc9ca9c0f620c64dbe568c7d02305f089e7deef1b37b74d",
+   "whole": {
+    "main": 227.138,
+    "plants": 346.561,
+    "zoo": 405.072,
+    "minnow": 135.4505,
+    "scavenger": 97.908,
+    "decomposer": 159.1705
+   },
+   "late": {
+    "main": 234.306,
+    "plants": 289.579,
+    "zoo": 422.994,
+    "minnow": 140.453,
+    "scavenger": 98.534,
+    "decomposer": 158.199
+   },
+   "swing": {
+    "main": 0.33890686204349724,
+    "plants": 1.190397333954669,
+    "zoo": 0.18805666586303235,
+    "minnow": 0.12112020186160646,
+    "scavenger": 0.029880955479649942,
+    "decomposer": 0.05563669959495094
+   },
+   "gone": [],
+   "blocked": 0,
+   "highest": 942,
+   "meals": null,
+   "extra": {}
+  },
+  {
+   "series": "zehir",
+   "arm": "full",
+   "sea": "Straits",
+   "stream": 162113,
+   "name": "V-Abl-full-Straits-162113-160000-162000",
+   "code": "110656848c546e919d6b524c947b63a7814f0977",
+   "origin": "2dcb29fec357d3aa8b649b8372f60baa4f2e4e6194a27741c2e0cbe35e66874b",
+   "whole": {
+    "main": 222.0735,
+    "plants": 316.3345,
+    "zoo": 408.584,
+    "minnow": 141.086,
+    "scavenger": 95.51,
+    "decomposer": 160.1755
+   },
+   "late": {
+    "main": 227.805,
+    "plants": 218.683,
+    "zoo": 419.628,
+    "minnow": 144.598,
+    "scavenger": 94.081,
+    "decomposer": 158.862
+   },
+   "swing": {
+    "main": 0.390047912324362,
+    "plants": 1.433562852844529,
+    "zoo": 0.19695343372493543,
+    "minnow": 0.09436921587354866,
+    "scavenger": 0.026696789001533716,
+    "decomposer": 0.052717332983087783
+   },
+   "gone": [],
+   "blocked": 0,
+   "highest": 944,
+   "meals": null,
+   "extra": {}
+  },
+  {
+   "series": "zehir",
+   "arm": "full",
+   "sea": "Reference",
+   "stream": 162011,
+   "name": "V-Abl-full-Reference-162011-160000-162000",
+   "code": "110656848c546e919d6b524c947b63a7814f0977",
+   "origin": "a17e57bf1ceaf9d3422f7bc714960a045a9984b840b698b080cdb48d26867908",
+   "whole": {
+    "main": 236.611,
+    "plants": 354.6035,
+    "zoo": 419.5785,
+    "minnow": 133.338,
+    "scavenger": 93.0005,
+    "decomposer": 153.9765
+   },
+   "late": {
+    "main": 263.44,
+    "plants": 299.6,
+    "zoo": 423.438,
+    "minnow": 135.099,
+    "scavenger": 97.594,
+    "decomposer": 155.27
+   },
+   "swing": {
+    "main": 0.38367390412234065,
+    "plants": 1.1731889738316668,
+    "zoo": 0.12209977438625988,
+    "minnow": 0.11613637075262515,
+    "scavenger": 0.05317660041246593,
+    "decomposer": 0.033852895151423854
+   },
+   "gone": [],
+   "blocked": 0,
+   "highest": 911,
+   "meals": null,
+   "extra": {}
+  },
+  {
+   "series": "zehir",
+   "arm": "full",
+   "sea": "Reference",
+   "stream": 162029,
+   "name": "V-Abl-full-Reference-162029-160000-162000",
+   "code": "110656848c546e919d6b524c947b63a7814f0977",
+   "origin": "7dcf8c5c645e7572c51f970ae3e1555848009c55075aa8d3e2eca68ae619da8a",
+   "whole": {
+    "main": 235.163,
+    "plants": 324.1155,
+    "zoo": 417.403,
+    "minnow": 137.5945,
+    "scavenger": 91.319,
+    "decomposer": 152.711
+   },
+   "late": {
+    "main": 252.241,
+    "plants": 233.741,
+    "zoo": 422.097,
+    "minnow": 140.537,
+    "scavenger": 92.701,
+    "decomposer": 152.114
+   },
+   "swing": {
+    "main": 0.39220644516559333,
+    "plants": 1.1804080759807922,
+    "zoo": 0.12705987332884508,
+    "minnow": 0.07741544843909051,
+    "scavenger": 0.031051139071609557,
+    "decomposer": 0.029602794251775203
+   },
+   "gone": [],
+   "blocked": 0,
+   "highest": 910,
+   "meals": null,
+   "extra": {}
+  },
+  {
+   "series": "zehir",
+   "arm": "full",
+   "sea": "Reference",
+   "stream": 162043,
+   "name": "V-Abl-full-Reference-162043-160000-162000",
+   "code": "110656848c546e919d6b524c947b63a7814f0977",
+   "origin": "8288ed4fa84f090959cccb3482a0676460301a7ed84c2007692d428d3ceb54b9",
+   "whole": {
+    "main": 224.393,
+    "plants": 291.899,
+    "zoo": 422.423,
+    "minnow": 135.7815,
+    "scavenger": 91.9025,
+    "decomposer": 153.419
+   },
+   "late": {
+    "main": 237.031,
+    "plants": 220.031,
+    "zoo": 432.721,
+    "minnow": 140.465,
+    "scavenger": 92.531,
+    "decomposer": 153.422
+   },
+   "swing": {
+    "main": 0.37244636609293885,
+    "plants": 1.226716175796648,
+    "zoo": 0.08962045854637757,
+    "minnow": 0.0964790433880764,
+    "scavenger": 0.03639478567929716,
+    "decomposer": 0.04074222233194072
+   },
+   "gone": [],
+   "blocked": 0,
+   "highest": 894,
+   "meals": null,
+   "extra": {}
+  },
+  {
+   "series": "zehir",
+   "arm": "full",
+   "sea": "Reference",
+   "stream": 162061,
+   "name": "V-Abl-full-Reference-162061-160000-162000",
+   "code": "110656848c546e919d6b524c947b63a7814f0977",
+   "origin": "babf7120406f871d94d055ab4d914e568f0665e64edcec1abf8c058103d90299",
+   "whole": {
+    "main": 220.358,
+    "plants": 233.3995,
+    "zoo": 415.828,
+    "minnow": 138.378,
+    "scavenger": 89.76,
+    "decomposer": 156.637
+   },
+   "late": {
+    "main": 218.007,
+    "plants": 141.985,
+    "zoo": 411.796,
+    "minnow": 141.192,
+    "scavenger": 91.29,
+    "decomposer": 155.522
+   },
+   "swing": {
+    "main": 0.32102012172859906,
+    "plants": 0.9214897294535678,
+    "zoo": 0.10873291384131589,
+    "minnow": 0.08731532364722558,
+    "scavenger": 0.04372306301720165,
+    "decomposer": 0.04373199816893772
+   },
+   "gone": [],
+   "blocked": 0,
+   "highest": 913,
+   "meals": null,
+   "extra": {}
+  },
+  {
+   "series": "zehir",
+   "arm": "full",
+   "sea": "Reference",
+   "stream": 162079,
+   "name": "V-Abl-full-Reference-162079-160000-162000",
+   "code": "110656848c546e919d6b524c947b63a7814f0977",
+   "origin": "dd45577befd3ee929f35ca3200666fd3153c29ff7215f923c03ca229e981a7f2",
+   "whole": {
+    "main": 235.743,
+    "plants": 353.5865,
+    "zoo": 424.77,
+    "minnow": 138.207,
+    "scavenger": 92.2,
+    "decomposer": 153.386
+   },
+   "late": {
+    "main": 254.256,
+    "plants": 295.648,
+    "zoo": 443.155,
+    "minnow": 139.641,
+    "scavenger": 92.833,
+    "decomposer": 153.163
+   },
+   "swing": {
+    "main": 0.41000771130344305,
+    "plants": 1.1639998571445533,
+    "zoo": 0.11145004436493823,
+    "minnow": 0.11318854927108976,
+    "scavenger": 0.04907498152772679,
+    "decomposer": 0.0244557869251169
+   },
+   "gone": [],
+   "blocked": 0,
+   "highest": 912,
+   "meals": null,
+   "extra": {}
+  },
+  {
+   "series": "zehir",
+   "arm": "full",
+   "sea": "Reference",
+   "stream": 162097,
+   "name": "V-Abl-full-Reference-162097-160000-162000",
+   "code": "110656848c546e919d6b524c947b63a7814f0977",
+   "origin": "4c8a87922d737a0c7899b2749271806616a5dcb9e1aaae8999e73c9382ef9145",
+   "whole": {
+    "main": 223.215,
+    "plants": 294.2825,
+    "zoo": 425.4275,
+    "minnow": 140.124,
+    "scavenger": 91.926,
+    "decomposer": 153.9025
+   },
+   "late": {
+    "main": 232.395,
+    "plants": 228.589,
+    "zoo": 437.89,
+    "minnow": 144.165,
+    "scavenger": 92.238,
+    "decomposer": 152.118
+   },
+   "swing": {
+    "main": 0.321500773774348,
+    "plants": 0.9730290408629876,
+    "zoo": 0.12200884511101989,
+    "minnow": 0.08514327499902449,
+    "scavenger": 0.024226260761037448,
+    "decomposer": 0.04061873671519718
+   },
+   "gone": [],
+   "blocked": 0,
+   "highest": 940,
+   "meals": null,
+   "extra": {}
+  },
+  {
+   "series": "zehir",
+   "arm": "full",
+   "sea": "Reference",
+   "stream": 162113,
+   "name": "V-Abl-full-Reference-162113-160000-162000",
+   "code": "110656848c546e919d6b524c947b63a7814f0977",
+   "origin": "c569c05021be48e8cf69c1704469d6cde31106710bf8b778c5c30c3d604d87e7",
+   "whole": {
+    "main": 227.091,
+    "plants": 291.042,
+    "zoo": 418.652,
+    "minnow": 137.9915,
+    "scavenger": 90.6915,
+    "decomposer": 155.449
+   },
+   "late": {
+    "main": 234.894,
+    "plants": 201.025,
+    "zoo": 419.142,
+    "minnow": 139.893,
+    "scavenger": 92.399,
+    "decomposer": 154.207
+   },
+   "swing": {
+    "main": 0.43305791230536106,
+    "plants": 1.332414504961231,
+    "zoo": 0.15292852126386258,
+    "minnow": 0.10332267393472344,
+    "scavenger": 0.03325876331508938,
+    "decomposer": 0.03636467072173176
+   },
+   "gone": [],
+   "blocked": 0,
+   "highest": 928,
+   "meals": null,
+   "extra": {}
+  }
+ ]
+}
