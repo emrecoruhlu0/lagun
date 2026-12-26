@@ -63,6 +63,16 @@ ADDITIONS = [
      160000, 161000, seas('V-Bal3-{sea}-160000-161000', 'V-Bal4-{sea}-160000-162000')),
     ('Tepe avcı', 'Küçük yüzücüleri avlayan 12 basit avcıyla başlar. Bölünerek çoğalır.', 'Tam denge',
      160000, 162000, streams(ABL.format('full'), ABL.format('apex'), ABLATION), 'minnow'),
+    ('Parazit', 'Ana canlıların enerjisini azaltan, yakın temasla yayılan parazit.', 'Tam denge',
+     160000, 162000, streams(ABL.format('full'), 'V-Para-{sea}-{v}-160000-162000', ABLATION), 'main'),
+    ('Büyük süzücü', 'Yavaş yüzen büyük canlı. Fitoplankton ile zooplanktonu birlikte süzer, 10 bireyle başlar.', 'Tam denge',
+     160000, 162000, streams(ABL.format('full'), 'V-Suz-{sea}-{v}-160000-162000', ABLATION), 'zoo'),
+    ('Yumuşak kota', 'Kalabalıkta bölünme aniden değil, yavaş yavaş zorlaşır (üs 2).', 'Tam denge, eski kota',
+     160000, 162000, streams(ABL.format('full'), 'V-Kota-soft2-{sea}-{v}-160000-162000', ABLATION), 'zoo'),
+    ('Zehirli bitki', 'Üç bitki türünden biri dönüşümlü olarak zehirlidir.', 'Tam denge',
+     160000, 162000, streams(ABL.format('full'), 'V-Zehir-yalniz-{sea}-{v}-160000-162000', ABLATION), 'main'),
+    ('Tat öğrenme', 'Hastalanan canlı o bitkiden bir süre kaçınır.', 'Zehirli bitki',
+     160000, 162000, streams('V-Zehir-yalniz-{sea}-{v}-160000-162000', 'V-Zehir-tat-{sea}-{v}-160000-162000', ABLATION), 'main'),
 ] + [(f'{title} · çıkarma deneyi', f'Dört denge kuralının hepsi ile {title.lower()} çıkarılmış hâli karşılaştırılır.',
       f'{title} olmadan', 160000, 162000, streams(ABL.format('no-' + rule), ABL.format('full'), ABLATION), key)
      for rule, title, key in REMOVED]

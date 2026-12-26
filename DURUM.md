@@ -1,6 +1,6 @@
 # Projenin durumu
 
-25 Aralık 2026 · Dal `codex/fizik-belgesel` · Son deney verisi `2a46d04`
+26 Aralık 2026 · Dal `codex/fizik-belgesel` · Son deney verisi `c5bd6dc`
 
 Yeni bir sohbete buradan başla. Çalışma kuralları [AGENTS.md](AGENTS.md), kodun haritası [MIMARI.md](MIMARI.md), bütün deneyler [GECMIS.md](GECMIS.md), sıradaki fikirler [FIKIRLER.md](FIKIRLER.md), eklentilerin ölçülen etkisi [Etkiler.html](Etkiler.html) içinde.
 
@@ -17,8 +17,19 @@ Yeni bir sohbete buradan başla. Çalışma kuralları [AGENTS.md](AGENTS.md), k
 | 22 Aralık | Tepe avcı ve kural çıkarma deneyi, 84 koşu | `25dc9d1`–`9b9dc35` |
 | 25 Aralık | Rust çekirdeği, koşular yaklaşık 2 kat hızlı | `7c29b52` |
 | 25 Aralık | Beyin laboratuvarı ve dengenin üç parçası, 42 koşu | `2a46d04` |
+| 26 Aralık | Beyinde yol, kota türleri, büyük süzücü, parazit, 98 koşu | `6b1b8e1`, `7b1d70c` |
+| 26 Aralık | Zehirli bitki, tat öğrenme, yumuşak kotayla uzun koşu, 40 koşu | `c3e91ea`, `47ef61a` |
+| 26 Aralık | Kota başka başlangıçlarda, 30 koşu | `066b9e0`, `c5bd6dc` |
 
 ## Son deneylerin sonucu
+
+26 Aralık gecesi, ölçüler koşulardan önce yazıldı:
+
+- **[Zooplanktonu küçük yüzücünün kotası koruyor](GECMIS.md#kota-nasıl-ve-kimi-sınırlıyor).** Yumuşak kota da topluluğu taşıyor. Tepe avcı kotanın yerini tutmadı.
+- **[Kota bulguları 10 başka başlangıçta da çıktı](GECMIS.md#yumuşak-kota-uzun-sürede-ve-başka-başlangıçlarda).** Yumuşak kota 8.000 adımda da taşıdı, ama ana canlı yaklaşık %20 azaldı.
+- **[Yol eklenince canlılar laboratuvarda öğrendi](GECMIS.md#beyinde-yol).** 296 canlının 286'sı. Bugünkü öğrenme hızı yetmiyor.
+- **[Zehirli dünyada tat öğrenme ana canlıyı artırdı](GECMIS.md#zehirli-bitki-ve-tat-öğrenme).** Etkinin çoğu Boğazlar'da.
+- **[Büyük süzücü tutundu, parazitin etkisi bulunmadı](GECMIS.md#büyük-süzücü-ve-parazit).**
 
 25 Aralık, iki deney. Ölçüler koşulardan önce yazıldı.
 
@@ -29,26 +40,20 @@ Yeni bir sohbete buradan başla. Çalışma kuralları [AGENTS.md](AGENTS.md), k
 
 ## Süren iş
 
-Kullanıcı 22 Aralık'ta önerilen sırayı onayladı: yedek, geçmiş sayfası, uzun koşu, farklı başlangıçlar, parazit. Ön kayıt [FIKIRLER.md](FIKIRLER.md) içinde, kod `5010a7e`.
-
-- **Bitti:** Dell yedeği ([DEPOLAMA.md](DEPOLAMA.md)) ve `Gecmis.html` sayfasının bölünmesi (`f517296`, `c5afd7c`).
-- **Durduruldu:** Koşular kullanıcının isteğiyle durduruldu. Yeniden başlatmadan önce sor. Parazitte 14 koşunun 10'u tamam. 5'i `history/runs` içinde ama commitlenmedi, 5'i `ufuk/journal` içinde ve `freeze_run` bekliyor. Eksik dört koşu: iki denizde `162097` ve `162113`. Farklı başlangıçlar (20 koşu) ve uzun koşu (80 bölüm) başlamadı.
-- **Parazit sonucundan önce:** Birkaç `V-Abl-full` kaydının yeni kodla baştan sona aynı çıktığını doğrula. Karşılaştırma onlara dayanıyor. 25 Aralık: `162011` akışında iki denizin kaydı aynı çıktı (`ufuk.nursery_parts --check`).
-
-- **Kuramsal inceleme (23 Aralık):** Beyin laboratuvarı ve dengeyi üç parçaya ayırma öne alındı. İkisi de 25 Aralık'ta bitti.
+Süren koşu yok. 22 Aralık'ta onaylanan sıradan kalan: tepe avcıyla uzun koşu (80 bölüm) ve yavru alanlarının farklı başlangıçları (20 koşu) başlamadı. 26 Aralık'taki başka başlangıçlar deneyi kotayı sınadı, onun yerine geçmez.
 
 ## Bekleyen kararlar
 
-1. Sıradaki adım: daha yumuşak kota ya da ağda ışından dönüşe yol. İkisi de [FIKIRLER.md](FIKIRLER.md#sırada) içinde.
-2. Parazitin eksik dört koşusunun ne zaman tamamlanacağı.
-3. `ufuk/journal` içindeki 179 fazla yerel kopyanın silinmesi, yaklaşık 7 GB. Dört `Lag-*` canlı oturumu ve yeni `V-Para-*` kayıtları kalır.
+1. Sıradaki adım. Öneri: öğrenen yolu dünyaya taşımak. Üç aday [FIKIRLER.md](FIKIRLER.md#sırada) içinde.
+2. Yumuşak kotanın yeni varsayılan olup olmayacağı. Ana canlıdaki azalma açıklanmadan önerilmez.
+3. `ufuk/journal` içindeki eski 179 fazla yerel kopyanın silinmesi, yaklaşık 7 GB. 25–26 Aralık koşularının kopyaları da orada, onların doğrulanmış arşivi `history/runs` içinde. Dört `Lag-*` canlı oturumu kalır.
 
 ## Dikkat edilecekler
 
 - **Hızlı yol.** `ufuk.experiment --fast`, `ufuk.nursery_parts` ve `ufuk.brain_lab` Rust çekirdeğini kullanır, `rustc` ister. Sonuç Python ile birebir aynıdır. Kayıt dahil bir adım dört paralel koşuda 144 ms yerine 78 ms sürer. Koşu başına bir çekirdek ve 250 MB bellek, açılışta kısa süre 630 MB. Elektrik kesilirse son 50 adıma kadar kayıt kaybolur. Derlenen dosya `ufuk/journal/native` içindedir, silinirse yeniden derlenir.
 - **Gecmis.html** artık 0,3 MB. Koşuların verisi `Gecmis-veri` klasöründe, ikisi yan yana durmalı.
-- **Disk.** C: sürücüsünde 142 GB boş yer var (25 Aralık). Bir 2.000 adımlık koşu arşivde yaklaşık 36 MB tutar. `.git` her arşivlenen koşunun bir kopyasını saklar.
-- **Parazit kayıtları ve geçmiş sayfası.** `python -m ufuk.timeline` seçenek almaz, hemen çalışır ve `history/runs` içindeki her kaydı sayfaya ekler. 25 Aralık'taki sayfa yarım parazit kayıtları dışarıda bırakılarak üretildi. Parazit bitmeden komutu düz çalıştırma.
+- **Disk.** C: sürücüsünde yaklaşık 114 GB boş yer var (26 Aralık). Bir 2.000 adımlık koşu arşivde yaklaşık 36 MB tutar. `.git` her arşivlenen koşunun bir kopyasını saklar.
+- **Geçmiş sayfası.** `python -m ufuk.timeline` seçenek almaz, hemen çalışır ve `history/runs` içindeki her kaydı sayfaya ekler. Yarım bir seri arşivdeyken çalıştırma.
 - **Bellek.** `python -m ufuk.timeline` en çok 3 işçiyle çalışır. 6 işçi belleği aştı. Deney koşuları 9–10 paralel işle, `OMP_NUM_THREADS=1` ile çalıştı.
 - **Kaynak özeti.** Bir koşunun `source_hash` değeri bütün `.py` dosyalarını kapsar. Koşular başlarken `.py` dosyası değiştirme. Kodu koşulardan önce commitle.
 - **Başka ajan.** Aynı ağaçta Codex de commit atabilir. Commitlerde dosya yollarını açıkça ver.

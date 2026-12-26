@@ -133,6 +133,8 @@ Diğer bütün ölçüler ikincildir. Beklenen yönler tahmindir.
 
 ### Kota nasıl ve kimi sınırlamalı?
 
+> **Sonuç, 26 Aralık 2026:** Beş tahmin de doğru çıktı. Yumuşak eğriler taşıdı, belirleyici olan küçük yüzücünün kotası. [Ayrıntılar](GECMIS.md#kota-nasıl-ve-kimi-sınırlıyor). Aşağıdaki ön kayıt değiştirilmedi.
+
 Bugünkü kota `1/(1+(N/ölçek)^10)` bölünmeyi sınırda neredeyse aniden kesiyor ve dört küçük gruba birden uygulanıyor. Erken bölünme ve sığınak her kolda açık.
 
 | Kol | Kota | Zooplankton için beklenen |
@@ -150,6 +152,8 @@ Bugünkü kota `1/(1+(N/ölçek)^10)` bölünmeyi sınırda neredeyse aniden kes
 
 ### Büyük süzücü
 
+> **Sonuç, 26 Aralık 2026:** Zooplankton yaklaşık %17 azaldı, süzücü tutundu. [Ayrıntılar](GECMIS.md#büyük-süzücü-ve-parazit). Aşağıdaki ön kayıt değiştirilmedi.
+
 Yeni canlı ([ufuk/filterer.py](ufuk/filterer.py)): yavaş ve büyük, yüzerken fitoplankton ile zooplanktonu birlikte süzer, tek av seçemez. 10 bireyle başlar.
 
 - **Ana ölçü:** Ortalama zooplankton, tam kola göre. Tek sınama, sınır 0,05. Beklenen: azalır.
@@ -157,6 +161,8 @@ Yeni canlı ([ufuk/filterer.py](ufuk/filterer.py)): yavaş ve büyük, yüzerken
 - **Ayar:** Ayrı akışla (`162999`) iki denizde denendi. İlk değerlerle 1.000 adımda 10'dan 40'a çıkıp 40'lık yazılım tavanına dayandı. Tavan 200 yapıldı, başka değer değişmedi. İkinci denemede sayı 100 dolayında kendi kendine durdu. Zooplankton iki denemede de dalgalandı. Denemeler arşivlenmedi, sonuçlara katılmaz.
 
 ### Beyinde yol
+
+> **Sonuç, 26 Aralık 2026:** Ana düzen iki denizde de geçti, bugünkü öğrenme hızı geçmedi. [Ayrıntılar](GECMIS.md#beyinde-yol). Aşağıdaki ön kayıt değiştirilmedi.
 
 Beyin laboratuvarında dönüşü besleyen hücreler susuyordu. [ufuk/brain_path.py](ufuk/brain_path.py) aynı 296 canlının kopyalarına ışınlardan dönüşe giden dört ara hücre ekler. Bağların başlangıç değerleri birbirini götürür, yönü ancak öğrenme verebilir. Görev, ipuçları, denemeler ve ölçü aynıdır.
 
@@ -166,6 +172,8 @@ Beyin laboratuvarında dönüşü besleyen hücreler susuyordu. [ufuk/brain_path
 - **Sınır:** Yol elle eklenir. Sonuç, evrimin bu yolu kurabildiğini göstermez.
 
 ### Zehirli bitki ve tat öğrenme
+
+> **Sonuç, 26 Aralık 2026:** İki tahmin de doğru çıktı, etkinin çoğu Boğazlar'dan geldi. [Ayrıntılar](GECMIS.md#zehirli-bitki-ve-tat-öğrenme). Aşağıdaki ön kayıt değiştirilmedi.
 
 Gecenin ilk deneylerinden sonra, bu deneyin koşularından **önce** yazıldı.
 
@@ -181,6 +189,8 @@ Gecenin ilk deneylerinden sonra, bu deneyin koşularından **önce** yazıldı.
 
 ### Yumuşak kotayla uzun koşu
 
+> **Sonuç, 26 Aralık 2026:** Taşıdı, ama ana canlı 6 çiftin 6'sında azaldı. [Ayrıntılar](GECMIS.md#yumuşak-kota-uzun-sürede-ve-başka-başlangıçlarda). Aşağıdaki ön kayıt değiştirilmedi.
+
 Üs 2 kolunun 2.000 adımda topluluğu taşıdığı görüldükten sonra, uzun koşudan **önce** yazıldı.
 
 - **Düzen:** `V-Kota-soft2` ve `V-Abl-full` kayıtlarının 162.000. adımı, 162.000–168.000. Akışlar `162011`, `162029`, `162043`, iki deniz, 6 çift, 12 koşu. Yeni rastlantı akışı verilmez.
@@ -188,6 +198,8 @@ Gecenin ilk deneylerinden sonra, bu deneyin koşularından **önce** yazıldı.
 - **İkincil:** 165.001–168.000 ortalamaları ve dalgalanma, eski kotaya oranla. Altı çift az olduğu için sınama yapılmaz.
 
 ### Kota başka başlangıçlarda
+
+> **Sonuç, 26 Aralık 2026:** İki tahmin de 10 çiftin 10'unda doğru çıktı. [Ayrıntılar](GECMIS.md#yumuşak-kota-uzun-sürede-ve-başka-başlangıçlarda). Aşağıdaki ön kayıt değiştirilmedi.
 
 Kota ve uzun koşu sonuçları görüldükten sonra, bu deneyin koşularından **önce** yazıldı ([ufuk/other_starts.py](ufuk/other_starts.py)).
 
@@ -200,6 +212,8 @@ Kota ve uzun koşu sonuçları görüldükten sonra, bu deneyin koşularından *
 - **Sınırlama:** Bir denizin beş başlangıcı aynı uzun koşunun devamıdır, bütünüyle bağımsız değildir.
 
 ### Parazit
+
+> **Sonuç, 26 Aralık 2026:** Azalma bekleniyordu, ana canlı sayısında fark bulunmadı. [Ayrıntılar](GECMIS.md#büyük-süzücü-ve-parazit). Aşağıdaki ön kayıt değiştirilmedi.
 
 Aşağıdaki 22 Aralık ön kaydı geçerlidir. Eksik dört koşu tamamlanıp sonuç okunur.
 
@@ -223,12 +237,11 @@ Aşağıdaki 22 Aralık ön kaydı geçerlidir. Eksik dört koşu tamamlanıp so
 
 ## Sırada
 
-[Yeni iki deney](#yeni-iki-deney-ön-kayıt) 25 Aralık'ta bitti. Sonuçlarından çıkan iki adım, ikisinin de ön kaydı henüz yazılmadı:
+[26 Aralık deneyleri](#26-aralık-deneyleri-ön-kayıt) bitti. Sonuçlarından çıkan adımlar, hiçbirinin ön kaydı henüz yazılmadı:
 
-1. **Daha yumuşak kota.** Bugünkü eğri (üs 10) bölünmeyi sınırda neredeyse aniden kesiyor. Daha yumuşak bir eğrinin zooplanktonu koruyup korumadığı sınanır.
-2. **Işından dönüşe yol.** Ağlarda dönüşü besleyen hücreler laboratuvar görevinde susuyor. Öğrenmeden önce bu yolun nasıl oluşabileceği incelenir.
-
-Tepe avcıyla uzun koşu bunlardan sonra. Ardından aşağıdaki adaylar.
+1. **Öğrenen yolu dünyaya taşımak.** Laboratuvarda yol ve hızlı öğrenme birlikte işe yaradı. Zehirli bitki de dünyada öğrenilecek bir şey sağlıyor. Işınlar bitkinin türünü gösterir, öğrenme hızının üst sınırı evrime açılır, elle yazılmış tat belleğiyle karşılaştırılır.
+2. **Yumuşak kotanın bedeli.** Ana canlı uzun koşuda neden azaldı? Daha çok akışla ve sınamayla ölçülür.
+3. **Tat öğrenmenin genelliği.** Etki Ufuk'ta çok küçüktü. Başka başlangıçlarda ve taşıyıcının başka değişme hızlarında sınanır.
 
 ## Adaylar
 
@@ -236,10 +249,9 @@ Sıra önem sırasıdır, değiştirilebilir.
 
 | Fikir | Ne katar | Neye bakarız | Zorluk |
 |---|---|---|---|
-| Parazit | Kalabalık grupları sınırlar, konağın enerjisini azaltır | Yoğunluk ile ölüm ilişkisi, ana nüfusun dalgalanması | Orta |
 | İkinci bir zooplankton türü | Aynı besin için rekabet, zincirde yedek bir halka | İki türün birlikte kalması, zooplanktonun tükenmesi | Orta |
 | Hastalık | Yakın temasla yayılan ölüm, sürü olmanın bedeli | Sürü desteği özelliğinin yönü, nüfus çöküşleri | Orta |
-| Temizlikçi canlı | Paraziti yiyerek konakla ortak yaşar | Parazitli birey oranı | Zor, önce parazit gerekir |
+| Temizlikçi canlı | Paraziti yiyerek konakla ortak yaşar | Parazitli birey oranı | Zor. Parazitin etkisi bulunmadığı için önce parazit güçlenmeli |
 | Küçük gruplara sinir ağı | Küçük canlılar da davranış geliştirebilir | Kaçış başarısı, adım başına süre | Zor, koşuyu yavaşlatır |
 
 ## Eklenenler
@@ -260,6 +272,11 @@ Etki sütunu yalnızca eşleştirilmiş koşulardan gelir. Çift sayısı azsa s
 | Yalnız kamuflaj | 160.000 | 14 |
 | Tepe avcı | 160.000 | 14 |
 | Dört kuralın tek tek çıkarılması | 160.000 | her biri 14 |
+| Parazit | 160.000 | 14 |
+| Büyük süzücü | 160.000 | 14 |
+| Yumuşak kota | 160.000 | 14, ayrıca 10 başka başlangıç |
+| Zehirli bitki | 160.000 | 14 |
+| Tat öğrenme, zehirli dünyada | 160.000 | 14 |
 
 ## Bir fikri eklerken
 

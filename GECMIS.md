@@ -1044,6 +1044,91 @@ Ağırlıklar değişiyor, ama değişim dönüşe ulaşmıyor. Dönüşü besle
 
 **Yeniden üretme.** `python -X utf8 -m ufuk.brain_lab --run -j 4`. Var olan sonucun üzerine yazmaz.
 
+### Beyinde yol
+
+26 Aralık 2026 · [Ön kayıt](FIKIRLER.md#beyinde-yol) · [Ölçümler](history/beyin_yolu.json) · [Kod](ufuk/brain_path.py)
+
+Önceki laboratuvarda dönüşü besleyen hücreler susuyordu. Aynı 296 canlının kopyalarına, ışınlardan dönüşe giden dört ara hücre eklendi. Görev ve ölçü değişmedi. Sürüm `6b1b8e1`.
+
+| Doğru dönüş farkı, öğrenme açık − kapalı | Boğazlar, 172 canlı | Ufuk, 124 canlı |
+|---|---:|---:|
+| Yol, bugünkü öğrenme hızı (0,025) | +0,011 | +0,016 |
+| Yol, 10 kat hızlı öğrenme (0,25), ana karşılaştırma | +0,184 | +0,262 |
+| Eski bağlar kapalı, bugünkü hız | +0,011 | +0,016 |
+| Eski bağlar kapalı, 10 kat hızlı | +0,185 | +0,292 |
+
+**Yol eklenince canlılar öğrendi.** Ana düzende 296 canlının 286'sı 0,05 eşiğini geçti. Doğru dönüş oranı Boğazlar'da 0,68, Ufuk'ta 0,76 oldu. Ön kayda göre eksik olan yapıydı.
+
+**Bugünkü öğrenme hızı yetmiyor.** Aynı yolla fark 0,02'nin altında kaldı ve eşiği geçen canlı olmadı.
+
+**Sınır.** Yol elle eklendi, 0,25 katsayısına da bugünkü genlerle ulaşılamaz. Evrimin bunları kurabildiği gösterilmedi.
+
+### Kota nasıl ve kimi sınırlıyor?
+
+26 Aralık 2026 · [Ön kayıt](FIKIRLER.md#kota-nasıl-ve-kimi-sınırlamalı) · [Ölçümler](history/seri_kota.json) · [Kod](ufuk/series.py)
+
+Bu bölümdeki kota, süzücü, parazit ve zehir deneylerinin ortak düzeni: başlangıç `V-Web3-{deniz}-155000-160000` kaydının 160.000. adımı, adım aralığı 160.000–162.000, yedi eski akış, iki deniz, kol başına 14 koşu. Besin, başlangıç nüfusu ve nüfus sınırı kollarda aynıdır. Karşılaştırma `V-Abl-full` kayıtlarıyladır. Kota koşuları `6b1b8e1` sürümüyle yapıldı. Her kolun `162011` akışı Python ile, kalanı Rust ile yeniden oynatılarak doğrulandı.
+
+| Kol, 14 çift | Zooplankton oranı | %99 aralığı | Sonda tükenen | Küçük yüzücü | Ana canlı |
+|---|---:|---:|---:|---:|---:|
+| Yumuşak kota, üs 4 | 1,08 | 1,05–1,11 | 0 / 14 | 1,04 | 1,01 |
+| Yumuşak kota, üs 2 | 1,18 | 1,11–1,22 | 0 / 14 | 1,12 | 1,01 |
+| Yalnız küçük yüzücüde | 2,67 | 2,50–2,83 | 0 / 14 | 1,00 | 0,82 |
+| Küçük yüzücü dışında | 0,20 | 0,17–0,25 | 14 / 14 | 7,95 | 0,61 |
+| Kota yerine tepe avcı | 0,33 | 0,26–0,42 | 13 / 14 | 7,68 | 0,64 |
+
+Beş farkın da p değeri 0,0001, sınama sınırı 0,01.
+
+- **Keskin sınır gerekli değil.** En yumuşak eğri de hiçbir koşuda grup yitirmedi. Zooplankton daha çok dalgalandı: standart sapma / ortalama, üs 2'de ortanca 0,24, eski kotada 0,14.
+- **Belirleyici olan küçük yüzücünün kotası.** O kalkınca zooplankton her koşuda tükendi, yalnız o kalınca hiçbirinde tükenmedi.
+- **Tek başına küçük yüzücü kotası temiz bir çözüm değil.** O kolun 14 koşusu da 3.072 canlılık ortak sınıra dayandı. Ayrıştırıcı 4,4 katına çıktı, ana canlı azaldı.
+- **Tepe avcı kotanın yerini tutmadı.** 12 bireyle başladı, sonda 12–19 birey vardı. Daha kalabalık bir başlangıç denenmedi.
+
+### Yumuşak kota uzun sürede ve başka başlangıçlarda
+
+26 Aralık 2026 · [Uzun koşunun ön kaydı](FIKIRLER.md#yumuşak-kotayla-uzun-koşu), [ölçümleri](history/uzun_kota.json), [kodu](ufuk/long_run.py) · [Başka başlangıçların ön kaydı](FIKIRLER.md#kota-başka-başlangıçlarda), [ölçümleri](history/baska_baslangiclar.json), [kodu](ufuk/other_starts.py)
+
+**Uzun koşu.** `V-Kota-soft2` ve `V-Abl-full` kayıtları 162.000'den 168.000'e sürdürüldü. Akışlar `162011`, `162029`, `162043`, 6 çift, 12 koşu, 72.000 yeni adım, sürüm `c3e91ea`.
+
+- **Taşıdı.** 160.000'den başlayarak 8.000 adımda hiçbir grup yitirilmedi, ortak sınıra dayanılmadı.
+- **Ama bedeli var.** 165.001–168.000 arasında ana canlı 6 çiftin 6'sında azaldı, ortanca oran 0,80. Üretici oranı 0,63, zooplankton 1,14, küçük yüzücü 1,32. Bu azalma ilk 2.000 adımda görülmemişti. Altı çift az olduğu için sınama yapılmadı, nedeni ölçülmedi.
+
+**Başka başlangıçlar.** `V-Bal4` kayıtlarının 168.000, 176.000, 184.000, 192.000 ve 200.000. adımları, iki deniz, 2.000 adım, 30 koşu, sürüm `066b9e0`.
+
+| Kol, 10 çift | Zooplankton oranı | %97,5 aralığı | p | Sonda tükenen |
+|---|---:|---:|---:|---:|
+| Yumuşak kota, üs 2 | 1,21 | 1,15–1,31 | 0,002 | 0 / 10 |
+| Kota küçük yüzücü dışında | 0,12 | 0,09–0,16 | 0,002 | 10 / 10 |
+
+Kota bulguları 160.000. adıma özgü değil, 10 başlangıcın 10'unda aynı yönde çıktı. Bir denizin beş başlangıcı aynı uzun koşunun devamıdır, bu yüzden bütünüyle bağımsız sayılmaz.
+
+### Zehirli bitki ve tat öğrenme
+
+26 Aralık 2026 · [Ön kayıt](FIKIRLER.md#zehirli-bitki-ve-tat-öğrenme) · [Ölçümler](history/seri_zehir.json) · [Kod](ufuk/toxin.py)
+
+Üç bitki türünden biri zehirlidir ve taşıyıcı 400 adımda bir değişir. Öğrenen kolda hastalanan canlı o türden bir süre kaçınır. 28 koşu, ortak düzen, sürüm `c3e91ea`.
+
+| Karşılaştırma, 14 çift | Ana canlı oranı | %97,5 aralığı | Artan / azalan | p | Boğazlar | Ufuk |
+|---|---:|---:|---:|---:|---:|---:|
+| Zehir / zehirsiz | 0,81 | 0,66–0,97 | 3 / 11 | 0,011 | 0,64 | 0,99 |
+| Öğrenen / öğrenmeyen, ikisi de zehirli | 1,32 | 1,05–1,63 | 12 / 2 | 0,003 | 1,70 | 1,02 |
+
+- **Zehir ana canlıları azalttı, öğrenme bunu telafi etti.** Zehirli öğünlerin ortanca payı 0,29'dan 0,18'e indi. Hiçbir grup yitirilmedi.
+- **Etkinin çoğu Boğazlar'da.** Son iki sütun deniz başına yedi çiftin ortancasıdır. Ufuk'ta iki fark da çok küçük, nedeni ölçülmedi.
+- **Bitkiler birikti.** Zehirli kolda üretici sayısı yaklaşık 6 katına çıktı. Öğrenen kolda bunun yaklaşık üçte ikisi kadardı.
+- **Bu, beynin öğrenmesi değildir.** Tat öğrenme sinir ağından ayrı, elle yazılmış bir bellektir. Evrimleşmedi.
+
+### Büyük süzücü ve parazit
+
+26 Aralık 2026 · [Süzücünün ön kaydı](FIKIRLER.md#büyük-süzücü), [ölçümleri](history/seri_suzucu.json), [kodu](ufuk/filterer.py) · [Parazitin ölçümleri](history/seri_parazit.json), [kodu](ufuk/parasite.py)
+
+Ortak düzen, her birinde 14 koşu. Süzücü `6b1b8e1` sürümüyle, parazitin 10 koşusu 22 Aralık'ta `5010a7e`, kalan 4'ü `6b1b8e1` ile yapıldı.
+
+- **Büyük süzücü tutundu.** 10 bireyden sonda 34–92 bireye çıktı. Zooplanktonu yaklaşık %17 azalttı (oran 0,83, aralık 0,79–0,86, 14 çiftin 14'ünde azalma, p 0,0001). Zooplankton daha çok dalgalandı, hiçbir grup yitirilmedi.
+- **Parazitin ana canlı sayısına etkisi bulunmadı.** Azalma bekleniyordu. Oran 1,00, aralık 0,98–1,02, p 0,76. Taşıyıcı sayısı koşunun içinde 38–110'a kadar çıktı, sonda 4–23'e indi. Fark bulunmaması etkinin sıfır olduğunu göstermez.
+
+**Yeniden üretme.** `python -X utf8 -m ufuk.series {kota|parazit|suzucu|zehir}`, `ufuk.long_run` ve `ufuk.other_starts`. Her biri önce `--run -j 5`, sonra `--archive -j 5`, sonra `--report` ister.
+
 ## Gözlem defteri
 
 [3B ortak av](history/Ortak-av-161626.png) · [Oynatıcı ve av istatistikleri](history/Gozlem-161626.png) · [Bireyin sinir ağı](history/Noron-162000.png)
