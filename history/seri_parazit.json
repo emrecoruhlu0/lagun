@@ -1,0 +1,1230 @@
+{
+ "series": "parazit",
+ "code": "6b1b8e1dfcd9c53b66e0ef8701a8f81d17542f74",
+ "start": 160000,
+ "end": 162000,
+ "primary": "main",
+ "collapse": 0.5,
+ "results": [
+  {
+   "arm": "parasite",
+   "title": "Parazit",
+   "n": 14,
+   "d": [
+    -0.05302756202395938,
+    0.0016520466603409708,
+    -0.0013789734943645935,
+    -0.03972464011060676,
+    0.00786497458007656,
+    -0.02100376397848349,
+    0.011719942102266652,
+    -0.019886988724595506,
+    -0.0563320446924757,
+    0.05119101323931419,
+    0.2567390692420323,
+    -0.03383309840795455,
+    0.014287164618770451,
+    0.02308554039743805
+   ],
+   "p": 0.7608642578125,
+   "alpha": 0.05,
+   "clear": false,
+   "centre": -0.004083523311164427,
+   "low": -0.025687757681809205,
+   "high": 0.02308554039743805,
+   "up": 7,
+   "down": 7,
+   "zoo_gone": 0,
+   "any_gone": 0,
+   "collapsed": false,
+   "blocked": 0,
+   "signs": {
+    "main": [
+     7,
+     7
+    ],
+    "plants": [
+     9,
+     5
+    ],
+    "zoo": [
+     7,
+     7
+    ],
+    "minnow": [
+     11,
+     3
+    ],
+    "scavenger": [
+     9,
+     5
+    ],
+    "decomposer": [
+     8,
+     6
+    ]
+   },
+   "whole": {
+    "main": 1.000137694446956,
+    "plants": 1.0553276405930543,
+    "zoo": 1.0007596434645927,
+    "minnow": 1.0195597877658804,
+    "scavenger": 1.005509615123933,
+    "decomposer": 1.0007224006431454
+   },
+   "late": {
+    "main": 1.0042986189478704,
+    "plants": 1.0740693747621872,
+    "zoo": 1.0005192539609495,
+    "minnow": 1.0126015204200025,
+    "scavenger": 1.0019385357952888,
+    "decomposer": 1.011155299604515
+   },
+   "swing": {
+    "main": 1.0181232469767947,
+    "plants": 0.9840443747673107,
+    "zoo": 0.9978260401768975,
+    "minnow": 0.985994522234938,
+    "scavenger": 1.3202933742150003,
+    "decomposer": 0.9611244095024598
+   }
+  }
+ ],
+ "conclusion": "Ana ölçüde fark bulunmadı.",
+ "runs": [
+  {
+   "series": "parazit",
+   "arm": "parasite",
+   "sea": "Straits",
+   "stream": 162011,
+   "name": "V-Para-Straits-162011-160000-162000",
+   "code": "5010a7e9aff9d9e09c3f11229daec28fab15f1a3",
+   "origin": "ef2852543b4316a2db3179c52829f0a54c07c3f8211ef7caa406572f2c68c74a",
+   "whole": {
+    "main": 214.7315,
+    "plants": 293.0895,
+    "zoo": 405.5975,
+    "minnow": 138.62,
+    "scavenger": 96.853,
+    "decomposer": 158.1235
+   },
+   "late": {
+    "main": 210.172,
+    "plants": 190.067,
+    "zoo": 424.971,
+    "minnow": 143.697,
+    "scavenger": 97.153,
+    "decomposer": 158.346
+   },
+   "swing": {
+    "main": 0.3675641628313488,
+    "plants": 1.3786638900779247,
+    "zoo": 0.15389138153259455,
+    "minnow": 0.11938703385286199,
+    "scavenger": 0.027107253762181892,
+    "decomposer": 0.05220959885254407
+   },
+   "gone": [],
+   "blocked": 0,
+   "highest": 931,
+   "extra": {
+    "parasite": {
+     "first": 12,
+     "last": 8,
+     "highest": 97,
+     "mean": 36.987
+    }
+   }
+  },
+  {
+   "series": "parazit",
+   "arm": "parasite",
+   "sea": "Reference",
+   "stream": 162011,
+   "name": "V-Para-Reference-162011-160000-162000",
+   "code": "5010a7e9aff9d9e09c3f11229daec28fab15f1a3",
+   "origin": "a17e57bf1ceaf9d3422f7bc714960a045a9984b840b698b080cdb48d26867908",
+   "whole": {
+    "main": 231.952,
+    "plants": 325.0525,
+    "zoo": 417.594,
+    "minnow": 139.2895,
+    "scavenger": 89.5115,
+    "decomposer": 154.0385
+   },
+   "late": {
+    "main": 244.708,
+    "plants": 237.761,
+    "zoo": 431.358,
+    "minnow": 143.226,
+    "scavenger": 91.827,
+    "decomposer": 153.8
+   },
+   "swing": {
+    "main": 0.3954178345768406,
+    "plants": 1.1881175071222791,
+    "zoo": 0.1171805525776884,
+    "minnow": 0.09664394949960592,
+    "scavenger": 0.02586945987079064,
+    "decomposer": 0.03293736972735383
+   },
+   "gone": [],
+   "blocked": 0,
+   "highest": 922,
+   "extra": {
+    "parasite": {
+     "first": 12,
+     "last": 11,
+     "highest": 53,
+     "mean": 23.2885
+    }
+   }
+  },
+  {
+   "series": "parazit",
+   "arm": "parasite",
+   "sea": "Straits",
+   "stream": 162029,
+   "name": "V-Para-Straits-162029-160000-162000",
+   "code": "5010a7e9aff9d9e09c3f11229daec28fab15f1a3",
+   "origin": "f2fd76187a34ddca428af3c5e35b116b0cda4e03d28a01b3b87f42b79c63ca0c",
+   "whole": {
+    "main": 219.909,
+    "plants": 307.7305,
+    "zoo": 402.5065,
+    "minnow": 139.0245,
+    "scavenger": 98.0185,
+    "decomposer": 157.622
+   },
+   "late": {
+    "main": 221.01,
+    "plants": 211.553,
+    "zoo": 416.298,
+    "minnow": 141.037,
+    "scavenger": 99.777,
+    "decomposer": 156.025
+   },
+   "swing": {
+    "main": 0.3579608102209322,
+    "plants": 1.2420689158260845,
+    "zoo": 0.17663308776299388,
+    "minnow": 0.1115586739114832,
+    "scavenger": 0.043983469086285074,
+    "decomposer": 0.031391077521314495
+   },
+   "gone": [],
+   "blocked": 0,
+   "highest": 942,
+   "extra": {
+    "parasite": {
+     "first": 12,
+     "last": 16,
+     "highest": 106,
+     "mean": 42.315
+    }
+   }
+  },
+  {
+   "series": "parazit",
+   "arm": "parasite",
+   "sea": "Reference",
+   "stream": 162029,
+   "name": "V-Para-Reference-162029-160000-162000",
+   "code": "5010a7e9aff9d9e09c3f11229daec28fab15f1a3",
+   "origin": "7dcf8c5c645e7572c51f970ae3e1555848009c55075aa8d3e2eca68ae619da8a",
+   "whole": {
+    "main": 222.282,
+    "plants": 281.59,
+    "zoo": 429.7585,
+    "minnow": 140.971,
+    "scavenger": 90.669,
+    "decomposer": 153.248
+   },
+   "late": {
+    "main": 226.498,
+    "plants": 194.638,
+    "zoo": 445.854,
+    "minnow": 143.716,
+    "scavenger": 89.672,
+    "decomposer": 154.936
+   },
+   "swing": {
+    "main": 0.36148212274794894,
+    "plants": 1.0684884834692083,
+    "zoo": 0.09334550247679801,
+    "minnow": 0.08469303119560047,
+    "scavenger": 0.03147564470910735,
+    "decomposer": 0.027387672478612433
+   },
+   "gone": [],
+   "blocked": 0,
+   "highest": 923,
+   "extra": {
+    "parasite": {
+     "first": 12,
+     "last": 6,
+     "highest": 70,
+     "mean": 24.6025
+    }
+   }
+  },
+  {
+   "series": "parazit",
+   "arm": "parasite",
+   "sea": "Straits",
+   "stream": 162043,
+   "name": "V-Para-Straits-162043-160000-162000",
+   "code": "5010a7e9aff9d9e09c3f11229daec28fab15f1a3",
+   "origin": "c653befdd4c171dc00b9d142cae3ad291819e92c540f7cb2dce71c015494eac1",
+   "whole": {
+    "main": 228.998,
+    "plants": 375.409,
+    "zoo": 415.223,
+    "minnow": 140.664,
+    "scavenger": 97.929,
+    "decomposer": 159.506
+   },
+   "late": {
+    "main": 242.058,
+    "plants": 325.358,
+    "zoo": 439.578,
+    "minnow": 140.877,
+    "scavenger": 99.844,
+    "decomposer": 158.313
+   },
+   "swing": {
+    "main": 0.3488535845624558,
+    "plants": 1.1299611471441156,
+    "zoo": 0.18890292349594878,
+    "minnow": 0.11123155068979255,
+    "scavenger": 0.03841310423254979,
+    "decomposer": 0.0632212624602298
+   },
+   "gone": [],
+   "blocked": 0,
+   "highest": 943,
+   "extra": {
+    "parasite": {
+     "first": 12,
+     "last": 23,
+     "highest": 110,
+     "mean": 40.754
+    }
+   }
+  },
+  {
+   "series": "parazit",
+   "arm": "parasite",
+   "sea": "Reference",
+   "stream": 162043,
+   "name": "V-Para-Reference-162043-160000-162000",
+   "code": "5010a7e9aff9d9e09c3f11229daec28fab15f1a3",
+   "origin": "8288ed4fa84f090959cccb3482a0676460301a7ed84c2007692d428d3ceb54b9",
+   "whole": {
+    "main": 236.179,
+    "plants": 335.5745,
+    "zoo": 424.4775,
+    "minnow": 139.4165,
+    "scavenger": 93.728,
+    "decomposer": 156.038
+   },
+   "late": {
+    "main": 259.371,
+    "plants": 260.622,
+    "zoo": 432.329,
+    "minnow": 140.493,
+    "scavenger": 95.22,
+    "decomposer": 158.263
+   },
+   "swing": {
+    "main": 0.4030339594914997,
+    "plants": 1.2127861964899664,
+    "zoo": 0.14281313703565196,
+    "minnow": 0.12316453774669343,
+    "scavenger": 0.041510921903954695,
+    "decomposer": 0.03579685878025463
+   },
+   "gone": [],
+   "blocked": 0,
+   "highest": 944,
+   "extra": {
+    "parasite": {
+     "first": 12,
+     "last": 7,
+     "highest": 38,
+     "mean": 18.9985
+    }
+   }
+  },
+  {
+   "series": "parazit",
+   "arm": "parasite",
+   "sea": "Straits",
+   "stream": 162061,
+   "name": "V-Para-Straits-162061-160000-162000",
+   "code": "5010a7e9aff9d9e09c3f11229daec28fab15f1a3",
+   "origin": "c7b18f0b9fff09a0e41ba663446520425241ac8231c8c841af05784899eb624a",
+   "whole": {
+    "main": 218.9555,
+    "plants": 321.6975,
+    "zoo": 410.61,
+    "minnow": 140.544,
+    "scavenger": 95.679,
+    "decomposer": 157.72
+   },
+   "late": {
+    "main": 223.899,
+    "plants": 216.968,
+    "zoo": 420.482,
+    "minnow": 143.605,
+    "scavenger": 93.168,
+    "decomposer": 156.484
+   },
+   "swing": {
+    "main": 0.39643909228206936,
+    "plants": 1.3783302393175603,
+    "zoo": 0.16961765950714838,
+    "minnow": 0.09354947190867453,
+    "scavenger": 0.040825744687200155,
+    "decomposer": 0.03849020259267783
+   },
+   "gone": [],
+   "blocked": 0,
+   "highest": 948,
+   "extra": {
+    "parasite": {
+     "first": 12,
+     "last": 12,
+     "highest": 51,
+     "mean": 22.516
+    }
+   }
+  },
+  {
+   "series": "parazit",
+   "arm": "parasite",
+   "sea": "Reference",
+   "stream": 162061,
+   "name": "V-Para-Reference-162061-160000-162000",
+   "code": "5010a7e9aff9d9e09c3f11229daec28fab15f1a3",
+   "origin": "babf7120406f871d94d055ab4d914e568f0665e64edcec1abf8c058103d90299",
+   "whole": {
+    "main": 284.8585,
+    "plants": 706.146,
+    "zoo": 437.334,
+    "minnow": 140.8025,
+    "scavenger": 94.4105,
+    "decomposer": 158.66
+   },
+   "late": {
+    "main": 364.827,
+    "plants": 921.822,
+    "zoo": 455.28,
+    "minnow": 142.25,
+    "scavenger": 99.35,
+    "decomposer": 159.775
+   },
+   "swing": {
+    "main": 0.40151074780411594,
+    "plants": 0.8805656833204264,
+    "zoo": 0.1161235293245777,
+    "minnow": 0.13804743599648375,
+    "scavenger": 0.0679185034019115,
+    "decomposer": 0.04151448180520504
+   },
+   "gone": [],
+   "blocked": 0,
+   "highest": 933,
+   "extra": {
+    "parasite": {
+     "first": 12,
+     "last": 15,
+     "highest": 61,
+     "mean": 19.086
+    }
+   }
+  },
+  {
+   "series": "parazit",
+   "arm": "parasite",
+   "sea": "Straits",
+   "stream": 162079,
+   "name": "V-Para-Straits-162079-160000-162000",
+   "code": "5010a7e9aff9d9e09c3f11229daec28fab15f1a3",
+   "origin": "2bf833757cd9f35946856c5be46d2b9b09b8847ee1963af5274a5ecae70b69fe",
+   "whole": {
+    "main": 228.4875,
+    "plants": 370.252,
+    "zoo": 400.73,
+    "minnow": 137.9555,
+    "scavenger": 97.9275,
+    "decomposer": 157.8955
+   },
+   "late": {
+    "main": 242.99,
+    "plants": 283.575,
+    "zoo": 408.069,
+    "minnow": 138.706,
+    "scavenger": 98.688,
+    "decomposer": 156.266
+   },
+   "swing": {
+    "main": 0.4166504709965049,
+    "plants": 1.3706772628938837,
+    "zoo": 0.24022927259854948,
+    "minnow": 0.14040006128019564,
+    "scavenger": 0.040905801018203895,
+    "decomposer": 0.04477677966769161
+   },
+   "gone": [],
+   "blocked": 0,
+   "highest": 959,
+   "extra": {
+    "parasite": {
+     "first": 12,
+     "last": 9,
+     "highest": 104,
+     "mean": 42.7175
+    }
+   }
+  },
+  {
+   "series": "parazit",
+   "arm": "parasite",
+   "sea": "Reference",
+   "stream": 162079,
+   "name": "V-Para-Reference-162079-160000-162000",
+   "code": "5010a7e9aff9d9e09c3f11229daec28fab15f1a3",
+   "origin": "dd45577befd3ee929f35ca3200666fd3153c29ff7215f923c03ca229e981a7f2",
+   "whole": {
+    "main": 227.9005,
+    "plants": 333.5535,
+    "zoo": 417.6195,
+    "minnow": 139.992,
+    "scavenger": 93.6705,
+    "decomposer": 155.996
+   },
+   "late": {
+    "main": 238.77,
+    "plants": 242.575,
+    "zoo": 426.079,
+    "minnow": 142.114,
+    "scavenger": 92.759,
+    "decomposer": 155.599
+   },
+   "swing": {
+    "main": 0.40240199019035555,
+    "plants": 1.2466491867995113,
+    "zoo": 0.11545562824776827,
+    "minnow": 0.07708760041568813,
+    "scavenger": 0.03141385906048051,
+    "decomposer": 0.03723661172483101
+   },
+   "gone": [],
+   "blocked": 0,
+   "highest": 919,
+   "extra": {
+    "parasite": {
+     "first": 12,
+     "last": 5,
+     "highest": 41,
+     "mean": 14.2545
+    }
+   }
+  },
+  {
+   "series": "parazit",
+   "arm": "parasite",
+   "sea": "Straits",
+   "stream": 162097,
+   "name": "V-Para-Straits-162097-160000-162000",
+   "code": "6b1b8e1dfcd9c53b66e0ef8701a8f81d17542f74",
+   "origin": "077ab4d3cdfa435eacc9ca9c0f620c64dbe568c7d02305f089e7deef1b37b74d",
+   "whole": {
+    "main": 222.417,
+    "plants": 365.2985,
+    "zoo": 399.4465,
+    "minnow": 135.179,
+    "scavenger": 97.933,
+    "decomposer": 158.378
+   },
+   "late": {
+    "main": 231.081,
+    "plants": 288.206,
+    "zoo": 419.296,
+    "minnow": 136.802,
+    "scavenger": 98.286,
+    "decomposer": 160.181
+   },
+   "swing": {
+    "main": 0.3700315202095416,
+    "plants": 1.2880129848209139,
+    "zoo": 0.24278683798236056,
+    "minnow": 0.11739985788547896,
+    "scavenger": 0.04111536445869088,
+    "decomposer": 0.044851168655576465
+   },
+   "gone": [],
+   "blocked": 0,
+   "highest": 953,
+   "extra": {
+    "parasite": {
+     "first": 12,
+     "last": 5,
+     "highest": 86,
+     "mean": 25.3985
+    }
+   }
+  },
+  {
+   "series": "parazit",
+   "arm": "parasite",
+   "sea": "Reference",
+   "stream": 162097,
+   "name": "V-Para-Reference-162097-160000-162000",
+   "code": "6b1b8e1dfcd9c53b66e0ef8701a8f81d17542f74",
+   "origin": "4c8a87922d737a0c7899b2749271806616a5dcb9e1aaae8999e73c9382ef9145",
+   "whole": {
+    "main": 226.427,
+    "plants": 320.2265,
+    "zoo": 428.827,
+    "minnow": 143.1505,
+    "scavenger": 91.238,
+    "decomposer": 155.41
+   },
+   "late": {
+    "main": 240.024,
+    "plants": 235.225,
+    "zoo": 441.723,
+    "minnow": 147.86,
+    "scavenger": 90.505,
+    "decomposer": 154.141
+   },
+   "swing": {
+    "main": 0.4129794891254858,
+    "plants": 1.2161909123729473,
+    "zoo": 0.09815596546124822,
+    "minnow": 0.08026596360414313,
+    "scavenger": 0.048563304098169134,
+    "decomposer": 0.03719085969682731
+   },
+   "gone": [],
+   "blocked": 0,
+   "highest": 925,
+   "extra": {
+    "parasite": {
+     "first": 12,
+     "last": 9,
+     "highest": 45,
+     "mean": 15.8735
+    }
+   }
+  },
+  {
+   "series": "parazit",
+   "arm": "parasite",
+   "sea": "Straits",
+   "stream": 162113,
+   "name": "V-Para-Straits-162113-160000-162000",
+   "code": "6b1b8e1dfcd9c53b66e0ef8701a8f81d17542f74",
+   "origin": "2dcb29fec357d3aa8b649b8372f60baa4f2e4e6194a27741c2e0cbe35e66874b",
+   "whole": {
+    "main": 224.6915,
+    "plants": 331.7085,
+    "zoo": 397.215,
+    "minnow": 138.684,
+    "scavenger": 96.4135,
+    "decomposer": 158.342
+   },
+   "late": {
+    "main": 227.721,
+    "plants": 244.73,
+    "zoo": 405.668,
+    "minnow": 141.209,
+    "scavenger": 96.433,
+    "decomposer": 160.416
+   },
+   "swing": {
+    "main": 0.4118920374750732,
+    "plants": 1.3191164692909298,
+    "zoo": 0.22822125404914614,
+    "minnow": 0.11930372636442216,
+    "scavenger": 0.04408792042482774,
+    "decomposer": 0.04755241248370504
+   },
+   "gone": [],
+   "blocked": 0,
+   "highest": 937,
+   "extra": {
+    "parasite": {
+     "first": 12,
+     "last": 4,
+     "highest": 90,
+     "mean": 39.4375
+    }
+   }
+  },
+  {
+   "series": "parazit",
+   "arm": "parasite",
+   "sea": "Reference",
+   "stream": 162113,
+   "name": "V-Para-Reference-162113-160000-162000",
+   "code": "6b1b8e1dfcd9c53b66e0ef8701a8f81d17542f74",
+   "origin": "c569c05021be48e8cf69c1704469d6cde31106710bf8b778c5c30c3d604d87e7",
+   "whole": {
+    "main": 232.3945,
+    "plants": 331.3795,
+    "zoo": 423.723,
+    "minnow": 141.8095,
+    "scavenger": 91.707,
+    "decomposer": 155.611
+   },
+   "late": {
+    "main": 249.983,
+    "plants": 284.568,
+    "zoo": 430.995,
+    "minnow": 145.203,
+    "scavenger": 93.475,
+    "decomposer": 156.46
+   },
+   "swing": {
+    "main": 0.3761638241723722,
+    "plants": 1.0843346685653168,
+    "zoo": 0.13205880463725475,
+    "minnow": 0.085591794564989,
+    "scavenger": 0.05042557961290037,
+    "decomposer": 0.035810380354916044
+   },
+   "gone": [],
+   "blocked": 0,
+   "highest": 928,
+   "extra": {
+    "parasite": {
+     "first": 12,
+     "last": 7,
+     "highest": 90,
+     "mean": 31.4155
+    }
+   }
+  },
+  {
+   "series": "parazit",
+   "arm": "full",
+   "sea": "Straits",
+   "stream": 162011,
+   "name": "V-Abl-full-Straits-162011-160000-162000",
+   "code": "110656848c546e919d6b524c947b63a7814f0977",
+   "origin": "ef2852543b4316a2db3179c52829f0a54c07c3f8211ef7caa406572f2c68c74a",
+   "whole": {
+    "main": 226.4255,
+    "plants": 337.3765,
+    "zoo": 406.9585,
+    "minnow": 139.957,
+    "scavenger": 96.5825,
+    "decomposer": 159.6905
+   },
+   "late": {
+    "main": 234.241,
+    "plants": 234.363,
+    "zoo": 427.355,
+    "minnow": 146.233,
+    "scavenger": 96.701,
+    "decomposer": 160.453
+   },
+   "swing": {
+    "main": 0.3655036912566554,
+    "plants": 1.4142416121384904,
+    "zoo": 0.17575512804371227,
+    "minnow": 0.11906494230243664,
+    "scavenger": 0.024056466597296867,
+    "decomposer": 0.04521434386271653
+   },
+   "gone": [],
+   "blocked": 0,
+   "highest": 954,
+   "extra": {}
+  },
+  {
+   "series": "parazit",
+   "arm": "full",
+   "sea": "Straits",
+   "stream": 162029,
+   "name": "V-Abl-full-Straits-162029-160000-162000",
+   "code": "110656848c546e919d6b524c947b63a7814f0977",
+   "origin": "f2fd76187a34ddca428af3c5e35b116b0cda4e03d28a01b3b87f42b79c63ca0c",
+   "whole": {
+    "main": 219.546,
+    "plants": 268.3495,
+    "zoo": 409.2325,
+    "minnow": 138.634,
+    "scavenger": 97.2195,
+    "decomposer": 157.816
+   },
+   "late": {
+    "main": 208.566,
+    "plants": 165.693,
+    "zoo": 427.196,
+    "minnow": 140.741,
+    "scavenger": 98.117,
+    "decomposer": 157.377
+   },
+   "swing": {
+    "main": 0.4311226513479865,
+    "plants": 1.1859290025916438,
+    "zoo": 0.13134610357643373,
+    "minnow": 0.08835455427209735,
+    "scavenger": 0.03348677455434298,
+    "decomposer": 0.04089679928199958
+   },
+   "gone": [],
+   "blocked": 0,
+   "highest": 944,
+   "extra": {}
+  },
+  {
+   "series": "parazit",
+   "arm": "full",
+   "sea": "Straits",
+   "stream": 162043,
+   "name": "V-Abl-full-Straits-162043-160000-162000",
+   "code": "110656848c546e919d6b524c947b63a7814f0977",
+   "origin": "c653befdd4c171dc00b9d142cae3ad291819e92c540f7cb2dce71c015494eac1",
+   "whole": {
+    "main": 229.314,
+    "plants": 355.303,
+    "zoo": 400.0725,
+    "minnow": 134.766,
+    "scavenger": 95.9415,
+    "decomposer": 160.156
+   },
+   "late": {
+    "main": 239.907,
+    "plants": 250.909,
+    "zoo": 420.191,
+    "minnow": 138.416,
+    "scavenger": 95.224,
+    "decomposer": 160.201
+   },
+   "swing": {
+    "main": 0.405660788873871,
+    "plants": 1.4111562537321554,
+    "zoo": 0.20132132069891828,
+    "minnow": 0.1445304220008569,
+    "scavenger": 0.023626919398078396,
+    "decomposer": 0.04279981657632505
+   },
+   "gone": [],
+   "blocked": 0,
+   "highest": 939,
+   "extra": {}
+  },
+  {
+   "series": "parazit",
+   "arm": "full",
+   "sea": "Straits",
+   "stream": 162061,
+   "name": "V-Abl-full-Straits-162061-160000-162000",
+   "code": "110656848c546e919d6b524c947b63a7814f0977",
+   "origin": "c7b18f0b9fff09a0e41ba663446520425241ac8231c8c841af05784899eb624a",
+   "whole": {
+    "main": 227.8285,
+    "plants": 363.0765,
+    "zoo": 405.3515,
+    "minnow": 137.0125,
+    "scavenger": 96.256,
+    "decomposer": 157.3885
+   },
+   "late": {
+    "main": 242.365,
+    "plants": 284.808,
+    "zoo": 419.666,
+    "minnow": 138.078,
+    "scavenger": 96.31,
+    "decomposer": 157.053
+   },
+   "swing": {
+    "main": 0.4056288757555387,
+    "plants": 1.4072574683498738,
+    "zoo": 0.21007356025157145,
+    "minnow": 0.1415935696311329,
+    "scavenger": 0.042777897621653994,
+    "decomposer": 0.03868360229251394
+   },
+   "gone": [],
+   "blocked": 0,
+   "highest": 954,
+   "extra": {}
+  },
+  {
+   "series": "parazit",
+   "arm": "full",
+   "sea": "Straits",
+   "stream": 162079,
+   "name": "V-Abl-full-Straits-162079-160000-162000",
+   "code": "110656848c546e919d6b524c947b63a7814f0977",
+   "origin": "2bf833757cd9f35946856c5be46d2b9b09b8847ee1963af5274a5ecae70b69fe",
+   "whole": {
+    "main": 226.6975,
+    "plants": 337.4115,
+    "zoo": 405.951,
+    "minnow": 137.4575,
+    "scavenger": 98.151,
+    "decomposer": 158.6825
+   },
+   "late": {
+    "main": 228.075,
+    "plants": 241.198,
+    "zoo": 413.24,
+    "minnow": 138.665,
+    "scavenger": 99.049,
+    "decomposer": 159.3
+   },
+   "swing": {
+    "main": 0.4017780797855053,
+    "plants": 1.3684384074616376,
+    "zoo": 0.19971177604792667,
+    "minnow": 0.13218316259519922,
+    "scavenger": 0.030822780718688356,
+    "decomposer": 0.036298725990867614
+   },
+   "gone": [],
+   "blocked": 0,
+   "highest": 940,
+   "extra": {}
+  },
+  {
+   "series": "parazit",
+   "arm": "full",
+   "sea": "Straits",
+   "stream": 162097,
+   "name": "V-Abl-full-Straits-162097-160000-162000",
+   "code": "110656848c546e919d6b524c947b63a7814f0977",
+   "origin": "077ab4d3cdfa435eacc9ca9c0f620c64dbe568c7d02305f089e7deef1b37b74d",
+   "whole": {
+    "main": 227.138,
+    "plants": 346.561,
+    "zoo": 405.072,
+    "minnow": 135.4505,
+    "scavenger": 97.908,
+    "decomposer": 159.1705
+   },
+   "late": {
+    "main": 234.306,
+    "plants": 289.579,
+    "zoo": 422.994,
+    "minnow": 140.453,
+    "scavenger": 98.534,
+    "decomposer": 158.199
+   },
+   "swing": {
+    "main": 0.33890686204349724,
+    "plants": 1.190397333954669,
+    "zoo": 0.18805666586303235,
+    "minnow": 0.12112020186160646,
+    "scavenger": 0.029880955479649942,
+    "decomposer": 0.05563669959495094
+   },
+   "gone": [],
+   "blocked": 0,
+   "highest": 942,
+   "extra": {}
+  },
+  {
+   "series": "parazit",
+   "arm": "full",
+   "sea": "Straits",
+   "stream": 162113,
+   "name": "V-Abl-full-Straits-162113-160000-162000",
+   "code": "110656848c546e919d6b524c947b63a7814f0977",
+   "origin": "2dcb29fec357d3aa8b649b8372f60baa4f2e4e6194a27741c2e0cbe35e66874b",
+   "whole": {
+    "main": 222.0735,
+    "plants": 316.3345,
+    "zoo": 408.584,
+    "minnow": 141.086,
+    "scavenger": 95.51,
+    "decomposer": 160.1755
+   },
+   "late": {
+    "main": 227.805,
+    "plants": 218.683,
+    "zoo": 419.628,
+    "minnow": 144.598,
+    "scavenger": 94.081,
+    "decomposer": 158.862
+   },
+   "swing": {
+    "main": 0.390047912324362,
+    "plants": 1.433562852844529,
+    "zoo": 0.19695343372493543,
+    "minnow": 0.09436921587354866,
+    "scavenger": 0.026696789001533716,
+    "decomposer": 0.052717332983087783
+   },
+   "gone": [],
+   "blocked": 0,
+   "highest": 944,
+   "extra": {}
+  },
+  {
+   "series": "parazit",
+   "arm": "full",
+   "sea": "Reference",
+   "stream": 162011,
+   "name": "V-Abl-full-Reference-162011-160000-162000",
+   "code": "110656848c546e919d6b524c947b63a7814f0977",
+   "origin": "a17e57bf1ceaf9d3422f7bc714960a045a9984b840b698b080cdb48d26867908",
+   "whole": {
+    "main": 236.611,
+    "plants": 354.6035,
+    "zoo": 419.5785,
+    "minnow": 133.338,
+    "scavenger": 93.0005,
+    "decomposer": 153.9765
+   },
+   "late": {
+    "main": 263.44,
+    "plants": 299.6,
+    "zoo": 423.438,
+    "minnow": 135.099,
+    "scavenger": 97.594,
+    "decomposer": 155.27
+   },
+   "swing": {
+    "main": 0.38367390412234065,
+    "plants": 1.1731889738316668,
+    "zoo": 0.12209977438625988,
+    "minnow": 0.11613637075262515,
+    "scavenger": 0.05317660041246593,
+    "decomposer": 0.033852895151423854
+   },
+   "gone": [],
+   "blocked": 0,
+   "highest": 911,
+   "extra": {}
+  },
+  {
+   "series": "parazit",
+   "arm": "full",
+   "sea": "Reference",
+   "stream": 162029,
+   "name": "V-Abl-full-Reference-162029-160000-162000",
+   "code": "110656848c546e919d6b524c947b63a7814f0977",
+   "origin": "7dcf8c5c645e7572c51f970ae3e1555848009c55075aa8d3e2eca68ae619da8a",
+   "whole": {
+    "main": 235.163,
+    "plants": 324.1155,
+    "zoo": 417.403,
+    "minnow": 137.5945,
+    "scavenger": 91.319,
+    "decomposer": 152.711
+   },
+   "late": {
+    "main": 252.241,
+    "plants": 233.741,
+    "zoo": 422.097,
+    "minnow": 140.537,
+    "scavenger": 92.701,
+    "decomposer": 152.114
+   },
+   "swing": {
+    "main": 0.39220644516559333,
+    "plants": 1.1804080759807922,
+    "zoo": 0.12705987332884508,
+    "minnow": 0.07741544843909051,
+    "scavenger": 0.031051139071609557,
+    "decomposer": 0.029602794251775203
+   },
+   "gone": [],
+   "blocked": 0,
+   "highest": 910,
+   "extra": {}
+  },
+  {
+   "series": "parazit",
+   "arm": "full",
+   "sea": "Reference",
+   "stream": 162043,
+   "name": "V-Abl-full-Reference-162043-160000-162000",
+   "code": "110656848c546e919d6b524c947b63a7814f0977",
+   "origin": "8288ed4fa84f090959cccb3482a0676460301a7ed84c2007692d428d3ceb54b9",
+   "whole": {
+    "main": 224.393,
+    "plants": 291.899,
+    "zoo": 422.423,
+    "minnow": 135.7815,
+    "scavenger": 91.9025,
+    "decomposer": 153.419
+   },
+   "late": {
+    "main": 237.031,
+    "plants": 220.031,
+    "zoo": 432.721,
+    "minnow": 140.465,
+    "scavenger": 92.531,
+    "decomposer": 153.422
+   },
+   "swing": {
+    "main": 0.37244636609293885,
+    "plants": 1.226716175796648,
+    "zoo": 0.08962045854637757,
+    "minnow": 0.0964790433880764,
+    "scavenger": 0.03639478567929716,
+    "decomposer": 0.04074222233194072
+   },
+   "gone": [],
+   "blocked": 0,
+   "highest": 894,
+   "extra": {}
+  },
+  {
+   "series": "parazit",
+   "arm": "full",
+   "sea": "Reference",
+   "stream": 162061,
+   "name": "V-Abl-full-Reference-162061-160000-162000",
+   "code": "110656848c546e919d6b524c947b63a7814f0977",
+   "origin": "babf7120406f871d94d055ab4d914e568f0665e64edcec1abf8c058103d90299",
+   "whole": {
+    "main": 220.358,
+    "plants": 233.3995,
+    "zoo": 415.828,
+    "minnow": 138.378,
+    "scavenger": 89.76,
+    "decomposer": 156.637
+   },
+   "late": {
+    "main": 218.007,
+    "plants": 141.985,
+    "zoo": 411.796,
+    "minnow": 141.192,
+    "scavenger": 91.29,
+    "decomposer": 155.522
+   },
+   "swing": {
+    "main": 0.32102012172859906,
+    "plants": 0.9214897294535678,
+    "zoo": 0.10873291384131589,
+    "minnow": 0.08731532364722558,
+    "scavenger": 0.04372306301720165,
+    "decomposer": 0.04373199816893772
+   },
+   "gone": [],
+   "blocked": 0,
+   "highest": 913,
+   "extra": {}
+  },
+  {
+   "series": "parazit",
+   "arm": "full",
+   "sea": "Reference",
+   "stream": 162079,
+   "name": "V-Abl-full-Reference-162079-160000-162000",
+   "code": "110656848c546e919d6b524c947b63a7814f0977",
+   "origin": "dd45577befd3ee929f35ca3200666fd3153c29ff7215f923c03ca229e981a7f2",
+   "whole": {
+    "main": 235.743,
+    "plants": 353.5865,
+    "zoo": 424.77,
+    "minnow": 138.207,
+    "scavenger": 92.2,
+    "decomposer": 153.386
+   },
+   "late": {
+    "main": 254.256,
+    "plants": 295.648,
+    "zoo": 443.155,
+    "minnow": 139.641,
+    "scavenger": 92.833,
+    "decomposer": 153.163
+   },
+   "swing": {
+    "main": 0.41000771130344305,
+    "plants": 1.1639998571445533,
+    "zoo": 0.11145004436493823,
+    "minnow": 0.11318854927108976,
+    "scavenger": 0.04907498152772679,
+    "decomposer": 0.0244557869251169
+   },
+   "gone": [],
+   "blocked": 0,
+   "highest": 912,
+   "extra": {}
+  },
+  {
+   "series": "parazit",
+   "arm": "full",
+   "sea": "Reference",
+   "stream": 162097,
+   "name": "V-Abl-full-Reference-162097-160000-162000",
+   "code": "110656848c546e919d6b524c947b63a7814f0977",
+   "origin": "4c8a87922d737a0c7899b2749271806616a5dcb9e1aaae8999e73c9382ef9145",
+   "whole": {
+    "main": 223.215,
+    "plants": 294.2825,
+    "zoo": 425.4275,
+    "minnow": 140.124,
+    "scavenger": 91.926,
+    "decomposer": 153.9025
+   },
+   "late": {
+    "main": 232.395,
+    "plants": 228.589,
+    "zoo": 437.89,
+    "minnow": 144.165,
+    "scavenger": 92.238,
+    "decomposer": 152.118
+   },
+   "swing": {
+    "main": 0.321500773774348,
+    "plants": 0.9730290408629876,
+    "zoo": 0.12200884511101989,
+    "minnow": 0.08514327499902449,
+    "scavenger": 0.024226260761037448,
+    "decomposer": 0.04061873671519718
+   },
+   "gone": [],
+   "blocked": 0,
+   "highest": 940,
+   "extra": {}
+  },
+  {
+   "series": "parazit",
+   "arm": "full",
+   "sea": "Reference",
+   "stream": 162113,
+   "name": "V-Abl-full-Reference-162113-160000-162000",
+   "code": "110656848c546e919d6b524c947b63a7814f0977",
+   "origin": "c569c05021be48e8cf69c1704469d6cde31106710bf8b778c5c30c3d604d87e7",
+   "whole": {
+    "main": 227.091,
+    "plants": 291.042,
+    "zoo": 418.652,
+    "minnow": 137.9915,
+    "scavenger": 90.6915,
+    "decomposer": 155.449
+   },
+   "late": {
+    "main": 234.894,
+    "plants": 201.025,
+    "zoo": 419.142,
+    "minnow": 139.893,
+    "scavenger": 92.399,
+    "decomposer": 154.207
+   },
+   "swing": {
+    "main": 0.43305791230536106,
+    "plants": 1.332414504961231,
+    "zoo": 0.15292852126386258,
+    "minnow": 0.10332267393472344,
+    "scavenger": 0.03325876331508938,
+    "decomposer": 0.03636467072173176
+   },
+   "gone": [],
+   "blocked": 0,
+   "highest": 928,
+   "extra": {}
+  }
+ ]
+}

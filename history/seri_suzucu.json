@@ -1,0 +1,1230 @@
+{
+ "series": "suzucu",
+ "code": "6b1b8e1dfcd9c53b66e0ef8701a8f81d17542f74",
+ "start": 160000,
+ "end": 162000,
+ "primary": "zoo",
+ "collapse": 0.5,
+ "results": [
+  {
+   "arm": "filterer",
+   "title": "Büyük süzücü",
+   "n": 14,
+   "d": [
+    -0.15998459626682676,
+    -0.22751951730795197,
+    -0.1760700250416252,
+    -0.16271130102751244,
+    -0.21529264944783294,
+    -0.17519715568755534,
+    -0.3255238817512799,
+    -0.1513399042166426,
+    -0.1382935179440953,
+    -0.3148462735744236,
+    -0.14776581396121785,
+    -0.17966811299178814,
+    -0.22678770072427315,
+    -0.12672046041226934
+   ],
+   "p": 0.0001220703125,
+   "alpha": 0.05,
+   "clear": true,
+   "centre": -0.18331627683223778,
+   "low": -0.2330930888955331,
+   "high": -0.15702560262207751,
+   "up": 0,
+   "down": 14,
+   "zoo_gone": 0,
+   "any_gone": 0,
+   "collapsed": false,
+   "blocked": 0,
+   "signs": {
+    "main": [
+     4,
+     10
+    ],
+    "plants": [
+     6,
+     8
+    ],
+    "zoo": [
+     0,
+     14
+    ],
+    "minnow": [
+     4,
+     10
+    ],
+    "scavenger": [
+     10,
+     4
+    ],
+    "decomposer": [
+     7,
+     7
+    ]
+   },
+   "whole": {
+    "main": 0.9729302046993492,
+    "plants": 0.9603950963636223,
+    "zoo": 0.8389253972454762,
+    "minnow": 0.9794336478024543,
+    "scavenger": 1.0105631361129956,
+    "decomposer": 1.000087146167766
+   },
+   "late": {
+    "main": 0.9636936222266432,
+    "plants": 0.8902708363395836,
+    "zoo": 0.7462632647314948,
+    "minnow": 0.9703752081000744,
+    "scavenger": 1.0085086429811874,
+    "decomposer": 1.0024684907804726
+   },
+   "swing": {
+    "main": 0.9747302225076987,
+    "plants": 0.9601509241942177,
+    "zoo": 2.3811154571937987,
+    "minnow": 1.2094920661504034,
+    "scavenger": 1.0891297731904086,
+    "decomposer": 1.0184003977775973
+   }
+  }
+ ],
+ "conclusion": "Ana ölçü azaldı.",
+ "runs": [
+  {
+   "series": "suzucu",
+   "arm": "filterer",
+   "sea": "Straits",
+   "stream": 162011,
+   "name": "V-Suz-Straits-162011-160000-162000",
+   "code": "6b1b8e1dfcd9c53b66e0ef8701a8f81d17542f74",
+   "origin": "ef2852543b4316a2db3179c52829f0a54c07c3f8211ef7caa406572f2c68c74a",
+   "whole": {
+    "main": 228.3255,
+    "plants": 381.534,
+    "zoo": 346.7925,
+    "minnow": 135.9885,
+    "scavenger": 98.481,
+    "decomposer": 159.1
+   },
+   "late": {
+    "main": 239.585,
+    "plants": 318.174,
+    "zoo": 325.235,
+    "minnow": 136.692,
+    "scavenger": 99.469,
+    "decomposer": 161.11
+   },
+   "swing": {
+    "main": 0.4029987091116685,
+    "plants": 1.2590509006196091,
+    "zoo": 0.4269240788083753,
+    "minnow": 0.17644428843306348,
+    "scavenger": 0.03866442796722966,
+    "decomposer": 0.057252042861197
+   },
+   "gone": [],
+   "blocked": 0,
+   "highest": 922,
+   "extra": {
+    "filterer": {
+     "first": 10,
+     "last": 69,
+     "highest": 83,
+     "mean": 40.546
+    }
+   }
+  },
+  {
+   "series": "suzucu",
+   "arm": "filterer",
+   "sea": "Reference",
+   "stream": 162011,
+   "name": "V-Suz-Reference-162011-160000-162000",
+   "code": "6b1b8e1dfcd9c53b66e0ef8701a8f81d17542f74",
+   "origin": "a17e57bf1ceaf9d3422f7bc714960a045a9984b840b698b080cdb48d26867908",
+   "whole": {
+    "main": 215.717,
+    "plants": 255.7595,
+    "zoo": 360.651,
+    "minnow": 138.6135,
+    "scavenger": 91.9225,
+    "decomposer": 154.879
+   },
+   "late": {
+    "main": 211.803,
+    "plants": 161.695,
+    "zoo": 344.853,
+    "minnow": 143.164,
+    "scavenger": 91.666,
+    "decomposer": 154.592
+   },
+   "swing": {
+    "main": 0.3709120446909477,
+    "plants": 0.9795808968373676,
+    "zoo": 0.2533401635255435,
+    "minnow": 0.11379180670480336,
+    "scavenger": 0.04074899137165745,
+    "decomposer": 0.033051861707864415
+   },
+   "gone": [],
+   "blocked": 0,
+   "highest": 889,
+   "extra": {
+    "filterer": {
+     "first": 10,
+     "last": 49,
+     "highest": 49,
+     "mean": 30.6225
+    }
+   }
+  },
+  {
+   "series": "suzucu",
+   "arm": "filterer",
+   "sea": "Straits",
+   "stream": 162029,
+   "name": "V-Suz-Straits-162029-160000-162000",
+   "code": "6b1b8e1dfcd9c53b66e0ef8701a8f81d17542f74",
+   "origin": "f2fd76187a34ddca428af3c5e35b116b0cda4e03d28a01b3b87f42b79c63ca0c",
+   "whole": {
+    "main": 217.4365,
+    "plants": 306.1995,
+    "zoo": 325.9565,
+    "minnow": 136.122,
+    "scavenger": 98.247,
+    "decomposer": 158.1355
+   },
+   "late": {
+    "main": 216.493,
+    "plants": 206.941,
+    "zoo": 307.698,
+    "minnow": 137.595,
+    "scavenger": 98.105,
+    "decomposer": 159.671
+   },
+   "swing": {
+    "main": 0.37240160888693563,
+    "plants": 1.2923996899490047,
+    "zoo": 0.3976678649433303,
+    "minnow": 0.14646167214221134,
+    "scavenger": 0.03355698473363486,
+    "decomposer": 0.043537030409163166
+   },
+   "gone": [],
+   "blocked": 0,
+   "highest": 924,
+   "extra": {
+    "filterer": {
+     "first": 10,
+     "last": 62,
+     "highest": 73,
+     "mean": 39.869
+    }
+   }
+  },
+  {
+   "series": "suzucu",
+   "arm": "filterer",
+   "sea": "Reference",
+   "stream": 162029,
+   "name": "V-Suz-Reference-162029-160000-162000",
+   "code": "6b1b8e1dfcd9c53b66e0ef8701a8f81d17542f74",
+   "origin": "7dcf8c5c645e7572c51f970ae3e1555848009c55075aa8d3e2eca68ae619da8a",
+   "whole": {
+    "main": 222.976,
+    "plants": 219.608,
+    "zoo": 363.4925,
+    "minnow": 135.9445,
+    "scavenger": 93.6185,
+    "decomposer": 153.735
+   },
+   "late": {
+    "main": 217.797,
+    "plants": 123.514,
+    "zoo": 346.568,
+    "minnow": 137.395,
+    "scavenger": 92.623,
+    "decomposer": 154.959
+   },
+   "swing": {
+    "main": 0.3777633772145329,
+    "plants": 0.9956006745068673,
+    "zoo": 0.22787050223556696,
+    "minnow": 0.08525385011145803,
+    "scavenger": 0.0365055426223035,
+    "decomposer": 0.04396947582847906
+   },
+   "gone": [],
+   "blocked": 0,
+   "highest": 885,
+   "extra": {
+    "filterer": {
+     "first": 10,
+     "last": 34,
+     "highest": 38,
+     "mean": 24.2505
+    }
+   }
+  },
+  {
+   "series": "suzucu",
+   "arm": "filterer",
+   "sea": "Straits",
+   "stream": 162043,
+   "name": "V-Suz-Straits-162043-160000-162000",
+   "code": "6b1b8e1dfcd9c53b66e0ef8701a8f81d17542f74",
+   "origin": "c653befdd4c171dc00b9d142cae3ad291819e92c540f7cb2dce71c015494eac1",
+   "whole": {
+    "main": 230.3915,
+    "plants": 374.5045,
+    "zoo": 335.4845,
+    "minnow": 138.6955,
+    "scavenger": 96.213,
+    "decomposer": 157.7785
+   },
+   "late": {
+    "main": 241.41,
+    "plants": 300.053,
+    "zoo": 314.771,
+    "minnow": 140.196,
+    "scavenger": 97.603,
+    "decomposer": 158.848
+   },
+   "swing": {
+    "main": 0.3891334858342625,
+    "plants": 1.3695560763980283,
+    "zoo": 0.4697120929217202,
+    "minnow": 0.14769997224084572,
+    "scavenger": 0.03452229272290278,
+    "decomposer": 0.04508389779177256
+   },
+   "gone": [],
+   "blocked": 0,
+   "highest": 922,
+   "extra": {
+    "filterer": {
+     "first": 10,
+     "last": 61,
+     "highest": 86,
+     "mean": 44.35
+    }
+   }
+  },
+  {
+   "series": "suzucu",
+   "arm": "filterer",
+   "sea": "Reference",
+   "stream": 162043,
+   "name": "V-Suz-Reference-162043-160000-162000",
+   "code": "6b1b8e1dfcd9c53b66e0ef8701a8f81d17542f74",
+   "origin": "8288ed4fa84f090959cccb3482a0676460301a7ed84c2007692d428d3ceb54b9",
+   "whole": {
+    "main": 215.5805,
+    "plants": 276.8775,
+    "zoo": 308.327,
+    "minnow": 138.3285,
+    "scavenger": 91.4715,
+    "decomposer": 154.443
+   },
+   "late": {
+    "main": 216.744,
+    "plants": 178.141,
+    "zoo": 243.548,
+    "minnow": 137.689,
+    "scavenger": 93.215,
+    "decomposer": 153.498
+   },
+   "swing": {
+    "main": 0.4060572808711645,
+    "plants": 1.2389319885177725,
+    "zoo": 0.5683661849389743,
+    "minnow": 0.11160507691085773,
+    "scavenger": 0.055263484802839685,
+    "decomposer": 0.03164180227789029
+   },
+   "gone": [],
+   "blocked": 0,
+   "highest": 878,
+   "extra": {
+    "filterer": {
+     "first": 10,
+     "last": 80,
+     "highest": 101,
+     "mean": 56.6375
+    }
+   }
+  },
+  {
+   "series": "suzucu",
+   "arm": "filterer",
+   "sea": "Straits",
+   "stream": 162061,
+   "name": "V-Suz-Straits-162061-160000-162000",
+   "code": "6b1b8e1dfcd9c53b66e0ef8701a8f81d17542f74",
+   "origin": "c7b18f0b9fff09a0e41ba663446520425241ac8231c8c841af05784899eb624a",
+   "whole": {
+    "main": 233.1395,
+    "plants": 401.055,
+    "zoo": 344.4825,
+    "minnow": 136.0715,
+    "scavenger": 97.1545,
+    "decomposer": 160.5385
+   },
+   "late": {
+    "main": 250.803,
+    "plants": 343.21,
+    "zoo": 331.435,
+    "minnow": 139.843,
+    "scavenger": 97.237,
+    "decomposer": 160.226
+   },
+   "swing": {
+    "main": 0.376224246559602,
+    "plants": 1.172238212378323,
+    "zoo": 0.3855623698440388,
+    "minnow": 0.1525596105409688,
+    "scavenger": 0.04098570464686511,
+    "decomposer": 0.044151658939000485
+   },
+   "gone": [],
+   "blocked": 0,
+   "highest": 925,
+   "extra": {
+    "filterer": {
+     "first": 10,
+     "last": 67,
+     "highest": 78,
+     "mean": 38.596
+    }
+   }
+  },
+  {
+   "series": "suzucu",
+   "arm": "filterer",
+   "sea": "Reference",
+   "stream": 162061,
+   "name": "V-Suz-Reference-162061-160000-162000",
+   "code": "6b1b8e1dfcd9c53b66e0ef8701a8f81d17542f74",
+   "origin": "babf7120406f871d94d055ab4d914e568f0665e64edcec1abf8c058103d90299",
+   "whole": {
+    "main": 221.405,
+    "plants": 285.176,
+    "zoo": 358.707,
+    "minnow": 135.1935,
+    "scavenger": 92.787,
+    "decomposer": 154.571
+   },
+   "late": {
+    "main": 225.618,
+    "plants": 195.6,
+    "zoo": 334.76,
+    "minnow": 134.543,
+    "scavenger": 93.392,
+    "decomposer": 155.653
+   },
+   "swing": {
+    "main": 0.36034321005637215,
+    "plants": 0.9999546244530262,
+    "zoo": 0.28775739399195666,
+    "minnow": 0.12110711072756855,
+    "scavenger": 0.028208537622279744,
+    "decomposer": 0.03578224115346064
+   },
+   "gone": [],
+   "blocked": 0,
+   "highest": 895,
+   "extra": {
+    "filterer": {
+     "first": 10,
+     "last": 62,
+     "highest": 70,
+     "mean": 37.0795
+    }
+   }
+  },
+  {
+   "series": "suzucu",
+   "arm": "filterer",
+   "sea": "Straits",
+   "stream": 162079,
+   "name": "V-Suz-Straits-162079-160000-162000",
+   "code": "6b1b8e1dfcd9c53b66e0ef8701a8f81d17542f74",
+   "origin": "2bf833757cd9f35946856c5be46d2b9b09b8847ee1963af5274a5ecae70b69fe",
+   "whole": {
+    "main": 225.8655,
+    "plants": 312.0545,
+    "zoo": 327.3205,
+    "minnow": 130.8105,
+    "scavenger": 97.7055,
+    "decomposer": 158.1085
+   },
+   "late": {
+    "main": 228.561,
+    "plants": 216.081,
+    "zoo": 301.697,
+    "minnow": 126.275,
+    "scavenger": 97.838,
+    "decomposer": 157.739
+   },
+   "swing": {
+    "main": 0.35706154676940705,
+    "plants": 1.2748898501778618,
+    "zoo": 0.45576956256745654,
+    "minnow": 0.20484682312227823,
+    "scavenger": 0.0253178296892263,
+    "decomposer": 0.03639766176456887
+   },
+   "gone": [],
+   "blocked": 0,
+   "highest": 924,
+   "extra": {
+    "filterer": {
+     "first": 10,
+     "last": 46,
+     "highest": 54,
+     "mean": 30.4835
+    }
+   }
+  },
+  {
+   "series": "suzucu",
+   "arm": "filterer",
+   "sea": "Reference",
+   "stream": 162079,
+   "name": "V-Suz-Reference-162079-160000-162000",
+   "code": "6b1b8e1dfcd9c53b66e0ef8701a8f81d17542f74",
+   "origin": "dd45577befd3ee929f35ca3200666fd3153c29ff7215f923c03ca229e981a7f2",
+   "whole": {
+    "main": 229.7495,
+    "plants": 343.775,
+    "zoo": 354.9155,
+    "minnow": 131.751,
+    "scavenger": 94.1585,
+    "decomposer": 155.167
+   },
+   "late": {
+    "main": 243.24,
+    "plants": 261.102,
+    "zoo": 328.019,
+    "minnow": 132.131,
+    "scavenger": 96.039,
+    "decomposer": 153.799
+   },
+   "swing": {
+    "main": 0.4029238852883105,
+    "plants": 1.2428136290911314,
+    "zoo": 0.33973711582997207,
+    "minnow": 0.19619719213233838,
+    "scavenger": 0.040436572580503226,
+    "decomposer": 0.021631807784194428
+   },
+   "gone": [],
+   "blocked": 0,
+   "highest": 896,
+   "extra": {
+    "filterer": {
+     "first": 10,
+     "last": 92,
+     "highest": 124,
+     "mean": 63.0285
+    }
+   }
+  },
+  {
+   "series": "suzucu",
+   "arm": "filterer",
+   "sea": "Straits",
+   "stream": 162097,
+   "name": "V-Suz-Straits-162097-160000-162000",
+   "code": "6b1b8e1dfcd9c53b66e0ef8701a8f81d17542f74",
+   "origin": "077ab4d3cdfa435eacc9ca9c0f620c64dbe568c7d02305f089e7deef1b37b74d",
+   "whole": {
+    "main": 215.611,
+    "plants": 307.218,
+    "zoo": 339.9735,
+    "minnow": 135.8715,
+    "scavenger": 97.432,
+    "decomposer": 158.876
+   },
+   "late": {
+    "main": 215.743,
+    "plants": 207.293,
+    "zoo": 314.459,
+    "minnow": 137.562,
+    "scavenger": 97.68,
+    "decomposer": 160.476
+   },
+   "swing": {
+    "main": 0.3660010947216214,
+    "plants": 1.227814738016566,
+    "zoo": 0.4231278646671147,
+    "minnow": 0.1259571682600767,
+    "scavenger": 0.029958670457907066,
+    "decomposer": 0.03887324474594179
+   },
+   "gone": [],
+   "blocked": 0,
+   "highest": 926,
+   "extra": {
+    "filterer": {
+     "first": 10,
+     "last": 49,
+     "highest": 55,
+     "mean": 33.202
+    }
+   }
+  },
+  {
+   "series": "suzucu",
+   "arm": "filterer",
+   "sea": "Reference",
+   "stream": 162097,
+   "name": "V-Suz-Reference-162097-160000-162000",
+   "code": "6b1b8e1dfcd9c53b66e0ef8701a8f81d17542f74",
+   "origin": "4c8a87922d737a0c7899b2749271806616a5dcb9e1aaae8999e73c9382ef9145",
+   "whole": {
+    "main": 216.6155,
+    "plants": 326.1985,
+    "zoo": 339.104,
+    "minnow": 135.3505,
+    "scavenger": 92.8965,
+    "decomposer": 156.544
+   },
+   "late": {
+    "main": 225.589,
+    "plants": 256.106,
+    "zoo": 303.792,
+    "minnow": 134.897,
+    "scavenger": 91.887,
+    "decomposer": 157.404
+   },
+   "swing": {
+    "main": 0.39493148991054683,
+    "plants": 1.145820599748136,
+    "zoo": 0.33538323804797543,
+    "minnow": 0.14069564331766832,
+    "scavenger": 0.035005558638923476,
+    "decomposer": 0.04200282814986165
+   },
+   "gone": [],
+   "blocked": 0,
+   "highest": 893,
+   "extra": {
+    "filterer": {
+     "first": 10,
+     "last": 82,
+     "highest": 91,
+     "mean": 50.0655
+    }
+   }
+  },
+  {
+   "series": "suzucu",
+   "arm": "filterer",
+   "sea": "Straits",
+   "stream": 162113,
+   "name": "V-Suz-Straits-162113-160000-162000",
+   "code": "6b1b8e1dfcd9c53b66e0ef8701a8f81d17542f74",
+   "origin": "2dcb29fec357d3aa8b649b8372f60baa4f2e4e6194a27741c2e0cbe35e66874b",
+   "whole": {
+    "main": 215.6965,
+    "plants": 293.235,
+    "zoo": 295.0585,
+    "minnow": 136.006,
+    "scavenger": 97.0005,
+    "decomposer": 157.622
+   },
+   "late": {
+    "main": 209.41,
+    "plants": 184.367,
+    "zoo": 253.468,
+    "minnow": 138.257,
+    "scavenger": 96.287,
+    "decomposer": 157.295
+   },
+   "swing": {
+    "main": 0.38652417754672125,
+    "plants": 1.3615712558717343,
+    "zoo": 0.5669406460425722,
+    "minnow": 0.1160377727359954,
+    "scavenger": 0.03673431550305987,
+    "decomposer": 0.03124879842263398
+   },
+   "gone": [],
+   "blocked": 0,
+   "highest": 897,
+   "extra": {
+    "filterer": {
+     "first": 10,
+     "last": 58,
+     "highest": 82,
+     "mean": 46.0375
+    }
+   }
+  },
+  {
+   "series": "suzucu",
+   "arm": "filterer",
+   "sea": "Reference",
+   "stream": 162113,
+   "name": "V-Suz-Reference-162113-160000-162000",
+   "code": "6b1b8e1dfcd9c53b66e0ef8701a8f81d17542f74",
+   "origin": "c569c05021be48e8cf69c1704469d6cde31106710bf8b778c5c30c3d604d87e7",
+   "whole": {
+    "main": 219.232,
+    "plants": 261.115,
+    "zoo": 368.824,
+    "minnow": 134.0095,
+    "scavenger": 93.4905,
+    "decomposer": 155.0135
+   },
+   "late": {
+    "main": 218.912,
+    "plants": 177.842,
+    "zoo": 347.674,
+    "minnow": 134.732,
+    "scavenger": 93.956,
+    "decomposer": 153.426
+   },
+   "swing": {
+    "main": 0.3898613304628731,
+    "plants": 1.1118611972264005,
+    "zoo": 0.24468954034397147,
+    "minnow": 0.12288883259216132,
+    "scavenger": 0.04202150193017414,
+    "decomposer": 0.03976313433522086
+   },
+   "gone": [],
+   "blocked": 0,
+   "highest": 907,
+   "extra": {
+    "filterer": {
+     "first": 10,
+     "last": 49,
+     "highest": 52,
+     "mean": 28.2895
+    }
+   }
+  },
+  {
+   "series": "suzucu",
+   "arm": "full",
+   "sea": "Straits",
+   "stream": 162011,
+   "name": "V-Abl-full-Straits-162011-160000-162000",
+   "code": "110656848c546e919d6b524c947b63a7814f0977",
+   "origin": "ef2852543b4316a2db3179c52829f0a54c07c3f8211ef7caa406572f2c68c74a",
+   "whole": {
+    "main": 226.4255,
+    "plants": 337.3765,
+    "zoo": 406.9585,
+    "minnow": 139.957,
+    "scavenger": 96.5825,
+    "decomposer": 159.6905
+   },
+   "late": {
+    "main": 234.241,
+    "plants": 234.363,
+    "zoo": 427.355,
+    "minnow": 146.233,
+    "scavenger": 96.701,
+    "decomposer": 160.453
+   },
+   "swing": {
+    "main": 0.3655036912566554,
+    "plants": 1.4142416121384904,
+    "zoo": 0.17575512804371227,
+    "minnow": 0.11906494230243664,
+    "scavenger": 0.024056466597296867,
+    "decomposer": 0.04521434386271653
+   },
+   "gone": [],
+   "blocked": 0,
+   "highest": 954,
+   "extra": {}
+  },
+  {
+   "series": "suzucu",
+   "arm": "full",
+   "sea": "Straits",
+   "stream": 162029,
+   "name": "V-Abl-full-Straits-162029-160000-162000",
+   "code": "110656848c546e919d6b524c947b63a7814f0977",
+   "origin": "f2fd76187a34ddca428af3c5e35b116b0cda4e03d28a01b3b87f42b79c63ca0c",
+   "whole": {
+    "main": 219.546,
+    "plants": 268.3495,
+    "zoo": 409.2325,
+    "minnow": 138.634,
+    "scavenger": 97.2195,
+    "decomposer": 157.816
+   },
+   "late": {
+    "main": 208.566,
+    "plants": 165.693,
+    "zoo": 427.196,
+    "minnow": 140.741,
+    "scavenger": 98.117,
+    "decomposer": 157.377
+   },
+   "swing": {
+    "main": 0.4311226513479865,
+    "plants": 1.1859290025916438,
+    "zoo": 0.13134610357643373,
+    "minnow": 0.08835455427209735,
+    "scavenger": 0.03348677455434298,
+    "decomposer": 0.04089679928199958
+   },
+   "gone": [],
+   "blocked": 0,
+   "highest": 944,
+   "extra": {}
+  },
+  {
+   "series": "suzucu",
+   "arm": "full",
+   "sea": "Straits",
+   "stream": 162043,
+   "name": "V-Abl-full-Straits-162043-160000-162000",
+   "code": "110656848c546e919d6b524c947b63a7814f0977",
+   "origin": "c653befdd4c171dc00b9d142cae3ad291819e92c540f7cb2dce71c015494eac1",
+   "whole": {
+    "main": 229.314,
+    "plants": 355.303,
+    "zoo": 400.0725,
+    "minnow": 134.766,
+    "scavenger": 95.9415,
+    "decomposer": 160.156
+   },
+   "late": {
+    "main": 239.907,
+    "plants": 250.909,
+    "zoo": 420.191,
+    "minnow": 138.416,
+    "scavenger": 95.224,
+    "decomposer": 160.201
+   },
+   "swing": {
+    "main": 0.405660788873871,
+    "plants": 1.4111562537321554,
+    "zoo": 0.20132132069891828,
+    "minnow": 0.1445304220008569,
+    "scavenger": 0.023626919398078396,
+    "decomposer": 0.04279981657632505
+   },
+   "gone": [],
+   "blocked": 0,
+   "highest": 939,
+   "extra": {}
+  },
+  {
+   "series": "suzucu",
+   "arm": "full",
+   "sea": "Straits",
+   "stream": 162061,
+   "name": "V-Abl-full-Straits-162061-160000-162000",
+   "code": "110656848c546e919d6b524c947b63a7814f0977",
+   "origin": "c7b18f0b9fff09a0e41ba663446520425241ac8231c8c841af05784899eb624a",
+   "whole": {
+    "main": 227.8285,
+    "plants": 363.0765,
+    "zoo": 405.3515,
+    "minnow": 137.0125,
+    "scavenger": 96.256,
+    "decomposer": 157.3885
+   },
+   "late": {
+    "main": 242.365,
+    "plants": 284.808,
+    "zoo": 419.666,
+    "minnow": 138.078,
+    "scavenger": 96.31,
+    "decomposer": 157.053
+   },
+   "swing": {
+    "main": 0.4056288757555387,
+    "plants": 1.4072574683498738,
+    "zoo": 0.21007356025157145,
+    "minnow": 0.1415935696311329,
+    "scavenger": 0.042777897621653994,
+    "decomposer": 0.03868360229251394
+   },
+   "gone": [],
+   "blocked": 0,
+   "highest": 954,
+   "extra": {}
+  },
+  {
+   "series": "suzucu",
+   "arm": "full",
+   "sea": "Straits",
+   "stream": 162079,
+   "name": "V-Abl-full-Straits-162079-160000-162000",
+   "code": "110656848c546e919d6b524c947b63a7814f0977",
+   "origin": "2bf833757cd9f35946856c5be46d2b9b09b8847ee1963af5274a5ecae70b69fe",
+   "whole": {
+    "main": 226.6975,
+    "plants": 337.4115,
+    "zoo": 405.951,
+    "minnow": 137.4575,
+    "scavenger": 98.151,
+    "decomposer": 158.6825
+   },
+   "late": {
+    "main": 228.075,
+    "plants": 241.198,
+    "zoo": 413.24,
+    "minnow": 138.665,
+    "scavenger": 99.049,
+    "decomposer": 159.3
+   },
+   "swing": {
+    "main": 0.4017780797855053,
+    "plants": 1.3684384074616376,
+    "zoo": 0.19971177604792667,
+    "minnow": 0.13218316259519922,
+    "scavenger": 0.030822780718688356,
+    "decomposer": 0.036298725990867614
+   },
+   "gone": [],
+   "blocked": 0,
+   "highest": 940,
+   "extra": {}
+  },
+  {
+   "series": "suzucu",
+   "arm": "full",
+   "sea": "Straits",
+   "stream": 162097,
+   "name": "V-Abl-full-Straits-162097-160000-162000",
+   "code": "110656848c546e919d6b524c947b63a7814f0977",
+   "origin": "077ab4d3cdfa435eacc9ca9c0f620c64dbe568c7d02305f089e7deef1b37b74d",
+   "whole": {
+    "main": 227.138,
+    "plants": 346.561,
+    "zoo": 405.072,
+    "minnow": 135.4505,
+    "scavenger": 97.908,
+    "decomposer": 159.1705
+   },
+   "late": {
+    "main": 234.306,
+    "plants": 289.579,
+    "zoo": 422.994,
+    "minnow": 140.453,
+    "scavenger": 98.534,
+    "decomposer": 158.199
+   },
+   "swing": {
+    "main": 0.33890686204349724,
+    "plants": 1.190397333954669,
+    "zoo": 0.18805666586303235,
+    "minnow": 0.12112020186160646,
+    "scavenger": 0.029880955479649942,
+    "decomposer": 0.05563669959495094
+   },
+   "gone": [],
+   "blocked": 0,
+   "highest": 942,
+   "extra": {}
+  },
+  {
+   "series": "suzucu",
+   "arm": "full",
+   "sea": "Straits",
+   "stream": 162113,
+   "name": "V-Abl-full-Straits-162113-160000-162000",
+   "code": "110656848c546e919d6b524c947b63a7814f0977",
+   "origin": "2dcb29fec357d3aa8b649b8372f60baa4f2e4e6194a27741c2e0cbe35e66874b",
+   "whole": {
+    "main": 222.0735,
+    "plants": 316.3345,
+    "zoo": 408.584,
+    "minnow": 141.086,
+    "scavenger": 95.51,
+    "decomposer": 160.1755
+   },
+   "late": {
+    "main": 227.805,
+    "plants": 218.683,
+    "zoo": 419.628,
+    "minnow": 144.598,
+    "scavenger": 94.081,
+    "decomposer": 158.862
+   },
+   "swing": {
+    "main": 0.390047912324362,
+    "plants": 1.433562852844529,
+    "zoo": 0.19695343372493543,
+    "minnow": 0.09436921587354866,
+    "scavenger": 0.026696789001533716,
+    "decomposer": 0.052717332983087783
+   },
+   "gone": [],
+   "blocked": 0,
+   "highest": 944,
+   "extra": {}
+  },
+  {
+   "series": "suzucu",
+   "arm": "full",
+   "sea": "Reference",
+   "stream": 162011,
+   "name": "V-Abl-full-Reference-162011-160000-162000",
+   "code": "110656848c546e919d6b524c947b63a7814f0977",
+   "origin": "a17e57bf1ceaf9d3422f7bc714960a045a9984b840b698b080cdb48d26867908",
+   "whole": {
+    "main": 236.611,
+    "plants": 354.6035,
+    "zoo": 419.5785,
+    "minnow": 133.338,
+    "scavenger": 93.0005,
+    "decomposer": 153.9765
+   },
+   "late": {
+    "main": 263.44,
+    "plants": 299.6,
+    "zoo": 423.438,
+    "minnow": 135.099,
+    "scavenger": 97.594,
+    "decomposer": 155.27
+   },
+   "swing": {
+    "main": 0.38367390412234065,
+    "plants": 1.1731889738316668,
+    "zoo": 0.12209977438625988,
+    "minnow": 0.11613637075262515,
+    "scavenger": 0.05317660041246593,
+    "decomposer": 0.033852895151423854
+   },
+   "gone": [],
+   "blocked": 0,
+   "highest": 911,
+   "extra": {}
+  },
+  {
+   "series": "suzucu",
+   "arm": "full",
+   "sea": "Reference",
+   "stream": 162029,
+   "name": "V-Abl-full-Reference-162029-160000-162000",
+   "code": "110656848c546e919d6b524c947b63a7814f0977",
+   "origin": "7dcf8c5c645e7572c51f970ae3e1555848009c55075aa8d3e2eca68ae619da8a",
+   "whole": {
+    "main": 235.163,
+    "plants": 324.1155,
+    "zoo": 417.403,
+    "minnow": 137.5945,
+    "scavenger": 91.319,
+    "decomposer": 152.711
+   },
+   "late": {
+    "main": 252.241,
+    "plants": 233.741,
+    "zoo": 422.097,
+    "minnow": 140.537,
+    "scavenger": 92.701,
+    "decomposer": 152.114
+   },
+   "swing": {
+    "main": 0.39220644516559333,
+    "plants": 1.1804080759807922,
+    "zoo": 0.12705987332884508,
+    "minnow": 0.07741544843909051,
+    "scavenger": 0.031051139071609557,
+    "decomposer": 0.029602794251775203
+   },
+   "gone": [],
+   "blocked": 0,
+   "highest": 910,
+   "extra": {}
+  },
+  {
+   "series": "suzucu",
+   "arm": "full",
+   "sea": "Reference",
+   "stream": 162043,
+   "name": "V-Abl-full-Reference-162043-160000-162000",
+   "code": "110656848c546e919d6b524c947b63a7814f0977",
+   "origin": "8288ed4fa84f090959cccb3482a0676460301a7ed84c2007692d428d3ceb54b9",
+   "whole": {
+    "main": 224.393,
+    "plants": 291.899,
+    "zoo": 422.423,
+    "minnow": 135.7815,
+    "scavenger": 91.9025,
+    "decomposer": 153.419
+   },
+   "late": {
+    "main": 237.031,
+    "plants": 220.031,
+    "zoo": 432.721,
+    "minnow": 140.465,
+    "scavenger": 92.531,
+    "decomposer": 153.422
+   },
+   "swing": {
+    "main": 0.37244636609293885,
+    "plants": 1.226716175796648,
+    "zoo": 0.08962045854637757,
+    "minnow": 0.0964790433880764,
+    "scavenger": 0.03639478567929716,
+    "decomposer": 0.04074222233194072
+   },
+   "gone": [],
+   "blocked": 0,
+   "highest": 894,
+   "extra": {}
+  },
+  {
+   "series": "suzucu",
+   "arm": "full",
+   "sea": "Reference",
+   "stream": 162061,
+   "name": "V-Abl-full-Reference-162061-160000-162000",
+   "code": "110656848c546e919d6b524c947b63a7814f0977",
+   "origin": "babf7120406f871d94d055ab4d914e568f0665e64edcec1abf8c058103d90299",
+   "whole": {
+    "main": 220.358,
+    "plants": 233.3995,
+    "zoo": 415.828,
+    "minnow": 138.378,
+    "scavenger": 89.76,
+    "decomposer": 156.637
+   },
+   "late": {
+    "main": 218.007,
+    "plants": 141.985,
+    "zoo": 411.796,
+    "minnow": 141.192,
+    "scavenger": 91.29,
+    "decomposer": 155.522
+   },
+   "swing": {
+    "main": 0.32102012172859906,
+    "plants": 0.9214897294535678,
+    "zoo": 0.10873291384131589,
+    "minnow": 0.08731532364722558,
+    "scavenger": 0.04372306301720165,
+    "decomposer": 0.04373199816893772
+   },
+   "gone": [],
+   "blocked": 0,
+   "highest": 913,
+   "extra": {}
+  },
+  {
+   "series": "suzucu",
+   "arm": "full",
+   "sea": "Reference",
+   "stream": 162079,
+   "name": "V-Abl-full-Reference-162079-160000-162000",
+   "code": "110656848c546e919d6b524c947b63a7814f0977",
+   "origin": "dd45577befd3ee929f35ca3200666fd3153c29ff7215f923c03ca229e981a7f2",
+   "whole": {
+    "main": 235.743,
+    "plants": 353.5865,
+    "zoo": 424.77,
+    "minnow": 138.207,
+    "scavenger": 92.2,
+    "decomposer": 153.386
+   },
+   "late": {
+    "main": 254.256,
+    "plants": 295.648,
+    "zoo": 443.155,
+    "minnow": 139.641,
+    "scavenger": 92.833,
+    "decomposer": 153.163
+   },
+   "swing": {
+    "main": 0.41000771130344305,
+    "plants": 1.1639998571445533,
+    "zoo": 0.11145004436493823,
+    "minnow": 0.11318854927108976,
+    "scavenger": 0.04907498152772679,
+    "decomposer": 0.0244557869251169
+   },
+   "gone": [],
+   "blocked": 0,
+   "highest": 912,
+   "extra": {}
+  },
+  {
+   "series": "suzucu",
+   "arm": "full",
+   "sea": "Reference",
+   "stream": 162097,
+   "name": "V-Abl-full-Reference-162097-160000-162000",
+   "code": "110656848c546e919d6b524c947b63a7814f0977",
+   "origin": "4c8a87922d737a0c7899b2749271806616a5dcb9e1aaae8999e73c9382ef9145",
+   "whole": {
+    "main": 223.215,
+    "plants": 294.2825,
+    "zoo": 425.4275,
+    "minnow": 140.124,
+    "scavenger": 91.926,
+    "decomposer": 153.9025
+   },
+   "late": {
+    "main": 232.395,
+    "plants": 228.589,
+    "zoo": 437.89,
+    "minnow": 144.165,
+    "scavenger": 92.238,
+    "decomposer": 152.118
+   },
+   "swing": {
+    "main": 0.321500773774348,
+    "plants": 0.9730290408629876,
+    "zoo": 0.12200884511101989,
+    "minnow": 0.08514327499902449,
+    "scavenger": 0.024226260761037448,
+    "decomposer": 0.04061873671519718
+   },
+   "gone": [],
+   "blocked": 0,
+   "highest": 940,
+   "extra": {}
+  },
+  {
+   "series": "suzucu",
+   "arm": "full",
+   "sea": "Reference",
+   "stream": 162113,
+   "name": "V-Abl-full-Reference-162113-160000-162000",
+   "code": "110656848c546e919d6b524c947b63a7814f0977",
+   "origin": "c569c05021be48e8cf69c1704469d6cde31106710bf8b778c5c30c3d604d87e7",
+   "whole": {
+    "main": 227.091,
+    "plants": 291.042,
+    "zoo": 418.652,
+    "minnow": 137.9915,
+    "scavenger": 90.6915,
+    "decomposer": 155.449
+   },
+   "late": {
+    "main": 234.894,
+    "plants": 201.025,
+    "zoo": 419.142,
+    "minnow": 139.893,
+    "scavenger": 92.399,
+    "decomposer": 154.207
+   },
+   "swing": {
+    "main": 0.43305791230536106,
+    "plants": 1.332414504961231,
+    "zoo": 0.15292852126386258,
+    "minnow": 0.10332267393472344,
+    "scavenger": 0.03325876331508938,
+    "decomposer": 0.03636467072173176
+   },
+   "gone": [],
+   "blocked": 0,
+   "highest": 928,
+   "extra": {}
+  }
+ ]
+}
