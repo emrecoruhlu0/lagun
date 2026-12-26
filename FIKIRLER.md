@@ -165,6 +165,28 @@ Beyin laboratuvarında dönüşü besleyen hücreler susuyordu. [ufuk/brain_path
 - **Okuma:** Ana düzen geçerse eksik olan yapıdır. Yalnız eski bağlar kapalıyken geçerse eski bağlar da engeldir. İkisi de geçmezse öğrenme kuralı yeniden ele alınır. 0,025 geçmezse bugünkü katsayı sınırı da engeldir.
 - **Sınır:** Yol elle eklenir. Sonuç, evrimin bu yolu kurabildiğini göstermez.
 
+### Zehirli bitki ve tat öğrenme
+
+Gecenin ilk deneylerinden sonra, bu deneyin koşularından **önce** yazıldı.
+
+**Neden:** Beyinde yol deneyi canlıların bir ipucunu öğrenebildiğini gösterdi. Dünyada ise ışınlar yalnız bitkiyi gösterir ve bitki hep iyidir, yani öğrenecek bir şey yoktur. Bu kural anlamı değişen bir ipucu ekler ([ufuk/toxin.py](ufuk/toxin.py)).
+
+- **Zehir:** Üç bitki türünden biri zehirlidir, taşıyıcı 400 adımda bir değişir. Zehirli öğün, kazandırdığı enerjinin 1,6 katını harcatır. Yalnız ana canlıları etkiler.
+- **Tat öğrenme:** Hastalanan canlı o türü bir süre görmezden gelir ve yemez. Bir hastalık 61 adımlık kaçınma bırakır, tekrarı uzatır. Bilgi bir ömre aittir. Bu, sinir ağından ayrı basit bir bellektir. Beyindeki öğrenmenin dünyada işe yaradığını göstermez.
+- **Kollar:** Zehir, zehir ve tat öğrenme. Kol başına 14 koşu, aynı ortak düzen.
+- **Ana ölçü:** Ortalama ana canlı sayısı. Zehir tam kolla, öğrenme aynı zehirli kolla karşılaştırılır. İki sınama, sınır 0,025.
+- **Beklenen:** Zehir azaltır, öğrenme zehirli dünyada artırır.
+- **İkincil:** Zehirli öğünlerin payı, üretici ve küçük canlı sayıları.
+- **Ayar:** Ayrı akışla (`162999`) iki denizde denendi, ilk değerler değiştirilmedi. O denemede öğrenen kolda zehirli öğün payı daha düşüktü. Denemeler sonuçlara katılmaz.
+
+### Yumuşak kotayla uzun koşu
+
+Üs 2 kolunun 2.000 adımda topluluğu taşıdığı görüldükten sonra, uzun koşudan **önce** yazıldı.
+
+- **Düzen:** `V-Kota-soft2` ve `V-Abl-full` kayıtlarının 162.000. adımı, 162.000–168.000. Akışlar `162011`, `162029`, `162043`, iki deniz, 6 çift, 12 koşu. Yeni rastlantı akışı verilmez.
+- **Ana soru:** Yumuşak kolda bir grup yitiriliyor veya ortak sınıra dayanılıyor mu? İkisi de hiçbir koşuda olmazsa eğri 8.000 adımda da taşıyor sayılır. Beklenen: taşır.
+- **İkincil:** 165.001–168.000 ortalamaları ve dalgalanma, eski kotaya oranla. Altı çift az olduğu için sınama yapılmaz.
+
 ### Parazit
 
 Aşağıdaki 22 Aralık ön kaydı geçerlidir. Eksik dört koşu tamamlanıp sonuç okunur.
@@ -205,7 +227,6 @@ Sıra önem sırasıdır, değiştirilebilir.
 | Parazit | Kalabalık grupları sınırlar, konağın enerjisini azaltır | Yoğunluk ile ölüm ilişkisi, ana nüfusun dalgalanması | Orta |
 | İkinci bir zooplankton türü | Aynı besin için rekabet, zincirde yedek bir halka | İki türün birlikte kalması, zooplanktonun tükenmesi | Orta |
 | Hastalık | Yakın temasla yayılan ölüm, sürü olmanın bedeli | Sürü desteği özelliğinin yönü, nüfus çöküşleri | Orta |
-| Bitkinin savunması | Yenmesi zor yosun, otlayan ile bitki arasında yarış | Bitkisel besinlerin payı, besin çeşitliliği | Orta |
 | Temizlikçi canlı | Paraziti yiyerek konakla ortak yaşar | Parazitli birey oranı | Zor, önce parazit gerekir |
 | Küçük gruplara sinir ağı | Küçük canlılar da davranış geliştirebilir | Kaçış başarısı, adım başına süre | Zor, koşuyu yavaşlatır |
 

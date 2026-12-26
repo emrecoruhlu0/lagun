@@ -8,7 +8,7 @@ arşivdeki V-Abl-full kayıtlarıdır, yeniden koşulmaz. Aynı başlangıç, ay
     python -X utf8 -m ufuk.series kota --archive -j 4   biten koşuları doğrulayıp arşivle
     python -X utf8 -m ufuk.series kota --report         hepsi arşivdeyken sonuç
 
-Seriler: kota, parazit, suzucu. Hepsi Rust çekirdeğini kullanır.
+Seriler: kota, parazit, suzucu, zehir. Hepsi Rust çekirdeğini kullanır.
 """
 import argparse
 from concurrent.futures import ProcessPoolExecutor
@@ -29,6 +29,7 @@ from .nursery_parts import END, HALF, PARENT, SEAS, SMALL, START, STREAMS
 OTHERS = [r for r in STAGES if r != 'nurseries']
 FULL = 'V-Abl-full-{sea}-{stream}'
 GROUPS = ('main', 'plants', *SMALL)
+LAYERS = ('apex', 'parasite', 'filterer', 'toxin')
 
 
 def ruled(*names):
@@ -52,6 +53,10 @@ SERIES = {
         'parasite': ('Parazit', 'V-Para-{sea}-{stream}', ruled(*STAGES, 'parasite'))}),
     'suzucu': dict(primary='zoo', arms={
         'filterer': ('Büyük süzücü', 'V-Suz-{sea}-{stream}', ruled(*STAGES, 'filterer'))}),
+    # Learning is judged against the same toxin without learning.
+    'zehir': dict(primary='main', base=dict(taste='toxin'), arms={
+        'toxin': ('Zehirli bitki', 'V-Zehir-yalniz-{sea}-{stream}', ruled(*STAGES, 'toxin')),
+        'taste': ('Tat öğrenme', 'V-Zehir-tat-{sea}-{stream}', ruled(*STAGES, 'toxin', 'taste'))}),
 }
 
 
@@ -112,9 +117,10 @@ def measure(job):
             raise ValueError('Wrong treatment ' + name)
         first = parts.content(db, START)
         first['fork'].pop('balance')
-        for layer in ('apex', 'parasite', 'filterer'):
+        for layer in LAYERS:
             first['layers'].pop(layer, None)
         steps, blocked, extra = [], [], {k: [] for k in ('apex', 'parasite', 'filterer')}
+        meals = None
         for t, pop, plants, events in db.execute('select t,pop,plants,events from steps order by t'):
             if t != START + len(steps):
                 raise ValueError('Missing step ' + name)
@@ -124,6 +130,8 @@ def measure(job):
             for k, values in extra.items():
                 if k in web:
                     values.append(web[k]['hosts' if k == 'parasite' else 'pop'])
+            if 'toxin' in web:
+                meals = web['toxin']['counts']
         if len(steps) != END - START + 1:
             raise ValueError('Short run ' + name)
     late = steps[HALF - START + 1:]
@@ -134,7 +142,7 @@ def measure(job):
                 swing={k: pstdev(v) / fmean(v) if any(v) else None for k, v in columns.items()},
                 gone=[k for k, n in zip(SMALL, steps[-1][2]) if n == 0],
                 blocked=blocked[-1] - blocked[0], highest=max(sum(s[2]) for s in steps),
-                extra={k: dict(first=v[0], last=v[-1], highest=max(v), mean=fmean(v[1:])) for k, v in extra.items() if v})
+                meals=meals, extra={k: dict(first=v[0], last=v[-1], highest=max(v), mean=fmean(v[1:])) for k, v in extra.items() if v})
 
 
 def ratio(pairs, part, key):
@@ -143,10 +151,11 @@ def ratio(pairs, part, key):
 
 
 def compare(rows, series, arm):
-    """Log ratio of the primary mean to the full arm, same sea and stream."""
+    """Log ratio of the primary mean to the full arm, or to the arm's own base, same sea and stream."""
     design = SERIES[series]
+    base = design.get('base', {}).get(arm, 'full')
     table = {(r['arm'], r['sea'], r['stream']): r for r in rows}
-    pairs = [(table[arm, s, v], table['full', s, v]) for s in SEAS for v in STREAMS]
+    pairs = [(table[arm, s, v], table[base, s, v]) for s in SEAS for v in STREAMS]
     alpha, key = .05 / len(design['arms']), design['primary']
     d = [math.log(a['whole'][key] / b['whole'][key]) for a, b in pairs]
     centre, low, high = parts.interval(d, alpha)
@@ -154,7 +163,8 @@ def compare(rows, series, arm):
     signs = {k: [sum(a['whole'][k] > b['whole'][k] for a, b in pairs), sum(a['whole'][k] < b['whole'][k] for a, b in pairs)]
              for k in GROUPS}
     zoo = sum('zoo' in a['gone'] for a, _ in pairs)
-    return dict(arm=arm, title=design['arms'][arm][0], n=len(pairs), d=d, p=p, alpha=alpha, clear=p <= alpha,
+    share = lambda rows: median(r['meals']['toxic'] / r['meals']['meals'] for r in rows) if all(r.get('meals') for r in rows) else None
+    return dict(arm=arm, base=base, title=design['arms'][arm][0], n=len(pairs), toxic=[share([a for a, _ in pairs]), share([b for _, b in pairs])], d=d, p=p, alpha=alpha, clear=p <= alpha,
                 centre=centre, low=low, high=high, up=sum(x > 0 for x in d), down=sum(x < 0 for x in d),
                 zoo_gone=zoo, any_gone=sum(bool(a['gone']) for a, _ in pairs),
                 collapsed=zoo >= parts.COLLAPSE * len(pairs), blocked=sum(a['blocked'] > 0 for a, _ in pairs),
@@ -163,6 +173,9 @@ def compare(rows, series, arm):
 
 def conclusion(series, results):
     """The preregistered reading of the quota series. The others have one arm and speak for themselves."""
+    if series == 'zehir':
+        found = {r['arm']: ('artırdı' if r['centre'] > 0 else 'azalttı') if r['clear'] else 'değiştirmedi' for r in results}
+        return f"Zehir ana canlı sayısını {found['toxin']}. Zehirli dünyada öğrenme ana canlı sayısını {found['taste']}."
     if series != 'kota':
         r, = results
         if not r['clear']:
@@ -222,6 +235,8 @@ def show(result):
         print(f"{r['title']}: {result['primary']} oranı {math.exp(r['centre']):.3f} "
               f"[{math.exp(r['low']):.3f}; {math.exp(r['high']):.3f}]  +{r['up']} -{r['down']}  p={r['p']:.4f}"
               f"{' *' if r['clear'] else ''}  zoo tükenen {r['zoo_gone']}/{r['n']}, grup yitiren {r['any_gone']}, sınıra dayanan {r['blocked']}")
+        if r['toxic'][0] is not None:
+            print('   zehirli öğün payı:', *[f'{x:.3f}' if x is not None else '-' for x in r['toxic']])
         for part, title in (('whole', 'bütün'), ('late', 'ikinci yarı'), ('swing', 'dalgalanma')):
             print(f'   {title}: {text(r[part])}')
     print(result['conclusion'])

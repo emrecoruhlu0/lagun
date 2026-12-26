@@ -6,6 +6,8 @@ import numpy as np
 from . import brain_lab as lab, brain_path as path, circuits, series
 from .balance import CURVES, PARTS, QUOTAS, SPACE, STAGES, valid
 from .filterer import START, arm
+from . import long_run, toxin
+from .toxin import HARM, carrier
 from .nursery_parts import SEAS, STREAMS
 from .test_ecology import world
 from .test_nursery_parts import sea
@@ -152,7 +154,7 @@ class Reading(unittest.TestCase):
         return series.analyse('kota', rows(series.SERIES['kota']['arms'], **changes))
 
     def test_design(self):
-        self.assertEqual([len(series.runs(k)) for k in series.SERIES], [70, 14, 14])
+        self.assertEqual([len(series.runs(k)) for k in series.SERIES], [70, 14, 14, 28])
         self.assertEqual(series.run_name('parazit', 'parasite', 'Straits', 162011),
                          'V-Para-Straits-162011-160000-162000')
 
@@ -181,6 +183,111 @@ class Reading(unittest.TestCase):
         self.assertEqual((a['gone'], a['blocked'], a['extra']), ([], 0, {}))
         self.assertGreater(a['whole']['zoo'], 300)
         self.assertGreater(a['swing']['zoo'], 0)
+
+
+class Toxin(unittest.TestCase):
+    def pond(self, *extra):
+        from .balance import install
+        p = world()
+        p.prey = [Item(id=1, energy=100.), Item(id=2, energy=100.)]
+        install(p, rules=[*STAGES, *extra], future=160101)
+        p.lost, p.links, p.eaten, p.fallback = [], [], [], {}
+        p.small_serial, p.small_events = 1, []
+        p.recycle = lambda item, e: p.lost.append(e)
+        return p
+
+    def eat(self, p, a, k, gain=10.):
+        with patch('ufuk.defense.Contest.receive', lambda self, a, k, *rest: self.links.append([a.id, k, 0, gain])):
+            p.receive(a, k, 20., None, 'graze')
+
+    def test_carrier_changes_and_harms(self):
+        self.assertEqual([carrier(t) for t in (0, 399, 400, 800, 1200)], [0, 0, 1, 2, 0])
+        p = self.pond('toxin')
+        a, k = p.prey[0], carrier(p.step)
+        self.eat(p, a, (k + 1) % 3)
+        self.eat(p, a, 5)
+        self.assertEqual(a.energy, 100.)
+        self.eat(p, a, k)
+        self.assertAlmostEqual(a.energy, 100. - HARM * 10.)
+        self.assertAlmostEqual(sum(p.lost), HARM * 10.)
+        self.assertEqual(p.aversions, {})
+        a.energy = 1.
+        self.eat(p, a, k)
+        self.assertAlmostEqual(a.energy, .01)
+
+    def test_learning_belongs_to_one_life_and_fades(self):
+        p = self.pond('toxin', 'taste')
+        a, b = p.prey
+        k = carrier(p.step)
+        self.eat(p, a, k)
+        self.assertTrue(p.averted(a, k) and not p.averted(a, (k + 1) % 3) and not p.averted(b, k))
+        p.plants = [Item(kind=j) for j in (0, 1, 2, k)]
+        with patch('ufuk.defense.Contest.graze', lambda self, a, ids: self.eaten.append((a.id, list(ids)))):
+            p.graze(a, range(4))
+            p.graze(b, range(4))
+        self.assertEqual(p.eaten, [(1, [j for j in range(3) if j != k]), (2, [0, 1, 2, 3])])
+        self.assertTrue(p.ignored(a, p.plants[3]))
+        steps = 0
+        while p.averted(a, k):
+            p.fade_aversions()
+            steps += 1
+        self.assertEqual(steps, 61)
+        p.prey = [b]
+        p.fade_aversions()
+        self.assertEqual(p.aversions, {})
+
+    def test_rules_state_and_streams(self):
+        self.assertFalse(valid([*STAGES, 'taste']))
+        plain, p, q = self.pond(), self.pond('toxin'), self.pond('toxin', 'taste')
+        for name in ('small_rng', 'web_rng'):
+            self.assertEqual(len({getattr(w, name).getstate() for w in (plain, p, q)}), 1)
+        self.assertNotIn('toxin', plain.export_layers())
+        self.eat(q, q.prey[0], carrier(q.step))
+        state = json.loads(json.dumps(q.export_layers()['toxin']))
+        r = self.pond('toxin', 'taste')
+        toxin.arm(r, state)
+        self.assertEqual((r.aversions, r.toxin_counts), (q.aversions, q.toxin_counts))
+        with self.assertRaises(ValueError):
+            toxin.arm(p, state)
+
+    def test_saved_world_continues_exactly(self):
+        from .balance import install
+        from .journal import ARCHIVES, restore
+        from .world import load, pack
+        r = restore(ARCHIVES / 'V-Web3-Straits-155000-160000.sqlite', 160000)
+        p = install(r.w.pools[0], rules=[*STAGES, 'toxin', 'taste'], future=162999)
+        r.advance(6)
+        self.assertTrue(p.aversions)
+        saved = pack(r)
+        r.advance(3)
+        through = pack(r)
+        again = load(saved)
+        self.assertEqual(pack(again), saved)
+        again.advance(3)
+        self.assertEqual(pack(again), through)
+
+    def test_learning_is_compared_with_the_same_toxin(self):
+        data = rows(series.SERIES['zehir']['arms'], toxin=dict(factor=.5), taste=dict(factor=.6))
+        result = series.analyse('zehir', data)
+        found = {r['arm']: r for r in result['results']}
+        self.assertEqual((found['toxin']['base'], found['taste']['base']), ('full', 'toxin'))
+        self.assertGreater(found['taste']['centre'], .1)
+        self.assertIn('Zehir ana canlı sayısını azalttı', result['conclusion'])
+        self.assertIn('öğrenme ana canlı sayısını artırdı', result['conclusion'])
+
+
+class Long(unittest.TestCase):
+    def test_design_and_reading(self):
+        self.assertEqual(len(set(long_run.runs())), 12)
+        for job in long_run.runs():
+            self.assertTrue((long_run.ARCHIVES / (long_run.parent(*job) + '.sqlite')).is_file(), job)
+        def data(**gone):
+            part = {k: 10. for k in series.GROUPS}
+            return [dict(arm=a, sea=s, stream=v, mean=part, swing=part, gone=gone.get(a, []), blocked=0)
+                    for a, s, v in long_run.runs()]
+        self.assertTrue(long_run.analyse(data())['held'])
+        self.assertIn('taşımadı', long_run.analyse(data(soft2=['zoo']))['conclusion'])
+        self.assertIn('Eski kotayla da 6', long_run.analyse(data(full=['zoo']))['conclusion'])
 
 
 class Path(unittest.TestCase):

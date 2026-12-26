@@ -201,6 +201,7 @@ class Volume(Sea):
         seen = (search(self,pts,ranges) if search is not None else
                 self.plant_index.query_ball_point(pts,ranges,return_sorted=True))
         obstructed = hasattr(self,'visible')
+        ignored = getattr(self,'ignored',None) if getattr(self,'aversions',None) else None
         w,h = self.dimensions
         for a,ids,reach in zip(self.prey,seen,ranges):
             n = a.rays
@@ -211,6 +212,8 @@ class Volume(Sea):
                 heading,fov,rise = float(a.angle),math.radians(a.fov),None
                 for i in ids:
                     if obstructed and not self.visible(a,self.plants[i]):
+                        continue
+                    if ignored is not None and ignored(a,self.plants[i]):
                         continue
                     px,py,pz = where[i]
                     dx,dy,dz = dist(px-x,w),dist(py-y,h),pz-z
