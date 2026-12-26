@@ -6,7 +6,7 @@ import numpy as np
 from . import brain_lab as lab, brain_path as path, circuits, series
 from .balance import CURVES, PARTS, QUOTAS, SPACE, STAGES, valid
 from .filterer import START, arm
-from . import long_run, toxin
+from . import long_run, other_starts, toxin
 from .toxin import HARM, carrier
 from .nursery_parts import SEAS, STREAMS
 from .test_ecology import world
@@ -288,6 +288,38 @@ class Long(unittest.TestCase):
         self.assertTrue(long_run.analyse(data())['held'])
         self.assertIn('taşımadı', long_run.analyse(data(soft2=['zoo']))['conclusion'])
         self.assertIn('Eski kotayla da 6', long_run.analyse(data(full=['zoo']))['conclusion'])
+
+
+class Starts(unittest.TestCase):
+    def test_design_and_reading(self):
+        self.assertEqual(len({other_starts.run_name(*j) for j in other_starts.runs()}), 30)
+        for _, s, t in other_starts.runs():
+            self.assertTrue((other_starts.ARCHIVES / (other_starts.parent(s, t) + '.sqlite')).is_file())
+        def data(gone=(), **factor):
+            out = []
+            for i, (arm_name, s, t) in enumerate(other_starts.runs()):
+                part = {k: 10. * factor.get(arm_name, 1.) * (1 + .001 * i) for k in series.GROUPS}
+                out.append(dict(arm=arm_name, sea=s, start=t, origin=f'{s}{t}', whole=part, late=part, blocked=0,
+                                gone=['zoo'] if arm_name in gone else []))
+            return out
+        result = other_starts.analyse(data(['rest'], rest=.2, soft2=1.2))
+        self.assertTrue(result['held'] and all(r['clear'] for r in result['results']))
+        self.assertIn('burada da çöktü', result['conclusion'])
+        result = other_starts.analyse(data(['soft2']))
+        self.assertIn('taşımadı', result['conclusion'])
+        self.assertIn('çökmedi', result['conclusion'])
+
+    def test_arms_differ_only_in_the_rule(self):
+        from .journal import restore
+        start = 168000
+        worlds = []
+        for arm_name in other_starts.ARMS:
+            r = restore(other_starts.ARCHIVES / (other_starts.parent('Straits', start) + '.sqlite'), start)
+            p = other_starts.rearrange(r.w.pools[0], series.rules('kota', arm_name), other_starts.STARTS[start])
+            worlds.append((p.small_rng.getstate(), p.web_rng.getstate(), len(p.prey), p.fork['future']))
+            self.assertEqual(p.curve, CURVES[dict(full='quota', soft2='quota_soft2', rest='quota_rest')[arm_name]])
+        self.assertEqual(worlds[0], worlds[1])
+        self.assertEqual(worlds[0], worlds[2])
 
 
 class Path(unittest.TestCase):

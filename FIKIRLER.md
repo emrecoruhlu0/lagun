@@ -187,6 +187,18 @@ Gecenin ilk deneylerinden sonra, bu deneyin koşularından **önce** yazıldı.
 - **Ana soru:** Yumuşak kolda bir grup yitiriliyor veya ortak sınıra dayanılıyor mu? İkisi de hiçbir koşuda olmazsa eğri 8.000 adımda da taşıyor sayılır. Beklenen: taşır.
 - **İkincil:** 165.001–168.000 ortalamaları ve dalgalanma, eski kotaya oranla. Altı çift az olduğu için sınama yapılmaz.
 
+### Kota başka başlangıçlarda
+
+Kota ve uzun koşu sonuçları görüldükten sonra, bu deneyin koşularından **önce** yazıldı ([ufuk/other_starts.py](ufuk/other_starts.py)).
+
+**Neden:** Kota bulgularının hepsi 160.000. adımdaki aynı iki dünyadan geliyor. Akış değişse de başlangıç aynı.
+
+- **Düzen:** `V-Bal4` kayıtlarının 168.000, 176.000, 184.000, 192.000 ve 200.000. adımları, iki deniz, 2.000 adım. Akışlar 22 Aralık'taki ön kayıttan: `163003`, `163019`, `163027`, `163061`, `163063`.
+- **Kollar:** Eski kota, yumuşak kota (üs 2), kota küçük yüzücü dışında. 30 koşu, üç kol da aynı akışı alır.
+- **Ana ölçü:** Ortalama zooplankton, eski kotaya oranla. 10 çift, iki sınama, sınır 0,025.
+- **Beklenen:** Yumuşak kolda hiçbir grup yitirilmez ve sınıra dayanılmaz. Küçük yüzücünün kotası kalkınca zooplankton tükenir.
+- **Sınırlama:** Bir denizin beş başlangıcı aynı uzun koşunun devamıdır, bütünüyle bağımsız değildir.
+
 ### Parazit
 
 Aşağıdaki 22 Aralık ön kaydı geçerlidir. Eksik dört koşu tamamlanıp sonuç okunur.
